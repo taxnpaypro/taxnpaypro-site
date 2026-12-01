@@ -36,3 +36,8 @@ category는 accounting(회계) · tax(세무) · payroll(급여) · quickbooks(Q
 
 
 
+
+## Cloudflare (2026-12 이전)
+- `wrangler.jsonc` · `cf/worker.js` : Cloudflare Workers 설정. `/글.html`과 `/글` 둘 다 그대로 열리게 합니다(GitHub Pages와 같은 동작).
+- `.assetsignore` : `src/`, `tools/`, `data/`, README 등 내부 파일은 Cloudflare에 공개하지 않습니다.
+- `404.html` : 없는 주소일 때 보이는 안내 페이지(한국어·영어).
