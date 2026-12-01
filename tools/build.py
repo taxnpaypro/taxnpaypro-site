@@ -79,6 +79,9 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-
 .kit li a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
 .kit li small{{color:var(--muted);font-size:13px;overflow-wrap:anywhere}}
 .kit .fine{{font-size:12.5px;color:var(--muted);margin:12px 0 0}}
+.ref{{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
+.ref b{{color:#1F3A5F}} .ref span{{color:var(--muted);flex:1 1 260px}} .ref a{{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
+.ref small{{flex-basis:100%;font-size:12.5px;color:var(--muted)}}
 .back{{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}}
 .back a{{color:#1F3A5F;font-weight:700;text-decoration:none}} .back a.pv{{float:right;font-weight:400;font-size:14px;color:#5A6573}}
 :focus-visible{{outline:3px solid #14202E;outline-offset:2px}}
@@ -93,6 +96,7 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-
 <h1 class="t">{title}</h1>
 {body}
 <aside class="conv"><b>{convh}</b><span>{convt}</span><a href="/csv-to-qbo">{convb}</a></aside>
+{refbox}
 <p class="back"><a href="/blog/">{backtxt}</a> <a class="pv" href="/privacy.html">{privtxt}</a></p>
 </main>
 </body></html>
@@ -153,10 +157,11 @@ def kit_boxes(m, lang, folder, errors, qb=False):
         '무료 키트 다운로드' if ko else 'Free kit download',
         '글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.' if ko else 'Tools to follow this article step by step. No sign-up needed.',
         ''.join(items),
-        ('본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.' + (' QuickBooks는 Intuit Inc.의 상표이며 BIZLEX는 Intuit과 관련이 없습니다.' if qb else '')) if ko else
-        ('Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.' + (' QuickBooks is a trademark of Intuit Inc.; BIZLEX is not affiliated with Intuit.' if qb else ''))))
+        ('본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.' + (' QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.' if qb else '')) if ko else
+        ('Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.' + (' QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.' if qb else ''))))
     return top, box
 
+REF_URL = 'https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc'
 CAT = {'accounting': ('회계', 'Accounting'), 'tax': ('세무', 'Tax'), 'payroll': ('급여', 'Payroll'), 'quickbooks': ('QuickBooks Desktop', 'QuickBooks Desktop'), 'qbo': ('QuickBooks Online', 'QuickBooks Online')}
 
 def main():
@@ -198,7 +203,14 @@ def main():
                 # put the download box before the Sources heading so readers see it before the reference list
                 src_h = [x.start() for x in re.finditer(r'<h2\b[^>]*>\s*(Sources|출처)\s*</h2>', body)]
                 body = body[:src_h[-1]] + kbox + body[src_h[-1]:] if src_h else body + kbox
-            page = PAGE.format(lang=lang, title=html.escape(title), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o],
+            ko = lang == 'ko'
+            refbox = ('<aside class="ref"><b>%s</b><span>%s</span><a href="%s" target="_blank" rel="sponsored noopener">%s</a><small>%s</small></aside>' % (
+                ('QuickBooks Online 시작하기' if ko else 'Getting started with QuickBooks Online'),
+                ('새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.' if ko else 'Starting new books or moving from Desktop? See plans and the free trial on Intuit\'s official page.'),
+                REF_URL, ('요금제 보기' if ko else 'See plans'),
+                ('제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.' if ko else 'Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.'))
+                if m['category'] in ('qbo', 'quickbooks', 'accounting', 'payroll') else '')
+            page = PAGE.format(refbox=refbox, lang=lang, title=html.escape(title), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o],
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
                                convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'], cat=CAT[m['category']][0 if lang == 'ko' else 1],
@@ -270,7 +282,7 @@ def main():
     <main class="wrap">
     <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><div class="tabs">%s</div><div class="list">%s</div></section>
     <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><div class="tabs">%s</div><div class="list">%s</div></section>
-    <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a></p><p>QuickBooks is a registered trademark of Intuit Inc.; not affiliated with or endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
+    <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
     </main>
     <script>
     (function(){

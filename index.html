@@ -147,6 +147,43 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .pane .k{color:var(--code-key)} .pane .d{color:var(--code-dim)}
 .arrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted);padding-left:8px}
 .arrow::before{content:"";width:32px;height:2px;background:var(--gold)}
+/* Intuit referral band */
+.qbref .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-block:8px}
+.qbref .box{flex:1 1 420px}
+.qbref h2{font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:10px 0 6px}
+.qbref p{color:var(--muted);margin:0;max-width:60ch}
+.qbref .fine{font-size:12.5px;margin-top:10px}
+.btn.qb{background:#2CA01C;color:#fff;border-color:#2CA01C}
+.btn.qb:hover{background:#238016}
+/* calculator sample screenshots */
+.shotgrid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:900px){.shotgrid .in{grid-template-columns:minmax(0,1fr);gap:28px}}
+.shot{margin:0;min-width:0}
+.shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 34px rgba(20,32,46,.14);transition:transform .2s}
+.shot a:hover{transform:translateY(-3px)}
+.shot img{display:block;width:100%;height:auto}
+.slides{position:relative;display:block}
+.slides img+img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;animation:sf var(--d) infinite;animation-delay:calc(var(--i) * 4s)}
+.caps{display:grid}
+.caps span{grid-area:1/1;opacity:0;animation:sc var(--d) infinite;animation-delay:calc(var(--i) * 4s)}
+.caps span:first-child{opacity:1}
+.caps span:first-child{animation-delay:0s}
+.n4{--d:16s} .n5{--d:20s}
+.n4 .caps span{animation-name:sc4} .n5 .caps span{animation-name:sc5}
+.n4 .slides img+img{animation-name:sf4} .n5 .slides img+img{animation-name:sf5}
+@keyframes sf4{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
+@keyframes sf5{0%{opacity:0}3%,20%{opacity:1}23%,100%{opacity:0}}
+@keyframes sc4{0%,100%{opacity:0}3%,24%{opacity:1}27%{opacity:0}}
+@keyframes sc5{0%,100%{opacity:0}2%,19%{opacity:1}22%{opacity:0}}
+.shot .dots{display:flex;gap:6px;margin-top:10px}
+.shot .dots i{width:22px;height:4px;border-radius:2px;background:var(--rule);position:relative;overflow:hidden}
+.shot .dots i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:dp var(--d) linear infinite;animation-delay:calc(var(--i) * 4s)}
+.n4 .dots i::after{animation-name:dp4} .n5 .dots i::after{animation-name:dp5}
+@keyframes dp4{0%{transform:scaleX(0)}25%{transform:scaleX(1)}25.01%,100%{transform:scaleX(0)}}
+@keyframes dp5{0%{transform:scaleX(0)}20%{transform:scaleX(1)}20.01%,100%{transform:scaleX(0)}}
+.shot:hover *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.slides img+img,.caps span:not(:first-child),.shot .dots{display:none}.caps span{animation:none;opacity:1}}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:10px}
 .tool .in.tooldetail{align-items:start;margin-top:48px;padding-top:40px;border-top:1px solid var(--rule);gap:40px 48px}
 .td-col h3{font-weight:800;font-size:20px;margin-bottom:16px}
 .steps4{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
@@ -253,7 +290,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   </div>
 </section>
 
-<section class="s g" id="paycost">
+<section class="s g shotgrid" id="paycost">
   <div class="in">
     <div>
       <span class="tag" data-en="Free tool">무료 도구</span>
@@ -269,10 +306,15 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
         <a class="btn gold" id="lnk-paycost" href="/payroll-cost" data-en="Open the calculator">계산기 열기</a>
       </div>
     </div>
+    <figure class="shot n5">
+      <a class="slides" href="/payroll-cost" tabindex="-1"><img src="/img/tools/payroll-cost-1.webp" width="1100" height="780" decoding="async" alt="직원 인건비 계산기 예시 화면" style="--i:0"><img src="/img/tools/payroll-cost-2.webp" width="1100" height="780" loading="lazy" decoding="async" alt="" style="--i:1"><img src="/img/tools/payroll-cost-3.webp" width="1100" height="780" loading="lazy" decoding="async" alt="" style="--i:2"><img src="/img/tools/payroll-cost-4.webp" width="1100" height="780" loading="lazy" decoding="async" alt="" style="--i:3"><img src="/img/tools/payroll-cost-5.webp" width="1100" height="780" loading="lazy" decoding="async" alt="" style="--i:4"></a>
+      <div class="dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+      <figcaption class="caps"><span style="--i:0" data-en="1 employee, monthly · 1. Nevada · $18/hr · 45 hrs → $4,101 a month">직원 1명 월 인건비 ① 네바다 · 시급 $18 · 주 45시간 → 월 $4,101</span><span style="--i:1" data-en="1 employee, monthly · 2. California · $20/hr · 40 hrs → $3,765 a month">직원 1명 월 인건비 ② 캘리포니아 · 시급 $20 · 주 40시간 → 월 $3,765</span><span style="--i:2" data-en="1 employee, monthly · 3. Texas · $16/hr · 40 hrs → $3,009 a month">직원 1명 월 인건비 ③ 텍사스 · 시급 $16 · 주 40시간 → 월 $3,009</span><span style="--i:3" data-en="1 employee, monthly · 4. Washington · $21/hr · 40 hrs → $4,020 a month">직원 1명 월 인건비 ④ 워싱턴 · 시급 $21 · 주 40시간 → 월 $4,020</span><span style="--i:4" data-en="1 employee, monthly · 5. Georgia · $22/hr · 50 hrs with overtime → $5,669 a month">직원 1명 월 인건비 ⑤ 조지아 · 시급 $22 · 주 50시간(오버타임) → 월 $5,669</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="s g" id="nvtax">
+<section class="s g shotgrid" id="nvtax">
   <div class="in">
     <div>
       <span class="tag" data-en="Free tool">무료 도구</span>
@@ -288,6 +330,11 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
         <a class="btn gold" id="lnk-nvtax" href="/nv-sales-tax" data-en="Open the calculator">계산기 열기</a>
       </div>
     </div>
+    <figure class="shot n5">
+      <a class="slides" href="/nv-sales-tax" tabindex="-1"><img src="/img/tools/nv-sales-tax-1.webp" width="1100" height="670" decoding="async" alt="네바다 Sales Tax 계산기 예시 화면" style="--i:0"><img src="/img/tools/nv-sales-tax-2.webp" width="1100" height="670" loading="lazy" decoding="async" alt="" style="--i:1"><img src="/img/tools/nv-sales-tax-3.webp" width="1100" height="670" loading="lazy" decoding="async" alt="" style="--i:2"><img src="/img/tools/nv-sales-tax-4.webp" width="1100" height="670" loading="lazy" decoding="async" alt="" style="--i:3"><img src="/img/tools/nv-sales-tax-5.webp" width="1100" height="670" loading="lazy" decoding="async" alt="" style="--i:4"></a>
+      <div class="dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+      <figcaption class="caps"><span style="--i:0" data-en="1. Paste daily POS cash, card and tips (October 2026 sample)">① POS 일별 현금·카드·팁 붙여넣기 (2026년 10월 예시)</span><span style="--i:1" data-en="2. Paste bank deposits → every day matches">② 은행 입금 붙여넣기 → 날짜별 대조 OK</span><span style="--i:2" data-en="3. Return amounts in filing order (Washoe 8.265%)">③ 신고서 입력 순서대로 금액 계산 (Washoe 8.265%)</span><span style="--i:3" data-en="4. QuickBooks journal entries, ready to enter">④ QuickBooks 분개 자동 작성</span><span style="--i:4" data-en="5. All three checks OK → $4,160.39 due">⑤ 세 가지 대조 모두 OK → 납부 $4,160.39</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -351,6 +398,18 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   </div>
 </section>
 
+<section class="s g qbref" id="quickbooks">
+  <div class="in">
+    <div class="box">
+      <span class="tag" data-en="Intuit referral partner">Intuit 추천 파트너</span>
+      <h2 data-en="Thinking about QuickBooks Online?">QuickBooks Online을 고려 중이신가요?</h2>
+      <p data-en="Starting new books, or moving off QuickBooks Desktop? See current plans and the free trial on Intuit's official page.">새로 장부를 시작하거나 QuickBooks Desktop에서 옮길 계획이라면, Intuit 공식 페이지에서 현재 요금제와 무료 체험을 확인하세요.</p>
+      <p class="fine" data-en="Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.">제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</p>
+    </div>
+    <div class="cta"><a class="btn qb" href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener" data-en="See QuickBooks plans">QuickBooks 요금제 보기</a></div>
+  </div>
+</section>
+
 <section class="s g about" id="about">
   <div class="in">
     <div>
@@ -375,7 +434,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
 <footer class="g">
   <div class="in">
     <div class="row"><span>© 2026 BIZLEX, INC.</span><span><a href="/privacy.html" target="_top" style="color:inherit" data-en="Privacy">개인정보처리방침</a> · taxnpaypro.com</span></div>
-    <p data-en="QuickBooks is a registered trademark of Intuit Inc. This site is not affiliated with or endorsed by Intuit.">QuickBooks는 Intuit Inc.의 등록 상표입니다. 이 사이트는 Intuit와 관련이 없으며 Intuit의 승인을 받지 않았습니다.</p>
+    <p data-en="QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; the articles and tools on this site are our own and are not endorsed by Intuit.">QuickBooks는 Intuit Inc.의 등록 상표입니다. BIZLEX는 Intuit 추천 파트너로, 추천 링크를 통해 수수료를 받을 수 있습니다. 이 사이트의 글과 도구는 BIZLEX가 직접 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p>
     <p data-en="Articles and tools on this site are general information, not tax, legal or accounting advice for your situation.">이 사이트의 글과 도구는 일반적인 정보이며, 개별 상황에 대한 세무·법률·회계 자문이 아닙니다.</p>
   </div>
 </footer>
