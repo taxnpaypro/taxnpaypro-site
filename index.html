@@ -147,6 +147,22 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .pane .k{color:var(--code-key)} .pane .d{color:var(--code-dim)}
 .arrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted);padding-left:8px}
 .arrow::before{content:"";width:32px;height:2px;background:var(--gold)}
+/* Intuit referral band */
+.qbref .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-block:8px}
+.qbref .box{flex:1 1 420px}
+.qbref h2{font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:10px 0 6px}
+.qbref p{color:var(--muted);margin:0;max-width:60ch}
+.qbref .fine{font-size:12.5px;margin-top:10px}
+.btn.qb{background:#2CA01C;color:#fff;border-color:#2CA01C}
+.btn.qb:hover{background:#238016}
+/* calculator sample screenshots */
+.shotgrid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:900px){.shotgrid .in{grid-template-columns:minmax(0,1fr);gap:28px}}
+.shot{margin:0;min-width:0}
+.shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 34px rgba(20,32,46,.14);transition:transform .2s}
+.shot a:hover{transform:translateY(-3px)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:10px}
 .tool .in.tooldetail{align-items:start;margin-top:48px;padding-top:40px;border-top:1px solid var(--rule);gap:40px 48px}
 .td-col h3{font-weight:800;font-size:20px;margin-bottom:16px}
 .steps4{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
@@ -253,7 +269,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   </div>
 </section>
 
-<section class="s g" id="paycost">
+<section class="s g shotgrid" id="paycost">
   <div class="in">
     <div>
       <span class="tag" data-en="Free tool">무료 도구</span>
@@ -269,10 +285,14 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
         <a class="btn gold" id="lnk-paycost" href="/payroll-cost" data-en="Open the calculator">계산기 열기</a>
       </div>
     </div>
+    <figure class="shot">
+      <a href="/payroll-cost" tabindex="-1"><img src="/img/tools/payroll-cost-sample.webp" width="1100" height="780" loading="lazy" decoding="async" alt="직원 인건비 계산기 예시 화면"></a>
+      <figcaption data-en="Sample: Nevada, $18/hr, 45 hrs/week → $49,214 a year">예시: 네바다, 시급 $18·주 45시간 → 연간 인건비 $49,214</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="s g" id="nvtax">
+<section class="s g shotgrid" id="nvtax">
   <div class="in">
     <div>
       <span class="tag" data-en="Free tool">무료 도구</span>
@@ -288,6 +308,10 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
         <a class="btn gold" id="lnk-nvtax" href="/nv-sales-tax" data-en="Open the calculator">계산기 열기</a>
       </div>
     </div>
+    <figure class="shot">
+      <a href="/nv-sales-tax" tabindex="-1"><img src="/img/tools/nv-sales-tax-sample.webp" width="1100" height="670" loading="lazy" decoding="async" alt="네바다 Sales Tax 계산기 예시 화면"></a>
+      <figcaption data-en="Sample: October 2026, Washoe County → all three checks OK, $4,160.39 due">예시: 2026년 10월, Washoe 카운티 → 세 가지 대조 모두 OK, 납부 $4,160.39</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -351,6 +375,18 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   </div>
 </section>
 
+<section class="s g qbref" id="quickbooks">
+  <div class="in">
+    <div class="box">
+      <span class="tag" data-en="Intuit referral partner">Intuit 추천 파트너</span>
+      <h2 data-en="Thinking about QuickBooks Online?">QuickBooks Online을 고려 중이신가요?</h2>
+      <p data-en="Starting new books, or moving off QuickBooks Desktop? See current plans and the free trial on Intuit's official page.">새로 장부를 시작하거나 QuickBooks Desktop에서 옮길 계획이라면, Intuit 공식 페이지에서 현재 요금제와 무료 체험을 확인하세요.</p>
+      <p class="fine" data-en="Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.">제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</p>
+    </div>
+    <div class="cta"><a class="btn qb" href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener" data-en="See QuickBooks plans">QuickBooks 요금제 보기</a></div>
+  </div>
+</section>
+
 <section class="s g about" id="about">
   <div class="in">
     <div>
@@ -375,7 +411,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
 <footer class="g">
   <div class="in">
     <div class="row"><span>© 2026 BIZLEX, INC.</span><span><a href="/privacy.html" target="_top" style="color:inherit" data-en="Privacy">개인정보처리방침</a> · taxnpaypro.com</span></div>
-    <p data-en="QuickBooks is a registered trademark of Intuit Inc. This site is not affiliated with or endorsed by Intuit.">QuickBooks는 Intuit Inc.의 등록 상표입니다. 이 사이트는 Intuit와 관련이 없으며 Intuit의 승인을 받지 않았습니다.</p>
+    <p data-en="QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; the articles and tools on this site are our own and are not endorsed by Intuit.">QuickBooks는 Intuit Inc.의 등록 상표입니다. BIZLEX는 Intuit 추천 파트너로, 추천 링크를 통해 수수료를 받을 수 있습니다. 이 사이트의 글과 도구는 BIZLEX가 직접 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p>
     <p data-en="Articles and tools on this site are general information, not tax, legal or accounting advice for your situation.">이 사이트의 글과 도구는 일반적인 정보이며, 개별 상황에 대한 세무·법률·회계 자문이 아닙니다.</p>
   </div>
 </footer>
