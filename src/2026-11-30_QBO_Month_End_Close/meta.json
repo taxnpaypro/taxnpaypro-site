@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "category": "qbo",
+  "slug": {
+    "ko": "qbo-month-end-close-routine-korean",
+    "en": "qbo-month-end-close-routine"
+  },
+  "title": {
+    "ko": "10월 장부를 닫기 전 30분: QBO 월말 마감 루틴, 은행 피드 정리부터 Reconcile·리포트 확인·장부 잠금까지",
+    "en": "Before You Close October: A 30-Minute QuickBooks Online Month-End Routine, From Bank Feeds to Reconciliation, Reports and Locking the Books"
+  },
+  "excerpt": {
+    "ko": "은행 피드·Undeposited Funds 정리, Reconcile 차이 추적, 리포트 확인, Close the books까지 QBO 월말 마감을 순서대로 정리합니다.",
+    "en": "A repeatable QBO month-end order: clear feeds, reconcile to $0.00, review reports, then lock the period."
+  },
+  "series_no": 17
+}
