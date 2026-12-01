@@ -1,0 +1,13 @@
+# Not published on Cloudflare (internal sources, build tools, config)
+.git
+.github
+.nojekyll
+.assetsignore
+CNAME
+README.md
+wrangler.jsonc
+cf
+src
+tools
+data
+**/__pycache__
