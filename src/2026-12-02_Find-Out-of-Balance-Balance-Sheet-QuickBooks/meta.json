@@ -1,0 +1,7 @@
+{"date": "2026-12-02", "category": "quickbooks",
+ "slug": {"ko": "quickbooks-daechadaejopyo-bulilchi-chatgi", "en": "quickbooks-balance-sheet-out-of-balance-find-fix"},
+ "title": {"ko": "QuickBooks 대차대조표가 안 맞을 때: 날짜 → 거래 → 수정 순서로 찾는 법", "en": "Balance Sheet Out of Balance in QuickBooks? Find the Date, the Transaction and the Fix"},
+ "excerpt": {"ko": "총자산과 부채+자본이 다를 때, 처음 어긋난 날짜와 원인 거래를 찾아 고치는 순서를 Desktop·Online별로 정리했습니다.", "en": "Find the first period, the day and the transaction behind a QuickBooks balance sheet gap, then repair it."},
+ "downloads": {"kit": "balance-sheet-out-of-balance-finder",
+  "en": ["Balance_Sheet_Out_of_Balance_Finder_2026_EN.xlsx", "Balance_Sheet_Out_of_Balance_Guide_2026_EN.pdf"],
+  "ko": ["Balance_Sheet_Out_of_Balance_Finder_2026_EN_KR.xlsx", "Balance_Sheet_Out_of_Balance_Guide_2026_EN_KR.pdf"]}}
