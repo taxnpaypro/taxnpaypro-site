@@ -261,7 +261,9 @@ def main():
     .lang button[aria-pressed=true]{background:#D4A845;color:#14202E;font-weight:700}
     .wrap{padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
     h1{font-family:Manrope,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
-    .sub{color:#556170;margin:0 0 28px}
+    .sub{color:#556170;margin:0 0 14px}
+    .intro{color:#14202E;margin:0 0 12px;line-height:1.7;max-width:760px}
+    .start{margin:0 0 28px;line-height:2;font-size:15px}.start b{margin-right:6px}.start a{color:#8A6512;text-decoration:underline;text-underline-offset:3px}
     .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
     .tabs button{font:inherit;font-size:14px;border:1px solid #D9DDDF;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
     .tabs button[aria-pressed=true]{background:#14202E;color:#fff;border-color:#14202E}
@@ -280,8 +282,8 @@ def main():
     <nav class="nav" aria-label="Main"><a href="/blog/" data-ko="블로그" data-en="Blog">블로그</a><a href="/payroll-cost" data-ko="인건비 계산기" data-en="Payroll cost">인건비 계산기</a><a href="/nv-sales-tax" data-ko="NV 판매세 계산기" data-en="NV sales tax">NV 판매세 계산기</a><a href="/csv-to-qbo" data-ko="QBO 변환기" data-en="QBO converter">QBO 변환기</a></nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
-    <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><div class="tabs">%s</div><div class="list">%s</div></section>
-    <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><div class="tabs">%s</div><div class="list">%s</div></section>
+    <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 한인 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
+    <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
     </main>
     <script>

@@ -5,6 +5,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    // Data file used by the homepage script: keep it out of search results.
+    if (path === "/site.json") {
+      const r = await env.ASSETS.fetch(request);
+      const h = new Headers(r.headers);
+      h.set("X-Robots-Tag", "noindex");
+      return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+    }
     if (path.endsWith(".html")) {
       const target = new URL(url);
       target.pathname = path.endsWith("/index.html")
