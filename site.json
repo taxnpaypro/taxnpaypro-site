@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "notice": {
     "ko": "",
     "en": ""
@@ -64,6 +64,27 @@
   ],
   "cfAnalyticsToken": "9671384662e04a52b70330808aeedc3e",
   "posts": [
+    {
+      "date": "2026-12-04",
+      "category": "payroll",
+      "title": {
+        "ko": "식당 팁 8% 규칙과 Form 8027: 2026년분 배분 팁을 서버별로 계산하는 법",
+        "en": "Form 8027 for 2026: How to Run the 8% Tip Test and Allocate the Shortfall to Each Server"
+      },
+      "excerpt": {
+        "ko": "Form 8027 제출 대상 판정(10인 기준)부터 8% 팁 부족분을 서버별 W-2 8번 칸으로 배분하는 계산까지 예시로 정리했습니다.",
+        "en": "Run the 10-employee test, figure the 8% tip shortfall and allocate it to each server's W-2 box 8."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/form-8027-tip-baebun-8-percent-2026-kr.html",
+        "en": "https://taxnpaypro.com/blog/form-8027-tip-allocation-8-percent-rule-2026.html"
+      },
+      "previewUrl": {
+        "ko": "blog/form-8027-tip-baebun-8-percent-2026-kr.html",
+        "en": "blog/form-8027-tip-allocation-8-percent-rule-2026.html"
+      },
+      "freeKit": true
+    },
     {
       "date": "2026-12-02",
       "category": "quickbooks",
