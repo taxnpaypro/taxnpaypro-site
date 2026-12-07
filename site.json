@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "notice": {
     "ko": "",
     "en": ""
@@ -64,6 +64,27 @@
   ],
   "cfAnalyticsToken": "9671384662e04a52b70330808aeedc3e",
   "posts": [
+    {
+      "date": "2026-12-07",
+      "category": "qbo",
+      "title": {
+        "ko": "QBO 리포트 맞춤 설정: 월별 손익을 만들어 저장하고 매달 1일 자동 이메일로 받는 법",
+        "en": "Customizing QuickBooks Online Reports: Build a Monthly P&L, Save It, and Get It Emailed Every Month"
+      },
+      "excerpt": {
+        "ko": "월별 손익 리포트를 만들고, 현금주의 사본을 저장한 뒤, 그룹 일정으로 매달 1일 엑셀 첨부 이메일을 받는 방법을 예시 회사로 정리합니다.",
+        "en": "Build a month-by-month P&L, save accrual and cash copies, and schedule a report group to email Excel files on the 1st."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/qbo-custom-reports-korean.html",
+        "en": "https://taxnpaypro.com/blog/qbo-custom-reports.html"
+      },
+      "previewUrl": {
+        "ko": "blog/qbo-custom-reports-korean.html",
+        "en": "blog/qbo-custom-reports.html"
+      },
+      "freeKit": false
+    },
     {
       "date": "2026-12-04",
       "category": "payroll",
