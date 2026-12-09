@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "notice": {
     "ko": "",
     "en": ""
@@ -64,6 +64,27 @@
   ],
   "cfAnalyticsToken": "9671384662e04a52b70330808aeedc3e",
   "posts": [
+    {
+      "date": "2026-12-09",
+      "category": "quickbooks",
+      "title": {
+        "ko": "페니 없이 5센트로 맞춘 현금 거스름돈, QuickBooks에는 어떻게 넣을까 (판매세는 그대로)",
+        "en": "Penny Rounding at the Register: How to Record the 5-Cent Difference in QuickBooks Without Changing Sales Tax"
+      },
+      "excerpt": {
+        "ko": "현금만 5센트로 반올림할 때 판매세는 그대로 두고 그 차액을 QuickBooks Online·Desktop에 따로 기록하는 방법입니다.",
+        "en": "Keep sales tax on the exact total, round only cash to 5¢, and book the difference in QuickBooks Online or Desktop."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/record-penny-cash-rounding-quickbooks-ko.html",
+        "en": "https://taxnpaypro.com/blog/record-penny-cash-rounding-quickbooks.html"
+      },
+      "previewUrl": {
+        "ko": "blog/record-penny-cash-rounding-quickbooks-ko.html",
+        "en": "blog/record-penny-cash-rounding-quickbooks.html"
+      },
+      "freeKit": true
+    },
     {
       "date": "2026-12-07",
       "category": "qbo",
