@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-11",
   "notice": {
     "ko": "",
     "en": ""
@@ -64,6 +64,69 @@
   ],
   "cfAnalyticsToken": "9671384662e04a52b70330808aeedc3e",
   "posts": [
+    {
+      "date": "2026-12-11",
+      "category": "tax",
+      "title": {
+        "ko": "C 코퍼레이션 사장님 2026년 급여 vs 배당: 12월 31일 전에 세금 합계로 비교하는 법",
+        "en": "C Corporation Owner Pay for 2026: Comparing Salary and Dividends Before December 31"
+      },
+      "excerpt": {
+        "ko": "이익 $300,000 예시로 법인세·급여세·배당세·추가 메디케어·NIIT를 더해 급여와 배당의 연방세 합계를 비교합니다.",
+        "en": "Add corporate, payroll, dividend, Medicare surtax and NIIT on $300,000 of sample profit to compare salary vs dividends."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/c-corp-geupyeo-vs-baedang-2026-kr.html",
+        "en": "https://taxnpaypro.com/blog/c-corp-salary-vs-dividend-2026.html"
+      },
+      "previewUrl": {
+        "ko": "blog/c-corp-geupyeo-vs-baedang-2026-kr.html",
+        "en": "blog/c-corp-salary-vs-dividend-2026.html"
+      },
+      "freeKit": true
+    },
+    {
+      "date": "2026-12-09",
+      "category": "quickbooks",
+      "title": {
+        "ko": "페니 없이 5센트로 맞춘 현금 거스름돈, QuickBooks에는 어떻게 넣을까 (판매세는 그대로)",
+        "en": "Penny Rounding at the Register: How to Record the 5-Cent Difference in QuickBooks Without Changing Sales Tax"
+      },
+      "excerpt": {
+        "ko": "현금만 5센트로 반올림할 때 판매세는 그대로 두고 그 차액을 QuickBooks Online·Desktop에 따로 기록하는 방법입니다.",
+        "en": "Keep sales tax on the exact total, round only cash to 5¢, and book the difference in QuickBooks Online or Desktop."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/record-penny-cash-rounding-quickbooks-ko.html",
+        "en": "https://taxnpaypro.com/blog/record-penny-cash-rounding-quickbooks.html"
+      },
+      "previewUrl": {
+        "ko": "blog/record-penny-cash-rounding-quickbooks-ko.html",
+        "en": "blog/record-penny-cash-rounding-quickbooks.html"
+      },
+      "freeKit": true
+    },
+    {
+      "date": "2026-12-07",
+      "category": "qbo",
+      "title": {
+        "ko": "QBO 리포트 맞춤 설정: 월별 손익을 만들어 저장하고 매달 1일 자동 이메일로 받는 법",
+        "en": "Customizing QuickBooks Online Reports: Build a Monthly P&L, Save It, and Get It Emailed Every Month"
+      },
+      "excerpt": {
+        "ko": "월별 손익 리포트를 만들고, 현금주의 사본을 저장한 뒤, 그룹 일정으로 매달 1일 엑셀 첨부 이메일을 받는 방법을 예시 회사로 정리합니다.",
+        "en": "Build a month-by-month P&L, save accrual and cash copies, and schedule a report group to email Excel files on the 1st."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/qbo-custom-reports-korean.html",
+        "en": "https://taxnpaypro.com/blog/qbo-custom-reports.html"
+      },
+      "previewUrl": {
+        "ko": "blog/qbo-custom-reports-korean.html",
+        "en": "blog/qbo-custom-reports.html"
+      },
+      "freeKit": false
+    },
     {
       "date": "2026-12-04",
       "category": "payroll",
