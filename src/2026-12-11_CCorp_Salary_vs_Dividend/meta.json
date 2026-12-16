@@ -1,0 +1,7 @@
+{"date": "2026-12-11", "category": "tax",
+ "slug": {"ko": "c-corp-geupyeo-vs-baedang-2026-kr", "en": "c-corp-salary-vs-dividend-2026"},
+ "title": {"ko": "C 코퍼레이션 사장님 2026년 급여 vs 배당: 12월 31일 전에 세금 합계로 비교하는 법", "en": "C Corporation Owner Pay for 2026: Comparing Salary and Dividends Before December 31"},
+ "excerpt": {"ko": "이익 $300,000 예시로 법인세·급여세·배당세·추가 메디케어·NIIT를 더해 급여와 배당의 연방세 합계를 비교합니다.", "en": "Add corporate, payroll, dividend, Medicare surtax and NIIT on $300,000 of sample profit to compare salary vs dividends."},
+ "downloads": {"kit": "c-corp-owner-pay-planner-2026",
+  "en": ["CCorp_Owner_Pay_Planner_2026_EN.xlsx", "CCorp_Owner_Pay_Planner_2026_Guide_EN.pdf"],
+  "ko": ["CCorp_Owner_Pay_Planner_2026_EN_KR.xlsx", "CCorp_Owner_Pay_Planner_2026_Guide_EN_KR.pdf"]}}

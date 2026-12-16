@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "category": "qbo",
+  "slug": {
+    "ko": "qbo-class-location-tracking-korean",
+    "en": "qbo-class-location-tracking"
+  },
+  "title": {
+    "ko": "두 매장 손익이 한 줄로 섞여 있다면: QBO Class·Location으로 매장별·서비스별 손익 보는 법 (Plus)",
+    "en": "Two Stores, One Blended P&L? How to Use QuickBooks Online Classes and Locations for Store-Level and Service-Line Profit (Plus)"
+  },
+  "excerpt": {
+    "ko": "매장은 Location, 서비스는 Class로 나누고 공통비를 배분해 QBO Plus에서 매장별·서비스별 손익을 보는 법을 정리합니다.",
+    "en": "Track stores as Locations and services as Classes in QBO Plus, allocate shared costs, and check the store-level P&L."
+  },
+  "series_no": 19
+}
