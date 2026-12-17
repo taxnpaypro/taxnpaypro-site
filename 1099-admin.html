@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>1099 접수함 | BIZLEX</title>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+:root{color-scheme:light;--bg:#F5F6F4;--sheet:#fff;--ink:#14202E;--muted:#556170;--rule:#D9DDDF;--soft:#EEF0EE;--gold:#D4A845;--warn:#9A3412;--warnbg:#FFF4E8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip}
+.wrap{max-width:1140px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+h1{font:800 30px/1.2 var(--font);margin:0 0 6px}
+h2{font:800 20px/1.3 var(--font);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:22px;margin-bottom:16px}
+label{display:block;font-weight:500;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=password]{width:100%;max-width:420px;min-height:44px;border:1px solid var(--rule);border-radius:8px;font-size:16px;padding:8px 12px;background:#fff;color:var(--ink)}
+.btn{min-height:42px;border-radius:8px;border:1px solid var(--rule);background:#fff;color:var(--ink);font:600 14px var(--font);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:#14202E;color:#fff;border-color:#14202E}
+.btn.sm{min-height:34px;font-size:13px;padding:0 10px;font-weight:500}
+.btn:disabled{opacity:.45}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle;white-space:nowrap}
+th{font-weight:500;font-size:12px;color:var(--muted);background:var(--soft)}
+td.n,th.n{text-align:right}
+.note{border-left:3px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:12px 0 0}
+.warn{border-left-color:var(--warn);background:var(--warnbg)}
+.msg{color:var(--warn);font-size:14px;margin:10px 0 0;min-height:1.2em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;margin:8px 0 14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="gh"><div class="gh-in">
+  <a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
+</div></header>
+<div class="wrap">
+  <h1>1099 접수함</h1>
+  <p class="sub">손님이 1099 도구에서 보낸 자료입니다. 암호를 입력하면 이 브라우저 안에서만 풀립니다. 15분 동안 아무것도 하지 않으면 자동으로 잠깁니다.</p>
+
+  <section class="card" id="v-load"><p>불러오는 중…</p></section>
+
+  <section class="card" id="v-setup" hidden>
+    <h2>처음 설정</h2>
+    <p class="sub">접수용 암호 열쇠를 이 브라우저에서 만듭니다. 암호는 서버에 저장되지 않으므로 <b>잊으면 접수된 자료를 열 수 없습니다.</b> 16자 이상, 다른 곳에서 쓰지 않는 문장으로 정하세요.</p>
+    <label for="s_code">설정 코드 (처음 한 번만)</label><input type="password" id="s_code" autocomplete="off">
+    <label for="s_p1">접수함 암호 (16자 이상)</label><input type="password" id="s_p1" autocomplete="new-password">
+    <label for="s_p2">암호 다시 입력</label><input type="password" id="s_p2" autocomplete="new-password">
+    <div class="btns"><button class="btn pri" id="s_go" type="button">열쇠 만들고 등록</button></div>
+    <p class="msg" id="s_msg"></p>
+  </section>
+
+  <section class="card" id="v-login" hidden>
+    <h2>잠금 해제</h2>
+    <label for="l_p">접수함 암호</label><input type="password" id="l_p" autocomplete="current-password">
+    <div class="btns"><button class="btn pri" id="l_go" type="button">열기</button></div>
+    <p class="msg" id="l_msg"></p>
+    <p class="sub" id="l_kid"></p>
+  </section>
+
+  <section id="v-list" hidden>
+    <div class="card">
+      <h2>접수 목록</h2>
+      <p class="sub">접수된 자료는 받은 날부터 60일 뒤 서버에서 자동으로 지워집니다. 열어서 CSV로 받은 뒤에는 삭제하세요.</p>
+      <div class="scroll"><table><thead><tr><th>접수일시</th><th>회사</th><th>양식</th><th class="n">건수</th><th>자동 삭제</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="btns"><button class="btn" id="refresh" type="button">새로고침</button><button class="btn" id="lock" type="button">잠그기</button></div>
+    </div>
+    <div class="card" id="detail" hidden></div>
+  </section>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64e=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const show=v=>['load','setup','login','list'].forEach(k=>$('#v-'+k).hidden=k!==v);
+let AUTH=null, PRIV=null, SALT=null, timer=null, ITEMS=[];
+
+async function derive(pass,salt){
+  const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(salt),iterations:600000,hash:'SHA-256'},base,512));
+  const wrap=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
+  return {wrap,auth:b64e(bits.slice(32))};
+}
+async function api(path,opt){
+  opt=opt||{}; const h={'content-type':'application/json'}; if(AUTH) h.authorization='Bearer '+AUTH;
+  const r=await fetch(path,{method:opt.body?'POST':'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
+  const j=await r.json().catch(()=>({ok:false,error:'http_'+r.status}));
+  if(!j.ok) throw new Error(j.error||('http_'+r.status)); return j;
+}
+const ERR={denied:'암호 또는 설정 코드가 맞지 않습니다.',locked:'실패가 너무 많아 15분 동안 잠겼습니다.',already_setup:'이미 설정되어 있습니다.',not_setup:'아직 설정되지 않았습니다.',unavailable:'저장소가 아직 연결되지 않았습니다.'};
+const em=e=>ERR[e.message]||('오류: '+e.message);
+
+function touch(){ clearTimeout(timer); timer=setTimeout(lock,15*60*1000); }
+function lock(){ AUTH=null; PRIV=null; ITEMS=[]; $('#rows').innerHTML=''; $('#detail').hidden=true; $('#detail').innerHTML=''; $('#l_p').value=''; show('login'); }
+['click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ if(PRIV) touch(); }));
+
+async function boot(){
+  try{ const j=await api('/api/1099/admin/salt'); if(j.setup){ SALT=j.salt; $('#l_kid').textContent='열쇠 지문: '+j.kid; show('login'); } else show('setup'); }
+  catch(e){ $('#v-load').innerHTML='<p class="msg">'+esc(em(e))+'</p>'; }
+}
+
+$('#s_go').onclick=async()=>{
+  const p1=$('#s_p1').value, p2=$('#s_p2').value, code=$('#s_code').value.trim(), m=$('#s_msg');
+  if(p1.length<16){m.textContent='암호는 16자 이상이어야 합니다.';return;}
+  if(p1!==p2){m.textContent='두 암호가 다릅니다.';return;}
+  $('#s_go').disabled=true; m.textContent='열쇠를 만드는 중… (몇 초 걸립니다)';
+  try{
+    const kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+    const pub=await crypto.subtle.exportKey('jwk',kp.publicKey);
+    const kid=hex(await crypto.subtle.digest('SHA-256',enc.encode(pub.n))).slice(0,16);
+    const salt=b64e(crypto.getRandomValues(new Uint8Array(16)));
+    const d=await derive(p1,salt);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},d.wrap,await crypto.subtle.exportKey('pkcs8',kp.privateKey));
+    await api('/api/1099/admin/setup',{body:{setupCode:code,pub:{kty:pub.kty,n:pub.n,e:pub.e},kid,salt,priv:{iv:b64e(iv),ct:b64e(ct)},auth:d.auth}});
+    m.textContent=''; SALT=salt; $('#l_kid').textContent='열쇠 지문: '+kid; show('login'); $('#l_msg').textContent='등록했습니다. 방금 정한 암호로 여세요.';
+  }catch(e){ m.textContent=em(e); }
+  finally{ $('#s_go').disabled=false; $('#s_p1').value=''; $('#s_p2').value=''; }
+};
+
+$('#l_go').onclick=unlock; $('#l_p').addEventListener('keydown',e=>{ if(e.key==='Enter') unlock(); });
+async function unlock(){
+  const m=$('#l_msg'); $('#l_go').disabled=true; m.textContent='여는 중…';
+  try{
+    const d=await derive($('#l_p').value,SALT); AUTH=d.auth;
+    const j=await api('/api/1099/admin/unlock',{body:{}});
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(j.priv.iv)},d.wrap,b64d(j.priv.ct));
+    PRIV=await crypto.subtle.importKey('pkcs8',raw,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+    m.textContent=''; $('#l_p').value=''; show('list'); touch(); await list();
+  }catch(e){ AUTH=null; m.textContent=em(e); }
+  finally{ $('#l_go').disabled=false; }
+}
+async function list(){
+  const j=await api('/api/1099/admin/list'); ITEMS=j.items;
+  const fmt=s=>s?new Date(s).toLocaleString('ko-KR',{dateStyle:'short',timeStyle:'short'}):'';
+  $('#rows').innerHTML=ITEMS.length?ITEMS.map((it,i)=>`<tr><td>${esc(fmt(it.meta.at))}</td><td>${esc(it.meta.company)}</td><td>${it.meta.form==='misc'?'1099-MISC':'1099-NEC'}</td><td class="n">${esc(it.meta.count)}</td><td>${it.expires?esc(new Date(it.expires*1000).toLocaleDateString('ko-KR')):''}</td><td><button class="btn sm" data-open="${i}" type="button">열기</button> <button class="btn sm" data-del="${i}" type="button">삭제</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">접수된 자료가 없습니다.</td></tr>';
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openItem(ITEMS[+b.dataset.open]));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ const it=ITEMS[+b.dataset.del]; if(!confirm(it.meta.company+' 접수 자료를 서버에서 지울까요? 되돌릴 수 없습니다.')) return; await api('/api/1099/admin/delete',{body:{id:it.id}}); $('#detail').hidden=true; await list(); });
+}
+async function unseal(s){
+  const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},PRIV,b64d(s.wk));
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(s.iv)},k,b64d(s.ct))));
+}
+const digits=v=>String(v||'').replace(/\D/g,'');
+const maskTin=v=>{const d=digits(v);return d.length===9?'XXX-XX-'+d.slice(5):'—';};
+const money=v=>{const n=Number(String(v||'').replace(/[$,]/g,''));return n?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'';};
+const COLS={nec:['b1a','b1b','b1c1','b1c2','b1d','b2','b3','b4','b5a','b6a','b7a','b5b','b6b','b7b'],misc:['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12','b13a','b13b1','b13b2','b14','b15','fatca','b16a','b17a','b18a','b16b','b17b','b18b']};
+function csv(d){
+  const P=['name','name2','tinType','tin','street','suite','city','state','zip','country','phone'];
+  const R=['name','name2','tinType','tin','street','apt','city','state','zip','country','acct'];
+  const head=[...P.map(k=>'payer_'+k),...R.map(k=>'recipient_'+k),...COLS[d.form].map(k=>'box_'+k)];
+  const q=v=>{v=v===true?'X':v===false||v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const lines=[head.join(',')];
+  for(const r of d.recs) lines.push([...P.map(k=>q(d.payer[k])),...R.map(k=>q(r[k])),...COLS[d.form].map(k=>q(r[k]))].join(','));
+  return '\ufeff'+lines.join('\r\n')+'\r\n';
+}
+function save(text,name,type){ const u=URL.createObjectURL(new Blob([text],{type})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); }
+async function openItem(it){
+  const box=$('#detail'); box.hidden=false; box.innerHTML='<p>여는 중…</p>';
+  try{
+    const j=await api('/api/1099/admin/item?id='+encodeURIComponent(it.id)); const d=await unseal(j.item.sealed);
+    const main=d.form==='misc'?['b1','임대료(1)']:['b1a','1a 금액'];
+    box.innerHTML=`<h2>${esc(d.payer.name)} · ${d.form==='misc'?'1099-MISC':'1099-NEC'} ${d.recs.length}건${d.corrected?' (정정)':''}</h2>
+     <dl class="kv"><dt>참조번호</dt><dd>${esc(it.id)}</dd><dt>담당자</dt><dd>${esc(d.contact.name)}</dd><dt>이메일</dt><dd>${esc(d.contact.email)}</dd><dt>전화</dt><dd>${esc(d.contact.phone||'—')}</dd><dt>메모</dt><dd>${esc(d.contact.note||'—')}</dd><dt>지급자 TIN</dt><dd>${esc(maskTin(d.payer.tin))} (${esc(d.payer.tinType)})</dd><dt>지급자 주소</dt><dd>${esc([d.payer.street,d.payer.suite,d.payer.city,d.payer.state,d.payer.zip].filter(Boolean).join(', '))}</dd></dl>
+     <div class="scroll"><table><thead><tr><th>수취인</th><th>TIN</th><th>주소</th><th class="n">${main[1]}</th><th class="n">4 원천징수</th></tr></thead><tbody>${d.recs.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(maskTin(r.tin))}</td><td>${esc([r.city,r.state].filter(Boolean).join(', '))}</td><td class="n">${esc(money(r[main[0]]))}</td><td class="n">${esc(money(r.b4))}</td></tr>`).join('')}</tbody></table></div>
+     <p class="note">화면에서는 TIN을 가렸습니다. CSV에는 IRIS 제출에 필요한 전체 번호가 들어 있으니 작업 후 바로 지우세요. 칸 순서는 2027년 1월 IRIS CSV 양식이 공개되면 그 양식에 맞춰 바뀝니다.</p>
+     <div class="btns"><button class="btn pri" id="dl_csv" type="button">CSV 내려받기 (전체 TIN)</button><button class="btn" id="dl_json" type="button">원본 JSON 내려받기</button></div>`;
+    const base=(d.payer.name||'payer').replace(/[^A-Za-z0-9]+/g,'_').slice(0,30)+'_'+(d.form==='misc'?'1099MISC':'1099NEC')+'_'+it.id.slice(0,8);
+    $('#dl_csv').onclick=()=>save(csv(d),base+'.csv','text/csv');
+    $('#dl_json').onclick=()=>save(JSON.stringify(d,null,2),base+'.json','application/json');
+    box.scrollIntoView({behavior:'smooth'});
+  }catch(e){ box.innerHTML='<p class="msg">열지 못했습니다: '+esc(e.message)+'</p>'; }
+}
+$('#refresh').onclick=()=>list().catch(e=>alert(em(e)));
+$('#lock').onclick=lock;
+if(!(window.crypto&&crypto.subtle)) $('#v-load').innerHTML='<p class="msg">이 브라우저는 암호화 기능을 지원하지 않습니다. 최신 Chrome이나 Edge를 쓰세요.</p>'; else boot();
+}
+</script>
+</body>
+</html>
