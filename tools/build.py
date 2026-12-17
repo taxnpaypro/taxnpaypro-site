@@ -16,6 +16,7 @@ import os, re, json, glob, html, shutil, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(R, 'tools'))
 import clean_blog
+import restyle
 DOMAIN = 'taxnpaypro.com'
 B = os.path.join(R, 'blog')
 
@@ -69,6 +70,28 @@ main{{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16p
 h1.t{{font-family:Manrope,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}}
 main img{{max-width:100%;height:auto}}
 main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-width:100%}}
+.post{{font-size:17px;line-height:1.75;color:var(--ink)}}
+.post p{{margin:12px 0}} .post ul,.post ol{{margin:10px 0;padding-left:24px}} .post li{{margin:5px 0;line-height:1.7}}
+.post li.nl,.post ul.nl{{list-style:none}} .post ul.nl{{padding-left:0}}
+.post h2{{font-size:24px;line-height:1.35;color:#1F3A5F;margin:48px 0 12px;font-weight:700}}
+.post h3{{font-size:19px;line-height:1.4;color:#1F3A5F;margin:30px 0 8px;font-weight:700}}
+.post a{{color:#1F3A5F;text-decoration:underline;text-decoration-color:rgba(31,58,95,.35);text-underline-offset:3px}}
+.post a:hover{{color:#8A6512;text-decoration-color:currentColor}}
+.post figure{{margin:28px 0}} .post figure img,.post>img,.post p img{{border:1px solid #dde3ea;border-radius:8px}}
+.post figcaption{{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}}
+.post .fine{{font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0 14px}}
+.post .b{{font-weight:700}}
+.post table{{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}}
+.post caption{{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}}
+.post th{{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}}
+.post td{{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}}
+.post tr.hd td{{background:#1F3A5F;color:#fff;font-weight:700}}
+.post .r{{text-align:right;font-variant-numeric:tabular-nums}} .post .c{{text-align:center}} .post .nw{{white-space:nowrap}}
+.post td.ok{{background:#EEF6EC}} .post td.bad,.post tr.bad td{{background:#FBEDEC}} .post td.hl{{background:#FBF5E6}}
+.post code,.post .mono{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#F3F5F8;padding:1px 5px}}
+.post .code{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
+.post pre{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
+.post .note{{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}}
 .conv{{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
 .conv b{{color:#1F3A5F}} .conv span{{color:var(--muted);flex:1 1 260px}} .conv a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
 .kittop{{margin:0 0 22px}} .kittop a{{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:6px;background:#FBF8F0;border:1px solid var(--gold);color:#1F3A5F;font-weight:700;text-decoration:none}}
@@ -94,7 +117,7 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-
 <main>
 <p class="meta">{date} · {cat}</p>
 <h1 class="t">{title}</h1>
-{body}
+<div class="post">{body}</div>
 <aside class="conv"><b>{convh}</b><span>{convt}</span><a href="/csv-to-qbo">{convb}</a></aside>
 {refbox}
 <p class="back"><a href="/blog/">{backtxt}</a> <a class="pv" href="/privacy.html">{privtxt}</a></p>
@@ -190,6 +213,8 @@ def main():
                 if '/' in src or not os.path.exists(os.path.join(d, src)): errors.append('%s: missing image %s' % (folder, src))
             body = re.sub(r'src="([^"/]+\.png)"', lambda x: 'src="img/%s/%s"' % (folder, x.group(1)), body)
             body = add_img_size(body, d)
+            # inline styles in the sources are dropped here; the page CSS (.post) styles every article the same way
+            body = restyle.restyle(body)
             # the page template already prints the title as the only <h1>; drop any extra <h1> in the body
             body = re.sub(r'<h1\b[^>]*>.*?</h1>\s*', '', body, flags=re.S)
             seotitle = (m.get('seoTitle') or {}).get(lang) or title
