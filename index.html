@@ -8,9 +8,8 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://taxnpaypro.com/"><meta property="og:title" content="BIZLEX · Accounting, Tax, Payroll &amp; QuickBooks in Korean and English"><meta property="og:site_name" content="BIZLEX"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:description" content="회계·세무·급여·QuickBooks(Desktop·Online) 한·영 실무 블로그와 무료 은행 CSV→QBO 변환기."><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"BIZLEX, INC.","url":"https://taxnpaypro.com/"}</script>
 <meta name="description" content="BIZLEX, INC. · taxnpaypro.com — 회계·세무·급여·QuickBooks(Desktop·Online) 한·영 블로그와 무료 QBO 변환기. Accounting, tax, payroll and QuickBooks Desktop & Online blog with a free bank CSV to QBO converter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/css/site.css">
 <style>
 /* layout: navy masthead with the split BIZ|LEX mark → hero that spells out the name (BIZ = business, LEX = law) → blog by subject + latest posts → free QBO converter with how-to → about the name → contact */
 :root{
@@ -18,9 +17,9 @@
   --bg:#F5F6F4; --sheet:#FFFFFF; --ink:#14202E; --muted:#556170; --rule:#D9DDDF; --soft:#EEF0EE;
   --on-navy:#FFFFFF; --on-navy-dim:#AEB9C6;
   --code-ink:#DCE6F2; --code-dim:#8494AA; --code-key:#E7C878;
-  --display:"Manrope","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --sans:"Noto Sans KR","Manrope","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --sans:var(--font);
+  --mono:var(--font);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E151F; --sheet:#152030; --ink:#E6EBF1; --muted:#9DA9B7; --rule:#26354A; --soft:#1A2738;
@@ -38,29 +37,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a{color:var(--gold-ink)}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 /* on navy areas, and in dark mode, the ring is gold so it stays visible (>=3:1) */
-.top :focus-visible,.hero :focus-visible,.about :focus-visible{outline-color:#D4A845}
+.hero :focus-visible,.about :focus-visible{outline-color:#D4A845}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#D4A845}}
 :root[data-theme="dark"] :focus-visible{outline-color:#D4A845}
 h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
-.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin:0}
-
-/* masthead */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:var(--on-navy);border-bottom:1px solid rgba(255,255,255,.08)}
-.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-navy)}
-.logo .biz{font-family:Manrope,sans-serif;font-weight:800;font-size:26px;letter-spacing:3px;line-height:1}
-.logo .bar{width:4px;height:32px;background:var(--gold)}
-.logo .lex{display:flex;flex-direction:column;gap:3px}
-.logo .lex b{font-family:Manrope,sans-serif;font-weight:400;font-size:26px;letter-spacing:3px;line-height:1}
-.logo .lex i{font-style:normal;font-family:Manrope,sans-serif;font-weight:800;font-size:8px;letter-spacing:5px;color:var(--gold)}
-nav{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center}
-nav a{color:var(--on-navy-dim);text-decoration:none;font-size:14px;padding:6px 0}
-nav a:hover{color:var(--on-navy)}
-.lang{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
-.lang button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--on-navy-dim);padding:5px 13px;border-radius:999px;cursor:pointer;min-height:32px}
-.lang button[aria-pressed="true"]{background:var(--gold);color:#14202E;font-weight:700}
-@media (max-width:760px){nav{order:3;width:100%;gap:2px 16px}}
-nav a{min-height:36px;display:inline-flex;align-items:center}
+.lbl{font-size:14px;font-weight:700;color:var(--gold-ink);margin:0}
 
 /* hero */
 .hero{background:linear-gradient(90deg,rgba(20,32,46,.97) 0%,rgba(20,32,46,.9) 48%,rgba(20,32,46,.74) 100%),url(/img/home/hero-desk.jpg) right center/cover no-repeat,var(--navy);color:var(--on-navy);padding-block:64px 72px;position:relative;overflow:hidden}
@@ -73,11 +54,11 @@ nav a{min-height:36px;display:inline-flex;align-items:center}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p.lead{color:var(--on-navy-dim);font-size:18px;max-width:52ch;margin:20px 0 0}
 .notice{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px;border:1px solid rgba(212,168,69,.5);border-radius:999px;font-size:14px;color:var(--on-navy)}
-.notice::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.notice::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--gold);flex:none}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .hero .cta .btn{justify-content:center;text-align:center;padding-inline:12px}
-.btn{font:inherit;font-size:15px;font-weight:700;border-radius:6px;padding:12px 22px;min-height:46px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn{font:inherit;font-size:15px;font-weight:700;border-radius:8px;padding:12px 22px;min-height:46px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;border:1px solid transparent}
 .btn.gold{background:var(--gold);color:#14202E}
 .btn.ghost{border-color:rgba(255,255,255,.3);color:var(--on-navy);background:transparent}
 .btn.line{border-color:var(--rule);color:var(--ink);background:var(--sheet)}
@@ -86,10 +67,10 @@ nav a{min-height:36px;display:inline-flex;align-items:center}
 /* the name, spelled out */
 .name{border-top:1px solid rgba(255,255,255,.2)}
 .name div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.name .w{grid-row:1 / span 2;font-family:Manrope,sans-serif;font-size:46px;line-height:1;letter-spacing:3px;color:var(--on-navy);min-width:3.6ch}
+.name .w{grid-row:1 / span 2;font-size:46px;line-height:1;letter-spacing:3px;color:var(--on-navy);min-width:3.6ch}
 .name .w.biz{font-weight:800}
 .name .w.lex{font-weight:400}
-.name .m{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.name .m{font-size:14px;color:var(--gold)}
 .name .k{font-size:15px;color:var(--on-navy-dim)}
 .name p{margin:16px 0 0;color:var(--on-navy-dim);font-size:14.5px}
 
@@ -131,7 +112,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .tool{background:var(--sheet);border-block:1px solid var(--rule)}
 .tool .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 @media (max-width:900px){.tool .in{grid-template-columns:minmax(0,1fr);gap:32px}}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#14202E;background:var(--gold);border-radius:4px;padding:3px 10px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#14202E;background:var(--gold);border-radius:8px;padding:3px 10px}
 .tool h2{font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.015em;line-height:1.18;margin-top:16px}
 .tool h2 em{font-style:normal;color:var(--gold-ink)}
 .tool p.lead{color:var(--muted);margin:16px 0 0;max-width:54ch}
@@ -141,8 +122,8 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .checks svg{flex:none;margin-top:4px;color:var(--gold-ink)}
 .banks{font-size:13px;color:var(--muted);margin:18px 0 0}
 .spec{display:flex;flex-direction:column;gap:10px;min-width:0}
-.pane{background:var(--navy);color:var(--code-ink);border-radius:8px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.75;overflow-x:auto}
-.pane .h{display:flex;justify-content:space-between;gap:12px;color:var(--code-dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.pane{background:var(--navy);color:var(--code-ink);border-radius:8px;padding:14px 16px;font-family:var(--code-font);font-size:12.5px;line-height:1.75;overflow-x:auto}
+.pane .h{display:flex;justify-content:space-between;gap:12px;color:var(--code-dim);font-family:var(--font);font-size:12px;margin-bottom:6px}
 .pane pre{margin:0;font:inherit;white-space:pre}
 .pane .k{color:var(--code-key)} .pane .d{color:var(--code-dim)}
 .arrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted);padding-left:8px}
@@ -159,7 +140,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .shotgrid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 @media (max-width:900px){.shotgrid .in{grid-template-columns:minmax(0,1fr);gap:28px}}
 .shot{margin:0;min-width:0}
-.shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 34px rgba(20,32,46,.14);transition:transform .2s}
+.shot a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 34px rgba(20,32,46,.14);transition:transform .2s}
 .shot a:hover{transform:translateY(-3px)}
 .shot img{display:block;width:100%;height:auto}
 .slides{position:relative;display:block}
@@ -176,7 +157,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 @keyframes sc4{0%,100%{opacity:0}3%,24%{opacity:1}27%{opacity:0}}
 @keyframes sc5{0%,100%{opacity:0}2%,19%{opacity:1}22%{opacity:0}}
 .shot .dots{display:flex;gap:6px;margin-top:10px}
-.shot .dots i{width:22px;height:4px;border-radius:2px;background:var(--rule);position:relative;overflow:hidden}
+.shot .dots i{width:22px;height:4px;border-radius:8px;background:var(--rule);position:relative;overflow:hidden}
 .shot .dots i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:dp var(--d) linear infinite;animation-delay:calc(var(--i) * 4s)}
 .n4 .dots i::after{animation-name:dp4} .n5 .dots i::after{animation-name:dp5}
 @keyframes dp4{0%{transform:scaleX(0)}25%{transform:scaleX(1)}25.01%,100%{transform:scaleX(0)}}
@@ -188,7 +169,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .td-col h3{font-weight:800;font-size:20px;margin-bottom:16px}
 .steps4{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .steps4 li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:2px}
-.steps4 li::before{content:counter(s);grid-row:1 / span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-family:var(--mono);font-size:13px;font-weight:500}
+.steps4 li::before{content:counter(s);grid-row:1 / span 2;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-family:var(--mono);font-size:13px;font-weight:500}
 .steps4 b{font-size:15.5px}
 .steps4 span{color:var(--muted);font-size:14.5px}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -215,7 +196,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .about p{color:var(--on-navy-dim)}
 .about .eq b{color:var(--on-navy)}.about .eq span{color:var(--on-navy-dim)}.about .eq i{color:var(--gold)}
 .about .slip{background:rgba(20,32,46,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(2px)}
-.eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:22px 0 6px;font-family:Manrope,sans-serif;font-size:22px}
+.eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:22px 0 6px;font-size:22px}
 .eq b{font-weight:800;letter-spacing:2px}
 .eq span{color:var(--muted);font-size:16px;font-family:var(--sans)}
 .eq i{font-style:normal;color:var(--gold-ink);font-weight:800}
@@ -223,9 +204,9 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .slip h3{font-weight:800;font-size:22px}
 .slip p{margin:0;color:var(--on-navy-dim);font-size:15px}
 .slip dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 14px;align-items:center}
-.slip dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.slip dt{font-size:13px;color:var(--gold)}
 .slip dd{margin:0;font-size:15px;overflow-wrap:anywhere;user-select:all}
-.copy{font:inherit;font-size:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--on-navy);border-radius:4px;padding:4px 10px;cursor:pointer;min-height:32px}
+.copy{font:inherit;font-size:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--on-navy);border-radius:8px;padding:4px 10px;cursor:pointer;min-height:32px}
 .toast{font-size:13px;color:var(--gold);min-height:20px;margin:0}
 
 footer{border-top:1px solid var(--rule);padding-block:28px 44px;color:var(--muted);font-size:13px}
@@ -234,21 +215,15 @@ footer p{margin:0;max-width:95ch}
 footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink);font-weight:500}
 </style>
 
-<header class="top g">
-  <div class="in">
-    <a class="logo" href="#top" aria-label="BIZLEX, INC.">
-      <span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span>
-      <span class="lex"><b>LEX</b><i>INC.</i></span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#blog" data-en="Blog">블로그</a>
-      <a href="#paycost" data-en="Payroll cost">인건비 계산기</a>
-      <a href="#nvtax" data-en="NV sales tax">NV 판매세 계산기</a>
-      <a href="#tool" data-en="QBO converter">QBO 변환기</a>
-      <a href="#about" data-en="About">소개</a>
-      <a href="#contact" data-en="Contact">문의</a>
+<header class="gh">
+  <div class="gh-in">
+    <a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
+    <nav class="gh-nav" aria-label="Main">
+      <a href="/blog/" data-en="Blog">블로그</a>
+      <a href="/#tools" data-en="Tools">도구</a>
+      <a href="/#about" data-en="About">소개</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
+    <div class="gh-lang" role="group" aria-label="Language">
       <button type="button" id="lk" aria-pressed="true">한국어</button>
       <button type="button" id="le" aria-pressed="false">English</button>
     </div>
@@ -259,7 +234,6 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   <div class="in">
     <div>
       <p class="notice" id="notice" hidden></p>
-      <p class="lbl">Accounting · Tax · Payroll · QuickBooks Desktop &amp; Online</p>
       <h1 data-en="Business numbers and the rules behind them, <em>made clear</em>">사업의 숫자와 규칙을<br><em>쉽게 풀어 드립니다</em></h1>
       <p class="lead" data-en="Plain-language articles on accounting, tax, payroll and QuickBooks Desktop and Online, in Korean and English, plus a free tool that turns bank CSV files into QuickBooks Desktop QBO files.">회계·세무·급여·QuickBooks(Desktop·Online)를 한국어와 영어로 쉽게 설명하는 블로그와, 은행 CSV를 QuickBooks Desktop QBO 파일로 바꾸는 무료 변환기를 운영합니다.</p>
       <div class="cta">
@@ -290,6 +264,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   </div>
 </section>
 
+<div id="tools"></div>
 <section class="s g shotgrid" id="paycost">
   <div class="in">
     <div>

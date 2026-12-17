@@ -41,3 +41,8 @@ category는 accounting(회계) · tax(세무) · payroll(급여) · quickbooks(Q
 - `wrangler.jsonc` · `cf/worker.js` : Cloudflare Workers 설정. `/글.html`과 `/글` 둘 다 그대로 열리게 합니다(GitHub Pages와 같은 동작).
 - `.assetsignore` : `src/`, `tools/`, `data/`, README 등 내부 파일은 Cloudflare에 공개하지 않습니다.
 - `404.html` : 없는 주소일 때 보이는 안내 페이지(한국어·영어).
+
+## 공통 머리글·글꼴 (2026-12)
+- `css/site.css` : 모든 페이지가 같이 쓰는 머리글(로고 · 블로그 · 도구 · 소개 · 언어)과 글꼴 설정. 모서리 둥글기는 8px(상자·버튼)와 999px(칩) 두 가지만 씁니다.
+- `fonts/pretendard/` : Pretendard 글꼴(SIL Open Font License 1.1)을 사이트에서 직접 제공합니다. 숫자는 고정폭 숫자(tabular-nums)로 보입니다.
+- 블로그 글·목록·홈의 머리글은 `tools/build.py`가 만들고, 계산기·변환기·개인정보·404 페이지는 각 HTML 파일에 같은 머리글이 들어 있습니다.

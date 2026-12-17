@@ -15,26 +15,16 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BIZLEX", "item": "https://taxnpaypro.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://taxnpaypro.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2026년 도박 손실 공제: 새 90% 규칙 계산법 (엑셀 공식과 예시 3가지)", "item": "https://taxnpaypro.com/blog/gambling-losses-90-rule-2026-korean.html"}]}</script>
 <link rel="canonical" href="https://taxnpaypro.com/blog/gambling-losses-90-rule-2026-korean.html">
 <link rel="alternate" hreflang="ko" href="https://taxnpaypro.com/blog/gambling-losses-90-rule-2026-korean.html"><link rel="alternate" hreflang="en" href="https://taxnpaypro.com/blog/gambling-losses-90-percent-rule-2026.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/css/site.css">
 <style>
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:"Noto Sans KR","Manrope","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.top{background:var(--navy);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Manrope,sans-serif}
-.logo .biz{font-weight:800;font-size:26px;letter-spacing:3px;line-height:1} .logo .bar{width:4px;height:32px;background:var(--gold)}
-.logo .lex{display:flex;flex-direction:column;gap:3px} .logo .lex b{font-weight:400;font-size:26px;letter-spacing:3px;line-height:1} .logo .lex i{font-style:normal;font-weight:800;font-size:8px;letter-spacing:5px;color:var(--gold)}
-.nav{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}
-@media (max-width:760px){.nav{order:3;width:100%;gap:2px 16px}}
-.nav a{color:#C9D3DE;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
-.nav a:hover{color:#fff}
-.nav a.lang{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;color:#fff}
+body{word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.meta{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
-h1.t{font-family:Manrope,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);margin:0 0 10px}
+h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
 main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
@@ -55,32 +45,28 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
-.post code,.post .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
-.kittop{margin:0 0 22px} .kittop a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:6px;background:#FBF8F0;border:1px solid var(--gold);color:#1F3A5F;font-weight:700;text-decoration:none}
-.kit{margin-top:40px;padding:20px 20px 14px;border:2px solid var(--navy);border-radius:10px;background:#F7F9FB;scroll-margin-top:16px}
+.conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.kittop{margin:0 0 22px} .kittop a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;background:#FBF8F0;border:1px solid var(--gold);color:#1F3A5F;font-weight:700;text-decoration:none}
+.kit{margin-top:40px;padding:20px 20px 14px;border:2px solid var(--navy);border-radius:8px;background:#F7F9FB;scroll-margin-top:16px}
 .kit h2{margin:0 0 6px;font-size:22px;color:#1F3A5F} .kit>p{margin:0 0 12px;color:var(--muted)}
 .kit ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .kit li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;background:#fff;border:1px solid #dde3ea;border-radius:8px}
-.kit li a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.kit li a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .kit li small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .kit .fine{font-size:12.5px;color:var(--muted);margin:12px 0 0}
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
-.top :focus-visible{outline-color:#D4A845}
 </style></head><body>
-<header class="top"><div class="in">
-<a class="logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
-<nav class="nav" aria-label="Main"><a href="/blog/">블로그</a><a href="/payroll-cost">인건비 계산기</a><a href="/nv-sales-tax">NV 판매세 계산기</a><a href="/csv-to-qbo">QBO 변환기</a><a class="lang" href="gambling-losses-90-percent-rule-2026.html" lang="en">English</a></nav>
-</div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="gambling-losses-90-rule-2026-korean.html" lang="ko" aria-current="true">한국어</a><a href="gambling-losses-90-percent-rule-2026.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-18 · 세무</p>
 <h1 class="t">2026년 도박 손실 공제: 새 90% 규칙 계산법 (엑셀 공식과 예시 3가지)</h1>

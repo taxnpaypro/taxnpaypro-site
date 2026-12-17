@@ -11,24 +11,23 @@
 <meta property="og:description" content="Daily POS sales → bank deposit match → NV Sales and Use Tax return amounts and QuickBooks journal entries. Free, nothing uploaded.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Nevada Sales Tax Calculator (POS only)", "url": "https://taxnpaypro.com/nv-sales-tax", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Back out Nevada sales tax from POS sales by county rate, match bank deposits, and get NV return amounts and QuickBooks journal entries in your browser. Nothing is uploaded.", "publisher": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}}</script>
 <meta name="description" content="Free Nevada sales tax calculator for restaurants that sell through their own POS: daily sales, bank deposit match, NV return amounts and QuickBooks journal entries. Runs in your browser.">
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/css/site.css">
 <style>
 :root{--navy:#14202E;--bar:#22303F;--blue:#2E5597;--ink:#262626;--mute:#6b7280;--line:#D0D5DD;
 --in:#FFF6DD;--auto:#F3F5F8;--ok:#E2F0D9;--okt:#1E5631;--bad:#F8D7DA;--badt:#8a1c24;--bg:#f7f8fb}
 *{box-sizing:border-box}
-body{margin:0;font-family:Calibri,"Segoe UI",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
-header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header h1{margin:0;font-size:20px}
-header .ko{color:#c9d6f0;font-size:15px;font-weight:600}
-header a{color:#c9d6f0;font-size:13px}
+body{margin:0;color:var(--ink);background:var(--bg);font-size:15px}
+h1.pt{margin:4px 0 14px;font-size:clamp(22px,3vw,28px);line-height:1.3;color:var(--navy)}
 main{max-width:1180px;margin:0 auto;padding:16px}
 .steps{background:var(--bar);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px}
 .steps small{display:block;font-weight:400;color:#d9e2f3;margin-top:3px}
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
 nav.tabs button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--navy);font-weight:600}
 nav.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-nav.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;background:#bbb;vertical-align:middle}
+nav.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:999px;margin-left:6px;background:#bbb;vertical-align:middle}
 nav.tabs button .dot.ok{background:#3c9a4a}nav.tabs button .dot.bad{background:#c0392b}
-section{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+section{display:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
 section.on{display:block}
 h2{margin:0 0 2px;color:var(--navy);font-size:18px}
 h2+.ko{color:var(--blue);font-size:14px;margin-bottom:12px;font-weight:600}
@@ -36,9 +35,9 @@ h3{color:var(--navy);font-size:15px;margin:18px 0 6px}
 .k{color:var(--mute);font-size:12px;font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
-input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--in);color:var(--navy)}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--in);color:var(--navy)}
 input[readonly]{background:var(--auto);color:var(--ink)}
-textarea{width:100%;min-height:90px;border:2px dashed var(--blue);background:#fff;font-family:Consolas,monospace;font-size:13px}
+textarea{width:100%;min-height:90px;border:2px dashed var(--blue);background:#fff;font-family:var(--code-font);font-size:13px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;min-width:560px}
 th{background:var(--navy);color:#fff;font-weight:600;padding:7px 8px;text-align:center;font-size:13px;white-space:nowrap}
@@ -49,10 +48,10 @@ td input{width:100%;text-align:right;padding:5px 7px}
 td select{width:100%}
 tr.sum td{font-weight:700;border-top:2px solid var(--navy);background:#fafbfd}
 tr.bad td{background:var(--bad)}
-.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:8px;font-size:12px;font-weight:700}
 .pill.ok{background:var(--ok);color:var(--okt)}.pill.bad{background:var(--bad);color:var(--badt)}.pill.mid{background:#e9eef7;color:var(--navy)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 4px}
-.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
 .card .t{font-size:13px;color:var(--mute)}.card .v{font-size:22px;font-weight:700;color:var(--navy);margin-top:2px}
 .card.res{background:var(--ok)}.card.res .v{color:var(--okt)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -60,34 +59,29 @@ tr.bad td{background:var(--bad)}
 .kv td:first-child{font-weight:600}.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .kv{min-width:0}
 .res td:last-child{background:var(--ok);color:var(--okt);font-weight:700}
-.btn{border:0;background:var(--navy);color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600}
+.btn{border:0;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
 .btn.l{background:#fff;color:var(--navy);border:1px solid var(--navy)}
 .btn.warn{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .note{font-size:13px;color:var(--mute);margin:6px 0}
 footer{max-width:1180px;margin:0 auto 30px;padding:0 16px;font-size:12px;color:var(--mute)}
-@media print{nav.tabs,.row,header a,textarea{display:none}section{display:block!important;page-break-inside:avoid}}
+@media print{nav.tabs,.row,textarea{display:none}section{display:block!important;page-break-inside:avoid}}
 
 /* language toggle */
 body.en .k{display:none!important}
 body.ko .e{display:none!important}
 body.ko .k{color:inherit;font-size:inherit;font-weight:inherit;display:inline}
 .sub{color:var(--blue);font-size:14px;margin:0 0 12px;font-weight:600}
-.hr{display:flex;align-items:center;gap:14px}
-.lang{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
-.lang button{font:inherit;font-size:14px;border:0;background:transparent;color:#c9d6f0;padding:5px 14px;border-radius:999px;cursor:pointer;min-height:32px}
-.lang button.on{background:#D4A845;color:#14202E;font-weight:700}
-@media print{.lang{display:none}}
-
 </style>
 </head>
 <body class="en">
-<header>
-  <div class="brand"><h1><span class="e">NV Sales Tax Calculator <span style="font-weight:400">(POS only)</span></span><span class="k">네바다 Sales Tax 계산기 <span style="font-weight:400">(POS 전용)</span></span></h1></div>
-  <div class="hr"><div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div>
-  <a href="/">← taxnpaypro.com</a></div>
-</header>
+<header class="gh"><div class="gh-in">
+  <a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
+  <nav class="gh-nav" aria-label="Main"><a href="/blog/"><span class="e">Blog</span><span class="k">블로그</span></a><a href="/#tools"><span class="e">Tools</span><span class="k">도구</span></a><a href="/#about"><span class="e">About</span><span class="k">소개</span></a></nav>
+  <div class="gh-lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div>
+</div></header>
 <main>
+<h1 class="pt"><span class="e">NV Sales Tax Calculator <span style="font-weight:400">(POS only)</span></span><span class="k">네바다 Sales Tax 계산기 <span style="font-weight:400">(POS 전용)</span></span></h1>
 <div class="steps"><span class="e">① Settings → ② POS daily sales → ③ Paste bank deposits → ④ Check results &amp; JE</span><span class="k">① 설정 → ② POS 일별 매출 입력 → ③ 은행 입금 붙여넣기 → ④ 결과·분개 확인</span>
 <small><span class="e">All calculations run in your browser; nothing is uploaded.</span><span class="k">모든 계산은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</span></small></div>
 
