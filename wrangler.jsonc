@@ -11,5 +11,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": true
-  }
+  },
+  // 1099 e-file intake: encrypted submissions only (see cf/intake1099.js)
+  "kv_namespaces": [{ "binding": "INTAKE", "id": "__KV_ID__" }],
+  "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["payroll@taxnpaypro.com"] }],
+  "vars": { "NOTIFY_TO": "payroll@taxnpaypro.com", "NOTIFY_FROM": "no-reply@notify.taxnpaypro.com", "INTAKE_TTL_DAYS": "60" }
 }
