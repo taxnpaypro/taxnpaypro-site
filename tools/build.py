@@ -48,26 +48,15 @@ PAGE = '''<!doctype html>
 {seohead}
 <link rel="canonical" href="https://taxnpaypro.com/blog/{slug}.html">
 <link rel="alternate" hreflang="{lang}" href="https://taxnpaypro.com/blog/{slug}.html"><link rel="alternate" hreflang="{olang}" href="https://taxnpaypro.com/blog/{oslug}.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&family=Noto+Sans+KR:wght@400;700&display=swap">
+{commonhead}
 <style>
 :root{{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:var(--bg);color:var(--ink)}}
-body{{font-family:"Noto Sans KR","Manrope","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}}
-.top{{background:var(--navy);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-.top .in{{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
-.logo{{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Manrope,sans-serif}}
-.logo .biz{{font-weight:800;font-size:26px;letter-spacing:3px;line-height:1}} .logo .bar{{width:4px;height:32px;background:var(--gold)}}
-.logo .lex{{display:flex;flex-direction:column;gap:3px}} .logo .lex b{{font-weight:400;font-size:26px;letter-spacing:3px;line-height:1}} .logo .lex i{{font-style:normal;font-weight:800;font-size:8px;letter-spacing:5px;color:var(--gold)}}
-.nav{{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}}
-@media (max-width:760px){{.nav{{order:3;width:100%;gap:2px 16px}}}}
-.nav a{{color:#C9D3DE;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}}
-.nav a:hover{{color:#fff}}
-.nav a.lang{{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;color:#fff}}
+body{{word-break:keep-all;overflow-wrap:anywhere}}
 main{{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-.meta{{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}}
-h1.t{{font-family:Manrope,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}}
+.meta{{font-size:14px;color:var(--muted);margin:0 0 10px}}
+h1.t{{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}}
 main img{{max-width:100%;height:auto}}
 main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-width:100%}}
 .post{{font-size:17px;line-height:1.75;color:var(--ink)}}
@@ -88,32 +77,28 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-
 .post tr.hd td{{background:#1F3A5F;color:#fff;font-weight:700}}
 .post .r{{text-align:right;font-variant-numeric:tabular-nums}} .post .c{{text-align:center}} .post .nw{{white-space:nowrap}}
 .post td.ok{{background:#EEF6EC}} .post td.bad,.post tr.bad td{{background:#FBEDEC}} .post td.hl{{background:#FBF5E6}}
-.post code,.post .mono{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#F3F5F8;padding:1px 5px}}
-.post .code{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
-.post pre{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
+.post code,.post .mono{{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}}
+.post .code{{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
+.post pre{{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
 .post .note{{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}}
 .conv{{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
-.conv b{{color:#1F3A5F}} .conv span{{color:var(--muted);flex:1 1 260px}} .conv a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
-.kittop{{margin:0 0 22px}} .kittop a{{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:6px;background:#FBF8F0;border:1px solid var(--gold);color:#1F3A5F;font-weight:700;text-decoration:none}}
-.kit{{margin-top:40px;padding:20px 20px 14px;border:2px solid var(--navy);border-radius:10px;background:#F7F9FB;scroll-margin-top:16px}}
+.conv b{{color:#1F3A5F}} .conv span{{color:var(--muted);flex:1 1 260px}} .conv a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
+.kittop{{margin:0 0 22px}} .kittop a{{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;background:#FBF8F0;border:1px solid var(--gold);color:#1F3A5F;font-weight:700;text-decoration:none}}
+.kit{{margin-top:40px;padding:20px 20px 14px;border:2px solid var(--navy);border-radius:8px;background:#F7F9FB;scroll-margin-top:16px}}
 .kit h2{{margin:0 0 6px;font-size:22px;color:#1F3A5F}} .kit>p{{margin:0 0 12px;color:var(--muted)}}
 .kit ul{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}
 .kit li{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;background:#fff;border:1px solid #dde3ea;border-radius:8px}}
-.kit li a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
+.kit li a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
 .kit li small{{color:var(--muted);font-size:13px;overflow-wrap:anywhere}}
 .kit .fine{{font-size:12.5px;color:var(--muted);margin:12px 0 0}}
 .ref{{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
-.ref b{{color:#1F3A5F}} .ref span{{color:var(--muted);flex:1 1 260px}} .ref a{{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
+.ref b{{color:#1F3A5F}} .ref span{{color:var(--muted);flex:1 1 260px}} .ref a{{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
 .ref small{{flex-basis:100%;font-size:12.5px;color:var(--muted)}}
 .back{{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}}
 .back a{{color:#1F3A5F;font-weight:700;text-decoration:none}} .back a.pv{{float:right;font-weight:400;font-size:14px;color:#5A6573}}
 :focus-visible{{outline:3px solid #14202E;outline-offset:2px}}
-.top :focus-visible{{outline-color:#D4A845}}
 </style></head><body>
-<header class="top"><div class="in">
-<a class="logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
-<nav class="nav" aria-label="Main"><a href="/blog/">{blog}</a><a href="/payroll-cost">{navpay}</a><a href="/nv-sales-tax">{navnv}</a><a href="/csv-to-qbo">{navconv}</a><a class="lang" href="{other}" lang="{olang}">{oname}</a></nav>
-</div></header>
+{header}
 <main>
 <p class="meta">{date} · {cat}</p>
 <h1 class="t">{title}</h1>
@@ -184,6 +169,20 @@ def kit_boxes(m, lang, folder, errors, qb=False):
         ('Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.' + (' QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.' if qb else ''))))
     return top, box
 
+COMMON_HEAD = '<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">\n<link rel="stylesheet" href="/css/site.css">'
+NAV = {'ko': ('블로그', '도구', '소개'), 'en': ('Blog', 'Tools', 'About')}
+
+def site_header(lang, ko_href, en_href, current='blog'):
+    """The one header shared by every page (styles in /css/site.css): logo · Blog · Tools · About · language."""
+    b, t, a = NAV[lang]
+    cur = lambda k: ' aria-current="page"' if k == current else ''
+    lk = '<a href="%s" lang="ko"%s>한국어</a><a href="%s" lang="en"%s>English</a>' % (
+        ko_href, ' aria-current="true"' if lang == 'ko' else '', en_href, ' aria-current="true"' if lang == 'en' else '')
+    return ('<header class="gh"><div class="gh-in">'
+            '<a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>'
+            '<nav class="gh-nav" aria-label="Main"><a href="/blog/"%s>%s</a><a href="/#tools">%s</a><a href="/#about">%s</a></nav>'
+            '<div class="gh-lang" role="group" aria-label="Language">%s</div></div></header>') % (cur('blog'), b, t, a, lk)
+
 REF_URL = 'https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc'
 CAT = {'accounting': ('회계', 'Accounting'), 'tax': ('세무', 'Tax'), 'payroll': ('급여', 'Payroll'), 'quickbooks': ('QuickBooks Desktop', 'QuickBooks Desktop'), 'qbo': ('QuickBooks Online', 'QuickBooks Online')}
 
@@ -235,12 +234,12 @@ def main():
                 REF_URL, ('요금제 보기' if ko else 'See plans'),
                 ('제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.' if ko else 'Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.'))
                 if m['category'] in ('qbo', 'quickbooks', 'accounting', 'payroll') else '')
-            page = PAGE.format(refbox=refbox, lang=lang, title=html.escape(title), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o],
+            sl = {lang: m['slug'][lang] + '.html', o: m['slug'][o] + '.html'}
+            page = PAGE.format(commonhead=COMMON_HEAD, header=site_header(lang, sl['ko'], sl['en']), refbox=refbox, lang=lang, title=html.escape(title), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o], olang=o,
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
                                convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'], cat=CAT[m['category']][0 if lang == 'ko' else 1],
-                               blog='블로그' if lang == 'ko' else 'Blog', navconv='QBO 변환기' if lang == 'ko' else 'QBO converter', navnv='NV 판매세 계산기' if lang == 'ko' else 'NV sales tax', navpay='인건비 계산기' if lang == 'ko' else 'Payroll cost', other='%s.html' % m['slug'][o], olang=o,
-                               oname='English' if lang == 'ko' else '한국어', backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy')
+                               backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy')
             open(os.path.join(B, m['slug'][lang] + '.html'), 'w', encoding='utf-8').write(page)
         imgdir = os.path.join(B, 'img', folder); os.makedirs(imgdir, exist_ok=True)
         for f in os.listdir(d):
@@ -267,25 +266,13 @@ def main():
     <meta name="description" content="회계·세무·급여·QuickBooks(Desktop·Online)를 한국어와 영어로 쉽게 설명하는 BIZLEX 블로그. Accounting, tax, payroll and QuickBooks Desktop and Online articles in Korean and English.">
     <link rel="canonical" href="https://taxnpaypro.com/blog/">
     <meta property="og:type" content="website"><meta property="og:site_name" content="BIZLEX"><meta property="og:url" content="https://taxnpaypro.com/blog/"><meta property="og:title" content="BIZLEX 블로그 · Blog"><meta property="og:description" content="회계·세무·급여·QuickBooks를 한국어와 영어로 쉽게 설명하는 BIZLEX 블로그. Accounting, tax, payroll and QuickBooks articles in Korean and English."><meta name="twitter:card" content="summary">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&family=Noto+Sans+KR:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="/css/site.css">
     <style>
     :root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;background:#F5F6F4;color:#14202E}
-    body{font-family:"Noto Sans KR",Manrope,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-    .top{background:#14202E;padding:12px max(16px,env(safe-area-inset-left,0px))}
-    .top .in{max-width:1140px;margin:0 auto}.wrap{max-width:980px;margin:0 auto}
-    .top .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:Manrope,sans-serif}
-    .logo .biz{font-weight:800;font-size:26px;letter-spacing:3px;line-height:1}.logo .bar{width:4px;height:32px;background:#D4A845}
-    .logo .lex{display:flex;flex-direction:column;gap:3px}.logo .lex b{font-weight:400;font-size:26px;letter-spacing:3px;line-height:1}.logo .lex i{font-style:normal;font-weight:800;font-size:8px;letter-spacing:5px;color:#D4A845}
-    .nav{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}
-    .nav a{color:#C9D3DE;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}.nav a:hover{color:#fff}
-    @media (max-width:760px){.nav{order:3;width:100%%;gap:2px 16px}}
-    .lang{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
-    .lang button{font:inherit;font-size:13px;border:0;background:none;color:#C9D3DE;padding:5px 13px;border-radius:999px;cursor:pointer;min-height:32px}
-    .lang button[aria-pressed=true]{background:#D4A845;color:#14202E;font-weight:700}
+    body{word-break:keep-all;overflow-wrap:anywhere}
+    .wrap{max-width:980px;margin:0 auto}
     .wrap{padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
-    h1{font-family:Manrope,"Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
+    h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
     .sub{color:#556170;margin:0 0 14px}
     .intro{color:#14202E;margin:0 0 12px;line-height:1.7;max-width:760px}
     .start{margin:0 0 28px;line-height:2;font-size:15px}.start b{margin-right:6px}.start a{color:#8A6512;text-decoration:underline;text-underline-offset:3px}
@@ -294,18 +281,18 @@ def main():
     .tabs button[aria-pressed=true]{background:#14202E;color:#fff;border-color:#14202E}
     .post{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid #D9DDDF;color:inherit;text-decoration:none;align-items:baseline}
     @media(max-width:680px){.post{grid-template-columns:minmax(0,1fr)}}
-    .post .d{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#556170}
+    .post .d{font-size:13.5px;color:#556170}
     .post b{display:block;font-size:19px;line-height:1.4}.post em{display:block;font-style:normal;color:#556170;font-size:14.5px;margin-top:4px}
     .post .c{font-size:12.5px;background:#EEF0EE;border-radius:999px;padding:3px 10px;white-space:nowrap;justify-self:start}
     .post:hover b{text-decoration:underline}
     .post .k{font-style:normal;font-weight:700;color:#14202E;background:#D4A845;border-radius:999px;padding:2px 8px;margin-right:6px}
     footer{color:#556170;font-size:13px;margin-top:40px}footer p{margin:4px 0}
     [hidden]{display:none!important}
-    :focus-visible{outline:3px solid #14202E;outline-offset:2px}.top :focus-visible{outline-color:#D4A845}
+    :focus-visible{outline:3px solid #14202E;outline-offset:2px}
     </style></head><body>
-    <header class="top"><div class="in"><a class="logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
-    <nav class="nav" aria-label="Main"><a href="/blog/" data-ko="블로그" data-en="Blog">블로그</a><a href="/payroll-cost" data-ko="인건비 계산기" data-en="Payroll cost">인건비 계산기</a><a href="/nv-sales-tax" data-ko="NV 판매세 계산기" data-en="NV sales tax">NV 판매세 계산기</a><a href="/csv-to-qbo" data-ko="QBO 변환기" data-en="QBO converter">QBO 변환기</a></nav>
-    <div class="lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
+    <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
+    <nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page" data-ko="블로그" data-en="Blog">블로그</a><a href="/#tools" data-ko="도구" data-en="Tools">도구</a><a href="/#about" data-ko="소개" data-en="About">소개</a></nav>
+    <div class="gh-lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
     <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 한인 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
@@ -314,7 +301,7 @@ def main():
     <script>
     (function(){
     function lang(l){document.getElementById('ko').hidden=l!=='ko';document.getElementById('en').hidden=l!=='en';document.documentElement.lang=l;
-    document.querySelectorAll('.nav a[data-en]').forEach(function(a){a.textContent=a.dataset[l]});document.getElementById('lk').setAttribute('aria-pressed',l==='ko');document.getElementById('le').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('bizlex-lang',l)}catch(e){}}
+    document.querySelectorAll('.gh-nav a[data-en]').forEach(function(a){a.textContent=a.dataset[l]});document.getElementById('lk').setAttribute('aria-pressed',l==='ko');document.getElementById('le').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('bizlex-lang',l)}catch(e){}}
     document.getElementById('lk').onclick=function(){lang('ko')};document.getElementById('le').onclick=function(){lang('en')};
     var s=null;try{s=localStorage.getItem('bizlex-lang')}catch(e){};lang(s==='en'?'en':'ko');
     document.querySelectorAll('section').forEach(function(sec){var bs=sec.querySelectorAll('.tabs button');

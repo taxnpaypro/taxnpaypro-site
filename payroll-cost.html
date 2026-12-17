@@ -10,58 +10,48 @@
 <meta property="og:title" content="Employer Payroll Cost Calculator (2026)">
 <meta property="og:description" content="Hourly wage to true employer cost: FICA, FUTA, state unemployment, NV MBT and overtime for NV, CA, TX, WA and GA. Free, runs in your browser.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Employer Payroll Cost Calculator", "url": "https://taxnpaypro.com/payroll-cost", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate the true employer cost of an hourly employee in Nevada, California, Texas, Washington and Georgia, with 2026 payroll tax rates and overtime rules. Runs in your browser.", "publisher": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/css/site.css">
 <style>
 /* VOICE: a bookkeeper's worksheet — quiet, exact, printed-ledger feel
    IDEA: the taxnpaypro.com homepage system carried over: navy masthead, paper sheet, gold only as ink
    PICTURE: the live cost figure set large on the sheet, with a ruled breakdown under it
-   COLOUR and TYPE: homepage tokens (navy #14202E, gold #D4A845, paper #F5F6F4); Manrope + Noto Sans KR, IBM Plex Mono for figures
+   COLOUR and TYPE: homepage tokens (navy #14202E, gold #D4A845, paper #F5F6F4); Pretendard only (from /css/site.css), tabular figures
    LAYOUT: thin masthead with logo, title row, inputs | result sheet, then ledger tables */
-:root{color-scheme:light dark;--bg:light-dark(#F5F6F4,#0E151F);--sheet:light-dark(#FFFFFF,#152030);--ink:light-dark(#14202E,#E6EBF1);--muted:light-dark(#556170,#9DA9B7);--rule:light-dark(#D9DDDF,#26354A);--soft:light-dark(#EEF0EE,#1A2738);--gold:#D4A845;--gold-ink:light-dark(#8A6512,#E2BC63);--navy:#14202E;--sans:"Noto Sans KR","Manrope","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--display:"Manrope","Noto Sans KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F4,#0E151F);--sheet:light-dark(#FFFFFF,#152030);--ink:light-dark(#14202E,#E6EBF1);--muted:light-dark(#556170,#9DA9B7);--rule:light-dark(#D9DDDF,#26354A);--soft:light-dark(#EEF0EE,#1A2738);--gold:#D4A845;--gold-ink:light-dark(#8A6512,#E2BC63);--navy:#14202E;--sans:var(--font);--display:var(--font);--mono:var(--font)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
 h1,h2,p,li{word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
-.top{background:var(--navy);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.logo .biz{font:800 26px/1 Manrope,sans-serif;letter-spacing:3px}
-.logo .bar{width:4px;height:32px;background:var(--gold)}
-.logo .lex{display:flex;flex-direction:column;gap:3px}
-.logo .lex b{font:400 26px/1 Manrope,sans-serif;letter-spacing:3px}
-.logo .lex i{font:normal 800 8px/1 Manrope,sans-serif;letter-spacing:5px;color:var(--gold)}
-.top nav a{color:#AEB9C6;text-decoration:none;font-size:14px}.top nav a:hover{color:#fff}
 .head{padding-top:clamp(26px,4vw,48px);padding-bottom:clamp(18px,2.5vw,28px)}
 .head .lede{padding-bottom:0}
 .headrule{border-bottom:1px solid var(--rule)}
-.lbl{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
 h1{font:800 clamp(28px,4vw,42px)/1.15 var(--display);margin:.35em 0 .3em;text-wrap:balance;letter-spacing:-.01em}
 .lede{max-width:64ch;color:var(--muted);margin:0}
 main{padding:clamp(20px,3vw,36px) 0}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,36px);align-items:start}
-.card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.4vw,28px)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:clamp(16px,2.4vw,28px)}
 .states{display:flex;border-bottom:1px solid var(--rule);margin:-6px 0 18px;gap:4px}
 .states button{flex:1;min-height:46px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 16px/1 var(--display);letter-spacing:.06em;cursor:pointer;margin-bottom:-1px}
 .states button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 label{display:block;font-weight:500;font-size:14px;margin:16px 0 6px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.in{display:flex;align-items:center;border:1px solid var(--rule);border-radius:4px;background:var(--sheet);padding:0 12px;min-height:46px}
+.in{display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);padding:0 12px;min-height:46px}
 .in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .in span{color:var(--muted);white-space:nowrap;font-size:14px}
 .in{position:relative}
 .in input{border:0;background:transparent;color:var(--ink);font:500 16px var(--mono);width:100%;padding:10px 6px;text-align:right;outline:0}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips button{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;padding:6px 12px;font:13px var(--sans);cursor:pointer;min-height:36px}
+.chips button{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;font:13px var(--sans);cursor:pointer;min-height:36px}
 .chips button:hover{border-color:var(--ink)}
 button:focus-visible,a:focus-visible,.chk input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .in input:focus,.in input:focus-visible{outline:none}
-.done{display:none;border:0;background:var(--ink);color:var(--bg);font:600 13px var(--sans);border-radius:4px;min-height:32px;padding:0 12px;margin-left:10px;cursor:pointer;flex:none}
+.done{display:none;border:0;background:var(--ink);color:var(--bg);font:600 13px var(--sans);border-radius:8px;min-height:32px;padding:0 12px;margin-left:10px;cursor:pointer;flex:none}
 .in:focus-within .done{display:inline-block}
 .res{position:sticky;top:16px}
-.per{display:flex;gap:0;border:1px solid var(--rule);border-radius:4px;margin-bottom:18px;overflow:hidden}
+.per{display:flex;gap:0;border:1px solid var(--rule);border-radius:8px;margin-bottom:18px;overflow:hidden}
 .per button{flex:1;min-height:40px;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
 .per button:last-child{border-right:0}
 .per button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
@@ -86,14 +76,14 @@ tfoot td{font-weight:700;border-bottom:0;border-top:1.5px solid var(--ink)}
 .wide{min-width:760px}.wide td,.wide th{white-space:nowrap}
 .wide th+th,.wide td+td{border-left:1px solid var(--rule)}
 .wide tfoot td{border-top:1.5px solid var(--ink)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:8px;background:var(--sheet)}
 .scroll table td:first-child,.scroll table th:first-child{position:sticky;left:0;z-index:2;background:var(--sheet);box-shadow:1px 0 0 var(--rule)}
 .scroll table th:first-child{background:var(--soft)}
 .swipe{display:none;font-size:13px;color:var(--muted);margin:8px 0 0}
 @media(max-width:760px){.swipe{display:block}}
 .sec{padding:clamp(22px,3vw,40px) 0;border-top:1px solid var(--rule)}
 h2{font:800 22px/1.3 var(--display);margin:6px 0 6px}
-.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:6px;background:var(--sheet);margin-top:16px}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:8px;background:var(--sheet);margin-top:16px}
 .q{padding:14px 16px}.q+.q{border-left:1px solid var(--rule)}
 .q b{display:block;font:600 20px/1.3 var(--mono)}
 .qb{height:6px;background:var(--soft);margin-top:10px}.qb i{display:block;height:100%;background:var(--gold-ink);transition:width .3s}
@@ -103,32 +93,24 @@ h2{font:800 22px/1.3 var(--display);margin:6px 0 6px}
 .mbt{display:none}.nv .mbt{display:block}
 .chk{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin-top:8px}.chk input{width:20px;height:20px;accent-color:#14202E}.chk:has(input:disabled){opacity:.5}
 .nvonly{display:none}.nv .nvonly{display:flex}.nv p.nvonly{display:block}
-.otbox{margin-top:12px;background:var(--soft);border-radius:4px;padding:10px 12px;font-size:14px}
+.otbox{margin-top:12px;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
 .otbox b{font-family:var(--mono);font-weight:600}
-.reset{border:1px solid var(--rule);background:transparent;color:var(--muted);border-radius:4px;min-height:44px;padding:0 14px;font:14px var(--sans);cursor:pointer;margin-top:20px;width:100%}.reset:hover{color:var(--ink);border-color:var(--ink)}
+.reset{border:1px solid var(--rule);background:transparent;color:var(--muted);border-radius:8px;min-height:44px;padding:0 14px;font:14px var(--sans);cursor:pointer;margin-top:20px;width:100%}.reset:hover{color:var(--ink);border-color:var(--ink)}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
-@media(max-width:600px){.wide{font-size:14px}.wide td,.wide th{padding:9px 10px}td.n{font-size:14px}.scroll table td:first-child .hint{display:block;margin:2px 0 0;font-size:11px}.top .back{display:none}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0}.q:nth-child(n+3){border-top:1px solid var(--rule)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:600px){.wide{font-size:14px}.wide td,.wide th{padding:9px 10px}td.n{font-size:14px}.scroll table td:first-child .hint{display:block;margin:2px 0 0;font-size:11px}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0}.q:nth-child(n+3){border-top:1px solid var(--rule)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
 body.en .k{display:none!important}body.ko .e{display:none!important}
-.hr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.lang{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
-.lang button{font:inherit;font-size:13px;border:0;background:transparent;color:#AEB9C6;padding:5px 13px;border-radius:999px;cursor:pointer;min-height:32px}
-.lang button.on{background:#D4A845;color:#14202E;font-weight:700}
-.top .back{color:#AEB9C6;text-decoration:none;font-size:13px}.top .back:hover{color:#fff}
 footer{border-top:1px solid var(--rule);padding:20px 0 36px;font-size:13px;color:var(--muted)}
+body,body *{font-variant-numeric:tabular-nums}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body class="en">
-<header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="BIZLEX, INC. taxnpaypro.com">
-    <span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span>
-    <span class="lex"><b>LEX</b><i>INC.</i></span>
-  </a>
-  <div class="hr"><div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div>
-  <a class="back" href="/">← taxnpaypro.com</a></div>
+<header class="gh"><div class="gh-in">
+  <a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
+  <nav class="gh-nav" aria-label="Main"><a href="/blog/"><span class="e">Blog</span><span class="k">블로그</span></a><a href="/#tools"><span class="e">Tools</span><span class="k">도구</span></a><a href="/#about"><span class="e">About</span><span class="k">소개</span></a></nav>
+  <div class="gh-lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div>
 </div></header>
 <div class="headrule"><div class="wrap head">
-  <p class="lbl">Payroll · Employer cost · 2026</p>
   <h1><span class="e">What does one employee really cost?</span><span class="k">직원 한 명, 실제로 얼마 들까요?</span></h1>
   <p class="lede"><span class="e">Enter the hourly wage and hours to see the full employer cost, including employer payroll taxes and overtime. NV · CA · TX · WA · GA, 2026 rates. Runs in your browser; nothing is uploaded.</span><span class="k">시급과 근무시간을 넣으면 고용주가 내는 세금과 오버타임까지 더한 인건비가 나옵니다. NV · CA · TX · WA · GA, 2026년 요율 기준. 브라우저 안에서만 계산하며 서버로 전송되지 않습니다.</span></p>
 </div></div>
@@ -222,7 +204,7 @@ footer{border-top:1px solid var(--rule);padding:20px 0 36px;font-size:13px;color
 <section><div class="wrap"><aside style="margin:8px 0 28px;padding:16px 18px;border:1px solid var(--rule);border-left:5px solid #2CA01C;border-radius:8px;background:var(--sheet);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center">
   <b style="flex:1 1 260px"><span class="e">Running payroll in QuickBooks Online?</span><span class="k">급여를 QuickBooks Online으로 처리하시나요?</span>
   <span style="display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:4px"><span class="e">See QuickBooks Online and Payroll plans and the free trial on Intuit's official page.</span><span class="k">Intuit 공식 페이지에서 QuickBooks Online·Payroll 요금제와 무료 체험을 확인하세요.</span></span></b>
-  <a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener" style="background:#2CA01C;color:#fff;padding:9px 16px;border-radius:6px;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center"><span class="e">See plans</span><span class="k">요금제 보기</span></a>
+  <a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener" style="background:#2CA01C;color:#fff;padding:9px 16px;border-radius:8px;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center"><span class="e">See plans</span><span class="k">요금제 보기</span></a>
   <small style="flex-basis:100%;color:var(--muted);font-size:12.5px"><span class="e">Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</span><span class="k">제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</span></small>
 </aside></div></section>
 

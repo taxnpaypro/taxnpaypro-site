@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="background:#14202E;padding:10px max(16px,env(safe-area-inset-left,0px))"><a href="/" aria-label="BIZLEX, INC. home" style="display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 20px/1 Manrope,system-ui,sans-serif;letter-spacing:3px;min-height:36px">BIZ<i style="width:4px;height:24px;background:#D4A845;display:inline-block"></i><span style="font-weight:400">LEX</span></a><a href="/" style="float:right;color:#C9D3DE;font:14px/36px system-ui,sans-serif;text-decoration:none">← taxnpaypro.com</a></div>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free Bank CSV to QBO Converter · QuickBooks Desktop</title>
 <link rel="canonical" href="https://taxnpaypro.com/csv-to-qbo">
 <meta property="og:type" content="website"><meta property="og:url" content="https://taxnpaypro.com/csv-to-qbo">
@@ -9,9 +9,8 @@
 
 
 <meta name="description" content="Free bank CSV to QBO converter: turn Chase, Bank of America, Wells Fargo, Capital One, Amex, Citi, Discover or U.S. Bank CSV files into QuickBooks Desktop .qbo or .iif files in your browser. 무료 은행 CSV→QBO 변환.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/css/site.css">
 <style>
 /* layout: statement-paper hero (copy left, CSV→QBO specimen right) · converter as one worksheet (steps + sticky reconciliation slip) · how-to + FAQ · footer notice */
 :root{
@@ -19,9 +18,9 @@
   --accent:#0B7A66; --accent-ink:#FFFFFF; --accent-soft:#E2F2EE; --pattern:rgba(19,33,59,.045);
   --code-bg:#13213B; --code-ink:#DCE6F2; --code-dim:#8A9BB5; --code-key:#7FD8C4;
   --ok:#17703F; --ok-bg:#E1F2E7; --warn:#8C5A00; --warn-bg:#FBEED3; --bad:#B0261B; --bad-bg:#FBE5E2;
-  --display:"Bricolage Grotesque","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --sans:var(--font);
+  --mono:var(--font);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#0F1520; --sheet:#161E2B; --ink:#E5EBF3; --muted:#9AA6B6; --rule:#2A3445; --zebra:#1A2331;
@@ -41,22 +40,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* top bar */
-.bar{padding-block:14px;border-bottom:1px solid var(--rule);background:var(--sheet)}
-.bar .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em}
-.mark svg{flex:none}
-.lang{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--paper)}
-.lang button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--muted);padding:5px 14px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
-
 /* hero */
 .hero{padding-block:56px 40px;background:
   repeating-linear-gradient(115deg,transparent 0 9px,var(--pattern) 9px 10px),
   repeating-linear-gradient(65deg,transparent 0 13px,var(--pattern) 13px 14px),var(--paper);border-bottom:1px solid var(--rule)}
 .hero .inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
 @media (max-width:900px){.hero .inner{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding-block:36px 28px}}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .lead{font-size:17px;color:var(--muted);max-width:56ch;margin:18px 0 0}
@@ -73,8 +62,8 @@ a{color:var(--accent)}
 
 /* specimen */
 .specimen{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.pane{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow-x:auto}
-.pane .lbl{display:flex;justify-content:space-between;color:var(--code-dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.pane{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:14px 16px;font-family:var(--code-font);font-size:12.5px;line-height:1.7;overflow-x:auto}
+.pane .lbl{display:flex;justify-content:space-between;color:var(--code-dim);font-family:var(--font);font-size:12px;margin-bottom:6px}
 .pane .k{color:var(--code-key)} .pane .d{color:var(--code-dim)}
 .pane pre{margin:0;font:inherit;white-space:pre}
 .arrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted);padding-left:6px}
@@ -88,24 +77,24 @@ a{color:var(--accent)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
 @media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
 .steps{display:flex;flex-direction:column;gap:14px;min-width:0}
-.step{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:20px;min-width:0}
+.step{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:20px;min-width:0}
 .step h3{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600;margin:0 0 14px}
-.step h3 .n{font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.step h3 .n{font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:500}
 .hint{color:var(--muted);font-size:13px;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);min-width:0}
-input[type=text],input[type=date],select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;min-width:0;width:100%}
+input[type=text],input[type=date],select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
 input.num{font-family:var(--mono);text-align:right}
-.drop{border:1.5px dashed var(--rule);border-radius:10px;padding:26px 18px;text-align:center;color:var(--muted);cursor:pointer;background:var(--paper)}
+.drop{border:1.5px dashed var(--rule);border-radius:8px;padding:26px 18px;text-align:center;color:var(--muted);cursor:pointer;background:var(--paper)}
 .drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .drop strong{display:block;color:var(--ink);font-size:15px;margin:8px 0 4px}
 .drop svg{color:var(--accent)}
 .filebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .file-name{font-family:var(--mono);font-size:12.5px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
-.detect{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:11.5px;font-weight:600;border-radius:4px;padding:2px 8px;background:var(--accent-soft);color:var(--ink)}
+.detect{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:11.5px;font-weight:600;border-radius:8px;padding:2px 8px;background:var(--accent-soft);color:var(--ink)}
 .detect:empty{display:none}
 .bankrow{display:grid;grid-template-columns:minmax(0,320px);margin-bottom:14px}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex-wrap:wrap}
 .seg label{padding:7px 12px;cursor:pointer;font-size:13px;color:var(--muted);position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label:has(input:checked){background:var(--accent-soft);color:var(--ink);font-weight:600}
@@ -115,8 +104,8 @@ input.num{font-family:var(--mono);text-align:right}
 
 aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (max-width:960px){aside{position:static}}
-.slip{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.slip-h{padding:12px 16px;border-bottom:1px dashed var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.slip{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.slip-h{padding:12px 16px;border-bottom:1px dashed var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
 .slip-b{padding:14px 16px}
 dl.rec{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:0;font-size:13.5px}
 dl.rec dt{color:var(--muted)}
@@ -140,15 +129,15 @@ td.neg{color:var(--bad)} td.pos{color:var(--ok)}
 td.mono{font-family:var(--mono)}
 td.name{max-width:280px;overflow:hidden;text-overflow:ellipsis}
 tr.out td{opacity:.45}
-.tag{font-size:11px;border-radius:4px;padding:2px 7px;background:var(--zebra);color:var(--muted)}
+.tag{font-size:11px;border-radius:8px;padding:2px 7px;background:var(--zebra);color:var(--muted)}
 .tag.dup{background:var(--warn-bg);color:var(--warn)}
 details summary{cursor:pointer;color:var(--muted);font-size:13.5px}
-.mapbox>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink);background:var(--accent-soft);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-height:44px}
+.mapbox>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink);background:var(--accent-soft);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;min-height:44px}
 .mapbox>summary::-webkit-details-marker{display:none}
 .mapbox>summary::after{content:attr(data-more);color:var(--accent);font-weight:600;white-space:nowrap}
 .mapbox[open]>summary::after{content:attr(data-less)}
 .mapbox.need>summary{background:transparent;border-color:var(--accent)}
-textarea{width:100%;min-height:220px;font-family:var(--mono);font-size:12px;background:var(--code-bg);color:var(--code-ink);border:0;border-radius:8px;padding:12px;margin-top:8px}
+textarea{width:100%;min-height:220px;font-family:var(--code-font);font-size:12px;background:var(--code-bg);color:var(--code-ink);border:0;border-radius:8px;padding:12px;margin-top:8px}
 .toast{font-size:13px;color:var(--ok);min-height:20px}
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 
@@ -159,8 +148,8 @@ textarea{width:100%;min-height:220px;font-family:var(--mono);font-size:12px;back
 .guide h2{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em;margin:0 0 16px}
 ol.how{list-style:none;counter-reset:s;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
 ol.how li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14.5px}
-ol.how li::before{content:counter(s);font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);margin-top:1px}
-.path{font-family:var(--mono);font-size:12.5px;background:var(--zebra);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ol.how li::before{content:counter(s);font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);margin-top:1px}
+.path{font-family:var(--mono);font-size:12.5px;background:var(--zebra);padding:1px 6px;border-radius:8px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .faq details{border-bottom:1px solid var(--rule);padding:12px 0}
 .faq summary{font-weight:600;font-size:14.5px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
@@ -173,19 +162,23 @@ ol.how li::before{content:counter(s);font-family:var(--mono);font-size:12px;widt
 .fix .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
 .fix ol.how li{font-size:14px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
-.help{margin-top:28px;padding:18px 20px;border:1px solid var(--rule);border-radius:10px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.help{margin-top:28px;padding:18px 20px;border:1px solid var(--rule);border-radius:8px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .help p{margin:0;font-size:14.5px}
 footer{padding-block:24px 40px;color:var(--muted);font-size:12.5px}
 footer p{margin:4px 0;max-width:90ch}
 </style>
 
-<header class="bar gutter">
-  <div class="inner">
-    <div class="mark">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 10h9M5 14h6M5 18h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="15" r="3" fill="var(--accent)"/></svg>
-      <span>CSV → QBO</span>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
+</head>
+<body>
+<header class="gh">
+  <div class="gh-in">
+    <a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
+    <nav class="gh-nav" aria-label="Main">
+      <a href="/blog/" data-i18n="navBlog">블로그</a>
+      <a href="/#tools" data-i18n="navTools">도구</a>
+      <a href="/#about" data-i18n="navAbout">소개</a>
+    </nav>
+    <div class="gh-lang" role="group" aria-label="Language">
       <button type="button" id="lang-ko" aria-pressed="true">한국어</button>
       <button type="button" id="lang-en" aria-pressed="false">English</button>
     </div>
@@ -195,7 +188,6 @@ footer p{margin:4px 0;max-width:90ch}
 <section class="hero gutter">
   <div class="inner">
     <div>
-      <p class="eyebrow" data-i18n="eyebrow">QuickBooks Desktop · Web Connect · IIF</p>
       <h1 data-i18n-html="h1">은행 CSV·QFX를 QuickBooks Desktop <em>QBO·IIF 파일</em>로</h1>
       <p class="lead" data-i18n="lead">은행이 QBO 파일을 주지 않거나, 받은 파일이 가져와지지 않을 때 쓰세요. CSV·Excel·QFX 거래내역을 Web Connect(.qbo) 또는 IIF 파일로 바꾸고, 가져오기 전에 명세서 잔액과 맞는지 확인합니다. 주요 은행 8곳의 파일 형식은 자동으로 인식합니다.</p>
       <ul class="chips">
@@ -444,7 +436,7 @@ var CONFIG = {
 
 var DICT = {
 ko: {
-  eyebrow:"QuickBooks Desktop · Web Connect · IIF",
+  navBlog:"블로그", navTools:"도구", navAbout:"소개",
   h1:"은행 CSV·QFX를 QuickBooks Desktop <em>QBO·IIF 파일</em>로",
   lead:"은행이 QBO 파일을 주지 않거나, 받은 파일이 가져와지지 않을 때 쓰세요. CSV·Excel·QFX 거래내역을 Web Connect(.qbo) 또는 IIF 파일로 바꾸고, 가져오기 전에 명세서 잔액과 맞는지 확인합니다. 주요 은행 8곳의 파일 형식은 자동으로 인식합니다.",
   chip1:"파일이 어디에도 전송되지 않음. 내 브라우저 안에서만 처리",
@@ -562,7 +554,7 @@ ko: {
   foot2:"가져오기 전에 반드시 회사 파일을 백업하세요. 이 도구는 있는 그대로 제공되며 회계·세무 자문이 아닙니다."
 },
 en: {
-  eyebrow:"QuickBooks Desktop · Web Connect · IIF",
+  navBlog:"Blog", navTools:"Tools", navAbout:"About",
   h1:"Turn bank CSV and QFX files into QuickBooks Desktop <em>QBO or IIF</em>",
   lead:"For when your bank won't give you a QBO file, or the one it gives won't import. Convert CSV, Excel or QFX downloads into a Web Connect (.qbo) or IIF file and check it against your statement balance before you import. Eight major banks' formats are recognized automatically.",
   chip1:"Nothing is uploaded. Runs entirely in your browser",
