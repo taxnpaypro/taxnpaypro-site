@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "notice": {
     "ko": "",
     "en": ""
@@ -64,6 +64,27 @@
   ],
   "cfAnalyticsToken": "711a0a4eb51c474fb4648cdc53ddda69",
   "posts": [
+    {
+      "date": "2026-12-18",
+      "category": "payroll",
+      "title": {
+        "ko": "다음 주 근무표, 몇 시간까지 넣어도 될까? 예상 매출로 주간 인건비 예산 짜는 법",
+        "en": "How Many Hours Can You Schedule Next Week? Turn a Sales Forecast Into a Labor Budget"
+      },
+      "excerpt": {
+        "ko": "예상 매출과 목표 인건비 %로 다음 주 최대 근무시간을 구하고 초과근무·요일별 인건비 %를 점검하는 법입니다.",
+        "en": "Turn next week's sales forecast and labor % target into maximum hours, then check overtime and daily labor %."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/weekly-labor-budget-from-sales-forecast-ko.html",
+        "en": "https://taxnpaypro.com/blog/weekly-labor-budget-from-sales-forecast.html"
+      },
+      "previewUrl": {
+        "ko": "blog/weekly-labor-budget-from-sales-forecast-ko.html",
+        "en": "blog/weekly-labor-budget-from-sales-forecast.html"
+      },
+      "freeKit": true
+    },
     {
       "date": "2026-12-16",
       "category": "quickbooks",
