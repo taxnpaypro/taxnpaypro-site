@@ -11,3 +11,4 @@
 /tools
 /data
 **/__pycache__
+/tests

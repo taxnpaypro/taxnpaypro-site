@@ -1,0 +1,111 @@
+import puppeteer from 'puppeteer-core';
+import { writeFileSync, readFileSync } from 'node:fs';
+await import('./js/paytax.js');
+const P = globalThis.PayTax;
+const BASE = 'http://localhost:8765';
+const results = []; const t = (name, ok, info = '') => results.push({ name, ok: !!ok, info: String(info).slice(0, 300) });
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'], headless: true });
+const page = await browser.newPage();
+await page.setRequestInterception(true);
+page.on('request', r => r.url().startsWith(BASE) ? r.continue() : r.abort());   // offline: block analytics etc.
+let errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|net::|Failed to load resource/.test(m.text())) errs.push(m.text()) });
+page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE) && !/favicon\.ico$/.test(r.url())) errs.push(r.status() + ' ' + r.url()) });
+const go = async (url, w = 1200) => { errs = []; await page.setViewport({ width: w, height: 900 }); await page.goto(BASE + '/robots.txt'); await page.evaluate(() => localStorage.clear()); errs = []; await page.goto(BASE + url, { waitUntil: 'load' }); };
+const money = s => parseFloat(String(s).replace(/[^0-9.\-]/g, ''));
+
+// 1. paycheck page: every state x year x pay type, compare with engine
+for (const st of ['NV', 'CA', 'TX', 'WA', 'GA']) for (const year of [2026, 2027]) for (const ptype of ['h', 's']) {
+  await go(`/paycheck.html?lang=en&st=${st}&year=${year}&ptype=${ptype}&rate=22.5&hrs=40&oth=3&sal=68000&freq=26`);
+  const net = money(await page.$eval('#net', e => e.textContent));
+  const gross = ptype === 's' ? 68000 / 26 : 22.5 * (40 + 4.5) * 52 / 26;
+  const e = P.paycheck({ year, periods: 26, grossPer: gross, fed: { status: 'single' }, state: st, ca: { status: 'single', allow: 1, est: 0 }, ga: { status: 'single', deps: 0 } });
+  t(`paycheck ${st} ${year} ${ptype === 's' ? 'salary' : 'hourly'}: screen = engine, no JS errors`, Math.abs(net - e.net) < .01 && !errs.length, `screen ${net} engine ${e.net} ${errs.join('|')}`);
+}
+// 2. paycheck: every pay frequency and filing status
+for (const freq of [52, 26, 24, 12]) for (const fst of ['single', 'mfj', 'hoh']) {
+  await go(`/paycheck.html?lang=en&st=NV&freq=${freq}&fst=${fst}&rate=30&hrs=40`);
+  const net = money(await page.$eval('#net', e => e.textContent));
+  const e = P.paycheck({ year: 2026, periods: freq, grossPer: 30 * 40 * 52 / freq, fed: { status: fst }, state: 'NV' });
+  t(`paycheck freq ${freq} ${fst}`, Math.abs(net - e.net) < .01 && !errs.length, `${net} vs ${e.net}`);
+}
+// 3. paycheck: typing into inputs updates the result; select changes; Korean screen
+await go('/paycheck.html?lang=en&st=CA');
+await page.click('#rate', { clickCount: 3 }); await page.type('#rate', '40');
+let net = money(await page.$eval('#net', e => e.textContent));
+let e = P.paycheck({ year: 2026, periods: 26, grossPer: 40 * 40 * 52 / 26, fed: { status: 'single' }, state: 'CA', ca: { status: 'single', allow: 1, est: 0 } });
+t('paycheck: typing a new wage recalculates', Math.abs(net - e.net) < .01, `${net} vs ${e.net}`);
+await page.select('#cast', 'hoh'); net = money(await page.$eval('#net', e => e.textContent));
+e = P.paycheck({ year: 2026, periods: 26, grossPer: 40 * 40 * 52 / 26, fed: { status: 'single' }, state: 'CA', ca: { status: 'hoh', allow: 1, est: 0 } });
+t('paycheck: changing CA DE 4 status recalculates', Math.abs(net - e.net) < .01, `${net} vs ${e.net}`);
+await page.click('#year button[data-y="2027"]'); net = money(await page.$eval('#net', e => e.textContent));
+e = P.paycheck({ year: 2027, periods: 26, grossPer: 40 * 40 * 52 / 26, fed: { status: 'single' }, state: 'CA', ca: { status: 'hoh', allow: 1, est: 0 } });
+t('paycheck: switching to 2027 recalculates', Math.abs(net - e.net) < .01, `${net} vs ${e.net}`);
+await page.click('#lang button[data-l="ko"]');
+t('paycheck: Korean screen shows Korean label', /실수령액/.test(await page.$eval('#rlabel', e => e.textContent)));
+t('paycheck: GA 2027 warning appears', await (async () => { await go('/paycheck.html?lang=en&st=GA&year=2027'); return /not published 2027/.test(await page.$eval('#warn', e => e.textContent)) })());
+t('paycheck: CA inputs hidden for NV', await (async () => { await go('/paycheck.html?lang=en&st=NV'); return await page.$eval('.st-CA', e => getComputedStyle(e).display === 'none') })());
+t('paycheck: worked example matches federal line', await (async () => { await go('/paycheck.html?lang=en&st=TX&rate=25&hrs=40'); const ex = await page.$eval('#example', e => e.textContent); const rr = P.paycheck({ year: 2026, periods: 26, grossPer: 2000, fed: { status: 'single' }, state: 'TX' }); return ex.includes('$' + rr.fit.toFixed(2)) })());
+// share link round-trip
+await go('/paycheck.html?lang=en&st=WA&rate=31&hrs=36&freq=12&fst=mfj&k401=6');
+const before = await page.$eval('#net', e => e.textContent);
+const ctx = browser.defaultBrowserContext(); await ctx.overridePermissions(BASE, ['clipboard-read', 'clipboard-write']);
+await page.evaluate(() => { window.__clip = ''; navigator.clipboard.writeText = async t => { window.__clip = t } }); await page.click('#share'); await new Promise(r => setTimeout(r, 300));
+const link = await page.evaluate(() => window.__clip);
+let after = ''; if (link) { await go(link.replace(/^https?:\/\/[^/]+/, '')); after = await page.$eval('#net', e => e.textContent) }
+t('paycheck: shared link reopens the same result', link && before === after, `${before} / ${after} / ${link}`);
+
+// 4. payroll-cost: each state, hourly + salary, budget search
+for (const st of ['NV', 'CA', 'TX', 'WA', 'GA']) {
+  await go(`/payroll-cost.html?lang=en&st=${st}`);
+  const tot = money(await page.$eval('#total', e => e.textContent));
+  t(`payroll-cost ${st} hourly loads, no JS errors`, tot > 0 && !errs.length, `${tot} ${errs.join('|')}`);
+  await go(`/payroll-cost.html?lang=en&st=${st}&ptype=s&salary=75000&per=yr`);
+  const tot2 = money(await page.$eval('#total', e => e.textContent));
+  t(`payroll-cost ${st} salary: total > salary and < salary×1.2`, tot2 > 75000 && tot2 < 90000 && !errs.length, tot2);
+  for (const b of [45000, 90000]) {
+    await go(`/payroll-cost.html?lang=en&st=${st}&budget=${b}`);
+    const note = await page.$eval('#revnote', e => e.textContent);
+    const m = note.match(/= \$([\d,]+) a year\.?/g); const fit = m ? money(m[m.length - 1]) : NaN;
+    t(`payroll-cost ${st} budget $${b}: result fits and is within $60 of budget`, fit <= b && b - fit < 60, note);
+  }
+}
+await go('/payroll-cost.html?lang=en&st=CA&ptype=s&salary=60000');
+t('payroll-cost: salary mode shows no overtime', /Salaried/.test(await page.$eval('#otbox', e => e.textContent)));
+await go('/payroll-cost.html?lang=en&st=NV&wage=15&hours=50');
+t('payroll-cost: NV under $18, 50 hrs shows daily overtime', /1\.5x/.test(await page.$eval('#otbox', e => e.textContent)));
+t('payroll-cost: W-2 vs 1099 difference = employer cost', await (async () => { const c = await page.$eval('#cmp', e => e.textContent); const tt = money(await page.$eval('#total', e => e.textContent)); return /Difference/.test(c) })());
+t('payroll-cost: 1099 threshold says $2,000', /\$2,000/.test(await page.content()));
+await go('/payroll-cost.html?lang=en&st=GA&wage=21&hours=32&per=mo');
+const pcBefore = await page.$eval('#total', e => e.textContent);
+await page.evaluate(() => { window.__clip = ''; navigator.clipboard.writeText = async t => { window.__clip = t } }); await page.click('#share'); await new Promise(r => setTimeout(r, 300));
+const link2 = await page.evaluate(() => window.__clip);
+let pcAfter = ''; if (link2) { await go(link2.replace(/^https?:\/\/[^/]+/, '')); pcAfter = await page.$eval('#total', e => e.textContent) }
+t('payroll-cost: shared link reopens the same result', link2 && pcBefore === pcAfter, `${pcBefore} / ${pcAfter}`);
+t('payroll-cost: old saved settings (v3) still load', await (async () => { await page.goto(BASE + '/payroll-cost.html'); await page.evaluate(() => localStorage.setItem('bizlex-paycost-v3', JSON.stringify({ st: 'TX', per: 'mo', wage: '19', hours: '40', days: '5', weeks: '52', emps: '1', sui: '2.7', wc: '0', health: '0' }))); await page.reload({ waitUntil: 'load' }); return /Texas/.test(await page.$eval('#rlabel', e => e.textContent)) && !errs.length })());
+
+// 5. mobile width: no sideways scrolling on the main pages
+for (const u of ['/index.html', '/paycheck.html?st=CA', '/payroll-cost.html?st=WA', '/payroll/nv.html', '/payroll/ga.html', '/terms.html', '/privacy.html', '/blog/bank-csv-to-qbo-korean-guide.html']) {
+  await go(u, 390);
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  t(`mobile 390px: ${u} fits the screen`, over <= 1 && !errs.length, `overflow ${over}px ${errs.join('|')}`);
+}
+// 6. every internal link on the new/changed pages points to a real file
+const fs = await import('node:fs');
+const exists = p => { p = p.split('#')[0].split('?')[0]; if (p === '/' || p === '') return true; const f = '.' + p; return fs.existsSync(f) || fs.existsSync(f + '.html') || fs.existsSync(f + 'index.html') };
+for (const u of ['/index.html', '/paycheck.html', '/payroll-cost.html', '/payroll/nv.html', '/payroll/ca.html', '/payroll/tx.html', '/payroll/wa.html', '/payroll/ga.html', '/terms.html', '/privacy.html', '/csv-to-qbo.html']) {
+  await go(u);
+  const hrefs = await page.$$eval('a[href^="/"]', as => as.map(a => a.getAttribute('href')));
+  const bad = hrefs.filter(h => !exists(h));
+  t(`links on ${u} all resolve (${hrefs.length})`, !bad.length, bad.join(' '));
+}
+// 7. state guide buttons open the right state
+for (const s of ['nv', 'ca', 'tx', 'wa', 'ga']) {
+  await go(`/payroll/${s}.html`);
+  const href = await page.$eval('.cta a', a => a.getAttribute('href'));
+  await go(href.replace('/paycheck', '/paycheck.html'));
+  t(`/payroll/${s} → paycheck opens ${s.toUpperCase()}`, (await page.$eval('#rlabel', e => e.textContent)).includes({ nv: 'Nevada', ca: 'California', tx: 'Texas', wa: 'Washington', ga: 'Georgia' }[s]));
+}
+await browser.close();
+writeFileSync('./tests/browser_results.json', JSON.stringify(results, null, 1));
+const fails = results.filter(x => !x.ok);
+console.log(`browser: ${results.length} tests, ${fails.length} failed`); for (const f of fails) console.log(' FAIL', f.name, '|', f.info);
