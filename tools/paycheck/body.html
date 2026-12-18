@@ -1,0 +1,174 @@
+<div class="headrule"><div class="wrap head">
+  <h1><span class="e">Paycheck calculator: what lands in the bank</span><span class="k">급여 실수령액 계산기</span></h1>
+  <p class="lede"><span class="e">Enter the pay and Form W-4 details to estimate take-home pay after federal income tax, Social Security, Medicare and state withholding. NV · CA · TX · WA · GA, 2026 and 2027 tables. Runs in your browser; nothing is uploaded.</span><span class="k">급여와 W-4 내용을 넣으면 연방 소득세, Social Security, Medicare, 주 원천징수를 뺀 실수령액이 나옵니다. NV · CA · TX · WA · GA, 2026·2027년 표 기준. 브라우저 안에서만 계산하며 서버로 전송되지 않습니다.</span></p>
+</div></div>
+
+<main><div class="wrap grid">
+  <section class="card" aria-label="Inputs">
+    <div class="seg mode" id="mode" role="group" aria-label="Calculator"></div>
+    <div class="states" role="group" aria-label="State" id="states"></div>
+    <div class="row2">
+      <div><label><span class="e">Tax year</span><span class="k">연도</span></label><div class="seg" id="year" role="group" aria-label="Tax year"></div></div>
+      <div class="payin"><label><span class="e">Pay type</span><span class="k">급여 형태</span></label><div class="seg" id="ptype" role="group" aria-label="Pay type"></div></div>
+    </div>
+    <div class="m-gu">
+      <label for="target"><span class="e">Take-home pay wanted per paycheck</span><span class="k">원하는 매 급여 실수령액</span></label>
+      <div class="in"><span>$</span><input id="target" type="number" inputmode="decimal" min="0" step="50"></div>
+      <p class="hint"><span class="e">Finds the gross pay that leaves this amount after taxes, with the W-4 and state entries below.</span><span class="k">아래 W-4·주 입력을 반영해, 세금을 빼고 이 금액이 남는 총급여를 찾습니다.</span></p>
+      <label for="guhrs"><span class="e">Hours per week (for the hourly equivalent)</span><span class="k">주당 근무시간 (시급 환산용)</span></label>
+      <div class="in"><input id="guhrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div>
+    </div>
+    <div class="m-bo">
+      <label for="bamt"><span class="e">Bonus amount</span><span class="k">보너스 금액</span></label>
+      <div class="in"><span>$</span><input id="bamt" type="number" inputmode="decimal" min="0" step="100"></div>
+      <label class="chk"><input type="checkbox" id="bnet"> <span><span class="e">This is the net amount the employee should receive (gross it up)</span><span class="k">이 금액이 직원이 받을 실수령액 (세전 금액으로 역산)</span></span></label>
+      <label><span class="e">How it is paid</span><span class="k">지급 방식</span></label>
+      <div class="seg" id="bmeth" role="group" aria-label="Bonus method"></div>
+      <p class="hint" id="bmhint"></p>
+    </div>
+
+    <div class="m-fp">
+      <label><span class="e">How the job ended</span><span class="k">퇴사 사유</span></label>
+      <div class="seg" id="sep" role="group" aria-label="Separation"></div>
+      <label class="chk st-CA fpquit"><input type="checkbox" id="canotice"> <span><span class="e">Gave at least 72 hours' notice</span><span class="k">72시간 이상 전에 퇴사를 알림</span></span></label>
+      <div class="row2">
+        <div><label for="lastday"><span class="e">Last day worked</span><span class="k">마지막 근무일</span></label><div class="in"><input id="lastday" type="date"></div></div>
+        <div><label for="nextpay"><span class="e">Next regular payday</span><span class="k">다음 정기 급여일</span></label><div class="in"><input id="nextpay" type="date"></div></div>
+      </div>
+      <div class="row2">
+        <div><label for="fphrs"><span class="e">Hours not yet paid</span><span class="k">아직 못 받은 근무시간</span></label><div class="in"><input id="fphrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
+        <div><label for="ptohrs"><span class="e">Unused vacation / PTO</span><span class="k">미사용 휴가</span></label><div class="in"><input id="ptohrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
+      </div>
+      <label class="chk nonca"><input type="checkbox" id="ptopay"> <span><span class="e">Our written policy pays out unused vacation</span><span class="k">회사 규정상 미사용 휴가를 지급함</span></span></label>
+      <p class="hint"><span class="e">Pay rate comes from the hourly rate or salary below.</span><span class="k">시급(또는 연봉)은 아래 입력값을 씁니다.</span></p>
+    </div>
+
+    <div class="hourly payin">
+      <div class="row2">
+        <div><label for="rate"><span class="e">Hourly rate</span><span class="k">시급</span></label><div class="in"><span>$</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.25"></div></div>
+        <div><label for="hrs"><span class="e">Regular hours per week</span><span class="k">주당 정규 근무시간</span></label><div class="in"><input id="hrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
+      </div>
+      <label for="oth"><span class="e">Overtime hours per week (paid at 1.5x)</span><span class="k">주당 초과근무 시간 (1.5배)</span></label>
+      <div class="in"><input id="oth" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div>
+      <label for="tips"><span class="e">Reported tips per paycheck</span><span class="k">매 급여 신고 팁</span></label>
+      <div class="in"><span>$</span><input id="tips" type="number" inputmode="decimal" min="0" step="10"></div>
+      <details class="tiphelp"><summary><span class="e">Estimate tips from sales</span><span class="k">매출로 팁 추정하기</span></summary>
+        <div class="row2">
+          <div><label for="tsales"><span class="e">Sales you served per shift hour</span><span class="k">근무 1시간당 담당 매출</span></label><div class="in"><span>$</span><input id="tsales" type="number" inputmode="decimal" min="0" step="10"></div></div>
+          <div><label for="tout"><span class="e">Tip-out to others</span><span class="k">다른 직원에게 나누는 팁</span></label><div class="in"><input id="tout" type="number" inputmode="decimal" min="0" max="100" step="1"><span>%</span></div></div>
+        </div>
+        <div class="chips" id="tiprate"></div>
+        <p class="hint" id="tiphint"></p>
+        <button type="button" class="reset" id="tipapply"></button>
+      </details>
+      <p class="hint"><span class="e">Tips you already received and reported. They are taxed through the paycheck but are not part of the check. The 2025–2028 federal tip deduction does not stop withholding; you can lower it with Form W-4 Step 4(b).</span><span class="k">이미 받아서 신고한 팁입니다. 급여에서 세금은 떼지만 수표 금액에는 들어가지 않습니다. 2025~2028년 연방 팁 공제가 있어도 원천징수는 그대로이며, W-4 4(b)단계로 줄일 수 있습니다.</span></p>
+    </div>
+    <div class="salary payin">
+      <label for="sal"><span class="e">Annual salary</span><span class="k">연봉</span></label>
+      <div class="in"><span>$</span><input id="sal" type="number" inputmode="decimal" min="0" step="1000"></div>
+    </div>
+
+    <label for="freq"><span class="e">Pay frequency</span><span class="k">급여 주기</span></label>
+    <div class="in"><select id="freq"></select></div>
+
+    <label for="fst"><span class="e">Federal filing status (Form W-4, Step 1c)</span><span class="k">연방 신고 상태 (W-4 1(c)단계)</span></label>
+    <div class="in"><select id="fst"></select></div>
+    <label class="chk"><input type="checkbox" id="step2"> <span><span class="e">W-4 Step 2 box checked (two jobs)</span><span class="k">W-4 2단계 체크 (직장 2곳 등)</span></span></label>
+
+    <details class="more"><summary><span class="e">More W-4 entries (Steps 3 and 4)</span><span class="k">W-4 추가 항목 (3·4단계)</span></summary>
+      <p class="hint"><span class="e">Forms: <a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS Form W-4</a> · <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS Tax Withholding Estimator</a> · <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf">CA DE 4</a> · <a href="https://dor.georgia.gov/g-4-employee-withholding">GA withholding (G-4)</a></span><span class="k">양식: <a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS W-4</a> · <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS 원천징수 계산기</a> · <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf">CA DE 4</a> · <a href="https://dor.georgia.gov/g-4-employee-withholding">GA 원천징수(G-4)</a></span></p>
+      <label for="s3"><span class="e">Step 3: dependents and other credits (per year)</span><span class="k">3단계: 부양가족 등 세액공제 (연간)</span></label>
+      <div class="in"><span>$</span><input id="s3" type="number" inputmode="decimal" min="0" step="100"></div>
+      <label for="s4a"><span class="e">Step 4(a): other income (per year)</span><span class="k">4(a)단계: 기타 소득 (연간)</span></label>
+      <div class="in"><span>$</span><input id="s4a" type="number" inputmode="decimal" min="0" step="100"></div>
+      <label for="s4b"><span class="e">Step 4(b): deductions (per year)</span><span class="k">4(b)단계: 공제 (연간)</span></label>
+      <div class="in"><span>$</span><input id="s4b" type="number" inputmode="decimal" min="0" step="100"></div>
+      <label for="s4c"><span class="e">Step 4(c): extra withholding (per paycheck)</span><span class="k">4(c)단계: 추가 원천징수 (매 급여)</span></label>
+      <div class="in"><span>$</span><input id="s4c" type="number" inputmode="decimal" min="0" step="5"></div>
+    </details>
+
+    <details class="more"><summary><span class="e">Pre-tax deductions</span><span class="k">세전 공제</span></summary>
+      <label for="k401"><span class="e">Traditional 401(k)</span><span class="k">일반 401(k)</span></label>
+      <div class="in"><input id="k401" type="number" inputmode="decimal" min="0" max="100" step="1"><span>% <span class="e">of pay</span><span class="k">급여 대비</span></span></div>
+      <p class="hint"><span class="e">Lowers income tax withholding, not Social Security or Medicare.</span><span class="k">소득세 원천징수만 줄고, Social Security·Medicare는 그대로입니다.</span></p>
+      <label for="h125"><span class="e">Health premium (Section 125, per paycheck)</span><span class="k">건강보험료 (Section 125, 매 급여)</span></label>
+      <div class="in"><span>$</span><input id="h125" type="number" inputmode="decimal" min="0" step="5"></div>
+      <p class="hint"><span class="e">Pre-tax for income tax, Social Security and Medicare.</span><span class="k">소득세·Social Security·Medicare 모두 세전입니다.</span></p>
+    </details>
+
+    <div class="st-CA">
+      <label for="cast"><span class="e">California DE 4 status</span><span class="k">캘리포니아 DE 4 신고 상태</span></label>
+      <div class="in"><select id="cast"></select></div>
+      <div class="row2">
+        <div><label for="caal"><span class="e">Regular allowances</span><span class="k">일반 공제 수</span></label><div class="in"><input id="caal" type="number" inputmode="numeric" min="0" step="1"></div></div>
+        <div><label for="caes"><span class="e">Estimated-deduction allowances</span><span class="k">예상 공제 수</span></label><div class="in"><input id="caes" type="number" inputmode="numeric" min="0" step="1"></div></div>
+      </div>
+    </div>
+    <div class="st-GA">
+      <label for="gast"><span class="e">Georgia G-4 status</span><span class="k">조지아 G-4 신고 상태</span></label>
+      <div class="in"><select id="gast"></select></div>
+      <label for="gadp"><span class="e">Dependents claimed on G-4</span><span class="k">G-4 부양가족 수</span></label>
+      <div class="in"><input id="gadp" type="number" inputmode="numeric" min="0" step="1"></div>
+      <p class="hint"><span class="e">Form: <a href="https://dor.georgia.gov/g-4-employee-withholding">Georgia Form G-4</a> (Department of Revenue)</span><span class="k">양식: <a href="https://dor.georgia.gov/g-4-employee-withholding">조지아 G-4</a> (조지아 국세청)</span></p>
+    </div>
+    <div class="tools">
+      <button type="button" class="reset" id="share"><span class="e">Copy a link to these numbers</span><span class="k">이 계산 링크 복사</span></button>
+      <button type="button" class="reset" id="print"><span class="e">Print or save as PDF</span><span class="k">인쇄 / PDF 저장</span></button>
+      <button type="button" class="reset" id="reset"><span class="e">Reset to defaults</span><span class="k">기본값으로 되돌리기</span></button>
+    </div>
+    <p class="hint" id="sharemsg" aria-live="polite"></p>
+  </section>
+
+  <section class="card res" aria-live="polite">
+    <div class="sub" id="rlabel"></div>
+    <div class="big" id="net">$0</div>
+    <p class="sub" id="rsub"></p>
+    <p class="due" id="due" hidden></p>
+    <div class="kpis">
+      <div class="kpi"><b id="kann">$0</b><small id="kannl"></small></div>
+      <div class="kpi"><b id="ktax">$0</b><small id="ktaxl"></small></div>
+      <div class="kpi"><b id="krate">0%</b><small id="kratel"></small></div>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <p class="hint" id="warn"></p>
+    <p class="hint nosign"><span class="e">No sign-up and no email. Everything is calculated in your browser and nothing is sent to us.</span><span class="k">가입도 이메일도 필요 없습니다. 모든 계산은 브라우저 안에서 하며 저희에게 아무것도 전송되지 않습니다.</span></p>
+  </section>
+</div></main>
+
+<section class="sec"><div class="wrap">
+  <h2><span class="e">Paycheck breakdown</span><span class="k">급여 명세</span></h2>
+  <p class="sub"><span class="e">Paycheck and net-to-gross assume the same pay every period for the whole year. Social Security stops at the yearly wage base.</span><span class="k">실수령액·역산은 1년 내내 매번 같은 금액을 받는다고 가정합니다. Social Security는 연간 과세 상한에서 멈춥니다.</span></p>
+  <div class="scroll" style="margin-top:12px"><table>
+    <thead><tr><th><span class="e">Item</span><span class="k">항목</span></th><th class="n" id="th2"></th><th class="n" id="th3"></th></tr></thead>
+    <tbody id="rows"></tbody><tfoot id="tfoot"></tfoot>
+  </table></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 id="refh"></h2>
+  <ul class="notes" id="notes"></ul>
+  <p class="foot" style="margin-top:18px" id="srcs"></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2><span class="e">Worked example</span><span class="k">계산 예시</span></h2>
+  <div class="ex" id="example"></div>
+</div></section>
+
+<section class="sec"><div class="wrap faq">
+  <h2><span class="e">Questions</span><span class="k">자주 묻는 질문</span></h2>
+  <h3><span class="e">Why is my real paycheck a little different?</span><span class="k">실제 급여명세서와 몇 달러 차이가 나는 이유는?</span></h3>
+  <p><span class="e">Payroll software applies the same IRS and state tables per pay period and may round each step. This page works on an annual basis and divides by the number of paychecks, so results can differ by a few cents or dollars. Bonuses, tips, reimbursements and mid-year raises also change the actual amounts.</span><span class="k">급여 프로그램은 같은 IRS·주 정부 표를 급여 주기별로 적용하고 단계마다 반올림할 수 있습니다. 이 페이지는 연간으로 계산한 뒤 급여 횟수로 나누므로 몇 센트에서 몇 달러 차이가 날 수 있습니다. 보너스, 팁, 경비 환급, 연중 인상도 실제 금액을 바꿉니다.</span></p>
+  <h3><span class="e">Is withholding the same as the tax I owe?</span><span class="k">원천징수액이 곧 내야 할 세금인가요?</span></h3>
+  <p><span class="e">No. Withholding is a prepayment. The actual tax is settled on the annual return, where other income, credits and deductions are counted, so you may get a refund or owe more.</span><span class="k">아닙니다. 원천징수는 미리 내는 돈입니다. 실제 세금은 연말 소득세 신고에서 다른 소득, 세액공제, 공제를 모두 반영해 정산되므로 환급을 받거나 더 낼 수 있습니다.</span></p>
+  <h3><span class="e">Why do Nevada, Texas and Washington show no state income tax?</span><span class="k">네바다·텍사스·워싱턴은 왜 주 소득세가 없나요?</span></h3>
+  <p><span class="e">These states do not tax wages. Washington instead withholds the employee share of Paid Family &amp; Medical Leave and the WA Cares long-term care premium.</span><span class="k">이 주들은 급여에 소득세를 매기지 않습니다. 대신 워싱턴은 유급휴가 보험(PFML) 직원 부담분과 장기요양보험(WA Cares) 보험료를 급여에서 뗍니다.</span></p>
+  <h3><span class="e">What does the employer pay on top of this?</span><span class="k">회사는 여기에 더해 얼마를 내나요?</span></h3>
+  <p><span class="e">The employer matches Social Security and Medicare and pays unemployment taxes and workers' comp. See the <a href="/payroll-cost">employer payroll cost calculator</a>.</span><span class="k">회사는 Social Security·Medicare를 같은 금액만큼 더 내고, 실업보험과 산재보험도 냅니다. <a href="/payroll-cost">직원 인건비 계산기</a>에서 확인하세요.</span></p>
+  <h3><span class="e">Why is so much withheld from a bonus?</span><span class="k">보너스에서 왜 이렇게 많이 떼나요?</span></h3>
+  <p><span class="e">A bonus paid on its own is usually withheld at the federal flat rate of 22% (37% on supplemental pay above $1 million in the year, IRS Publication 15), plus California's 10.23% bonus rate where it applies. This is withholding, not the final tax.</span><span class="k">보너스를 따로 지급하면 보통 연방 정액 세율 22%(연간 부가 급여 $100만 초과분은 37%, IRS Publication 15)로 원천징수하고, 캘리포니아는 보너스에 10.23%를 더 뗍니다. 이것은 원천징수일 뿐 최종 세금이 아닙니다.</span></p>
+  <h3><span class="e">Are tips still taxed in 2026?</span><span class="k">2026년에도 팁에 세금을 떼나요?</span></h3>
+  <p><span class="e">Yes. Reported tips stay subject to income tax withholding, Social Security and Medicare. The federal deduction for qualified tips (2025–2028) is claimed on the annual return; an employee can lower withholding during the year through Form W-4 Step 4(b). See the <a href="https://www.irs.gov/node/157206">IRS explanation</a>.</span><span class="k">네. 신고한 팁에는 소득세 원천징수와 Social Security·Medicare가 그대로 붙습니다. 적격 팁 연방 공제(2025~2028년)는 연말 신고 때 받고, 연중에는 W-4 4(b)단계로 원천징수를 줄일 수 있습니다. <a href="https://www.irs.gov/node/157206">IRS 설명</a>을 참고하세요.</span></p>
+  <p class="foot" id="stlinks"></p>
+</div></section>

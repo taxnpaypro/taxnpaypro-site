@@ -100,6 +100,17 @@ h2{font:800 22px/1.3 var(--display);margin:6px 0 6px}
 @media(max-width:600px){.wide{font-size:14px}.wide td,.wide th{padding:9px 10px}td.n{font-size:14px}.scroll table td:first-child .hint{display:block;margin:2px 0 0;font-size:11px}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0}.q:nth-child(n+3){border-top:1px solid var(--rule)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
 body.en .k{display:none!important}body.ko .e{display:none!important}
 footer{border-top:1px solid var(--rule);padding:20px 0 36px;font-size:13px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-height:44px;margin-bottom:4px}
+.seg button{flex:1;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--muted);font:500 15px var(--sans);cursor:pointer}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.salary{display:none}body.sal .salary{display:block}body.sal .hourly{display:none}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .reset{margin-top:14px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);border-radius:8px;background:var(--sheet);margin-top:16px}
+.cmp>div{padding:14px 16px}.cmp>div+div{border-left:1px solid var(--rule)}.cmp b{display:block;font:600 22px/1.3 var(--mono)}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.faq h3{font:700 17px/1.4 var(--display);margin:20px 0 4px}.faq p{margin:0 0 8px;max-width:72ch}.faq a,.sec .sub a{color:inherit}
+.steps{padding-left:20px;margin:12px 0 0}.steps li{margin:6px 0}
+@media print{header.gh,.headrule .lede,.card:not(.res),.faq,footer,aside,#rev,#c1099{display:none!important}.grid{display:block}.res{position:static}body{background:#fff}}
 body,body *{font-variant-numeric:tabular-nums}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -112,15 +123,18 @@ body,body *{font-variant-numeric:tabular-nums}
 </div></header>
 <div class="headrule"><div class="wrap head">
   <h1><span class="e">What does one employee really cost?</span><span class="k">직원 한 명, 실제로 얼마 들까요?</span></h1>
-  <p class="lede"><span class="e">Enter the hourly wage and hours to see the full employer cost, including employer payroll taxes and overtime. NV · CA · TX · WA · GA, 2026 rates. Runs in your browser; nothing is uploaded.</span><span class="k">시급과 근무시간을 넣으면 고용주가 내는 세금과 오버타임까지 더한 인건비가 나옵니다. NV · CA · TX · WA · GA, 2026년 요율 기준. 브라우저 안에서만 계산하며 서버로 전송되지 않습니다.</span></p>
+  <p class="lede"><span class="e">Enter the hourly wage or salary and hours to see the full employer cost, including employer payroll taxes and overtime. NV · CA · TX · WA · GA, 2026 rates. Runs in your browser; nothing is uploaded.</span><span class="k">시급(또는 연봉)과 근무시간을 넣으면 고용주가 내는 세금과 오버타임까지 더한 인건비가 나옵니다. NV · CA · TX · WA · GA, 2026년 요율 기준. 브라우저 안에서만 계산하며 서버로 전송되지 않습니다.</span></p>
 </div></div>
 
 <main><div class="wrap grid">
   <section class="card" aria-label="Inputs">
     <div class="states" role="group" aria-label="State" id="states"></div>
 
+    <div class="seg" id="ptype" role="group" aria-label="Pay type"></div>
+    <div class="salary"><label for="salary"><span class="e">Annual salary (exempt, no overtime)</span><span class="k">연봉 (초과근무 수당 제외 직원)</span></label>
+    <div class="in"><span>$</span><input id="salary" type="number" inputmode="decimal" min="0" step="1000"></div></div>
     <div class="row2">
-      <div><label for="wage"><span class="e">Hourly wage</span><span class="k">시급</span></label><div class="in"><span>$</span><input id="wage" type="number" inputmode="decimal" min="0" step="0.25"></div></div>
+      <div class="hourly"><label for="wage"><span class="e">Hourly wage</span><span class="k">시급</span></label><div class="in"><span>$</span><input id="wage" type="number" inputmode="decimal" min="0" step="0.25"></div></div>
       <div><label for="hours"><span class="e">Hours per week</span><span class="k">주당 근무시간</span></label><div class="in"><input id="hours" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
     </div>
     <div class="chips" id="presets"></div>
@@ -147,6 +161,8 @@ body,body *{font-variant-numeric:tabular-nums}
     <label for="health"><span class="e">Employer-paid health insurance (per employee, per year)</span><span class="k">고용주 부담 건강보험 (직원 1명·연간)</span></label>
     <div class="in"><span>$</span><input id="health" type="number" inputmode="decimal" min="0" step="100"></div>
     <p class="hint mbt"><span class="e">In Nevada this amount is deducted from MBT wages.</span><span class="k">NV에서는 이 금액만큼 MBT 과세 급여가 줄어듭니다.</span></p>
+    <div class="tools"><button type="button" class="reset" id="share"><span class="e">Copy a link to these numbers</span><span class="k">이 계산 링크 복사</span></button><button type="button" class="reset" id="print"><span class="e">Print or save as PDF</span><span class="k">인쇄 / PDF 저장</span></button></div>
+    <p class="hint" id="sharemsg" aria-live="polite"></p>
     <button type="button" class="reset" id="reset"><span class="e">Reset to defaults</span><span class="k">모든 값을 기본값으로 되돌리기</span></button>
   </section>
 
@@ -163,6 +179,7 @@ body,body *{font-variant-numeric:tabular-nums}
     <div class="bar" id="bar"></div>
     <div class="legend" id="legend"></div>
     <p class="hint"><span class="e">Navy is wages; the gold shades are what the business pays on top.</span><span class="k">남색은 임금, 금색 계열은 회사가 추가로 내는 비용입니다.</span></p>
+    <p class="hint"><span class="e">No sign-up and no email. Everything is calculated in your browser and nothing is sent to us.</span><span class="k">가입도 이메일도 필요 없습니다. 모든 계산은 브라우저 안에서 하며 저희에게 아무것도 전송되지 않습니다.</span></p>
   </section>
 </div></main>
 
@@ -183,6 +200,21 @@ body,body *{font-variant-numeric:tabular-nums}
   <div class="qgrid" id="qgrid"></div>
 </div></section>
 
+<section class="sec" id="rev"><div class="wrap">
+  <h2><span class="e">Work backward from a budget</span><span class="k">예산으로 거꾸로 계산하기</span></h2>
+  <p class="sub"><span class="e">Enter what the business can spend on one employee in a year. The highest wage that fits is found with the same state, hours, rates and overtime rules as above.</span><span class="k">직원 1명에게 1년에 쓸 수 있는 금액을 넣으세요. 위와 같은 주, 근무시간, 요율, 초과근무 규칙으로 맞출 수 있는 최고 임금을 찾습니다.</span></p>
+  <div class="row2" style="max-width:640px"><div><label for="budget"><span class="e">Total yearly budget per employee</span><span class="k">직원 1명 연간 총예산</span></label><div class="in"><span>$</span><input id="budget" type="number" inputmode="decimal" min="0" step="1000"></div></div>
+  <div><label><span class="e">Result</span><span class="k">결과</span></label><div class="in" style="justify-content:flex-end"><b id="revout" style="font:600 20px var(--mono)">$0</b></div></div></div>
+  <p class="hint" id="revnote"></p>
+</div></section>
+
+<section class="sec" id="c1099"><div class="wrap">
+  <h2><span class="e">Employee (W-2) or contractor (1099)?</span><span class="k">직원(W-2)과 외주(1099) 비교</span></h2>
+  <p class="sub"><span class="e">Same yearly pay, two ways. A contractor gets no payroll taxes from you, but the label is not a choice: it depends on how the work is controlled. Misclassifying an employee can bring back taxes, penalties and interest.</span><span class="k">같은 연간 지급액을 두 방식으로 비교합니다. 외주는 회사가 급여세를 내지 않지만, 어떻게 분류할지는 마음대로 고르는 것이 아니라 일을 누가 어떻게 통제하느냐로 정해집니다. 직원을 외주로 잘못 분류하면 세금과 가산세, 이자를 추징당할 수 있습니다.</span></p>
+  <div class="cmp" id="cmp"></div>
+  <p class="hint"><span class="e">California uses the stricter ABC test for most work. See the IRS guidance on <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee">independent contractor or employee</a>. For payments made in 2026, a contractor paid $2,000 or more in the year usually needs a Form 1099-NEC (the limit was $600 through 2025 and is indexed for inflation from 2027).</span><span class="k">캘리포니아는 대부분의 업무에 더 엄격한 ABC 테스트를 씁니다. IRS의 <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee">직원·외주 구분 안내</a>를 참고하세요. 2026년 지급분부터는 1년에 $2,000 이상 지급한 외주에게 보통 1099-NEC를 발행합니다 (2025년까지는 $600, 2027년부터는 물가에 맞춰 조정).</span></p>
+</div></section>
+
 <section class="sec"><div class="wrap">
   <h2 id="refh"></h2>
   <div class="scroll" style="margin-top:12px"><table class="kv">
@@ -201,6 +233,18 @@ body,body *{font-variant-numeric:tabular-nums}
   </ul>
   <p class="foot" style="margin-top:18px" id="srcs"></p>
 </div></section>
+<section class="sec"><div class="wrap faq">
+  <h2><span class="e">Worked example</span><span class="k">계산 예시</span></h2>
+  <div id="example"></div>
+  <h2 style="margin-top:28px"><span class="e">Questions</span><span class="k">자주 묻는 질문</span></h2>
+  <h3><span class="e">Why does the first quarter cost more?</span><span class="k">1분기에 비용이 더 많이 드는 이유는?</span></h3>
+  <p><span class="e">FUTA and most state unemployment taxes apply only to the first part of each employee's wages each year (for example $7,000 for FUTA). An employee reaches that limit early in the year, so those taxes are paid mostly in the first quarter.</span><span class="k">FUTA와 대부분의 주 실업보험은 직원마다 1년 급여의 앞부분에만 붙습니다 (예: FUTA는 $7,000까지). 연초에 그 한도에 도달하므로, 이 세금은 대부분 1분기에 나갑니다.</span></p>
+  <h3><span class="e">Is the employee's own tax part of this cost?</span><span class="k">직원이 내는 세금도 이 비용에 들어가나요?</span></h3>
+  <p><span class="e">No. Income tax, the employee half of Social Security and Medicare, CA SDI and WA employee premiums come out of the employee's pay. To see that side, use the <a href="/paycheck">paycheck calculator</a>.</span><span class="k">아닙니다. 소득세, Social Security·Medicare 직원분, CA SDI, WA 직원 보험료는 직원 급여에서 빠집니다. 직원 입장은 <a href="/paycheck">급여 실수령액 계산기</a>에서 보세요.</span></p>
+  <h3><span class="e">What is not included?</span><span class="k">무엇이 빠져 있나요?</span></h3>
+  <p><span class="e">Paid time off, retirement matches, bonuses, tips, local taxes and payroll service fees. Add them to the budget yourself.</span><span class="k">유급휴가, 퇴직연금 매칭, 보너스, 팁, 지역세, 급여 대행 수수료는 빠져 있으니 예산에 따로 더하세요.</span></p>
+  <p class="foot" id="stlinks"></p>
+</div></section>
 <section><div class="wrap"><aside style="margin:8px 0 28px;padding:16px 18px;border:1px solid var(--rule);border-left:5px solid #2CA01C;border-radius:8px;background:var(--sheet);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center">
   <b style="flex:1 1 260px"><span class="e">Running payroll in QuickBooks Online?</span><span class="k">급여를 QuickBooks Online으로 처리하시나요?</span>
   <span style="display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:4px"><span class="e">See QuickBooks Online and Payroll plans and the free trial on Intuit's official page.</span><span class="k">Intuit 공식 페이지에서 QuickBooks Online·Payroll 요금제와 무료 체험을 확인하세요.</span></span></b>
@@ -208,7 +252,7 @@ body,body *{font-variant-numeric:tabular-nums}
   <small style="flex-basis:100%;color:var(--muted);font-size:12.5px"><span class="e">Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</span><span class="k">제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</span></small>
 </aside></div></section>
 
-<footer><div class="wrap"><span class="e">For planning estimates only; not tax or legal advice. Verify rates with each state agency before filing.</span><span class="k">계획용 추정치이며 세무·법률 자문이 아닙니다. 신고 전에 각 주 기관의 요율을 확인하세요.</span> © BIZLEX, INC. · taxnpaypro.com</div></footer>
+<footer><div class="wrap"><span class="e">For planning estimates only; not tax or legal advice. Verify rates with each state agency before filing.</span><span class="k">계획용 추정치이며 세무·법률 자문이 아닙니다. 신고 전에 각 주 기관의 요율을 확인하세요.</span> © BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a></div></footer>
 <script>
 {
 let LANG='en';
@@ -233,33 +277,37 @@ const L=a=>Array.isArray(a)?T(a[0],a[1]):a;
 const PER=[['bw',['Biweekly','2주'],26],['mo',['Monthly','월'],12],['qt',['Quarterly','분기'],4],['yr',['Annual','연간'],1]];
 let per='yr',st='NV';
 const KEY='bizlex-paycost-v3';
-const defaults={wage:15,hours:40,days:5,weeks:52,emps:1,wc:0,health:0};
+const defaults={wage:15,hours:40,days:5,weeks:52,emps:1,wc:0,health:0,salary:52000,budget:50000};
+let ptype='h';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 if(saved.st&&ST[saved.st])st=saved.st;
 if(PER.some(p=>p[0]===saved.per))per=saved.per;
 for(const k of Object.keys(defaults))$(k).value=saved[k]??defaults[k];
 $('sui').value=saved.sui??ST[st].sui;
 $('fourten').checked=!!saved.ft;
+if(saved.ptype==='s')ptype='s';
+const Q0=new URLSearchParams(location.search);
+{const qs=(Q0.get('st')||Q0.get('state')||'').toUpperCase();if(ST[qs]){st=qs;if(!Q0.has('sui'))$('sui').value=ST[st].sui}
+ for(const k of [...Object.keys(defaults),'sui'])if(Q0.has(k))$(k).value=Q0.get(k);
+ if(Q0.has('ft'))$('fourten').checked=Q0.get('ft')==='1';if(Q0.get('ptype')==='s'||Q0.get('ptype')==='h')ptype=Q0.get('ptype');
+ if(PER.some(p=>p[0]===Q0.get('per')))per=Q0.get('per');}
 
 function num(id){const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0}
-const LIM={wage:[7.25,100],hours:[1,80],days:[1,7],weeks:[1,52],emps:[1,100],sui:[0,10],wc:[0,15],health:[0,30000]};
+const LIM={wage:[7.25,100],hours:[1,80],days:[1,7],weeks:[1,52],emps:[1,100],sui:[0,10],wc:[0,15],health:[0,30000],salary:[0,1000000],budget:[0,2000000]};
 const lim=id=>id==='sui'?[ST[st].lo,ST[st].hi]:LIM[id];
 for(const id of Object.keys(LIM))$(id).addEventListener('change',()=>{const[lo,hi]=lim(id);let v=parseFloat($(id).value);if(!isFinite(v))v=lo;$(id).value=Math.min(hi,Math.max(lo,v));calc()});
 
 function staticUI(){
   $('states').innerHTML=Object.keys(ST).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===st}">${k}</button>`).join('');
   $('per').innerHTML=PER.map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${k===per}">${L(t)}</button>`).join('');
+  $('ptype').innerHTML=[['h',T('Hourly','시급')],['s',T('Salary','연봉')]].map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${k===ptype}">${t}</button>`).join('');
   $('presets').innerHTML=[[T('Part-time 20 hrs','파트타임 20시간'),20],[T('Full-time 40 hrs','풀타임 40시간'),40],[T('30 hrs/week','주 30시간'),30]].map(([t,h])=>`<button type="button" data-h="${h}">${t}</button>`).join('');
   $('thead').innerHTML=`<tr><th>${T('Item','항목')}</th><th class="n">${T('Rate','요율')}</th><th class="n">${T('Wage base','과세 상한')}</th><th class="n">${T('Biweekly','2주')}</th><th class="n">${T('Monthly','월')}</th><th class="n">${T('Quarterly','분기')}</th><th class="n">${T('Annual','연간')}</th></tr>`;
   for(const b of document.querySelectorAll('.done'))b.textContent=T('Done','완료');
 }
 
-function calc(){
-  const s=ST[st],wage=num('wage'),hours=num('hours'),weeks=Math.min(52,num('weeks')),n=Math.max(1,Math.round(num('emps')));
-  const sui=num('sui')/100,wc=num('wc')/100,health=num('health');
-  const days=Math.max(1,Math.min(7,Math.round(num('days')||5))),d=hours/days,ft=$('fourten').checked;
-  $('fourten').disabled=days!==4;
-  $('fthint').textContent=days!==4?T('Applies only when days per week is 4. No effect now.','근무일수가 4일일 때만 적용됩니다. 지금은 효과 없음.'):wage>=18?T('At $18 an hour or more there is no daily overtime, so the agreement does not matter.','시급 $18 이상은 하루 기준이 없어서 합의서와 관계없습니다.'):ft?T('Applied: up to 10 hours a day is regular time; only hours over 10 are paid at 1.5x.','적용 중: 하루 10시간까지 정규, 10시간 초과분만 1.5배.'):T('Check this to move the daily limit from 8 to 10 hours.','체크하면 하루 기준이 8시간 → 10시간으로 바뀝니다.');
+function model(o){
+  const s=ST[o.st],st=o.st,wage=o.wage,hours=o.hours,weeks=o.weeks,n=o.n,sui=o.sui,wc=o.wc,health=o.health,days=o.days,ft=o.ft,d=hours/days;
   let ot=0,dt=0,note='';
   const nd=(st==='CA'&&days===7)?6:days;
   if(st==='CA'){ot+=nd*Math.max(0,Math.min(d,12)-8);dt+=nd*Math.max(0,d-12);note=T('CA: over 8 hours a day at 1.5x, over 12 at 2x','CA: 하루 8시간 초과 1.5배, 12시간 초과 2배');
@@ -268,8 +316,9 @@ function calc(){
   else if(st==='NV')note=T('NV: $18 an hour or more, so only the 40-hour weekly rule applies','NV: 시급 $18 이상이라 하루 기준 없이 주 40시간만 적용');
   else note=T(`${st}: no daily rule; hours over 40 a week at 1.5x`,`${st}: 하루 기준 없이 주 40시간 초과분만 1.5배`);
   ot+=Math.max(0,hours-ot-dt-40);const reg=hours-ot-dt;
-  const baseW=wage*hours*weeks,W=wage*(reg+1.5*ot+2*dt)*weeks,otPrem=W-baseW,qW=W/4;
-  $('otbox').innerHTML=(ot+dt>0?T(`${hours} hrs/week = regular <b>${+reg.toFixed(2)}</b> + 1.5x <b>${+ot.toFixed(2)}</b>${dt?` + 2x <b>${+dt.toFixed(2)}</b>`:''} hrs<br>Weekly pay <b>${f2(W/weeks)}</b> (overtime premium ${f2(otPrem/weeks)})`,`주 ${hours}시간 = 정규 <b>${+reg.toFixed(2)}</b>시간 + 1.5배 <b>${+ot.toFixed(2)}</b>시간${dt?` + 2배 <b>${+dt.toFixed(2)}</b>시간`:''}<br>주급 <b>${f2(W/weeks)}</b> (초과근무 추가분 ${f2(otPrem/weeks)})`):T(`No overtime · weekly pay <b>${f2(W/weeks)}</b>`,`초과근무 없음 · 주급 <b>${f2(W/weeks)}</b>`))+`<br><span class="hint">${note}</span>`;
+  const sal=o.ptype==='s';if(sal){ot=0;dt=0;note=T('Salaried and exempt: no overtime is calculated.','연봉제(초과근무 제외 직원): 초과근무를 계산하지 않습니다.')}
+  const reg2=sal?hours:reg;
+  const baseW=sal?o.salary:wage*hours*weeks,W=sal?o.salary:wage*(reg+1.5*ot+2*dt)*weeks,otPrem=W-baseW,qW=W/4;
   const items=[
     {k:T('Social Security (employer)','Social Security (고용주분)'),r:FED.ss,base:FED.ssBase,g:'fica'},
     {k:T('Medicare (employer)','Medicare (고용주분)'),r:FED.med,base:Infinity,g:'fica'},
@@ -286,6 +335,17 @@ function calc(){
     for(let i=0;i<4;i++)q[i]+=qTax/n}
   if(health>0)items.push({k:T('Health insurance (employer)','건강보험 (고용주 부담)'),r:null,base:'',amt:health,g:'other'});
   const extra=items.reduce((a,b)=>a+b.amt,0),total=W+extra,hrs=hours*weeks;
+  return {s,wage,hours,weeks,n,days,ft,reg:reg2,ot,dt,note,baseW,W,otPrem,items,q,extra,total,hrs};
+}
+function inputs(){return {st,ptype,wage:num('wage'),salary:num('salary'),hours:num('hours'),weeks:ptype==='s'?52:Math.min(52,num('weeks')),n:Math.max(1,Math.round(num('emps'))),
+  sui:num('sui')/100,wc:num('wc')/100,health:num('health'),days:Math.max(1,Math.min(7,Math.round(num('days')||5))),ft:$('fourten').checked}}
+function calc(){
+  const o=inputs(),m=model(o);
+  const {s,wage,hours,weeks,n,days,ft,reg,ot,dt,note,baseW,W,otPrem,items,q,extra,total,hrs}=m;
+  document.body.classList.toggle('sal',ptype==='s');
+  $('fourten').disabled=days!==4;
+  $('fthint').textContent=days!==4?T('Applies only when days per week is 4. No effect now.','근무일수가 4일일 때만 적용됩니다. 지금은 효과 없음.'):wage>=18?T('At $18 an hour or more there is no daily overtime, so the agreement does not matter.','시급 $18 이상은 하루 기준이 없어서 합의서와 관계없습니다.'):ft?T('Applied: up to 10 hours a day is regular time; only hours over 10 are paid at 1.5x.','적용 중: 하루 10시간까지 정규, 10시간 초과분만 1.5배.'):T('Check this to move the daily limit from 8 to 10 hours.','체크하면 하루 기준이 8시간 → 10시간으로 바뀝니다.');
+  $('otbox').innerHTML=(ot+dt>0?T(`${hours} hrs/week = regular <b>${+reg.toFixed(2)}</b> + 1.5x <b>${+ot.toFixed(2)}</b>${dt?` + 2x <b>${+dt.toFixed(2)}</b>`:''} hrs<br>Weekly pay <b>${f2(W/weeks)}</b> (overtime premium ${f2(otPrem/weeks)})`,`주 ${hours}시간 = 정규 <b>${+reg.toFixed(2)}</b>시간 + 1.5배 <b>${+ot.toFixed(2)}</b>시간${dt?` + 2배 <b>${+dt.toFixed(2)}</b>시간`:''}<br>주급 <b>${f2(W/weeks)}</b> (초과근무 추가분 ${f2(otPrem/weeks)})`):T(`No overtime · weekly pay <b>${f2(W/weeks)}</b>`,`초과근무 없음 · 주급 <b>${f2(W/weeks)}</b>`))+`<br><span class="hint">${note}</span>`;
   const [,pn,div]=PER.find(p=>p[0]===per),pName=L(pn);
   const pf=v=>(div===1||v/div>=1000)?f0(v/div):f2(v/div);
   $('rlabel').textContent=T(`${s.name} · 1 employee · ${pName} total cost${div>1?' (average)':''}`,`${s.name} · 직원 1명 · ${pName} 총 인건비${div>1?' (평균)':''}`);
@@ -301,7 +361,7 @@ function calc(){
   $('bar').innerHTML=parts.map(([g,v])=>`<i style="width:${total?v/total*100:0}%;background:${COLORS[g]}" title="${names[g]}"></i>`).join('');
   $('legend').innerHTML=parts.map(([g,v])=>`<span style="--c:${COLORS[g]}">${names[g]} ${f0(v)}</span>`).join('');
   const cols=v=>[26,12,4].map(x=>`<td class="n">${f2(v/x)}</td>`).join('')+`<td class="n"><b>${f0(v)}</b></td>`;
-  $('rows').innerHTML=`<tr><td>${T('Base wages','기본 임금')} <span class="hint">${f2(wage)} × ${hours}${T(' hrs',' 시간')} × ${weeks}${T(' wks',' 주')}</span></td><td class="n"></td><td class="n"></td>${cols(baseW)}</tr>`+(otPrem>0?`<tr><td>${T('Overtime premium','초과근무 추가분')} <span class="hint">${T('extra pay from 1.5x and 2x','1.5배·2배 중 더 받는 부분')}</span></td><td class="n"></td><td class="n"></td>${cols(otPrem)}</tr>`:'')+
+  $('rows').innerHTML=`<tr><td>${T('Base wages','기본 임금')} <span class="hint">${ptype==='s'?T('annual salary','연봉'):`${f2(wage)} × ${hours}${T(' hrs',' 시간')} × ${weeks}${T(' wks',' 주')}`}</span></td><td class="n"></td><td class="n"></td>${cols(baseW)}</tr>`+(otPrem>0?`<tr><td>${T('Overtime premium','초과근무 추가분')} <span class="hint">${T('extra pay from 1.5x and 2x','1.5배·2배 중 더 받는 부분')}</span></td><td class="n"></td><td class="n"></td>${cols(otPrem)}</tr>`:'')+
     items.map(it=>`<tr><td>${esc(it.k)}${it.co?` <span class="hint">${T('*company-wide, per employee','*회사 전체 계산 후 1인당')}</span>`:''}</td><td class="n">${it.r==null?'':pct(it.r)}</td><td class="n">${typeof it.base==='number'?(isFinite(it.base)?f0(it.base):T('None','없음')):esc(it.base)}</td>${cols(it.amt)}</tr>`).join('');
   $('tfoot').innerHTML=`<tr><td>${T('Employer cost subtotal','고용주 부담 소계')}</td><td></td><td></td>${cols(extra)}</tr><tr><td>${T('Total cost','총 인건비')}</td><td></td><td></td>${cols(total)}</tr>`;
   const qMax=Math.max(...q,1);
@@ -315,7 +375,33 @@ function calc(){
   const sl=[['SSA','https://www.ssa.gov/news/en/cola/factsheets/2026.html'],...SRC[st],['US DOL FUTA','https://oui.doleta.gov/unemploy/futa_credit.asp']];
   $('srcs').innerHTML=T('Sources','출처')+': '+sl.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' · ')+'. '+T('Checked November 2026.','2026년 11월 확인.');
   $('suihint').textContent=T(`${L(s.note)}. 2026 ${st} range ${s.lo}–${s.hi}%, wage base ${f0(s.base)} per employee. If you have a rate notice, use that rate.`,`${L(s.note)}. 2026년 ${st} 요율 범위 ${s.lo}~${s.hi}%, 과세 상한 직원 1명당 연 ${f0(s.base)}. 고지서 요율이 있으면 그 값으로 바꾸세요.`);
-  try{localStorage.setItem(KEY,JSON.stringify({st,per,...Object.fromEntries(['wage','hours','days','weeks','emps','sui','wc','health'].map(k=>[k,$(k).value])),ft:$('fourten').checked}))}catch(e){}
+  extras(o,m);
+  try{localStorage.setItem(KEY,JSON.stringify({st,per,ptype,...Object.fromEntries(['wage','hours','days','weeks','emps','sui','wc','health','salary','budget'].map(k=>[k,$(k).value])),ft:$('fourten').checked}))}catch(e){}
+}
+function extras(o,m){
+  // budget -> highest wage (or salary) whose total cost fits
+  const B=num('budget'),key=ptype==='s'?'salary':'wage';
+  let lo=0,hi=ptype==='s'?2000000:1000;
+  const cost=v=>model({...o,[key]:v}).total;
+  if(cost(hi)<B){$('revout').textContent='—';$('revnote').textContent=T('Budget is above the range this tool checks.','이 도구가 확인하는 범위보다 예산이 큽니다.');}
+  else{for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(cost(mid)<=B)lo=mid;else hi=mid}
+    const v=Math.floor(lo*100)/100,mm=model({...o,[key]:v});
+    $('revout').textContent=ptype==='s'?f0(v)+T(' salary',' 연봉'):f2(v)+T(' an hour',' /시간');
+    $('revnote').textContent=ptype==='s'?T(`Salary ${f0(v)} + employer cost ${f0(mm.extra)} = ${f0(mm.total)} a year.`,`연봉 ${f0(v)} + 고용주 부담 ${f0(mm.extra)} = 연 ${f0(mm.total)}.`)
+      :T(`${f2(v)} × ${o.hours} hrs × ${o.weeks} wks${mm.otPrem>0?' with overtime':''} = wages ${f0(mm.W)} + employer cost ${f0(mm.extra)} = ${f0(mm.total)} a year.${v<7.25?' This is below the federal minimum wage of $7.25; check your state minimum too.':''}`,
+         `${f2(v)} × 주 ${o.hours}시간 × ${o.weeks}주${mm.otPrem>0?' (초과근무 포함)':''} = 임금 ${f0(mm.W)} + 고용주 부담 ${f0(mm.extra)} = 연 ${f0(mm.total)}.${v<7.25?' 연방 최저임금 $7.25보다 낮습니다. 주 최저임금도 확인하세요.':''}`)}
+  // W-2 vs 1099
+  const ui=m.items.filter(it=>it.g!=='wage').reduce((a,b)=>a+b.amt,0);
+  $('cmp').innerHTML=`<div><small class="sub">${T('Employee (W-2): total cost','직원(W-2): 총비용')}</small><b>${f0(m.total)}</b><small class="sub">${T('wages','임금')} ${f0(m.W)} + ${T('employer cost','고용주 부담')} ${f0(ui)}</small></div>`+
+    `<div><small class="sub">${T('Contractor (1099): what you pay','외주(1099): 지급액')}</small><b>${f0(m.W)}</b><small class="sub">${T('no payroll taxes from the business','회사가 내는 급여세 없음')}</small></div>`+
+    `<div><small class="sub">${T('Difference','차이')}</small><b>${f0(m.total-m.W)}</b><small class="sub">${T('The contractor pays both halves of Social Security and Medicare (15.3% self-employment tax) and has no unemployment or workers\' comp coverage.','외주는 Social Security·Medicare 양쪽 몫(자영업세 15.3%)을 스스로 내고, 실업보험·산재보험 보호가 없습니다.')}</small></div>`;
+  // worked example with the numbers on screen
+  const ss=m.items[0],me=m.items[1];
+  $('example').innerHTML=`<ol class="steps"><li>${T('Wages','임금')}: ${ptype==='s'?T('annual salary','연봉'):`${f2(o.wage)} × ${o.hours}${T(' hrs',' 시간')} × ${o.weeks}${T(' wks',' 주')}${m.otPrem>0?T(' + overtime premium',' + 초과근무 추가분'):''}`} = <b>${f0(m.W)}</b></li>`+
+    `<li>Social Security ${f0(Math.min(m.W,FED.ssBase))} × 6.2% = ${f0(ss.amt)}; Medicare ${f0(m.W)} × 1.45% = ${f0(me.amt)}</li>`+
+    m.items.slice(2).filter(it=>it.amt>0).map(it=>`<li>${esc(it.k)}${it.r!=null&&typeof it.base==='number'&&isFinite(it.base)?`: ${f0(Math.min(m.W,it.base))} × ${pct(it.r)}`:''} = ${f0(it.amt)}</li>`).join('')+
+    `<li>${T('Total','합계')}: ${f0(m.W)} + ${f0(m.extra)} = <b>${f0(m.total)}</b> ${T('a year, or','/년, 시간당')} <b>${m.hrs?f2(m.total/m.hrs):'$0'}</b>${T(' per hour worked','')}</li></ol>`;
+  $('stlinks').innerHTML=T('State payroll guides: ','주별 급여 안내: ')+Object.keys(ST).map(k=>`<a href="/payroll/${k.toLowerCase()}">${ST[k].name}</a>`).join(' · ');
 }
 
 function setLang(l){LANG=l==='ko'?'ko':'en';
@@ -330,9 +416,14 @@ $('states').addEventListener('click',e=>{const b=e.target.closest('button[data-s
 $('per').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;per=b.dataset.p;
   for(const x of $('per').children)x.setAttribute('aria-pressed',x.dataset.p===per);calc()});
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;$('hours').value=b.dataset.h;calc()});
-for(const id of ['wage','hours','days','weeks','emps','sui','wc','health'])$(id).addEventListener('input',calc);
+for(const id of ['wage','hours','days','weeks','emps','sui','wc','health','salary','budget'])$(id).addEventListener('input',calc);
+$('ptype').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;ptype=b.dataset.t;for(const x of $('ptype').children)x.setAttribute('aria-pressed',x===b);calc()});
+$('print').addEventListener('click',()=>window.print());
+$('share').addEventListener('click',async()=>{const p=new URLSearchParams({st,per,ptype});for(const k of [...Object.keys(defaults),'sui'])p.set(k,$(k).value);if($('fourten').checked)p.set('ft','1');p.set('lang',LANG);
+  const url=location.origin+location.pathname+'?'+p.toString();
+  try{await navigator.clipboard.writeText(url);$('sharemsg').textContent=T('Link copied. Anyone with it sees these inputs (nothing is stored on our server).','링크를 복사했습니다. 링크를 받은 사람은 같은 입력값을 보게 됩니다 (서버에는 저장되지 않음).')}catch(e){$('sharemsg').textContent=url}});
 $('fourten').addEventListener('change',calc);
-$('reset').addEventListener('click',()=>{st='NV';for(const k of Object.keys(defaults))$(k).value=defaults[k];$('sui').value=ST[st].sui;$('fourten').checked=false;staticUI();calc()});
+$('reset').addEventListener('click',()=>{st='NV';ptype='h';for(const k of Object.keys(defaults))$(k).value=defaults[k];$('sui').value=ST[st].sui;$('fourten').checked=false;staticUI();calc()});
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)});
 
 const sink=document.createElement('div');sink.tabIndex=-1;sink.setAttribute('aria-hidden','true');sink.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;outline:none';document.body.appendChild(sink);
@@ -348,5 +439,5 @@ const q0=new URLSearchParams(location.search).get('lang');if(q0)l0=q0;
 setLang(l0||((navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en'));
 }
 </script>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9671384662e04a52b70330808aeedc3e"}'></script><!--/cfwa--></body>
+<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body>
 </html>
