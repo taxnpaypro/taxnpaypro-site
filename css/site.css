@@ -1,0 +1,36 @@
+/* BIZLEX common styles, shared by every page on taxnpaypro.com
+   - one typeface: Pretendard (self-hosted in /fonts/pretendard, SIL Open Font License 1.1); digits use tabular figures
+   - one header: logo · Blog · Tools · About · language
+   - two corner radii only: 8px (cards, boxes, buttons) and 999px (chips, pills, round markers) */
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --code-font:ui-monospace,Menlo,Consolas,monospace;
+  --r:8px; --pill:999px;
+}
+body{font-family:var(--font);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+
+/* header */
+.gh{background:#14202E;color:#fff;font-family:var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid rgba(255,255,255,.08)}
+.gh-in{max-width:1140px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 32px;padding-block:12px}
+.gh-logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:none}
+.gh-logo .biz{font-weight:800;font-size:25px;letter-spacing:3px;line-height:1}
+.gh-logo .bar{width:4px;height:32px;background:#D4A845}
+.gh-logo .lex{display:flex;flex-direction:column;gap:3px}
+.gh-logo .lex b{font-weight:400;font-size:25px;letter-spacing:3px;line-height:1}
+.gh-logo .lex i{font-style:normal;font-weight:800;font-size:8px;letter-spacing:5px;line-height:1;color:#D4A845}
+.gh-nav{display:flex;align-items:center;gap:0 24px;margin:0;padding:0}
+.gh-nav a{color:#C9D3DE;text-decoration:none;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.gh-nav a:hover{color:#fff}
+.gh-nav a[aria-current="page"]{color:#fff;border-bottom-color:#D4A845}
+.gh-lang{margin-left:auto;display:inline-flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;flex:none}
+.gh-lang a,.gh-lang button{font:inherit;font-size:13px;line-height:1;border:0;background:transparent;color:#C9D3DE;padding:0 13px;border-radius:999px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;text-decoration:none}
+.gh-lang a:hover,.gh-lang button:hover{color:#fff}
+.gh-lang [aria-pressed="true"],.gh-lang [aria-current="true"],.gh-lang .on{background:#D4A845;color:#14202E;font-weight:700}
+.gh :focus-visible{outline:3px solid #D4A845;outline-offset:2px}
+@media (max-width:640px){
+  .gh-in{gap:2px 16px}
+  .gh-lang{order:2}
+  .gh-nav{order:3;width:100%;gap:0 22px}
+}
+@media print{.gh-nav,.gh-lang{display:none}}
