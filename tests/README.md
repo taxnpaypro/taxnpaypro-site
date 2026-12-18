@@ -7,4 +7,4 @@ Run from the repository root before merging changes to `js/paytax.js`, `paycheck
     node tests/browser_test.mjs     # every state, year, pay type, frequency; links; mobile width
     node tests/site_test.mjs        # redirects, build, sitemap, analytics token
 
-2026-12-17: 290 tests, 0 failed (engine 142 + 1, browser 122, site 26).
+2026-12-17: 310 tests, 0 failed (engine 142 + 2, browser 140, site 26).

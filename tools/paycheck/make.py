@@ -23,8 +23,12 @@ extra_css = '''
 .in select{border:0;background:transparent;color:var(--ink);font:500 15px var(--sans);width:100%;padding:10px 2px;outline:0}
 details.more{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
 details.more summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
-.st-CA,.st-GA,.salary,.m-gu,.m-bo{display:none}
-body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo{display:block}body[data-mode=gu] .payin{display:none!important}
+.st-CA,.st-GA,.salary,.m-gu,.m-bo,.m-fp{display:none}
+body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo,body[data-mode=fp] .m-fp{display:block}body[data-mode=fp] .m-fp .row2{display:grid}body[data-mode=fp] #oth,body[data-mode=fp] .tipblock{display:none}
+body[data-st=CA] .m-fp .nonca{display:none}body:not([data-sep=quit]) .fpquit{display:none!important}
+.due{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:6px;font-size:14px}
+details.tiphelp{margin-top:8px}details.tiphelp summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:36px;display:flex;align-items:center}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}body[data-mode=gu] .payin{display:none!important}
 .seg.mode{margin:-6px 0 14px}
 body[data-st=CA] .st-CA,body[data-st=GA] .st-GA,body[data-pt=s] .salary{display:block}
 body[data-pt=s] .hourly{display:none}

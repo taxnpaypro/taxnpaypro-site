@@ -100,3 +100,7 @@ console.log(`engine: ${results.length} tests, ${fails.length} failed`); for (con
   const r2 = v => Math.round(v * 100) / 100;
   const ok = hi.ss === r2((184500 - 195000 > 0 ? 0 : 0) * .062) && hi.med === r2(10000 * .0145 + 5000 * .009);
   console.log(ok ? 'extra: bonus respects SS wage base and $200k Medicare line — ok' : 'extra: FAIL bonus caps ' + JSON.stringify(hi)); if (!ok) process.exitCode = 1 }
+{ const bp = { year: 2026, periods: 26, fed: { status: 'single' }, method: 'flat', regPer: 2000, amount: 1000 };
+  const ca = P.bonus({ ...bp, state: 'CA', kind: 'other' }), cab = P.bonus({ ...bp, state: 'CA' }), ga = P.bonus({ ...bp, state: 'GA', kind: 'other' });
+  const ok = ca.sit === 66 && cab.sit === 102.3 && ga.sit === 49.9 && ca.fit === 220;
+  console.log(ok ? 'extra: vacation payout CA 6.6% / bonus 10.23% / GA 4.99% — ok' : 'extra: FAIL supplemental kinds ' + JSON.stringify({ ca, cab, ga })); if (!ok) process.exitCode = 1 }

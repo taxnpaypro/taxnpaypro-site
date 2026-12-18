@@ -9,6 +9,8 @@
      WA Cares 0.58%, no cap.
    Supplemental wages (bonus, flat method): IRS Pub. 15 (2026) 22%, 37% above $1 million of supplemental wages in the year;
      CA EDD DE 231PS / R&TC 18663: 10.23% for bonuses and stock options; GA DOR guide: bonuses use the rate in effect when paid (4.99%).
+   Unused vacation paid at the end of employment, in addition to regular wages, is withheld as supplemental pay (IRS Pub. 15 sec. 7);
+     CA uses 6.6% for supplemental pay other than bonuses (EDD DE 231PS).
    Tips: reported tips are wages for income tax, Social Security and Medicare withholding; WA Paid Leave and WA Cares exclude tips.
    Rows: [over, base tax, rate]. Each bracket applies above "over". */
 (function (g) {
@@ -123,7 +125,7 @@
     while (g >= 0.01 && paycheck(Object.assign({}, p, { grossPer: g - 0.01 })).net >= targetNet) g = Math.round((g - 0.01) * 100) / 100;  // per-line rounding can leave a cent of slack
     return g;
   }
-  var SUPP = { fed: .22, fedOver1m: .37, CA: .1023, GA: .0499 };
+  var SUPP = { fed: .22, fedOver1m: .37, CA: .1023, CAother: .066, GA: .0499 };  // CA: 10.23% bonuses, 6.6% other supplemental (DE 231PS)
   /* bonus paid in its own check (flat) or added to a regular check (aggregate). p as paycheck() plus regPer and amount. */
   function bonus(p) {
     var y = FED[p.year] ? p.year : 2026, F = FED[y], A = Math.max(0, p.amount), out = { year: y, amount: A, method: p.method };
@@ -132,7 +134,7 @@
       out.fit = r2(Math.max(0, all.fit - base.fit)); out.sit = r2(Math.max(0, all.sit - base.sit));
     } else {
       out.fit = r2(Math.min(A, 1e6) * SUPP.fed + Math.max(0, A - 1e6) * SUPP.fedOver1m);
-      out.sit = r2(A * (SUPP[p.state] || 0));
+      out.sit = r2(A * ((p.kind === 'other' && p.state === 'CA') ? SUPP.CAother : (SUPP[p.state] || 0)));
     }
     // Social Security stops at the wage base and Additional Medicare starts at $200,000, counting this year's regular pay
     var reg = Math.max(0, (+p.regPer || 0) * (+p.periods || 0));

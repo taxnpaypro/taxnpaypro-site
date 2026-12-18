@@ -137,6 +137,38 @@ for (const s of ['nv', 'ca', 'tx', 'wa', 'ga']) {
   await go(`/paycheck/${s}.html`, 390);
   t(`/paycheck/${s} fits a 390px phone`, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
 }
+
+// 9. final paycheck: deadline rules by state, vacation payout, tip helper, form links, no-signup line
+const FP = [
+  ['NV', 'fire', 0, '2026-12-18', 'Dec 18, 2026'], ['NV', 'quit', 0, '2026-12-18', 'Dec 25, 2026'],
+  ['CA', 'fire', 0, '2026-12-18', 'Dec 18, 2026'], ['CA', 'quit', 1, '2026-12-18', 'Dec 18, 2026'], ['CA', 'quit', 0, '2026-12-18', 'Dec 21, 2026'],
+  ['TX', 'fire', 0, '2026-12-18', 'Dec 24, 2026'], ['TX', 'quit', 0, '2026-12-18', 'Jan 2, 2027'],
+  ['WA', 'fire', 0, '2026-12-18', 'Jan 2, 2027'], ['GA', 'quit', 0, '2026-12-18', 'Jan 2, 2027']];
+for (const [st, sep, notice, last, want] of FP) {
+  await go(`/paycheck.html?lang=en&st=${st}&mode=fp&sep=${sep}&canotice=${notice}&lastday=${last}&nextpay=2027-01-02&rate=20&fphrs=40`);
+  const due = await page.$eval('#due', e => e.textContent);
+  t(`final pay ${st} ${sep}${notice ? ' with notice' : ''}: due ${want}`, due.includes(want) && !errs.length, due);
+}
+await go('/paycheck.html?lang=en&st=CA&mode=fp&sep=fire&rate=20&fphrs=40&ptohrs=10&lastday=2026-12-18&nextpay=2027-01-02');
+{ const net = money(await page.$eval('#net', e => e.textContent));
+  const base0 = { year: 2026, periods: 26, fed: { status: 'single' }, state: 'CA', ca: { status: 'single', allow: 1, est: 0 }, ga: { status: 'single', deps: 0 } };
+  const r = P.paycheck({ ...base0, grossPer: 800 }), b = P.bonus({ ...base0, method: 'flat', kind: 'other', regPer: 20 * 40 * 52 / 26, amount: 200 });
+  t('final pay CA: wages + vacation at 6.6% = engine', Math.abs(net - (r.net + b.net)) < .011, `${net} vs ${r.net + b.net}`) }
+await go('/paycheck.html?lang=en&st=NV&mode=fp&sep=fire&rate=20&fphrs=40&ptohrs=10&ptopay=0');
+t('final pay NV: vacation not paid unless policy box is checked', !/vacation payout \$/.test(await page.$eval('#rsub', e => e.textContent)));
+await go('/paycheck.html?lang=en&st=NV&mode=fp&sep=fire&rate=20&fphrs=40&ptohrs=10&ptopay=1');
+t('final pay NV: vacation paid when policy box is checked', /vacation payout \$200\.00/.test(await page.$eval('#rsub', e => e.textContent)));
+await go('/paycheck.html?lang=en&st=NV&rate=12&hrs=30&tsales=80&tout=20&trate=fsr');
+await page.click('details.tiphelp summary'); await page.click('#tipapply');
+{ const v = parseFloat(await page.$eval('#tips', e => e.value)); const want = 80 * .191 * .8 * 30 * 52 / 26;
+  t('tip helper: sales × 19.1% × (1 − tip-out) × hours fills the tips box', Math.abs(v - want) < .011, `${v} vs ${want}`) }
+t('tip helper: says it is Toast Q2 2026 card/digital data', /Toast, Q2 2026/.test(await page.$eval('#tiphint', e => e.textContent)));
+t('paycheck: G-4, DE 4 and W-4 official links present', await page.evaluate(() => ['dor.georgia.gov/g-4-employee-withholding', 'edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf', 'irs.gov/forms-pubs/about-form-w-4'].every(u => document.body.innerHTML.includes(u))));
+t('paycheck: no-signup line shown', /No sign-up and no email/.test(await page.$eval('.res', e => e.textContent)));
+await go('/payroll-cost.html?lang=en');
+t('payroll-cost: no-signup line shown', /No sign-up and no email/.test(await page.$eval('.res', e => e.textContent)));
+await go('/paycheck.html?lang=en&mode=fp', 390);
+t('final paycheck mode fits a 390px phone', await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
 await browser.close();
 writeFileSync('./tests/browser_results.json', JSON.stringify(results, null, 1));
 const fails = results.filter(x => !x.ok);
