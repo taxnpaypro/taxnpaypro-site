@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer-core';
 import { writeFileSync, readFileSync } from 'node:fs';
-await import('./js/paytax.js');
+await import('../js/paytax.js');
 const P = globalThis.PayTax;
 const BASE = 'http://localhost:8765';
 const results = []; const t = (name, ok, info = '') => results.push({ name, ok: !!ok, info: String(info).slice(0, 300) });
@@ -102,8 +102,40 @@ for (const u of ['/index.html', '/paycheck.html', '/payroll-cost.html', '/payrol
 for (const s of ['nv', 'ca', 'tx', 'wa', 'ga']) {
   await go(`/payroll/${s}.html`);
   const href = await page.$eval('.cta a', a => a.getAttribute('href'));
-  await go(href.replace('/paycheck', '/paycheck.html'));
+  await go(href.replace(/^\/paycheck\/([a-z]{2})/, '/paycheck/$1.html').replace(/^\/paycheck\?/, '/paycheck.html?'));
   t(`/payroll/${s} → paycheck opens ${s.toUpperCase()}`, (await page.$eval('#rlabel', e => e.textContent)).includes({ nv: 'Nevada', ca: 'California', tx: 'Texas', wa: 'Washington', ga: 'Georgia' }[s]));
+}
+
+// 8. new modes: net -> gross, bonus, tips; state calculator URLs
+const PB = st => ({ year: 2026, periods: 26, fed: { status: 'single' }, state: st, ca: { status: 'single', allow: 1, est: 0 }, ga: { status: 'single', deps: 0 } });
+for (const st of ['NV', 'CA', 'WA', 'GA']) for (const target of [1200, 3500]) {
+  await go(`/paycheck.html?lang=en&st=${st}&mode=gu&target=${target}`);
+  const g = money(await page.$eval('#net', e => e.textContent)); const want = P.grossUp(PB(st), target);
+  const r = P.paycheck({ ...PB(st), grossPer: g });
+  t(`net→gross ${st} $${target}: screen = engine and leaves the target`, Math.abs(g - want) < .011 && r.net >= target && !errs.length, `${g} vs ${want}, leaves ${r.net}`);
+}
+for (const st of ['NV', 'CA', 'TX', 'WA', 'GA']) for (const bmeth of ['flat', 'aggregate']) {
+  await go(`/paycheck.html?lang=en&st=${st}&mode=bo&bamt=5000&bmeth=${bmeth}&rate=20&hrs=40`);
+  const net = money(await page.$eval('#net', e => e.textContent));
+  const b = P.bonus({ ...PB(st), method: bmeth, regPer: 20 * 40 * 52 / 26, amount: 5000 });
+  t(`bonus ${st} ${bmeth}: screen = engine`, Math.abs(net - b.net) < .011 && !errs.length, `${net} vs ${b.net}`);
+}
+await go('/paycheck.html?lang=en&st=CA&mode=bo&bamt=3000&bnet=1');
+{ const gross = money(await page.$eval('#rsub', e => e.textContent)); const net = money(await page.$eval('#net', e => e.textContent));
+  t('bonus net→gross: employee receives at least the promised $3,000', net >= 3000 && net < 3000.02, `${net} from ${gross}`) }
+for (const st of ['NV', 'WA', 'CA']) {
+  await go(`/paycheck.html?lang=en&st=${st}&rate=12&hrs=30&tips=400`);
+  const net = money(await page.$eval('#net', e => e.textContent));
+  const r = P.paycheck({ ...PB(st), grossPer: 12 * 30 * 52 / 26, tipsPer: 400 });
+  t(`tips ${st}: check amount = engine; tips row shown`, Math.abs(net - r.net) < .011 && /Reported tips/.test(await page.$eval('#rows', e => e.textContent)), `${net} vs ${r.net}`);
+}
+for (const s of ['nv', 'ca', 'tx', 'wa', 'ga']) {
+  await go(`/paycheck/${s}.html?lang=en`);
+  const lbl = await page.$eval('#rlabel', e => e.textContent), title = await page.title(), canon = await page.$eval('link[rel=canonical]', e => e.href);
+  const nm = { nv: 'Nevada', ca: 'California', tx: 'Texas', wa: 'Washington', ga: 'Georgia' }[s];
+  t(`/paycheck/${s}: opens ${nm}, own title and canonical, no JS errors`, lbl.includes(nm) && title.includes(nm) && canon.endsWith('/paycheck/' + s) && !errs.length, `${title} | ${canon} | ${errs.join('|')}`);
+  await go(`/paycheck/${s}.html`, 390);
+  t(`/paycheck/${s} fits a 390px phone`, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1);
 }
 await browser.close();
 writeFileSync('./tests/browser_results.json', JSON.stringify(results, null, 1));

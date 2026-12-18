@@ -7,6 +7,9 @@
      No 2027 GA guide yet: 2027 uses the 2026 GA figures and the page says so.
    - WA ESD Paid Leave: 2026 1.13% (employee up to 71.43%), 2027 1.2% (employee up to 70.7%), capped at the SS wage base.
      WA Cares 0.58%, no cap.
+   Supplemental wages (bonus, flat method): IRS Pub. 15 (2026) 22%, 37% above $1 million of supplemental wages in the year;
+     CA EDD DE 231PS / R&TC 18663: 10.23% for bonuses and stock options; GA DOR guide: bonuses use the rate in effect when paid (4.99%).
+   Tips: reported tips are wages for income tax, Social Security and Medicare withholding; WA Paid Leave and WA Cares exclude tips.
    Rows: [over, base tax, rate]. Each bracket applies above "over". */
 (function (g) {
   'use strict';
@@ -65,10 +68,11 @@
          state:'NV'|'CA'|'TX'|'WA'|'GA', ca:{status:'single'|'married'|'hoh', allow, est}, ga:{status:'single'|'mfj1'|'mfj2'|'mfs'|'hoh', deps}} */
   function paycheck(p) {
     var y = FED[p.year] ? p.year : 2026, F = FED[y], n = p.periods;
+    var tips = Math.max(0, +p.tipsPer || 0);
     var gross = Math.max(0, p.grossPer), k401 = Math.min(gross, Math.max(0, p.pre401kPer || 0));
     var s125 = Math.min(gross - k401, Math.max(0, p.pre125Per || 0));
-    var fitWages = gross - k401 - s125, ficaWages = gross - s125;
-    var out = { year: y, lines: [], gross: gross, pre: k401 + s125 };
+    var fitWages = gross - k401 - s125 + tips, ficaWages = gross - s125 + tips;
+    var out = { year: y, lines: [], gross: gross, pre: k401 + s125, tips: tips };
     // Federal income tax: Pub 15-T Worksheet 1A
     var fd = p.fed || {}, st = fd.status || 'single';
     var line1e = fitWages * n + (+fd.step4a || 0);
@@ -100,12 +104,57 @@
       out.sit = r2(gti * G.rate / n); out.gaOfficial = G.official;
     } else if (p.state === 'WA') {
       var Wd = WA[y];
-      out.pfml = r2(Math.min(gross * n, F.ss) * Wd.pfml * Wd.eeShare / n);
+      out.pfml = r2(Math.min(gross * n, F.ss) * Wd.pfml * Wd.eeShare / n);  // tips excluded
       out.cares = r2(gross * Wd.cares);
     }
     out.taxes = r2(out.fit + out.ss + out.med + out.sit + out.sdi + out.pfml + out.cares);
-    out.net = r2(gross - k401 - s125 - out.taxes);
+    out.net = r2(gross - k401 - s125 - out.taxes);      // amount of the check (tips already in hand are not in it)
+    out.takeHome = r2(out.net + tips);
     return out;
   }
-  g.PayTax = { paycheck: paycheck, FED: FED, CA: CA, GA: GA, WA: WA, years: [2026, 2027] };
+  // smallest gross pay per period whose check (net) reaches the target
+  function grossUp(p, targetNet) {
+    if (targetNet <= 0) return 0;
+    var lo = 0, hi = Math.max(100, targetNet * 3);
+    while (paycheck(Object.assign({}, p, { grossPer: hi })).net < targetNet && hi < 1e8) hi *= 2;
+    for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (paycheck(Object.assign({}, p, { grossPer: m })).net >= targetNet) hi = m; else lo = m; }
+    var g = Math.ceil(hi * 100) / 100;
+    while (paycheck(Object.assign({}, p, { grossPer: g })).net < targetNet) g = Math.round((g + 0.01) * 100) / 100;
+    while (g >= 0.01 && paycheck(Object.assign({}, p, { grossPer: g - 0.01 })).net >= targetNet) g = Math.round((g - 0.01) * 100) / 100;  // per-line rounding can leave a cent of slack
+    return g;
+  }
+  var SUPP = { fed: .22, fedOver1m: .37, CA: .1023, GA: .0499 };
+  /* bonus paid in its own check (flat) or added to a regular check (aggregate). p as paycheck() plus regPer and amount. */
+  function bonus(p) {
+    var y = FED[p.year] ? p.year : 2026, F = FED[y], A = Math.max(0, p.amount), out = { year: y, amount: A, method: p.method };
+    if (p.method === 'aggregate') {
+      var base = paycheck(Object.assign({}, p, { grossPer: p.regPer, tipsPer: 0 })), all = paycheck(Object.assign({}, p, { grossPer: p.regPer + A, tipsPer: 0 }));
+      out.fit = r2(Math.max(0, all.fit - base.fit)); out.sit = r2(Math.max(0, all.sit - base.sit));
+    } else {
+      out.fit = r2(Math.min(A, 1e6) * SUPP.fed + Math.max(0, A - 1e6) * SUPP.fedOver1m);
+      out.sit = r2(A * (SUPP[p.state] || 0));
+    }
+    // Social Security stops at the wage base and Additional Medicare starts at $200,000, counting this year's regular pay
+    var reg = Math.max(0, (+p.regPer || 0) * (+p.periods || 0));
+    out.ss = r2(Math.max(0, Math.min(reg + A, F.ss) - Math.min(reg, F.ss)) * .062);
+    out.med = r2(A * .0145 + (Math.max(0, reg + A - 200000) - Math.max(0, reg - 200000)) * .009);
+    out.sdi = p.state === 'CA' ? r2(A * CA[y].sdi) : 0;
+    out.pfml = p.state === 'WA' ? r2(Math.max(0, Math.min(reg + A, F.ss) - Math.min(reg, F.ss)) * WA[y].pfml * WA[y].eeShare) : 0;
+    out.cares = p.state === 'WA' ? r2(A * WA[y].cares) : 0;
+    out.taxes = r2(out.fit + out.sit + out.ss + out.med + out.sdi + out.pfml + out.cares);
+    out.net = r2(A - out.taxes);
+    if (p.state === 'GA') out.gaOfficial = GA[y].official;
+    return out;
+  }
+  function bonusGrossUp(p, targetNet) {
+    if (targetNet <= 0) return 0;
+    var lo = 0, hi = targetNet * 3;
+    while (bonus(Object.assign({}, p, { amount: hi })).net < targetNet && hi < 1e9) hi *= 2;
+    for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (bonus(Object.assign({}, p, { amount: m })).net >= targetNet) hi = m; else lo = m; }
+    var g = Math.ceil(hi * 100) / 100;
+    while (bonus(Object.assign({}, p, { amount: g })).net < targetNet) g = Math.round((g + 0.01) * 100) / 100;
+    while (g >= 0.01 && bonus(Object.assign({}, p, { amount: g - 0.01 })).net >= targetNet) g = Math.round((g - 0.01) * 100) / 100;
+    return g;
+  }
+  g.PayTax = { paycheck: paycheck, grossUp: grossUp, bonus: bonus, bonusGrossUp: bonusGrossUp, SUPP: SUPP, FED: FED, CA: CA, GA: GA, WA: WA, years: [2026, 2027] };
 })(typeof window !== 'undefined' ? window : globalThis);

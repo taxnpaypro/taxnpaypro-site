@@ -100,6 +100,17 @@ h2{font:800 22px/1.3 var(--display);margin:6px 0 6px}
 @media(max-width:600px){.wide{font-size:14px}.wide td,.wide th{padding:9px 10px}td.n{font-size:14px}.scroll table td:first-child .hint{display:block;margin:2px 0 0;font-size:11px}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0}.q:nth-child(n+3){border-top:1px solid var(--rule)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
 body.en .k{display:none!important}body.ko .e{display:none!important}
 footer{border-top:1px solid var(--rule);padding:20px 0 36px;font-size:13px;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-height:44px;margin-bottom:4px}
+.seg button{flex:1;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--muted);font:500 15px var(--sans);cursor:pointer}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.salary{display:none}body.sal .salary{display:block}body.sal .hourly{display:none}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .reset{margin-top:14px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);border-radius:8px;background:var(--sheet);margin-top:16px}
+.cmp>div{padding:14px 16px}.cmp>div+div{border-left:1px solid var(--rule)}.cmp b{display:block;font:600 22px/1.3 var(--mono)}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.faq h3{font:700 17px/1.4 var(--display);margin:20px 0 4px}.faq p{margin:0 0 8px;max-width:72ch}.faq a,.sec .sub a{color:inherit}
+.steps{padding-left:20px;margin:12px 0 0}.steps li{margin:6px 0}
+@media print{header.gh,.headrule .lede,.card:not(.res),.faq,footer,aside,#rev,#c1099{display:none!important}.grid{display:block}.res{position:static}body{background:#fff}}
 body,body *{font-variant-numeric:tabular-nums}
 
 .seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-height:46px}
@@ -108,7 +119,9 @@ body,body *{font-variant-numeric:tabular-nums}
 .in select{border:0;background:transparent;color:var(--ink);font:500 15px var(--sans);width:100%;padding:10px 2px;outline:0}
 details.more{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
 details.more summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
-.st-CA,.st-GA,.salary{display:none}
+.st-CA,.st-GA,.salary,.m-gu,.m-bo{display:none}
+body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo{display:block}body[data-mode=gu] .payin{display:none!important}
+.seg.mode{margin:-6px 0 14px}
 body[data-st=CA] .st-CA,body[data-st=GA] .st-GA,body[data-pt=s] .salary{display:block}
 body[data-pt=s] .hourly{display:none}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .reset{margin-top:14px}.tools #reset{grid-column:1/-1;margin-top:0}
@@ -132,21 +145,40 @@ tbody td .hint{display:block;margin:2px 0 0}
 
 <main><div class="wrap grid">
   <section class="card" aria-label="Inputs">
+    <div class="seg mode" id="mode" role="group" aria-label="Calculator"></div>
     <div class="states" role="group" aria-label="State" id="states"></div>
     <div class="row2">
       <div><label><span class="e">Tax year</span><span class="k">연도</span></label><div class="seg" id="year" role="group" aria-label="Tax year"></div></div>
-      <div><label><span class="e">Pay type</span><span class="k">급여 형태</span></label><div class="seg" id="ptype" role="group" aria-label="Pay type"></div></div>
+      <div class="payin"><label><span class="e">Pay type</span><span class="k">급여 형태</span></label><div class="seg" id="ptype" role="group" aria-label="Pay type"></div></div>
+    </div>
+    <div class="m-gu">
+      <label for="target"><span class="e">Take-home pay wanted per paycheck</span><span class="k">원하는 매 급여 실수령액</span></label>
+      <div class="in"><span>$</span><input id="target" type="number" inputmode="decimal" min="0" step="50"></div>
+      <p class="hint"><span class="e">Finds the gross pay that leaves this amount after taxes, with the W-4 and state entries below.</span><span class="k">아래 W-4·주 입력을 반영해, 세금을 빼고 이 금액이 남는 총급여를 찾습니다.</span></p>
+      <label for="guhrs"><span class="e">Hours per week (for the hourly equivalent)</span><span class="k">주당 근무시간 (시급 환산용)</span></label>
+      <div class="in"><input id="guhrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div>
+    </div>
+    <div class="m-bo">
+      <label for="bamt"><span class="e">Bonus amount</span><span class="k">보너스 금액</span></label>
+      <div class="in"><span>$</span><input id="bamt" type="number" inputmode="decimal" min="0" step="100"></div>
+      <label class="chk"><input type="checkbox" id="bnet"> <span><span class="e">This is the net amount the employee should receive (gross it up)</span><span class="k">이 금액이 직원이 받을 실수령액 (세전 금액으로 역산)</span></span></label>
+      <label><span class="e">How it is paid</span><span class="k">지급 방식</span></label>
+      <div class="seg" id="bmeth" role="group" aria-label="Bonus method"></div>
+      <p class="hint" id="bmhint"></p>
     </div>
 
-    <div class="hourly">
+    <div class="hourly payin">
       <div class="row2">
         <div><label for="rate"><span class="e">Hourly rate</span><span class="k">시급</span></label><div class="in"><span>$</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.25"></div></div>
         <div><label for="hrs"><span class="e">Regular hours per week</span><span class="k">주당 정규 근무시간</span></label><div class="in"><input id="hrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
       </div>
       <label for="oth"><span class="e">Overtime hours per week (paid at 1.5x)</span><span class="k">주당 초과근무 시간 (1.5배)</span></label>
       <div class="in"><input id="oth" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div>
+      <label for="tips"><span class="e">Reported tips per paycheck</span><span class="k">매 급여 신고 팁</span></label>
+      <div class="in"><span>$</span><input id="tips" type="number" inputmode="decimal" min="0" step="10"></div>
+      <p class="hint"><span class="e">Tips you already received and reported. They are taxed through the paycheck but are not part of the check. The 2025–2028 federal tip deduction does not stop withholding; you can lower it with Form W-4 Step 4(b).</span><span class="k">이미 받아서 신고한 팁입니다. 급여에서 세금은 떼지만 수표 금액에는 들어가지 않습니다. 2025~2028년 연방 팁 공제가 있어도 원천징수는 그대로이며, W-4 4(b)단계로 줄일 수 있습니다.</span></p>
     </div>
-    <div class="salary">
+    <div class="salary payin">
       <label for="sal"><span class="e">Annual salary</span><span class="k">연봉</span></label>
       <div class="in"><span>$</span><input id="sal" type="number" inputmode="decimal" min="0" step="1000"></div>
     </div>
@@ -159,6 +191,7 @@ tbody td .hint{display:block;margin:2px 0 0}
     <label class="chk"><input type="checkbox" id="step2"> <span><span class="e">W-4 Step 2 box checked (two jobs)</span><span class="k">W-4 2단계 체크 (직장 2곳 등)</span></span></label>
 
     <details class="more"><summary><span class="e">More W-4 entries (Steps 3 and 4)</span><span class="k">W-4 추가 항목 (3·4단계)</span></summary>
+      <p class="hint"><span class="e">Forms: <a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS Form W-4</a> · <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS Tax Withholding Estimator</a> · <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf">CA DE 4</a> · <a href="https://dor.georgia.gov/taxes/withholding-tax-employers">GA withholding (G-4)</a></span><span class="k">양식: <a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS W-4</a> · <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS 원천징수 계산기</a> · <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf">CA DE 4</a> · <a href="https://dor.georgia.gov/taxes/withholding-tax-employers">GA 원천징수(G-4)</a></span></p>
       <label for="s3"><span class="e">Step 3: dependents and other credits (per year)</span><span class="k">3단계: 부양가족 등 세액공제 (연간)</span></label>
       <div class="in"><span>$</span><input id="s3" type="number" inputmode="decimal" min="0" step="100"></div>
       <label for="s4a"><span class="e">Step 4(a): other income (per year)</span><span class="k">4(a)단계: 기타 소득 (연간)</span></label>
@@ -205,9 +238,9 @@ tbody td .hint{display:block;margin:2px 0 0}
     <div class="big" id="net">$0</div>
     <p class="sub" id="rsub"></p>
     <div class="kpis">
-      <div class="kpi"><b id="kann">$0</b><small><span class="e">Take-home per year</span><span class="k">연간 실수령액</span></small></div>
-      <div class="kpi"><b id="ktax">$0</b><small><span class="e">Taxes per paycheck</span><span class="k">매 급여 세금</span></small></div>
-      <div class="kpi"><b id="krate">0%</b><small><span class="e">Share of gross pay</span><span class="k">총급여 대비 세금</span></small></div>
+      <div class="kpi"><b id="kann">$0</b><small id="kannl"></small></div>
+      <div class="kpi"><b id="ktax">$0</b><small id="ktaxl"></small></div>
+      <div class="kpi"><b id="krate">0%</b><small id="kratel"></small></div>
     </div>
     <div class="bar" id="bar"></div>
     <div class="legend" id="legend"></div>
@@ -217,9 +250,9 @@ tbody td .hint{display:block;margin:2px 0 0}
 
 <section class="sec"><div class="wrap">
   <h2><span class="e">Paycheck breakdown</span><span class="k">급여 명세</span></h2>
-  <p class="sub"><span class="e">Assumes the same pay every period for the whole year. Social Security stops at the yearly wage base.</span><span class="k">1년 내내 매번 같은 금액을 받는다고 가정합니다. Social Security는 연간 과세 상한에서 멈춥니다.</span></p>
+  <p class="sub"><span class="e">Paycheck and net-to-gross assume the same pay every period for the whole year. Social Security stops at the yearly wage base.</span><span class="k">실수령액·역산은 1년 내내 매번 같은 금액을 받는다고 가정합니다. Social Security는 연간 과세 상한에서 멈춥니다.</span></p>
   <div class="scroll" style="margin-top:12px"><table>
-    <thead><tr><th><span class="e">Item</span><span class="k">항목</span></th><th class="n"><span class="e">Per paycheck</span><span class="k">매 급여</span></th><th class="n"><span class="e">Per year</span><span class="k">연간</span></th></tr></thead>
+    <thead><tr><th><span class="e">Item</span><span class="k">항목</span></th><th class="n" id="th2"></th><th class="n" id="th3"></th></tr></thead>
     <tbody id="rows"></tbody><tfoot id="tfoot"></tfoot>
   </table></div>
 </div></section>
@@ -245,6 +278,10 @@ tbody td .hint{display:block;margin:2px 0 0}
   <p><span class="e">These states do not tax wages. Washington instead withholds the employee share of Paid Family &amp; Medical Leave and the WA Cares long-term care premium.</span><span class="k">이 주들은 급여에 소득세를 매기지 않습니다. 대신 워싱턴은 유급휴가 보험(PFML) 직원 부담분과 장기요양보험(WA Cares) 보험료를 급여에서 뗍니다.</span></p>
   <h3><span class="e">What does the employer pay on top of this?</span><span class="k">회사는 여기에 더해 얼마를 내나요?</span></h3>
   <p><span class="e">The employer matches Social Security and Medicare and pays unemployment taxes and workers' comp. See the <a href="/payroll-cost">employer payroll cost calculator</a>.</span><span class="k">회사는 Social Security·Medicare를 같은 금액만큼 더 내고, 실업보험과 산재보험도 냅니다. <a href="/payroll-cost">직원 인건비 계산기</a>에서 확인하세요.</span></p>
+  <h3><span class="e">Why is so much withheld from a bonus?</span><span class="k">보너스에서 왜 이렇게 많이 떼나요?</span></h3>
+  <p><span class="e">A bonus paid on its own is usually withheld at the federal flat rate of 22% (37% on supplemental pay above $1 million in the year, IRS Publication 15), plus California's 10.23% bonus rate where it applies. This is withholding, not the final tax.</span><span class="k">보너스를 따로 지급하면 보통 연방 정액 세율 22%(연간 부가 급여 $100만 초과분은 37%, IRS Publication 15)로 원천징수하고, 캘리포니아는 보너스에 10.23%를 더 뗍니다. 이것은 원천징수일 뿐 최종 세금이 아닙니다.</span></p>
+  <h3><span class="e">Are tips still taxed in 2026?</span><span class="k">2026년에도 팁에 세금을 떼나요?</span></h3>
+  <p><span class="e">Yes. Reported tips stay subject to income tax withholding, Social Security and Medicare. The federal deduction for qualified tips (2025–2028) is claimed on the annual return; an employee can lower withholding during the year through Form W-4 Step 4(b). See the <a href="https://www.irs.gov/node/157206">IRS explanation</a>.</span><span class="k">네. 신고한 팁에는 소득세 원천징수와 Social Security·Medicare가 그대로 붙습니다. 적격 팁 연방 공제(2025~2028년)는 연말 신고 때 받고, 연중에는 W-4 4(b)단계로 원천징수를 줄일 수 있습니다. <a href="https://www.irs.gov/node/157206">IRS 설명</a>을 참고하세요.</span></p>
   <p class="foot" id="stlinks"></p>
 </div></section>
 
@@ -264,62 +301,102 @@ const FST=[['single',['Single or Married filing separately','Single 또는 Marri
 const CAST=[['single',['Single or dual-income married','Single 또는 맞벌이 기혼']],['married',['Married (one income)','기혼 (외벌이)']],['hoh',['Head of household','세대주']]];
 const GAST=[['single',['Single','Single (독신)']],['mfj1',['Married filing jointly, one spouse working','부부 합산, 한 명만 근무']],['mfj2',['Married filing jointly, both spouses working','부부 합산, 둘 다 근무']],['mfs',['Married filing separately','Married filing separately (부부 별도)']],['hoh',['Head of household','세대주']]];
 const L=a=>T(a[0],a[1]);
-const D={st:'NV',year:2026,ptype:'h',rate:18,hrs:40,oth:0,sal:52000,freq:26,fst:'single',step2:false,s3:0,s4a:0,s4b:0,s4c:0,k401:0,h125:0,cast:'single',caal:1,caes:0,gast:'single',gadp:0};
+const D={mode:'p',st:(document.documentElement.dataset.st||'NV'),year:2026,ptype:'h',tips:0,target:2000,guhrs:40,bamt:1000,bnet:false,bmeth:'flat',rate:18,hrs:40,oth:0,sal:52000,freq:26,fst:'single',step2:false,s3:0,s4a:0,s4b:0,s4c:0,k401:0,h125:0,cast:'single',caal:1,caes:0,gast:'single',gadp:0};
 const KEY='bizlex-paycheck-v1';
 let S={...D};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const Q=new URLSearchParams(location.search);
 for(const k of Object.keys(D)){if(Q.has(k)){const v=Q.get(k);S[k]=typeof D[k]==='number'?parseFloat(v):typeof D[k]==='boolean'?v==='1':v}}
 if(Q.has('state'))S.st=(Q.get('state')||'').toUpperCase();
+if(document.documentElement.dataset.st&&!Q.has('st')&&!Q.has('state'))S.st=document.documentElement.dataset.st;
 if(!STATES[S.st])S.st='NV'; if(![2026,2027].includes(+S.year))S.year=2026; S.year=+S.year;
-const NUMS=['rate','hrs','oth','sal','s3','s4a','s4b','s4c','k401','h125','caal','caes','gadp'];
-const LIM={rate:[0,500],hrs:[0,80],oth:[0,60],sal:[0,2000000],s3:[0,100000],s4a:[0,2000000],s4b:[0,2000000],s4c:[0,10000],k401:[0,100],h125:[0,10000],caal:[0,30],caes:[0,30],gadp:[0,20]};
+const NUMS=['tips','target','guhrs','bamt','rate','hrs','oth','sal','s3','s4a','s4b','s4c','k401','h125','caal','caes','gadp'];
+const LIM={tips:[0,100000],target:[0,1000000],guhrs:[1,80],bamt:[0,10000000],rate:[0,500],hrs:[0,80],oth:[0,60],sal:[0,2000000],s3:[0,100000],s4a:[0,2000000],s4b:[0,2000000],s4c:[0,10000],k401:[0,100],h125:[0,10000],caal:[0,30],caes:[0,30],gadp:[0,20]};
 function fillSel(id,list,cur){$(id).innerHTML=list.map(([v,t])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${L(t)}</option>`).join('')}
 function staticUI(){
   $('states').innerHTML=Object.keys(STATES).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===S.st}">${k}</button>`).join('');
   $('year').innerHTML=[2026,2027].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===S.year}">${y}</button>`).join('');
+  $('mode').innerHTML=[['p',T('Paycheck','실수령액')],['gu',T('Net → gross','실수령 → 세전')],['bo',T('Bonus','보너스')]].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===S.mode}">${t}</button>`).join('');
+  $('bmeth').innerHTML=[['flat',T('Separate check','별도 지급')],['aggregate',T('With a regular paycheck','정규 급여와 함께')]].map(([k,t])=>`<button type="button" data-b="${k}" aria-pressed="${k===S.bmeth}">${t}</button>`).join('');
   $('ptype').innerHTML=[['h',T('Hourly','시급')],['s',T('Salary','연봉')]].map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${k===S.ptype}">${t}</button>`).join('');
   fillSel('freq',FREQ,S.freq);fillSel('fst',FST,S.fst);fillSel('cast',CAST,S.cast);fillSel('gast',GAST,S.gast);
-  for(const k of NUMS)$(k).value=S[k];$('step2').checked=!!S.step2;
+  for(const k of NUMS)$(k).value=S[k];$('step2').checked=!!S.step2;$('bnet').checked=!!S.bnet;
   for(const b of document.querySelectorAll('.done'))b.textContent=T('Done','완료');
 }
 function read(){for(const k of NUMS){const v=parseFloat($(k).value);S[k]=isFinite(v)?Math.min(LIM[k][1],Math.max(LIM[k][0],v)):0}
-  S.freq=+$('freq').value;S.fst=$('fst').value;S.cast=$('cast').value;S.gast=$('gast').value;S.step2=$('step2').checked}
+  S.freq=+$('freq').value;S.fst=$('fst').value;S.cast=$('cast').value;S.gast=$('gast').value;S.step2=$('step2').checked;S.bnet=$('bnet').checked}
+function base(){return {year:S.year,periods:S.freq,pre125Per:S.h125,fed:{status:S.fst,step2:S.step2,step3:S.s3,step4a:S.s4a,step4b:S.s4b,step4c:S.s4c},state:S.st,
+  ca:{status:S.cast,allow:S.caal,est:S.caes},ga:{status:S.gast==='mfj2'?'mfs':S.gast,deps:S.gadp}}}
+const COL={fit:'#14202E',ss:'#8A6512',med:'#B8903A',sit:'#D4A845',sdi:'#E6CF96',pfml:'#D4A845',cares:'#E6CF96'};
+function taxLines(r){return [
+    ['fit',T('Federal income tax','연방 소득세'),r.fit],['ss','Social Security 6.2%',r.ss],
+    ['med',T('Medicare 1.45%','Medicare 1.45%')+(r.addlMed?T(' + 0.9% over $200,000',' + $200,000 초과분 0.9%'):''),r.med],
+    ['sit',T(`${S.st} income tax`,`${S.st} 주 소득세`),r.sit],['sdi',`CA SDI ${S.year===2027?'1.4':'1.3'}%`,r.sdi],
+    ['pfml',T('WA Paid Leave (employee share)','WA 유급휴가 보험 (직원 부담)'),r.pfml],['cares','WA Cares 0.58%',r.cares]
+  ].filter(x=>x[0]==='fit'||x[0]==='ss'||x[0]==='med'||x[2]>0||(x[0]==='sit'&&(S.st==='CA'||S.st==='GA')))}
+function paint(parts,tot){tot=Math.max(tot,0.01);parts=parts.filter(p=>p[2]>0);
+  $('bar').innerHTML=parts.map(p=>`<i style="width:${p[2]/tot*100}%;background:${p[3]}" title="${p[1]}"></i>`).join('');
+  $('legend').innerHTML=parts.map(p=>`<span style="--c:${p[3]}">${p[1]} ${f2(p[2])}</span>`).join('')}
+function kp(a,b,c){$('kann').textContent=a[0];$('kannl').textContent=a[1];$('ktax').textContent=b[0];$('ktaxl').textContent=b[1];$('krate').textContent=c[0];$('kratel').textContent=c[1]}
 function calc(){
   read();
-  document.body.dataset.st=S.st;document.body.dataset.pt=S.ptype;
-  const n=S.freq,annualGross=S.ptype==='s'?S.sal:S.rate*(S.hrs+1.5*S.oth)*52,gross=annualGross/n;
-  const r=PayTax.paycheck({year:S.year,periods:n,grossPer:gross,pre401kPer:gross*S.k401/100,pre125Per:S.h125,
-    fed:{status:S.fst,step2:S.step2,step3:S.s3,step4a:S.s4a,step4b:S.s4b,step4c:S.s4c},state:S.st,
-    ca:{status:S.cast,allow:S.caal,est:S.caes},ga:{status:S.gast==='mfj2'?'mfs':S.gast,deps:S.gadp}});
-  const fname=L(FREQ.find(f=>f[0]===n)[1]);
-  $('rlabel').textContent=T(`${STATES[S.st]} · ${S.year} · take-home per paycheck (${fname.toLowerCase()})`,`${STATES[S.st]} · ${S.year}년 · 매 급여 실수령액 (${fname})`);
-  $('net').textContent=f2(r.net);
-  $('rsub').innerHTML=`${T('Gross','총급여')} ${f2(gross)} − ${T('taxes','세금')} ${f2(r.taxes)}${r.pre>0?` − ${T('pre-tax deductions','세전 공제')} ${f2(r.pre)}`:''}`;
-  $('kann').textContent=f0(r.net*n);$('ktax').textContent=f2(r.taxes);$('krate').textContent=gross?pct(r.taxes/gross):'0%';
-  const lines=[
-    ['fit',T('Federal income tax','연방 소득세'),r.fit,'#14202E'],
-    ['ss','Social Security 6.2%',r.ss,'#8A6512'],
-    ['med',T('Medicare 1.45%','Medicare 1.45%')+(r.addlMed?T(' + 0.9% over $200,000',' + $200,000 초과분 0.9%'):''),r.med,'#B8903A'],
-    ['sit',T(`${S.st} income tax`,`${S.st} 주 소득세`),r.sit,'#D4A845'],
-    ['sdi',T(`CA SDI ${S.year===2027?'1.4':'1.3'}%`,`CA SDI ${S.year===2027?'1.4':'1.3'}%`),r.sdi,'#E6CF96'],
-    ['pfml',T('WA Paid Leave (employee share)','WA 유급휴가 보험 (직원 부담)'),r.pfml,'#D4A845'],
-    ['cares','WA Cares 0.58%',r.cares,'#E6CF96']
-  ].filter(x=>x[0]==='fit'||x[0]==='ss'||x[0]==='med'||x[2]>0||(x[0]==='sit'&&(S.st==='CA'||S.st==='GA')));
-  const pre=[];if(r.pre>0){const k=gross*S.k401/100;if(k>0)pre.push([T('401(k), pre-tax','401(k) 세전'),Math.min(k,gross)]);if(S.h125>0)pre.push([T('Health premium, pre-tax','건강보험료 세전'),Math.min(S.h125,gross)])}
-  const row=(a,v,cls='')=>`<tr${cls?` class="${cls}"`:''}><td>${a}</td><td class="n">${f2(v)}</td><td class="n">${f2(v*n)}</td></tr>`;
-  $('rows').innerHTML=row(`<b>${T('Gross pay','총급여')}</b>`+(S.ptype==='h'?` <span class="hint">${f2(S.rate)} × ${S.hrs}${T(' hrs',' 시간')}${S.oth?` + ${S.oth}${T(' OT hrs × 1.5',' 초과 × 1.5')}`:''} × 52 ÷ ${n}</span>`:''),gross)+
-    pre.map(([a,v])=>row(a,-v)).join('')+lines.map(([,a,v])=>row(a,-v)).join('');
-  $('tfoot').innerHTML=row(T('Take-home pay','실수령액'),r.net);
-  const tot=Math.max(gross,0.01),parts=[['net',T('Take-home','실수령'),r.net,'#2A7F8F'],...pre.map(([a,v])=>['pre',a,v,'#9DA9B7']),...lines.map(x=>[x[0],x[1],x[2],x[3]])].filter(p=>p[2]>0);
-  $('bar').innerHTML=parts.map(p=>`<i style="width:${p[2]/tot*100}%;background:${p[3]}" title="${p[1]}"></i>`).join('');
-  $('legend').innerHTML=parts.map(p=>`<span style="--c:${p[3]}">${p[1]} ${f2(p[2])}</span>`).join('');
-  const w=[];
-  if(S.st==='GA'&&S.year===2027)w.push(T('Georgia has not published 2027 withholding tables yet; 2027 uses the 2026 Georgia rate (4.99%) and deductions.','조지아는 아직 2027년 원천징수표를 발표하지 않아, 2027년도 2026년 조지아 세율(4.99%)과 공제로 계산합니다.'));
-  if(S.st==='CA'&&S.cast==='married'&&S.caal<2)w.push(T('Married with 0 or 1 allowance uses the single standard deduction and low-income limit.','기혼이라도 공제 수가 0~1이면 Single과 같은 표준공제·저소득 면제 기준을 씁니다.'));
-  if(S.ptype==='s')w.push(T('Salary assumed exempt from overtime.','연봉은 초과근무 수당 대상이 아니라고 가정했습니다.'));
+  document.body.dataset.st=S.st;document.body.dataset.pt=S.ptype;document.body.dataset.mode=S.mode;
+  const n=S.freq,fname=L(FREQ.find(f=>f[0]===n)[1]),w=[];
+  const row=(a,v,ann,cls='')=>`<tr${cls?` class="${cls}"`:''}><td>${a}</td><td class="n">${f2(v)}</td><td class="n">${ann==null?'':f2(ann)}</td></tr>`;
+  $('th2').textContent=S.mode==='bo'?T('This bonus','이번 보너스'):T('Per paycheck','매 급여');$('th3').textContent=S.mode==='bo'?'':T('Per year','연간');
+  let showEx=false;
+  if(S.mode==='bo'){
+    const annualGross=S.ptype==='s'?S.sal:S.rate*(S.hrs+1.5*S.oth)*52,reg=annualGross/n;
+    const bp={...base(),method:S.bmeth,regPer:reg};
+    const amt=S.bnet?PayTax.bonusGrossUp(bp,S.bamt):S.bamt,b=PayTax.bonus({...bp,amount:amt});
+    $('bmhint').textContent=S.bmeth==='flat'?T(`Flat rates: federal 22% (37% above $1 million a year)${S.st==='CA'?', California 10.23% for bonuses':S.st==='GA'?', Georgia 4.99%':''}.`,`정액 세율: 연방 22% (연 $100만 초과분 37%)${S.st==='CA'?', 캘리포니아 보너스 10.23%':S.st==='GA'?', 조지아 4.99%':''}.`)
+      :T(`Income tax is figured on the regular paycheck (${f2(reg)}) plus the bonus, minus the tax on the regular paycheck alone.`,`소득세는 정규 급여(${f2(reg)})에 보너스를 더한 금액의 세금에서 정규 급여만의 세금을 뺀 값입니다.`);
+    $('rlabel').textContent=T(`${STATES[S.st]} · ${S.year} · bonus after withholding`,`${STATES[S.st]} · ${S.year}년 · 보너스 실수령액`);
+    $('net').textContent=f2(b.net);
+    $('rsub').innerHTML=`${T('Bonus','보너스')} ${f2(amt)}${S.bnet?T(' (grossed up)',' (역산한 세전 금액)'):''} − ${T('taxes','세금')} ${f2(b.taxes)}`;
+    kp([f2(amt),T('Gross bonus','세전 보너스')],[f2(b.taxes),T('Withheld','원천징수')],[amt?pct(b.taxes/amt):'0%',T('Share of the bonus','보너스 대비')]);
+    const L2=taxLines({...b,addlMed:amt>200000});
+    $('rows').innerHTML=row(`<b>${T('Bonus','보너스')}</b>`,amt,null)+L2.map(([,a,v])=>row(a,-v,null)).join('');
+    $('tfoot').innerHTML=row(T('Bonus after withholding','보너스 실수령액'),b.net,null);
+    paint([['net',T('Take-home','실수령'),b.net,'#2A7F8F'],...L2.map(x=>[x[0],x[1],x[2],COL[x[0]]])],amt);
+    w.push(T('Social Security and the 0.9% Medicare threshold count this year\'s regular pay as entered. Withholding is not the final tax; the annual return settles it.','Social Security 상한과 Medicare 0.9% 기준에는 입력한 연간 정규 급여를 함께 계산했습니다. 원천징수는 최종 세금이 아니며, 연말 신고에서 정산됩니다.'));
+    if(S.st==='GA'&&b.gaOfficial===false)w.push(T('Georgia 2027 uses the 2026 rate until the state publishes 2027 tables.','조지아 2027년은 주 정부가 2027년 표를 내기 전까지 2026년 세율을 씁니다.'));
+  } else {
+    let gross,r;
+    if(S.mode==='gu'){gross=PayTax.grossUp({...base(),pre401kPer:0},S.target);
+      // with a 401(k) percentage the deduction scales with gross, so search directly
+      if(S.k401){let lo=0,hi=Math.max(100,S.target*3);const f=g=>PayTax.paycheck({...base(),grossPer:g,pre401kPer:g*S.k401/100}).net;while(f(hi)<S.target&&hi<1e8)hi*=2;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(f(m)>=S.target)hi=m;else lo=m}gross=Math.ceil(hi*100)/100;while(f(gross)<S.target)gross=Math.round((gross+.01)*100)/100;while(gross>=.01&&f(gross-.01)>=S.target)gross=Math.round((gross-.01)*100)/100}
+      r=PayTax.paycheck({...base(),grossPer:gross,pre401kPer:gross*S.k401/100});
+      $('rlabel').textContent=T(`${STATES[S.st]} · ${S.year} · gross pay needed per paycheck (${fname.toLowerCase()})`,`${STATES[S.st]} · ${S.year}년 · 필요한 매 급여 세전 금액 (${fname})`);
+      $('net').textContent=f2(gross);
+      $('rsub').innerHTML=`${T('Leaves','실수령')} ${f2(r.net)} ${T('after taxes of','· 세금')} ${f2(r.taxes)}`;
+      kp([f0(gross*n),T('Gross per year','연간 세전')],[S.guhrs?f2(gross*n/52/S.guhrs):'$0',T('Hourly equivalent','시급 환산')],[gross?pct(r.taxes/gross):'0%',T('Share of gross pay','총급여 대비 세금')]);
+    } else {
+      const annualGross=S.ptype==='s'?S.sal:S.rate*(S.hrs+1.5*S.oth)*52;gross=annualGross/n;
+      r=PayTax.paycheck({...base(),grossPer:gross,pre401kPer:gross*S.k401/100,tipsPer:S.ptype==='h'?S.tips:0});
+      $('rlabel').textContent=T(`${STATES[S.st]} · ${S.year} · take-home per paycheck (${fname.toLowerCase()})`,`${STATES[S.st]} · ${S.year}년 · 매 급여 실수령액 (${fname})`);
+      $('net').textContent=f2(r.net);
+      $('rsub').innerHTML=`${T('Gross','총급여')} ${f2(gross)} − ${T('taxes','세금')} ${f2(r.taxes)}${r.pre>0?` − ${T('pre-tax deductions','세전 공제')} ${f2(r.pre)}`:''}${r.tips?`<br>${T('Plus tips already received','이미 받은 팁')} ${f2(r.tips)} → ${T('total take-home','총 실수령')} ${f2(r.takeHome)}`:''}`;
+      kp([f0((r.tips?r.takeHome:r.net)*n),T('Take-home per year','연간 실수령액')],[f2(r.taxes),T('Taxes per paycheck','매 급여 세금')],[gross+r.tips?pct(r.taxes/(gross+r.tips)):'0%',T('Share of gross pay','총급여 대비 세금')]);
+      if(r.net<0)w.push(T('Taxes on the tips are larger than the wages in this check. The employer collects the shortfall from later wages or the employee pays it with the return.','팁에 대한 세금이 이번 급여보다 큽니다. 모자란 금액은 다음 급여에서 떼거나 연말 신고 때 직원이 냅니다.'));
+      showEx=true;
+    }
+    const pre=[];if(r.pre>0){const k=gross*S.k401/100;if(k>0)pre.push([T('401(k), pre-tax','401(k) 세전'),Math.min(k,gross)]);if(S.h125>0)pre.push([T('Health premium, pre-tax','건강보험료 세전'),Math.min(S.h125,gross)])}
+    const L2=taxLines(r);
+    $('rows').innerHTML=row(`<b>${T('Gross pay','총급여')}</b>`+(S.mode==='p'&&S.ptype==='h'?` <span class="hint">${f2(S.rate)} × ${S.hrs}${T(' hrs',' 시간')}${S.oth?` + ${S.oth}${T(' OT hrs × 1.5',' 초과 × 1.5')}`:''} × 52 ÷ ${n}</span>`:''),gross,gross*n)+
+      (r.tips?row(T('Reported tips (taxed, not in the check)','신고 팁 (과세, 수표에는 없음)'),r.tips,r.tips*n):'')+
+      pre.map(([a,v])=>row(a,-v,-v*n)).join('')+L2.map(([,a,v])=>row(a,-v,-v*n)).join('');
+    $('tfoot').innerHTML=row(T('Check amount','수표 금액 (실수령)'),r.net,r.net*n);
+    paint([['net',T('Take-home','실수령'),r.net,'#2A7F8F'],...pre.map(([a,v])=>['pre',a,v,'#9DA9B7']),...L2.map(x=>[x[0],x[1],x[2],COL[x[0]]])],gross+r.tips);
+    if(S.st==='GA'&&S.year===2027)w.push(T('Georgia has not published 2027 withholding tables yet; 2027 uses the 2026 Georgia rate (4.99%) and deductions.','조지아는 아직 2027년 원천징수표를 발표하지 않아, 2027년도 2026년 조지아 세율(4.99%)과 공제로 계산합니다.'));
+    if(S.st==='CA'&&S.cast==='married'&&S.caal<2)w.push(T('Married with 0 or 1 allowance uses the single standard deduction and low-income limit.','기혼이라도 공제 수가 0~1이면 Single과 같은 표준공제·저소득 면제 기준을 씁니다.'));
+    if(S.mode==='p'&&S.ptype==='s')w.push(T('Salary assumed exempt from overtime.','연봉은 초과근무 수당 대상이 아니라고 가정했습니다.'));
+    notes(r);
+  }
+  if(S.mode==='bo')notes({});
   $('warn').textContent=w.join(' ');
-  notes(r);example(r,gross,n);
+  if(showEx){const g=(S.ptype==='s'?S.sal:S.rate*(S.hrs+1.5*S.oth)*52)/n;example(PayTax.paycheck({...base(),grossPer:g,pre401kPer:g*S.k401/100,tipsPer:S.ptype==='h'?S.tips:0}),g,n)}
+  else $('example').innerHTML=`<p class="sub">${T('The step-by-step example is shown in the Paycheck tab.','단계별 예시는 실수령액 탭에서 보여 줍니다.')}</p>`;
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
 function notes(r){
@@ -340,10 +417,10 @@ function notes(r){
   const SRC={NV:[],TX:[],WA:[['WA Paid Leave','https://paidleave.wa.gov/updates'],['WA Cares','https://wacaresfund.wa.gov/']],CA:[['CA EDD','https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding']],GA:[['GA DOR','https://dor.georgia.gov/documents/employers-tax-guide']]};
   const sl=[['IRS Pub. 15-T','https://www.irs.gov/publications/p15t'],['SSA','https://www.ssa.gov/oact/cola/cbb.html'],...SRC[S.st]];
   $('srcs').innerHTML=T('Sources','출처')+': '+sl.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' · ')+'. '+T('Checked December 17, 2026.','2026년 12월 17일 확인.');
-  $('stlinks').innerHTML=T('State payroll guides: ','주별 급여 안내: ')+Object.keys(STATES).map(k=>`<a href="/payroll/${k.toLowerCase()}">${STATES[k]}</a>`).join(' · ');
+  $('stlinks').innerHTML=T('State paycheck calculators: ','주별 실수령액 계산기: ')+Object.keys(STATES).map(k=>`<a href="/paycheck/${k.toLowerCase()}">${k}</a>`).join(' · ')+'<br>'+T('State payroll guides: ','주별 급여 안내: ')+Object.keys(STATES).map(k=>`<a href="/payroll/${k.toLowerCase()}">${STATES[k]}</a>`).join(' · ');
 }
 function example(r,gross,n){
-  if(S.fst!=='single'||S.step2||S.s3||S.s4a||S.s4b||S.k401||S.h125){
+  if(S.fst!=='single'||S.step2||S.s3||S.s4a||S.s4b||S.k401||S.h125||(S.ptype==='h'&&S.tips)){
     $('example').innerHTML=`<p class="sub">${T('The step-by-step example follows the simple case: single, no Step 2 to 4 entries and no pre-tax deductions. Clear those entries to see it.','단계별 예시는 기본 조건(Single, W-4 2~4단계 없음, 세전 공제 없음)일 때 보여 줍니다. 해당 입력을 비우면 나타납니다.')}</p>`;return}
   const y=S.year,F=PayTax.FED[y],A=gross*n,adj=Math.max(0,A+0-F.line1g.other);
   const rows=F.std.single;let b=rows[0];for(const x of rows)if(adj>=x[0])b=x;
@@ -358,13 +435,13 @@ function example(r,gross,n){
 function setLang(l){LANG=l==='ko'?'ko':'en';
   document.body.classList.toggle('ko',LANG==='ko');document.body.classList.toggle('en',LANG!=='ko');document.documentElement.lang=LANG;
   for(const b of document.querySelectorAll('#lang button')){b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',b.dataset.l===LANG)}
-  document.title=T('Paycheck Calculator 2026–2027 (NV, CA, TX, WA, GA) · taxnpaypro.com','급여 실수령액 계산기 2026–2027 (NV·CA·TX·WA·GA) · taxnpaypro.com');
+  const HS=document.documentElement.dataset.st;document.title=HS?T(`${STATES[HS]} Paycheck Calculator 2026–2027 · taxnpaypro.com`,`${STATES[HS]} 급여 실수령액 계산기 2026–2027 · taxnpaypro.com`):T('Paycheck Calculator 2026–2027 (NV, CA, TX, WA, GA) · taxnpaypro.com','급여 실수령액 계산기 2026–2027 (NV·CA·TX·WA·GA) · taxnpaypro.com');
   try{localStorage.setItem('bizlex-lang',LANG)}catch(e){}
   staticUI();calc()}
 const press=(box,attr,set)=>$(box).addEventListener('click',e=>{const b=e.target.closest(`button[${attr}]`);if(!b)return;set(b.getAttribute(attr));for(const x of $(box).children)x.setAttribute('aria-pressed',x===b);calc()});
-press('states','data-s',v=>S.st=v);press('year','data-y',v=>S.year=+v);press('ptype','data-t',v=>S.ptype=v);
+press('states','data-s',v=>S.st=v);press('mode','data-m',v=>S.mode=v);press('bmeth','data-b',v=>S.bmeth=v);press('year','data-y',v=>S.year=+v);press('ptype','data-t',v=>S.ptype=v);
 for(const k of NUMS){$(k).addEventListener('input',calc);$(k).addEventListener('change',()=>{read();$(k).value=S[k];calc()})}
-for(const k of ['freq','fst','cast','gast','step2'])$(k).addEventListener('change',calc);
+for(const k of ['freq','fst','cast','gast','step2','bnet'])$(k).addEventListener('change',calc);
 $('reset').addEventListener('click',()=>{S={...D};staticUI();calc()});
 $('print').addEventListener('click',()=>window.print());
 $('share').addEventListener('click',async()=>{read();const p=new URLSearchParams();for(const k of Object.keys(D))if(String(S[k])!==String(D[k]))p.set(k,typeof S[k]==='boolean'?(S[k]?'1':'0'):S[k]);

@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 const R='.'; const res=[]; const t=(n,ok,i='')=>res.push({n,ok:!!ok,i});
-const w=(await import(R+'/cf/worker.js')).default;
+const w=(await import('../cf/worker.js')).default;
 const env={ASSETS:{fetch:async r=>new Response('ok '+new URL(r.url||r).pathname)}};
 const src=readFileSync(R+'/cf/worker.js','utf8'); const moved=JSON.parse(src.match(/const MOVED = (\{[\s\S]*?\});/)[1]);
 for (const [from,to] of Object.entries(moved)) { const r=await w.fetch(new Request('https://taxnpaypro.com'+from+'.html'),env); const [p]=to.split('#');

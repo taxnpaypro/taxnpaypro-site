@@ -66,7 +66,7 @@ def page(code):
 <section id="ko">
 <h1>{d['ko']}({up}) 급여세 안내 2026–2027</h1>
 <p class="meta">직원 급여에서 떼는 세금과 회사가 내는 세금 · {CHECKED[0]} 확인</p>
-<div class="cta"><a href="/paycheck?st={up}&amp;lang=ko">{up} 실수령액 계산</a><a href="/payroll-cost?st={up}&amp;lang=ko">{up} 인건비 계산</a></div>
+<div class="cta"><a href="/paycheck/{code}?lang=ko">{up} 실수령액 계산</a><a href="/payroll-cost?st={up}&amp;lang=ko">{up} 인건비 계산</a></div>
 <h2>직원 급여에서 떼는 것</h2>{ul(d['emp_ko'])}
 <h2>회사가 내는 것</h2>{ul(d['er_ko'])}
 <h2>연방 (모든 주 공통)</h2>{ul(FED_KO)}
@@ -76,7 +76,7 @@ def page(code):
 <section id="en" lang="en" class="sep">
 <h2 style="font-weight:800;font-size:clamp(26px,4vw,34px);border:0;margin:0 0 6px;padding:0">{d['name']} ({up}) Payroll Taxes 2026–2027</h2>
 <p class="meta">What comes out of the paycheck and what the employer pays · checked {CHECKED[1]}</p>
-<div class="cta"><a href="/paycheck?st={up}&amp;lang=en">{up} paycheck calculator</a><a href="/payroll-cost?st={up}&amp;lang=en">{up} employer cost calculator</a></div>
+<div class="cta"><a href="/paycheck/{code}?lang=en">{up} paycheck calculator</a><a href="/payroll-cost?st={up}&amp;lang=en">{up} employer cost calculator</a></div>
 <h2>Withheld from the employee</h2>{ul(d['emp_en'])}
 <h2>Paid by the employer</h2>{ul(d['er_en'])}
 <h2>Federal (every state)</h2>{ul(FED_EN)}
