@@ -137,6 +137,7 @@ def human_size(n):
 def file_label(name, lang):
     ko = lang == 'ko'
     n = name.lower()
+    if n.endswith('.pdf') and 'test_sheet' in n: return '인쇄용 테스트 시트 (PDF)' if ko else 'Printable test sheet (PDF)'
     if n.endswith('.pdf'): return '단계별 가이드 (PDF)' if ko else 'Step-by-step guide (PDF)'
     if n.endswith('.iif'): return 'QuickBooks Desktop 가져오기 예시 (.iif)' if ko else 'QuickBooks Desktop import example (.iif)'
     if n.endswith('.csv'): return 'QuickBooks Online 가져오기 예시 (.csv)' if ko else 'QuickBooks Online import example (.csv)'

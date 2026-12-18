@@ -1,0 +1,8 @@
+{"date": "2026-12-16", "category": "quickbooks",
+ "slug": {"ko": "quickbooks-check-printing-alignment-fix-korean", "en": "quickbooks-check-printing-alignment-fix"},
+ "title": {"ko": "QuickBooks 수표가 아래로 밀려 인쇄될 때: 한 번 재고 배율·위치·급지 중 원인부터 고치는 법", "en": "Checks Printing Too Low in QuickBooks? Measure Once, Then Fix Scale, Shift or Paper Feed"},
+ "seoTitle": {"ko": "QuickBooks 수표 인쇄 위치 어긋남: 배율·위치·급지 원인별 해결법", "en": "QuickBooks Checks Printing Too Low? Fix Scale, Shift or Feed"},
+ "excerpt": {"ko": "QuickBooks Online·Desktop 수표가 어긋나게 인쇄될 때 샘플 한 장을 재서 배율·위치·급지 원인을 찾고 한 번에 고치는 법입니다.", "en": "Measure one plain-paper sample to see if scale, shift or paper feed is off, fix it once, and log misprinted checks."},
+ "downloads": {"kit": "check-print-alignment-fixer",
+  "en": ["Check_Print_Alignment_Fixer_2026_EN.xlsx", "Check_Print_Alignment_Guide_2026_EN.pdf", "Check_Print_Test_Sheet_EN.pdf"],
+  "ko": ["Check_Print_Alignment_Fixer_2026_EN_KR.xlsx", "Check_Print_Alignment_Guide_2026_EN_KR.pdf", "Check_Print_Test_Sheet_EN_KR.pdf"]}}
