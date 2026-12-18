@@ -41,6 +41,8 @@ category는 accounting(회계) · tax(세무) · payroll(급여) · quickbooks(Q
 - `wrangler.jsonc` · `cf/worker.js` : Cloudflare Workers 설정. `/글.html`과 `/글` 둘 다 그대로 열리게 합니다(GitHub Pages와 같은 동작).
 - `.assetsignore` : `src/`, `tools/`, `data/`, README 등 내부 파일은 Cloudflare에 공개하지 않습니다.
 - `404.html` : 없는 주소일 때 보이는 안내 페이지(한국어·영어).
+- `terms.html` : 이용약관·면책(한국어·영어). 모든 글·목록·홈·도구 페이지 아래에 링크가 있습니다.
+- 은행별 CSV→QBO 글 16편은 2026-12에 `blog/bank-csv-to-qbo-korean-guide.html`, `blog/bank-csv-to-qbo-quickbooks-desktop-guide.html` 두 편으로 합쳤습니다. 예전 주소는 `cf/worker.js`의 `MOVED` 목록이 해당 은행 항목으로 301 이동시킵니다.
 
 ## 공통 머리글·글꼴 (2026-12)
 - `css/site.css` : 모든 페이지가 같이 쓰는 머리글(로고 · 블로그 · 도구 · 소개 · 언어)과 글꼴 설정. 모서리 둥글기는 8px(상자·버튼)와 999px(칩) 두 가지만 씁니다.
