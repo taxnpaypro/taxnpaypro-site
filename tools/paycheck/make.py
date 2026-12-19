@@ -30,6 +30,7 @@ body[data-st=CA] .m-fp .nonca{display:none}body:not([data-sep=quit]) .fpquit{dis
 details.tiphelp{margin-top:8px}details.tiphelp summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:36px;display:flex;align-items:center}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}body[data-mode=gu] .payin{display:none!important}
 .seg.mode{margin:-6px 0 14px}
+@media(max-width:520px){.seg.mode{display:grid;grid-template-columns:1fr 1fr}.seg.mode button{min-height:44px;border-bottom:1px solid var(--rule)}.seg.mode button:nth-child(2n){border-right:0}.seg.mode button:nth-child(n+3){border-bottom:0}}
 body[data-st=CA] .st-CA,body[data-st=GA] .st-GA,body[data-pt=s] .salary{display:block}
 body[data-pt=s] .hourly{display:none}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .reset{margin-top:14px}.tools #reset{grid-column:1/-1;margin-top:0}

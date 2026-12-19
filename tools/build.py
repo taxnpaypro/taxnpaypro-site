@@ -53,12 +53,12 @@ PAGE = '''<!doctype html>
 :root{{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:var(--bg);color:var(--ink)}}
-body{{word-break:keep-all;overflow-wrap:anywhere}}
+body{{word-break:keep-all;overflow-wrap:break-word}}
 main{{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 .meta{{font-size:14px;color:var(--muted);margin:0 0 10px}}
 h1.t{{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}}
 main img{{max-width:100%;height:auto}}
-main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-width:100%}}
+main table{{display:block;max-width:100%;overflow-x:auto}} main th,main td{{overflow-wrap:normal}} main pre,main p{{max-width:100%}}
 .post{{font-size:17px;line-height:1.75;color:var(--ink)}}
 .post p{{margin:12px 0}} .post ul,.post ol{{margin:10px 0;padding-left:24px}} .post li{{margin:5px 0;line-height:1.7}}
 .post li.nl,.post ul.nl{{list-style:none}} .post ul.nl{{padding-left:0}}
@@ -269,7 +269,7 @@ def main():
     <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="/css/site.css">
     <style>
     :root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;background:#F5F6F4;color:#14202E}
-    body{word-break:keep-all;overflow-wrap:anywhere}
+    body{word-break:keep-all;overflow-wrap:break-word}
     .wrap{max-width:980px;margin:0 auto}
     .wrap{padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
     h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}

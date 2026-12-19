@@ -29,7 +29,7 @@
   --gold-ink:#E2BC63; --navy:#0A1018; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-h1,h2,h3,h4,p,li,dd{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,li,dd{word-break:keep-all;overflow-wrap:break-word}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
 .g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -198,6 +198,7 @@ a.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-und
 .about .lead2{font-size:18px;color:var(--ink)}
 .slip{background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:18px;align-self:start}
 .slip h3{font-weight:800;font-size:22px}
+@media(max-width:400px){.slip{padding:20px}}
 .slip p{margin:0;color:var(--muted);font-size:15px}
 .slip .scope{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
 .slip dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 14px;align-items:center}
