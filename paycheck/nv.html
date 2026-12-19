@@ -22,7 +22,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
-h1,h2,p,li{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p,li{word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
 .head{padding-top:clamp(26px,4vw,48px);padding-bottom:clamp(18px,2.5vw,28px)}
 .head .lede{padding-bottom:0}
@@ -60,7 +60,7 @@ button:focus-visible,a:focus-visible,.chk input:focus-visible{outline:2px solid 
 .big{font:600 clamp(40px,6.4vw,64px)/1 var(--mono);letter-spacing:-.02em;margin:10px 0 8px;font-variant-numeric:tabular-nums}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kpi{padding:12px 12px 12px 0}.kpi+.kpi{padding-left:12px;border-left:1px solid var(--rule)}
-.kpi b{display:block;font:600 clamp(16px,2.2vw,21px)/1.25 var(--mono);overflow-wrap:anywhere}
+.kpi b{display:block;font:600 clamp(16px,2.2vw,21px)/1.25 var(--mono);overflow-wrap:break-word}
 .kpi small{color:var(--muted);font-size:12px}
 .bar{display:flex;height:12px;background:var(--soft);margin:6px 0 10px}
 .bar i{display:block;height:100%;transition:width .3s}
@@ -126,6 +126,7 @@ body[data-st=CA] .m-fp .nonca{display:none}body:not([data-sep=quit]) .fpquit{dis
 details.tiphelp{margin-top:8px}details.tiphelp summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:36px;display:flex;align-items:center}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}body[data-mode=gu] .payin{display:none!important}
 .seg.mode{margin:-6px 0 14px}
+@media(max-width:520px){.seg.mode{display:grid;grid-template-columns:1fr 1fr}.seg.mode button{min-height:44px;border-bottom:1px solid var(--rule)}.seg.mode button:nth-child(2n){border-right:0}.seg.mode button:nth-child(n+3){border-bottom:0}}
 body[data-st=CA] .st-CA,body[data-st=GA] .st-GA,body[data-pt=s] .salary{display:block}
 body[data-pt=s] .hourly{display:none}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .reset{margin-top:14px}.tools #reset{grid-column:1/-1;margin-top:0}
@@ -349,7 +350,7 @@ function fillSel(id,list,cur){$(id).innerHTML=list.map(([v,t])=>`<option value="
 function staticUI(){
   $('states').innerHTML=Object.keys(STATES).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===S.st}">${k}</button>`).join('');
   $('year').innerHTML=[2026,2027].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===S.year}">${y}</button>`).join('');
-  $('mode').innerHTML=[['p',T('Paycheck','실수령액')],['gu',T('Net → gross','실수령 → 세전')],['bo',T('Bonus','보너스')],['fp',T('Final paycheck','퇴사 정산')]].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===S.mode}">${t}</button>`).join('');
+  $('mode').innerHTML=[['p',T('Paycheck','실수령액')],['gu',T('Net → gross','세전 역산')],['bo',T('Bonus','보너스')],['fp',T('Final paycheck','퇴사 정산')]].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===S.mode}">${t}</button>`).join('');
   $('sep').innerHTML=[['fire',T('Fired or laid off','해고·감원')],['quit',T('Quit','자진 퇴사')]].map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${k===S.sep}">${t}</button>`).join('');
   $('tiprate').innerHTML=TIPR.map(([k,r,l])=>`<button type="button" data-r="${k}" aria-pressed="${k===S.trate}">${L(l)} ${(r*100).toFixed(1)}%</button>`).join('');
   $('tipapply').textContent=T('Use this estimate as tips per paycheck','이 추정치를 매 급여 팁으로 넣기');
