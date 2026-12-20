@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -95,17 +96,17 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>Step 3: Set each employee's new rate</h2>
 <p>The legal minimum only forces a raise for people below the new rate. But you also need a policy for staff who are just above it. If your $17.25 shift lead ends up earning a few cents more than a brand-new hire at $17.40, expect pushback. Many owners keep a small gap, for example $0.50, for anyone who was already above the old minimum. In a spreadsheet:</p>
 <ul>
-<li>Gap target (only for staff who were above the old minimum): <code>=IF(B2&gt;OldMin, NewMin+Gap, 0)</code></li>
-<li>New rate: <code>=MAX(B2, NewMin, GapTarget)</code></li>
-<li>Raise per hour: <code>=NewRate-B2</code></li>
+<li>Gap target (only for staff who were above the old minimum): <code><span class="nb">=IF(B2&gt;OldMin,</span><wbr><span class="nb"> NewMin+Gap,</span><wbr><span class="nb"> 0)</span></code></li>
+<li>New rate: <code><span class="nb">=MAX(B2,</span><wbr><span class="nb"> NewMin,</span><wbr><span class="nb"> GapTarget)</span></code></li>
+<li>Raise per hour: <code><span class="nb">=NewRate-B2</span></code></li>
 </ul>
 <p>Here B2 is the current rate, and OldMin, NewMin and Gap are cells where you typed those values.</p>
 
 <h2>Step 4: Add overtime and employer payroll tax</h2>
 <p>Under federal law, hours over 40 in a workweek are paid at 1.5 times the regular rate, so a $0.65 raise costs $0.975 for each overtime hour. Convert weekly hours into "paid hours":</p>
-<p><code>=MIN(C2,40)+1.5*MAX(C2-40,0)</code> &nbsp; (C2 = hours per week; 45 hours becomes 47.5 paid hours)</p>
+<p><code><span class="nb">=MIN(C2,</span><wbr><span class="nb">40)+1.5*MAX(C2-40,</span><wbr><span class="nb">0)</span></code> &nbsp; (C2 = hours per week; 45 hours becomes 47.5 paid hours)</p>
 <p>Then add the employer's share of payroll tax. For 2026, IRS Publication 15 lists Social Security at 6.2% and Medicare at 1.45% for the employer, 7.65% together. If you know your state unemployment and workers' comp rates, add them too.</p>
-<p><code>=Raise*PaidHours*52*(1+7.65%)</code> &nbsp; gives the extra yearly cost for that employee.</p>
+<p><code><span class="nb">=Raise*PaidHours*52*(1+7.65%)</span></code> &nbsp; gives the extra yearly cost for that employee.</p>
 <p>Some states, including California, also have daily overtime rules. If your staff regularly work long days, count those hours too.</p>
 
 <h2>Step 5: Total it and compare with your sales</h2>
@@ -135,7 +136,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>A raise that starts mid-year</h3>
 <p>For a later start date, multiply the yearly cost by the share of the year left. A March 1, 2027 start covers 306 of 365 days, or 83.8%.</p>
 
-<h2>Common mistakes</h2>
+<h2>Costs left out of a wage-increase budget</h2>
 <ul>
 <li>Using the state rate when your city's rate is higher.</li>
 <li>Multiplying by 40 hours and ignoring overtime.</li>
@@ -157,17 +158,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>Can I count tips toward the minimum wage in California?</h3>
 <p>No. California's labor department says an employer may not use tips as a credit toward the minimum wage.</p>
 
-<h2>Checklist</h2>
-<ul class="nl">
-<li>☐ State and city 2027 rate confirmed on an official site</li>
-<li>☐ Every hourly employee listed with rate, hours and tipped Y/N</li>
-<li>☐ Gap policy decided</li>
-<li>☐ Overtime and 7.65% payroll tax included</li>
-<li>☐ Salaried managers checked against the exempt salary line</li>
-<li>☐ Payroll updated for hours worked from the start date</li>
-<li>☐ Prices and 2027 budget reviewed</li>
-<li>☐ First January paycheck checked</li>
-</ul>
+
 
 <p class="fine"><b>Disclaimer:</b> This article is for educational purposes only and is not tax, legal or payroll advice. Minimum wage, tip credit and exemption rules vary by state, city and industry and change often. Confirm the rules for your location with the official agency, and consult a qualified professional for your situation. All example businesses and numbers are invented.</p>
 
@@ -191,4 +182,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

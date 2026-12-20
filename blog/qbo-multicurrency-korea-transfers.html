@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -156,7 +157,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p><b>Check Korea-side obligations too</b> &nbsp; If you are a Korean resident or if Korean accounts or transfers to or from Korea are involved, reporting obligations may also apply in Korea, separate from the US. This article does not cover Korean rules or amounts; confirm with a Korean tax accountant (세무사).</p>
 <p>For nonresidents who own a US LLC, see <a href="us-llc-for-korean-nonresidents.html">US LLC for Korean Nonresidents</a>.</p>
 <figure><img src="img/2026-11-23_QBO_Multicurrency_Korea/Fig04_Korea_Transfer_Flow_EN.png" alt="Flowchart: enter KRW bill, wire payment, separate the fee, FX difference, month-end revaluation, confirm with accountant" width="1200" height="538" /><figcaption>Figure 4. Recording a Korea transaction at a glance</figcaption></figure>
-<h2>7. Common mistakes</h2>
+<h2>7. Currency settings that cannot be undone</h2>
 <ul>
 <li><b>Turning it on "just to try"</b>: Multicurrency can't be turned off. If you want to test, use a separate trial company first.</li>
 <li><b>Mixing two currencies on one vendor</b>: one vendor carries one currency. Create a separate vendor for each currency.</li>
@@ -175,19 +176,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>The tax treatment depends on the type of transaction and the business entity. Keep the amounts clearly separated in your books and confirm the treatment with a CPA, EA or other licensed professional.</p>
 <h3>Q. My Korean account balance is small. Does FBAR still matter?</h3>
 <p>The IRS test looks at whether the aggregate value of foreign financial accounts exceeded $10,000 at any time during the year. With several accounts, the total counts, so confirm your situation with a professional.</p>
-<h2>9. Self-check checklist</h2>
-<ul>
-<li>☐ Confirmed you actually have KRW bills, KRW accounts or KRW invoices</li>
-<li>☐ Confirmed your plan is Essentials or higher and whether you use Bill Pay or Payments</li>
-<li>☐ Saved a Balance Sheet and Profit and Loss before turning it on</li>
-<li>☐ Confirmed the home currency is USD</li>
-<li>☐ Added (KRW)/(USD) to vendor names by currency</li>
-<li>☐ Recorded wire fees as a separate expense</li>
-<li>☐ Agreed with your accountant on month-end revaluation</li>
-<li>☐ Confirmed foreign account totals and FBAR status with a professional</li>
-<li>☐ Confirmed Korea-side obligations with a Korean tax accountant</li>
-</ul>
-<h2>10. Related reading</h2>
+
+<h2>9. Related reading</h2>
 <ul>
 <li><a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online Basics: 10 Things to Know When You Start</a></li>
 <li><a href="qbo-bills-accounts-payable.html">Bills and Accounts Payable in QBO</a></li>
@@ -200,18 +190,18 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
 <h2>Sources</h2>
 <ul>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/multi-currency/turn-on-multicurrency/00/185930">Intuit QuickBooks Help: Set up and use Multicurrency in QuickBooks Online</a> — 확인일 2026-11-23</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/multicurrency/learn-multicurrency-quickbooks-online/L5krkKQi8_US_en_US">Intuit QuickBooks Help: Set up and use Multicurrency in QuickBooks Online (US article)</a> — 확인일 2026-11-23</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/currency/enter-use-exchange-rates/L5cZfINVo_US_en_US">Intuit QuickBooks Help: Enter and use own exchange rates in QuickBooks</a> — 확인일 2026-11-23</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/multicurrency/enter-home-currency-adjustments-foreign-balances/L40cB0sr4_US_en_US">Intuit QuickBooks Help: Enter home currency adjustments for your foreign balances</a> — 확인일 2026-11-23</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/frequently-asked-questions-home-currency/L9wkSS2RA_US_en_US">Intuit QuickBooks Help: Frequently asked questions about home currency adjustments</a> — 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar">IRS: Report of Foreign Bank and Financial Accounts (FBAR)</a> — 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates">IRS: Yearly average currency exchange rates</a> — 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates">IRS: Foreign currency and currency exchange rates</a> — 확인일 2026-11-23</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/multi-currency/turn-on-multicurrency/00/185930">Intuit QuickBooks Help: Set up and use Multicurrency in QuickBooks Online</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/multicurrency/learn-multicurrency-quickbooks-online/L5krkKQi8_US_en_US">Intuit QuickBooks Help: Set up and use Multicurrency in QuickBooks Online (US article)</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/currency/enter-use-exchange-rates/L5cZfINVo_US_en_US">Intuit QuickBooks Help: Enter and use own exchange rates in QuickBooks</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/multicurrency/enter-home-currency-adjustments-foreign-balances/L40cB0sr4_US_en_US">Intuit QuickBooks Help: Enter home currency adjustments for your foreign balances</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/frequently-asked-questions-home-currency/L9wkSS2RA_US_en_US">Intuit QuickBooks Help: Frequently asked questions about home currency adjustments</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar">IRS: Report of Foreign Bank and Financial Accounts (FBAR)</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates">IRS: Yearly average currency exchange rates</a> — 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates">IRS: Foreign currency and currency exchange rates</a> — 확인일 <span class="nw">2026-11-23</span></li>
 </ul>
 </div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

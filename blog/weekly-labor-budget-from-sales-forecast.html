@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -105,9 +106,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>The manager’s draft has nine hourly people and one salaried manager at $1,150 a week. It only uses 346 hourly hours, well under 406.6, and yet it lands above 30%. The reason is overtime. Under the Fair Labor Standards Act, covered nonexempt employees generally must receive at least one and one-half times their regular rate for hours over 40 in a workweek, and averaging hours over two or more weeks is not permitted (DOL Wage and Hour Division, Fact Sheet #23). The workweek is a fixed, regularly recurring 168-hour period, so pick the day your week starts and keep it. Some states add daily overtime or other stricter rules; check your state labor agency, because the math below is federal only.</p>
 <p>For each person, with weekly hours in L2 and the hourly rate in C2:</p>
 <ul>
-<li>Regular hours: <code>=MIN(L2,40)</code></li>
-<li>Overtime hours: <code>=MAX(0,L2-40)</code></li>
-<li>Gross pay: <code>=C2*MIN(L2,40)+C2*1.5*MAX(0,L2-40)</code></li>
+<li>Regular hours: <code><span class="nb">=MIN(L2,</span><wbr><span class="nb">40)</span></code></li>
+<li>Overtime hours: <code><span class="nb">=MAX(0,</span><wbr><span class="nb">L2-40)</span></code></li>
+<li>Gross pay: <code><span class="nb">=C2*MIN(L2,</span><wbr><span class="nb">40)+C2*1.5*MAX(0,</span><wbr><span class="nb">L2-40)</span></code></li>
 </ul>
 <table>
 <tr class="hd"><th>Draft schedule line (sample values)</th><th class="r nw">Hours</th><th class="r nw">Overtime</th><th class="r nw">Gross pay</th></tr>
@@ -132,10 +133,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>A budget only helps if you compare it with what actually happened. After each payroll, record actual sales and the gross pay from the payroll register for that workweek (pay before deductions). Apply the same burden factor to get total labor.</p>
 <table>
 <tr class="hd"><th>Week starting (sample values)</th><th class="r nw">Sales</th><th class="r nw">Gross pay</th><th class="r nw">Labor %</th><th class="r nw">vs 30% target</th></tr>
-<tr><td>01/04/2027</td><td class="r nw">$27,400</td><td class="r nw">$7,950.00</td><td class="r nw">32.4%</td><td class="r nw">+2.4 pts</td></tr>
-<tr><td>01/11/2027</td><td class="r nw">$28,900</td><td class="r nw">$8,420.50</td><td class="r nw">32.5%</td><td class="r nw">+2.5 pts</td></tr>
-<tr><td>01/18/2027</td><td class="r nw">$26,200</td><td class="r nw">$8,310.00</td><td class="r nw">35.4%</td><td class="r nw">+5.4 pts</td></tr>
-<tr><td>01/25/2027</td><td class="r nw">$30,100</td><td class="r nw">$8,505.25</td><td class="r nw">31.5%</td><td class="r nw">+1.5 pts</td></tr>
+<tr><td><span class="nw">01/04/2027</span></td><td class="r nw">$27,400</td><td class="r nw">$7,950.00</td><td class="r nw">32.4%</td><td class="r nw">+2.4 pts</td></tr>
+<tr><td><span class="nw">01/11/2027</span></td><td class="r nw">$28,900</td><td class="r nw">$8,420.50</td><td class="r nw">32.5%</td><td class="r nw">+2.5 pts</td></tr>
+<tr><td><span class="nw">01/18/2027</span></td><td class="r nw">$26,200</td><td class="r nw">$8,310.00</td><td class="r nw">35.4%</td><td class="r nw">+5.4 pts</td></tr>
+<tr><td><span class="nw">01/25/2027</span></td><td class="r nw">$30,100</td><td class="r nw">$8,505.25</td><td class="r nw">31.5%</td><td class="r nw">+1.5 pts</td></tr>
 <tr class="b"><td>4 weeks</td><td class="r nw">$112,600</td><td class="r nw">$33,185.75</td><td class="r nw">32.9%</td><td class="r nw">+2.9 pts</td></tr>
 </table>
 <p>January ran about three points over. Week 3 is the one to investigate: sales dipped to $26,200 but payroll barely moved, which usually means the schedule was written for a busier week and nobody cut shifts when the forecast changed.</p>
@@ -172,15 +173,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <h3>Sources</h3>
 <ul>
-<li><a href="https://www.irs.gov/taxtopics/tc751">IRS – Topic No. 751, Social Security and Medicare withholding rates</a> (checked 2026-12-18)</li>
-<li><a href="https://www.irs.gov/publications/p15">IRS – Publication 15 (2027), (Circular E), Employer’s Tax Guide</a> (checked 2026-12-18)</li>
-<li><a href="https://www.irs.gov/taxtopics/tc759">IRS – Topic No. 759, Form 940, Employer’s Annual Federal Unemployment (FUTA) Tax Return</a> (checked 2026-12-18)</li>
-<li><a href="https://www.irs.gov/pub/irs-pdf/f941.pdf">IRS – Form 941 (Rev. March 2026), Employer’s Quarterly Federal Tax Return</a> (checked 2026-12-18)</li>
-<li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">U.S. Department of Labor, Wage and Hour Division – Fact Sheet #23: Overtime Pay Requirements of the FLSA</a> (checked 2026-12-18)</li>
+<li><a href="https://www.irs.gov/taxtopics/tc751">IRS – Topic No. 751, Social Security and Medicare withholding rates</a> (checked <span class="nw">2026-12-18</span>)</li>
+<li><a href="https://www.irs.gov/publications/p15">IRS – Publication 15 (2027), (Circular E), Employer’s Tax Guide</a> (checked <span class="nw">2026-12-18</span>)</li>
+<li><a href="https://www.irs.gov/taxtopics/tc759">IRS – Topic No. 759, Form 940, Employer’s Annual Federal Unemployment (FUTA) Tax Return</a> (checked <span class="nw">2026-12-18</span>)</li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/f941.pdf">IRS – Form 941 (Rev. March 2026), Employer’s Quarterly Federal Tax Return</a> (checked <span class="nw">2026-12-18</span>)</li>
+<li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">U.S. Department of Labor, Wage and Hour Division – Fact Sheet #23: Overtime Pay Requirements of the FLSA</a> (checked <span class="nw">2026-12-18</span>)</li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/labor-cost-percentage-planner/Labor_Cost_Percentage_Planner_2027_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Labor_Cost_Percentage_Planner_2027_EN.xlsx · 19 KB</small></li><li><a href="/downloads/labor-cost-percentage-planner/Labor_Cost_Planner_Guide_2027_EN.pdf" download>Step-by-step guide (PDF)</a><small>Labor_Cost_Planner_Guide_2027_EN.pdf · 65 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

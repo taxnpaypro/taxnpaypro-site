@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,38 +71,38 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <main>
 <p class="meta">2026-11-11 · 세무</p>
 <h1 class="t">나는 미국 세법상 거주자일까? 183일 실질 체류 테스트 일수 세는 법 (2026)</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>한국과 미국을 오가며 지내다 보면 꼭 한 번은 이 질문을 만납니다. "나는 미국 세법상 거주자인가, 비거주자인가?" 한국에 살면서 미국 법인 일로 자주 출장 오시는 사장님, 올해 투자·취업 비자로 오신 분, 유학생과 연구원, 자녀 집에 몇 달씩 머무시는 부모님 모두 해당됩니다. 거주자는 전 세계 소득을 Form 1040으로 신고하고, 비거주자는 원칙적으로 미국 원천 소득만 Form 1040-NR로 신고합니다. 대부분은 결국 '며칠 있었나'로 갈리는데, 이 계산을 틀리는 경우가 의외로 많습니다.</p>
-<p>이 글에서는 IRS의 <b>실질 체류 테스트(Substantial Presence Test, 흔히 183일 규칙)</b>를 순서대로 따라 할 수 있게 정리했습니다. 엑셀·구글 시트에 그대로 입력할 수 있는 수식, 계산 예시, 결과를 바꾸는 예외 규정, 2026 과세연도 서식과 마감일까지 담았습니다.</p>
+<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>한국과 미국을 오가며 지내다 보면 꼭 한 번은 이 질문을 만납니다. "나는 미국 세법상 거주자인가, 비거주자인가?" 한국에 살면서 미국 법인 일로 자주 출장 오시는 사장님, 올해 투자·취업 비자로 오신 분, 유학생과 연구원, 자녀 집에 몇 달씩 머무시는 부모님 모두 해당됩니다. 거주자는 전 세계 소득을 Form 1040으로 신고하고, 비거주자는 원칙적으로 미국 원천 소득만 Form <span class="nw">1040-NR</span>로 신고합니다. 대부분은 결국 '며칠 있었나'로 갈리는데, 이 계산을 틀리는 경우가 의외로 많습니다.</p>
+<p>이 글에서는 IRS의 <b>실질 체류 <span class="nw">테스트(Substantia</span>l Presence Test, 흔히 183일 규칙)</b>를 순서대로 따라 할 수 있게 정리했습니다. 엑셀·구글 시트에 그대로 입력할 수 있는 수식, 계산 예시, 결과를 바꾸는 예외 규정, 2026 과세연도 서식과 마감일까지 담았습니다.</p>
 <h2>1단계: 테스트의 두 가지 조건</h2>
 <p>아래 두 조건을 모두 충족하면 2026년 실질 체류 테스트를 충족합니다.</p>
 <ol><li><b>2026년에 31일 이상</b> 미국에 실제로 있었고,</li><li>2026·2025·2024년을 합쳐 <b>183일 이상</b>: 2026년 일수는 전부, 2025년 일수는 <b>1/3</b>, 2024년 일수는 <b>1/6</b>만 셉니다.</li></ol>
-<p>그해 하루라도 영주권(green card)을 갖고 있었다면 일수와 관계없이 '영주권 테스트'로 거주자입니다.</p>
+<p>그해 하루라도 <span class="nw">영주권(green</span> <span class="nw">card)을</span> 갖고 있었다면 일수와 관계없이 '영주권 테스트'로 거주자입니다.</p>
 <figure><img width="1200" height="801" src="img/2026-11-11_Substantial_Presence_Test/Fig01_Decision_Flow_KR.png" alt="2026년 거주자 판정 흐름도: 영주권, 31일, 183일 가중 합계, 더 밀접한 관계 예외" /><figcaption>그림 1. 네 가지 질문을 순서대로 따라가 보세요 (예시 흐름이며 세무 자문이 아닙니다).</figcaption></figure>
 <h2>2단계: 미국에 있었던 날을 모두 세기</h2>
 <p>IRS는 하루 중 잠깐이라도 미국에 있었던 날을 1일로 봅니다. 그래서 입국한 날과 출국한 날 모두 셉니다. 호텔에 3박 했다면 보통 4일입니다.</p>
-<p>가장 정확한 방법은 미국 CBP 공식 사이트에서 I-94 출입국 기록(travel history)을 내려받아 탑승권·여권 도장과 맞춰 보는 것입니다. 시트에 여행 한 번당 한 줄씩 적습니다.</p>
-<table><thead><tr><th>열</th><th>입력 내용</th><th>예시 (예시 값)</th></tr></thead><tbody><tr><td>A</td><td>입국일</td><td>2026-06-01</td></tr><tr><td>B</td><td>출국일</td><td>2026-07-31</td></tr><tr><td>C</td><td>2026년 일수</td><td>=MAX(0,MIN(B2,DATE(2026,12,31))-MAX(A2,DATE(2026,1,1))+1) → 61</td></tr><tr><td>D</td><td>2025년 일수</td><td>=MAX(0,MIN(B2,DATE(2025,12,31))-MAX(A2,DATE(2025,1,1))+1) → 0</td></tr><tr><td>E</td><td>2024년 일수</td><td>같은 수식에 2024 → 0</td></tr></tbody></table><p class="fine">예시 값입니다. 여행마다 한 줄씩 수식을 복사하고, 열마다 =SUM(C2:C50)으로 합계를 냅니다.</p>
+<p>가장 정확한 방법은 미국 CBP 공식 사이트에서 <span class="nw">I-94</span> 출입국 <span class="nw">기록(travel</span> <span class="nw">history)을</span> 내려받아 탑승권·여권 도장과 맞춰 보는 것입니다. 시트에 여행 한 번당 한 줄씩 적습니다.</p>
+<table><thead><tr><th>열</th><th>입력 내용</th><th>예시 (예시 값)</th></tr></thead><tbody><tr><td>A</td><td>입국일</td><td><span class="nw">2026-06-01</span></td></tr><tr><td>B</td><td>출국일</td><td><span class="nw">2026-07-31</span></td></tr><tr><td>C</td><td>2026년 일수</td><td><code><span class="nb">=MAX(0,</span><wbr><span class="nb">MIN(B2,</span><wbr><span class="nb">DATE(2026,</span><wbr><span class="nb">12,</span><wbr><span class="nb">31))-MAX(A2,</span><wbr><span class="nb">DATE(2026,</span><wbr><span class="nb">1,</span><wbr><span class="nb">1))+1)</span></code> → 61</td></tr><tr><td>D</td><td>2025년 일수</td><td><code><span class="nb">=MAX(0,</span><wbr><span class="nb">MIN(B2,</span><wbr><span class="nb">DATE(2025,</span><wbr><span class="nb">12,</span><wbr><span class="nb">31))-MAX(A2,</span><wbr><span class="nb">DATE(2025,</span><wbr><span class="nb">1,</span><wbr><span class="nb">1))+1)</span></code> → 0</td></tr><tr><td>E</td><td>2024년 일수</td><td>같은 수식에 2024 → 0</td></tr></tbody></table><p class="fine">예시 값입니다. 여행마다 한 줄씩 수식을 복사하고, 열마다 =SUM(<span class="nw">C2:C50)으로</span> 합계를 냅니다.</p>
 <p>MIN·MAX가 여행 기간을 해당 연도 안으로 잘라 주기 때문에, 2024년 11월 2일부터 2025년 1월 13일까지 머문 경우 2024년 60일, 2025년 13일로 정확히 나뉩니다.</p>
 <h3>세지 않는 날</h3>
 <ul><li>캐나다·멕시코에 살면서 미국으로 정기 통근한 날</li><li>미국 밖 두 곳 사이를 이동하며 미국에 24시간 미만 머문 날 (경유)</li><li>외국 선박의 정규 승무원으로 머문 날</li><li>미국에 있는 동안 생긴 질병 때문에 출국하지 못한 날</li><li>면제자로 있었던 날: F·J·M·Q 비자의 일정 학생, J·Q 비자의 교사·연수생 등</li></ul>
 <p>이 일수는 3단계 전에 연도별 합계에서 뺍니다. 면제자나 질병으로 머문 분은 보통 Form 8843으로 그 내용을 신고합니다.</p>
 <h2>3단계: 가중 합계 계산</h2>
-<p>B2(올해), B3(작년), B4(재작년)에 연도별 합계를 넣으면 수식 하나로 결과가 나옵니다.</p>
-<p><code>=IF(AND(B2&gt;=31, B2+B3/3+B4/6&gt;=183), "충족", "미충족")</code></p>
+<p>B2(올해), B3(작년), B4(<span class="nw">재작년)에</span> 연도별 합계를 넣으면 수식 하나로 결과가 나옵니다.</p>
+<p><code><span class="nb">=IF(AND(B2&gt;=31,</span><wbr><span class="nb"> B2+B3/3+B4/6&gt;=183),</span><wbr><span class="nb"> "충족",</span><wbr><span class="nb"> "미충족")</span></code></p>
 <figure><img width="1200" height="573" src="img/2026-11-11_Substantial_Presence_Test/Fig02_Weighted_Days_KR.png" alt="예시 A 막대 그래프: 2026년 150일, 2025년 환산 40일, 2024년 환산 30일, 합계 220일로 183일 기준선을 넘음" /><figcaption>그림 2. 예시 A: 150 + 40 + 30 = 220일 (예시 값).</figcaption></figure>
-<table><thead><tr><th>예시 (예시 값)</th><th>2026 / 2025 / 2024 일수</th><th>계산</th><th>결과</th></tr></thead><tbody><tr><td>A. 한국에 살며 미국 법인에 오가는 사장님</td><td>150 / 120 / 180</td><td>150 + 40 + 30 = 220</td><td>충족</td></tr><tr><td>B. 2026년 6월 투자 비자로 이주</td><td>200 / 20 / 0</td><td>200 + 6.7 + 0 = 206.7</td><td>충족</td></tr><tr><td>C. F-1 유학생 (모두 면제일)</td><td>300 / 330 / 250</td><td>0 + 0 + 0 = 0</td><td>미충족</td></tr><tr><td>D. 해마다 4개월 머무는 겨울 체류자</td><td>121 / 121 / 121</td><td>121 + 40.3 + 20.2 = 181.5</td><td>미충족</td></tr></tbody></table><p class="fine">설명을 위한 예시 값입니다. 실제 결과는 본인 사실관계에 따라 달라집니다.</p>
+<table><thead><tr><th>예시 (예시 값)</th><th>2026 / 2025 / 2024 일수</th><th>계산</th><th>결과</th></tr></thead><tbody><tr><td>A. 한국에 살며 미국 법인에 오가는 사장님</td><td>150 / 120 / 180</td><td>150 + 40 + 30 = 220</td><td>충족</td></tr><tr><td>B. 2026년 6월 투자 비자로 이주</td><td>200 / 20 / 0</td><td>200 + 6.7 + 0 = 206.7</td><td>충족</td></tr><tr><td>C. <span class="nw">F-1</span> 유학생 (모두 면제일)</td><td>300 / 330 / 250</td><td>0 + 0 + 0 = 0</td><td>미충족</td></tr><tr><td>D. 해마다 4개월 머무는 겨울 체류자</td><td>121 / 121 / 121</td><td>121 + 40.3 + 20.2 = 181.5</td><td>미충족</td></tr></tbody></table><p class="fine">설명을 위한 예시 값입니다. 실제 결과는 본인 사실관계에 따라 달라집니다.</p>
 <p>예시 A를 보세요. 2026년에는 150일만 있었지만 이전 2년 때문에 70일이 더해져 테스트를 충족합니다. "올해 183일이 안 되니 비거주자"라고 단정하면 안 되는 이유입니다.</p>
 <h3>올해 남은 일수는?</h3>
-<p>거꾸로 계산하면 됩니다. =CEILING(183-B3/3-B4/6,1)-1 은 가중 합계 183일 미만으로 남을 수 있는 올해 최대 일수입니다. 결과가 31 미만이면 31일 조건 덕분에 30일까지는 괜찮습니다. 예시 D는 183 − 40.3 − 20.2 = 122.5이므로 122일까지는 미충족입니다. 하루 더는 괜찮지만 이틀 더 있으면 충족하게 됩니다.</p>
+<p>거꾸로 계산하면 됩니다. =CEILING(<span class="nw">183-B3</span>/<span class="nw">3-B4</span>/6,1)-1 은 가중 합계 183일 미만으로 남을 수 있는 올해 최대 일수입니다. 결과가 31 미만이면 31일 조건 덕분에 30일까지는 괜찮습니다. 예시 D는 183 − 40.3 − 20.2 = 122.5이므로 122일까지는 미충족입니다. 하루 더는 괜찮지만 이틀 더 있으면 충족하게 됩니다.</p>
 <h2>4단계: 결론 내리기 전에 예외 확인</h2>
-<table><thead><tr><th>규정</th><th>적용되는 경우</th><th>서식</th></tr></thead><tbody><tr><td>더 밀접한 관계 예외</td><td>올해 183일 미만, 외국에 세법상 근거지(tax home), 미국보다 그 나라와 더 밀접한 관계. 영주권을 신청했거나 절차를 밟았다면 쓸 수 없습니다.</td><td>Form 8840</td></tr><tr><td>학생</td><td>면제 학생으로 있던 날은 세지 않습니다. 학생으로 5개 역년을 넘기면, 영구 거주 의사가 없음을 보이지 않는 한 면제되지 않습니다.</td><td>Form 8843</td></tr><tr><td>교사·연수생</td><td>이전 6개 역년 중 2년(일부라도) 교사·연수생·학생으로 면제받았다면 면제되지 않습니다 (외국 고용주가 급여를 준 경우 특칙).</td><td>Form 8843</td></tr><tr><td>조세조약 거주지 판정</td><td>한국처럼 조약 체결국의 세법상 거주자이기도 하면, 조약에 따라 그 나라 거주자로 볼 수 있습니다. 신고 방식이 달라집니다.</td><td>Form 1040-NR + Form 8833</td></tr></tbody></table><p class="fine">교육용 요약입니다. 모든 조건은 서식 안내문에서 확인하세요.</p>
+<table><thead><tr><th>규정</th><th>적용되는 경우</th><th>서식</th></tr></thead><tbody><tr><td>더 밀접한 관계 예외</td><td>올해 183일 미만, 외국에 세법상 <span class="nw">근거지(tax</span> home), 미국보다 그 나라와 더 밀접한 관계. 영주권을 신청했거나 절차를 밟았다면 쓸 수 없습니다.</td><td>Form 8840</td></tr><tr><td>학생</td><td>면제 학생으로 있던 날은 세지 않습니다. 학생으로 5개 역년을 넘기면, 영구 거주 의사가 없음을 보이지 않는 한 면제되지 않습니다.</td><td>Form 8843</td></tr><tr><td>교사·연수생</td><td>이전 6개 역년 중 2<span class="nw">년(일부라도)</span> 교사·연수생·학생으로 면제받았다면 면제되지 않습니다 (외국 고용주가 급여를 준 경우 특칙).</td><td>Form 8843</td></tr><tr><td>조세조약 거주지 판정</td><td>한국처럼 조약 체결국의 세법상 거주자이기도 하면, 조약에 따라 그 나라 거주자로 볼 수 있습니다. 신고 방식이 달라집니다.</td><td>Form <span class="nw">1040-NR</span> + Form 8833</td></tr></tbody></table><p class="fine">교육용 요약입니다. 모든 조건은 서식 안내문에서 확인하세요.</p>
 <p>예시 A는 전형적인 '더 밀접한 관계' 사례입니다. 2026년 183일 미만이고, 주된 사업과 집이 한국에 있으며, 영주권을 신청하지 않았습니다. Form 8840을 기한 내에 내면 2026년 비거주자로 인정받을 수 있습니다. 반면 예시 B는 2026년에 183일 이상 있었으므로 이 예외를 쓸 수 없습니다.</p>
 <h3>처음 온 해와 떠나는 해</h3>
-<p>일수 기준 거주자는 보통 테스트를 충족한 해에 처음 미국에 온 날부터 거주자가 되고, 그 날짜를 정할 때 최대 10일은 무시할 수 있습니다. 온 해와 떠나는 해는 일부 거주자·일부 비거주자인 '이중 신분(dual-status)' 연도인 경우가 많아 더 꼼꼼히 봐야 합니다.</p>
+<p>일수 기준 거주자는 보통 테스트를 충족한 해에 처음 미국에 온 날부터 거주자가 되고, 그 날짜를 정할 때 최대 10일은 무시할 수 있습니다. 온 해와 떠나는 해는 일부 거주자·일부 비거주자인 '이중 <span class="nw">신분(dual-statu</span>s)' 연도인 경우가 많아 더 꼼꼼히 봐야 합니다.</p>
 <h2>5단계: 서식과 마감일 메모</h2>
 <figure><img width="1200" height="362" src="img/2026-11-11_Substantial_Presence_Test/Fig03_Key_Dates_KR.png" alt="2026년 12월 31일부터 2027년 6월 15일까지 주요 날짜 타임라인" /><figcaption>그림 3. 2026 과세연도 주요 날짜. 최신 IRS 안내문으로 확인하세요.</figcaption></figure>
-<ul><li><b>Form 1040</b> (거주자): 2027년 4월 15일</li><li><b>Form 1040-NR</b> (비거주자): 원천징수 대상 미국 급여가 있으면 보통 2027년 4월 15일, 없으면 2027년 6월 15일</li><li><b>Form 8843</b>·<b>Form 8840</b>: Form 1040-NR에 첨부. 신고서를 낼 필요가 없다면 서식 안내에 따라 Form 1040-NR 마감일까지 텍사스 Austin IRS 센터로 우편 발송</li><li><b>Form 8833</b>: 조약상 거주지 판정을 주장할 때 Form 1040-NR에 첨부</li></ul>
-<h2>자주 하는 실수</h2>
+<ul><li><b>Form 1040</b> (거주자): 2027년 4월 15일</li><li><b>Form <span class="nw">1040-NR</span></b> (비거주자): 원천징수 대상 미국 급여가 있으면 보통 2027년 4월 15일, 없으면 2027년 6월 15일</li><li><b>Form 8843</b>·<b>Form 8840</b>: Form <span class="nw">1040-NR</span>에 첨부. 신고서를 낼 필요가 없다면 서식 안내에 따라 Form <span class="nw">1040-NR</span> 마감일까지 텍사스 Austin IRS 센터로 우편 발송</li><li><b>Form 8833</b>: 조약상 거주지 판정을 주장할 때 Form <span class="nw">1040-NR</span>에 첨부</li></ul>
+<h2>세법상 거주자 판정을 바꾸는 일수 계산 실수</h2>
 <ul><li>날 수가 아니라 박 수로 세거나, 입국일·출국일을 빼먹는 것</li><li>올해만 보고 작년·재작년 일수를 무시하는 것</li><li>예약 변경으로 겹친 여행을 두 번 입력하는 것</li><li>학생은 계속 면제라고 생각하는 것 (5년 한도를 쉽게 넘깁니다)</li><li>Form 8840 기한을 놓쳐 '더 밀접한 관계' 예외를 못 쓰게 되는 것</li><li>Form 8833 없이 조약 적용을 주장하는 것</li></ul>
 <h2>자주 묻는 질문</h2>
 <h3>밤 11시에 도착해도 그날을 세나요?</h3>
@@ -112,17 +113,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>미국 밖 두 곳 사이를 이동하면서 24시간 미만 머문 경우라면 세지 않습니다.</p>
 <h3>1/3, 1/6은 반올림하나요?</h3>
 <p>IRS 예시는 분수를 그대로 씁니다. 기준선 근처라면 소수점을 그대로 두는 것이 안전합니다.</p>
-<h3>이걸로 주(州) 거주자나 이민 신분도 정해지나요?</h3>
+<h3>이걸로 <span class="nw">주(州)</span> 거주자나 이민 신분도 정해지나요?</h3>
 <p>아닙니다. 주마다 거주자 기준이 따로 있고, 세법상 거주자는 이민 신분과 별개입니다.</p>
-<h2>체크리스트</h2>
-<ul><li>I-94 출입국 기록 내려받기</li><li>2024·2025·2026년 여행 모두 적기</li><li>연도별 합계에서 면제·제외 일수 빼기</li><li>31일 조건과 183일 가중 합계 계산</li><li>영주권, 학생·교사 규정, 더 밀접한 관계, 조세조약 확인</li><li>남은 일수로 12월 일정 계획</li><li>Form 1040/1040-NR, 8843·8840·8833 마감일 메모</li><li>출력본을 올해 자료와 함께 보관</li></ul>
-<p>위 과정을 그대로 해 주는 <b>미국 세법상 거주자 판정 일수 계산기 2026</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+
+<p>위 과정을 그대로 해 주는 <b>미국 세법상 거주자 판정 일수 계산기 2026</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 <p><i>이 글은 교육용 정보이며 세무·법률·이민 자문이 아닙니다. 규정은 바뀔 수 있고 상황마다 다르므로, 신고 전 최신 IRS 안내문을 확인하거나 자격 있는 전문가와 상의하세요.</i></p>
 <h3>출처</h3>
-<ul><li><a href="https://www.irs.gov/pub/irs-pdf/f8843.pdf">IRS Form 8843 (2026), Statement for Exempt Individuals and Individuals With a Medical Condition</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/f8840.pdf">IRS Form 8840 (2026), Closer Connection Exception Statement for Aliens</a></li><li><a href="https://www.irs.gov/publications/p519">IRS Publication 519, U.S. Tax Guide for Aliens</a></li><li><a href="https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test">IRS: Substantial presence test</a></li><li><a href="https://www.irs.gov/instructions/i1040nr">IRS: Instructions for Form 1040-NR</a></li></ul>
+<ul><li><a href="https://www.irs.gov/pub/irs-pdf/f8843.pdf">IRS Form 8843 (2026), Statement for Exempt Individuals and Individuals With a Medical Condition</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/f8840.pdf">IRS Form 8840 (2026), Closer Connection Exception Statement for Aliens</a></li><li><a href="https://www.irs.gov/publications/p519">IRS Publication 519, U.S. Tax Guide for Aliens</a></li><li><a href="https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test">IRS: Substantial presence test</a></li><li><a href="https://www.irs.gov/instructions/i1040nr">IRS: Instructions for Form <span class="nw">1040-NR</span></a></li></ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/us-tax-residency-day-counter/US_Tax_Residency_Day_Counter_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>US_Tax_Residency_Day_Counter_2026_EN_KR.xlsx · 34 KB</small></li><li><a href="/downloads/us-tax-residency-day-counter/US_Tax_Residency_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>US_Tax_Residency_Guide_2026_EN_KR.pdf · 416 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

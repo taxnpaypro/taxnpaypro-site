@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -130,7 +131,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <table><thead><tr><th>Line</th><th>November</th><th>How to read it</th></tr></thead><tbody><tr><td>Total income</td><td>$18,500</td><td>Sales this month</td></tr><tr><td>Total expenses</td><td>$14,200</td><td>Rent, supplies, wages and so on</td></tr><tr><td>Net income</td><td>$4,300</td><td>18,500 − 14,200 = profit this month</td></tr></tbody></table><p class="fine">Sample values.</p>
 <p>"We made $4,300, so why is the account nearly empty?" Open the cash flow report. Unpaid invoices, loan principal payments, equipment purchases and owner draws all use cash without lowering profit.</p>
 <p>At the top of every report you can change the period and the <b>accounting method (cash or accrual)</b>. Make sure it matches the basis you file taxes on.</p>
-<h2>Top five beginner mistakes</h2>
+<h2>Beginner habits that are hard to undo later</h2>
 <table><thead><tr><th>#</th><th>Mistake</th><th>Why it hurts</th><th>Do this instead</th></tr></thead><tbody><tr><td>1</td><td>Mixing personal and business money</td><td>Categories get tangled and deductions are harder to support</td><td>Use a separate business account and card</td></tr><tr><td>2</td><td>Recording an invoice payment as new income at deposit</td><td>Sales are counted twice</td><td>Match the bank line to the payment</td></tr><tr><td>3</td><td>Leaving everything Uncategorized</td><td>The P&L means nothing</td><td>Clear For review weekly</td></tr><tr><td>4</td><td>Skipping reconciliation</td><td>Books drift away from the bank</td><td>Reconcile every month</td></tr><tr><td>5</td><td>Recording owner draws as expenses</td><td>Profit looks smaller and taxes come out wrong</td><td>Use an owner's draw equity account</td></tr></tbody></table>
 <p>Already have many miscategorized transactions? See <a href="bulk-reclassify-transactions-journal-entry.html">how to reclassify them in one journal entry</a>.</p>
 <h2>Frequently asked questions</h2>
@@ -144,8 +145,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>A common approach is to enter an Expense paid from an equity account such as Owner's investment, which records that you put personal money into the business. If it happens often, get a business card.</p>
 <h2>Good-habits checklist</h2>
 <ul><li>☐ Weekly: clear For review to zero</li><li>☐ Weekly: upload receipts from the app</li><li>☐ Weekly: apply customer payments to invoices with Receive payment</li><li>☐ Monthly: reconcile every bank and card account to $0.00 difference</li><li>☐ Monthly: check A/R Aging for overdue invoices</li><li>☐ Quarterly: review the P&L and Balance Sheet together</li><li>☐ After filing: set the closing date</li></ul>
-<h2>Self-check</h2>
-<ol><li>You finished a job and the customer will pay in 30 days. Which form?</li><li>The owner took $1,000 from the business account for personal bills. Which account type?</li><li>Which report tells you whether the business made money this month?</li><li>A bank deposit is the same money as an invoice payment you already recorded. What do you click?</li><li>Assets = Liabilities + ( ? )</li></ol>
+
 <p><b>Answers:</b> 1. Invoice (then Receive payment) · 2. Equity, owner's draw, not an expense · 3. Profit & Loss · 4. Match, not Add · 5. Equity</p>
 <p><i>This article is educational information, not tax, legal or financial advice. QuickBooks Online screens, menu names and prices change often; check the current screens and Intuit's guidance, and talk to a tax professional about your situation. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</i></p>
 <h2>Sources</h2><ul><li><a href="https://www.nerdwallet.com/business/software/learn/quickbooks-pricing">NerdWallet, QuickBooks Pricing 2026 (updated Oct 19, 2026)</a></li><li><a href="https://quickbooks.intuit.com/community/help-articles-128/understand-the-navigation-menu-in-quickbooks-online-284796">Intuit QuickBooks Community, Understand the navigation menu in QuickBooks Online</a></li></ul>
@@ -154,4 +154,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

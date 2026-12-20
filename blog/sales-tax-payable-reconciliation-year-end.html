@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -87,10 +88,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>From the returns: gross sales, taxable sales, tax reported, and any discount or credit taken on the return. A quarterly filer enters each return on the last month of the quarter; an annual filer enters it on December.</li>
 <li>From the bank or the state's payment history: tax actually paid during 2026 for 2026 periods.</li>
 </ul>
-<p>Use the same accounting basis your state return uses. If the return is prepared on cash receipts and your books are on accrual, the monthly numbers usually won't match and the gap is timing, not error. In Excel or Google Sheets, with books gross sales in column B and nontaxable sales in column C, taxable sales per books is <code>=B2-C2</code>. Add a check column for the effective rate per books, <code>=E2/D2</code>; a month far from your combined rate is the first place to look.</p>
+<p>Use the same accounting basis your state return uses. If the return is prepared on cash receipts and your books are on accrual, the monthly numbers usually won't match and the gap is timing, not error. In Excel or Google Sheets, with books gross sales in column B and nontaxable sales in column C, taxable sales per books is <code><span class="nb">=B2-C2</span></code>. Add a check column for the effective rate per books, <code><span class="nb">=E2/D2</span></code>; a month far from your combined rate is the first place to look.</p>
 
 <h2>Step 2: Find the quarter where the gap lives</h2>
-<p>Monthly rows are too noisy for a quarterly filer, so sum them by quarter and compare to each return. With tax collected in column E and tax reported in column H, the first-quarter tax gap is <code>=SUM(E2:E4)-SUM(H2:H4)</code>. Here is the sample store:</p>
+<p>Monthly rows are too noisy for a quarterly filer, so sum them by quarter and compare to each return. With tax collected in column E and tax reported in column H, the first-quarter tax gap is <code><span class="nb">=SUM(E2:E4)-SUM(H2:H4)</span></code>. Here is the sample store:</p>
 <table>
 <caption>Table 1. Books vs returns by quarter (sample values for a fictional store, example rate 8.25%)</caption>
 <tr class="hd"><th>Quarter</th><th class="r">Taxable sales, books</th><th class="r">Taxable sales, return</th><th class="r">Tax, books</th><th class="r">Tax, return</th><th class="r">Tax gap</th></tr>
@@ -108,7 +109,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <table>
 <caption>Table 2. Year-end bridge for the sample store (sample values)</caption>
 <tr class="hd"><th>Line</th><th class="r">Amount</th></tr>
-<tr><td>Sales Tax Payable per books, 12/31/2026</td><td class="r">$20,442.23</td></tr>
+<tr><td>Sales Tax Payable per books, <span class="nw">12/31/2026</span></td><td class="r">$20,442.23</td></tr>
 <tr><td>Tax reported on Q1–Q4 returns</td><td class="r">$37,834.50</td></tr>
 <tr><td>Less discounts taken on Q1–Q3 returns</td><td class="r">($130.23)</td></tr>
 <tr><td>Less tax paid in 2026 for Q1–Q3</td><td class="r">($25,915.02)</td></tr>
@@ -121,7 +122,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr class="b"><td>Unexplained difference</td><td class="r">$2.40</td></tr>
 </table>
 <figure><img width="1200" height="607" src="img/2026-11-27_Sales_Tax_Reconciliation/Fig02_Payable_Bridge_EN.png" alt="Bar chart bridging the books payable of $20,442.23 down to the $11,789.25 still owed for Q4, with four reconciling items and $2.40 of rounding"><figcaption>Figure 2. Before and after: the same payable, broken into what is owed and why the rest is there (sample values).</figcaption></figure>
-<p>To keep the signs straight in a spreadsheet, label each item "Books higher" or "Books lower" and let a formula apply the sign: with the amount in B2 and the label in C2, use <code>=IF(C2="Books higher",B2,-B2)</code>, then subtract the total of that column from the difference before items.</p>
+<p>To keep the signs straight in a spreadsheet, label each item "Books higher" or "Books lower" and let a formula apply the sign: with the amount in B2 and the label in C2, use <code><span class="nb">=IF(C2="Books higher",</span><wbr><span class="nb">B2,</span><wbr><span class="nb">-B2)</span></code>, then subtract the total of that column from the difference before items.</p>
 
 <h3>The journal entries, and the judgement behind each one</h3>
 <table>
@@ -164,14 +165,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p class="note"><b>Disclaimer:</b> This article is for general educational purposes only and is not tax, legal or accounting advice. Sales tax rules are set by each state and sometimes by local jurisdictions, and the right treatment depends on your facts. The sample business and all numbers in this post are invented examples. Before you file, amend or change how you record sales tax, confirm your situation with your state tax agency or a licensed tax professional.</p>
 <h3>Sources</h3>
 <ul>
-<li><a href="https://www.irs.gov/publications/p334">IRS Publication 334 (2025), Tax Guide for Small Business – Items That Are Not Income; Sales tax collected; Taxes</a> (checked 2026-11-27)</li>
-<li><a href="https://cdtfa.ca.gov/lawguides/vol1/sutr/1700.html">CDTFA, Regulation 1700 – Reimbursement for Sales Tax, subsection (b) Excess Tax Reimbursement</a> (checked 2026-11-27)</li>
-<li><a href="https://cdtfa.ca.gov/formspubs/pub76.pdf">CDTFA Publication 76, Audits</a> (checked 2026-11-27)</li>
-<li><a href="https://comptroller.texas.gov/taxes/sales/faq/report-pay.php">Texas Comptroller, Sales and Use Tax FAQ – Reporting and Paying</a> (checked 2026-11-27)</li>
+<li><a href="https://www.irs.gov/publications/p334">IRS Publication 334 (2025), Tax Guide for Small Business – Items That Are Not Income; Sales tax collected; Taxes</a> (checked <span class="nw">2026-11-27</span>)</li>
+<li><a href="https://cdtfa.ca.gov/lawguides/vol1/sutr/1700.html">CDTFA, Regulation 1700 – Reimbursement for Sales Tax, subsection (b) Excess Tax Reimbursement</a> (checked <span class="nw">2026-11-27</span>)</li>
+<li><a href="https://cdtfa.ca.gov/formspubs/pub76.pdf">CDTFA Publication 76, Audits</a> (checked <span class="nw">2026-11-27</span>)</li>
+<li><a href="https://comptroller.texas.gov/taxes/sales/faq/report-pay.php">Texas Comptroller, Sales and Use Tax FAQ – Reporting and Paying</a> (checked <span class="nw">2026-11-27</span>)</li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/sales-tax-reconciliation/Sales_Tax_Reconciliation_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Sales_Tax_Reconciliation_2026_EN.xlsx · 16 KB</small></li><li><a href="/downloads/sales-tax-reconciliation/Sales_Tax_Reconciliation_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Sales_Tax_Reconciliation_Guide_2026_EN.pdf · 59 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

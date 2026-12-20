@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -113,7 +114,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>Imagine "Sunrise Kitchen LLC," an invented restaurant in Las Vegas, Nevada, that downloads 142 checking transactions and 61 card transactions for October. It has POS deposits and delivery-app payouts, food suppliers, and an outside payroll service. (All figures are Sample values.)</p>
 <table><thead><tr><th>Transaction type</th><th>Count</th><th>Action</th><th>Key point</th></tr></thead><tbody><tr><td>Catering invoice payments</td><td>6</td><td>Match</td><td>Invoices were entered first, so Match marks them paid</td></tr><tr><td>Daily card-sales deposits</td><td>31</td><td>Categorize + Rule</td><td>"POS DEPOSIT" → sales account; repeats daily, good rule candidate</td></tr><tr><td>Food supplier payments</td><td>18</td><td>Match or Rule</td><td>Match vendors entered as bills; rule for vendors paid by card without bills</td></tr><tr><td>Payroll service withdrawals</td><td>4</td><td>Match or Categorize</td><td>Depends on how payroll is recorded (see link below)</td></tr><tr><td>Power, gas, internet</td><td>3</td><td>Rule</td><td>Same payee and category every month</td></tr><tr><td>Checking → savings, card payment</td><td>3</td><td>Transfer</td><td>Look for the Pair badge; not an expense</td></tr><tr><td>Warehouse store / online purchases</td><td>22</td><td>Categorize (Split if needed)</td><td>Category varies; review by hand</td></tr><tr><td>Same-amount duplicate downloads</td><td>2</td><td>Exclude</td><td>Confirm on the bank statement first</td></tr></tbody></table>
 <p>In month one, the owner creates about six rules with auto-confirm off. In month two, lines with a RULE badge just need a quick look and Post, which cuts review time sharply. Only rules that never misfired over two months (like the power company) get auto-confirm. A bank reconciliation against the statement closes out the month. For payroll withdrawals from an outside service, see <a href="outside-payroll-quickbooks-payroll-clearing.html">Recording Outside Payroll in QuickBooks with a Payroll Clearing Account</a>.</p>
-<h2>7. Common mistakes</h2>
+<h2>7. Bank feed habits that create duplicates</h2>
 <ul><li><b>Adding an invoice payment as new income</b>: revenue doubles and the invoice stays open. Always look for a match on deposits first.</li><li><b>Categorizing transfers or card payments as expenses</b>: expenses are inflated. Use Transfer.</li><li><b>A start date that overlaps hand-entered data</b>: duplicates appear. If you already have them, see <a href="find-duplicate-transactions-reconciliation-difference.html">How to Find Duplicate Transactions and Reconciliation Differences</a>.</li><li><b>Broad auto-confirm rules</b>: a condition like "Contains: PAYMENT" catches unrelated lines and posts them unseen.</li><li><b>Undoing or deleting reconciled transactions</b>: last month's closing balance breaks. Exclude downloads that duplicate reconciled records instead.</li><li><b>Parking everything in Uncategorized or Ask My Accountant</b>: year-end cleanup gets much harder. Leave unknown lines in Pending until you check the receipt. For many misclassified lines, see <a href="bulk-reclassify-transactions-journal-entry.html">How to Bulk Reclassify Transactions</a>.</li></ul>
 <h2>8. FAQ</h2>
 <h3>Q1. Do Pending transactions show on my P&amp;L?</h3>
@@ -126,8 +127,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>Use <b>Request a provider</b> on the connection screen. For banks that cannot connect, Intuit's help describes downloading a transaction file from the bank's website and uploading it manually; check the current help article for supported file types and steps.</p>
 <h3>Q5. Can I post AI-suggested categories as is?</h3>
 <p>Even green-signal lines are posted by you. A new company has little history, so suggestions can be off — check large amounts and new vendors. If suggestions get in the way, Intuit says you can turn off <b>Enable suggested categorization</b> in the settings ⚙.</p>
-<h2>9. Self-check</h2>
-<ul><li>☐ All bank and card accounts are connected, and the start date does not overlap the opening balance date</li><li>☐ For every deposit, I look for a match (invoice or payment) first</li><li>☐ Transfers and card payments are recorded as transfers</li><li>☐ Repeat vendors have rules keyed on stable keywords</li><li>☐ Auto-confirm is on only for rules I have watched for a month or two</li><li>☐ I clear the Pending tab at least once a week</li><li>☐ I reconcile to the bank statement at month-end</li></ul>
+
 <h2>Related posts</h2>
 <ul><li><a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online Basics for Beginners: 10 Things to Know</a></li><li><a href="qbo-opening-balances-chart-of-accounts-setup.html">Starting QuickBooks Online Right: Opening Balances and Your Chart of Accounts</a></li><li><a href="qbo-chart-of-accounts-by-industry.html">QuickBooks Online Chart of Accounts Examples by Industry</a></li><li><a href="qbo-import-customers-vendors-products.html">How to Import Customers, Vendors and Products into QuickBooks Online</a></li><li><a href="qbo-users-permissions-security.html">Set Up Users, Roles, Accountant Access and 2-Step Verification in QBO</a></li><li><a href="clean-up-undeposited-funds.html">How to Clean Up Undeposited Funds</a></li><li><a href="find-duplicate-transactions-reconciliation-difference.html">How to Find Duplicate Transactions and Reconciliation Differences</a></li></ul>
 <p><i>This article is general educational information, not tax, legal or financial advice. Confirm decisions about your own situation with a qualified professional. QBO screens, menu names, features and plan pricing change often; check your current screens and Intuit's official help before you act. All company names and figures in this post are invented examples.</i></p>
@@ -139,4 +139,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

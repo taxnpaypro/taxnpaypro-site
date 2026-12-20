@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -74,7 +75,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>2026 adds a twist: snacks and meals a business provides to its own staff at the office were 50% deductible through 2025, and for amounts paid after 2025 most of them are no longer deductible at all. This guide lays out the 2026 rules, shows how to log a meal so the deduction holds up, and works through a full year of examples.</p>
 <p><b>Who this is for:</b> owners of small businesses, sole proprietors and bookkeepers who pay for meals, staff food or a holiday party and want the right deductible amount in the books before year-end.</p>
 <h2>The 2026 meal rules at a glance</h2>
-<p>Find the type of meal first. The type decides the percentage. All figures are federal and come from IRS Publications 463 and 15-B (sources at the end).</p>
+<p>Find the type of meal first. The type decides the percentage. All figures are federal and come from IRS Publications 463 and <span class="nw">15-B</span> (sources at the end).</p>
 <table><thead><tr><th>Meal type</th><th>Deductible</th><th>Notes</th></tr></thead><tbody><tr><td>Client or business-contact meal</td><td>50%</td><td>Not lavish; you or your employee must be present</td></tr><tr><td>Meals on an overnight business trip</td><td>50%</td><td>Keep trip dates and purpose</td></tr><tr><td>Food at an entertainment event, billed separately</td><td>50%</td><td>Must be listed apart from the tickets</td></tr><tr><td>Holiday party or picnic mainly for employees</td><td>100%</td><td>Not if mainly for owners or highly paid staff</td></tr><tr><td>Food given free to the general public</td><td>100%</td><td>For example, a grand-opening table</td></tr><tr><td>Meals reported as wages to an employee</td><td>100%</td><td>Shown on the employee's pay</td></tr><tr><td>Office snacks / on-site meals for staff</td><td>0%</td><td>For amounts paid after 2025 (limited exceptions)</td></tr><tr><td>Entertainment: tickets, golf, club dues</td><td>0%</td><td>Entertainment is not deductible</td></tr></tbody></table>
 <figure><img src="img/2026-11-07_Business_Meals_Party_2026/Fig01_Meal_Percent_EN.png" alt="Three columns of meal types: 50 percent deductible for client meals, overnight travel meals and separately billed event food; 100 percent for employee holiday parties, free food for the public and meals reported as wages; 0 percent for entertainment, office snacks and lavish meals" width="1200" height="540" /><figcaption>Figure 1. Which meals are 50%, 100% and 0% deductible in 2026.</figcaption></figure>
 <p>Two details apply to every row. Sales tax and tip are part of the meal cost. The cost of getting to and from the restaurant is not part of the meal; it is a travel or car expense instead.</p>
@@ -97,17 +98,17 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p><b>Gifts are separate.</b> Gift cards, cash and most prizes handed out at the party are not "party costs." Cash and gift cards to employees are generally taxable wages. Ask your payroll provider before December payroll runs.</p>
 <h2>Records the IRS expects</h2>
 <ul><li>Amount, date, place, and who attended</li><li>Business relationship of each guest (client, vendor, employee)</li><li>Business reason: what was discussed or expected</li><li>Receipt for each meal of $75 or more</li><li>Keep records generally for 3 years from the date you file the return that claims the deduction</li></ul>
-<h2>Common mistakes</h2>
+<h2>Meal and party expenses that get coded wrong</h2>
 <ul><li>Booking every restaurant charge at 100%. Most client meals are 50%.</li><li>Deducting tickets, golf or club dues. Entertainment is 0%, even with a client present. Food on the same bill can be 50% only if it is stated separately.</li><li>Leaving 2026 office snacks at 50% because that is how 2025 was set up.</li><li>Putting staff gift cards under "party costs" instead of payroll.</li><li>Writing the business reason months later from memory.</li></ul>
 <h2>Year-end checklist</h2>
 <ul><li>☐ Split meals into 50%, 100% and nondeductible accounts</li><li>☐ Move 2026 office snacks and staff catering to the nondeductible account</li><li>☐ Party: confirm it is open to staff in general; save every receipt; record the guest count</li><li>☐ Find missing receipts for any meal of $75 or more</li><li>☐ Add a business reason to every meal row</li></ul>
 <p>You can download the ready-made <b>Business Meals &amp; Holiday Party Log 2026</b> for free in the <a href="#kit">Free kit download</a> box below. It has a quick check for one meal, a meal log that flags missing receipts and reasons, monthly totals and a party planner, with a 4-page PDF guide.</p>
 <p><i>This article is for education only and is not tax, legal or accounting advice. It does not cover per diem rates, special rules for transportation workers, state income tax or business gifts to clients. Rules can change; confirm your situation with a qualified tax professional.</i></p>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/business-meals-party-log/Business_Meals_and_Holiday_Party_Log_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Business_Meals_and_Holiday_Party_Log_2026_EN.xlsx · 23 KB</small></li><li><a href="/downloads/business-meals-party-log/Business_Meals_and_Party_Deduction_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Business_Meals_and_Party_Deduction_Guide_2026_EN.pdf · 57 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section><h2>Sources</h2>
-<ul><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463, Travel, Gift, and Car Expenses</a></li><li><a href="https://www.irs.gov/publications/p15b">IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits</a></li><li><a href="https://www.irs.gov/publications/p583">IRS Publication 583, Starting a Business and Keeping Records</a></li></ul>
+<ul><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463, Travel, Gift, and Car Expenses</a></li><li><a href="https://www.irs.gov/publications/p15b">IRS Publication <span class="nw">15-B</span> (2026), Employer's Tax Guide to Fringe Benefits</a></li><li><a href="https://www.irs.gov/publications/p583">IRS Publication 583, Starting a Business and Keeping Records</a></li></ul>
 </div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

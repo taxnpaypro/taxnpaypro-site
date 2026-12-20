@@ -53,12 +53,12 @@ PAGE = '''<!doctype html>
 :root{{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:var(--bg);color:var(--ink)}}
-body{{word-break:keep-all;overflow-wrap:anywhere}}
+body{{word-break:keep-all;overflow-wrap:break-word}}
 main{{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 .meta{{font-size:14px;color:var(--muted);margin:0 0 10px}}
 h1.t{{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}}
 main img{{max-width:100%;height:auto}}
-main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-width:100%}}
+main table{{display:block;max-width:100%;overflow-x:auto}} main th,main td{{overflow-wrap:normal}} main pre,main p{{max-width:100%}}
 .post{{font-size:17px;line-height:1.75;color:var(--ink)}}
 .post p{{margin:12px 0}} .post ul,.post ol{{margin:10px 0;padding-left:24px}} .post li{{margin:5px 0;line-height:1.7}}
 .post li.nl,.post ul.nl{{list-style:none}} .post ul.nl{{padding-left:0}}
@@ -78,8 +78,9 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-
 .post .r{{text-align:right;font-variant-numeric:tabular-nums}} .post .c{{text-align:center}} .post .nw{{white-space:nowrap}}
 .post td.ok{{background:#EEF6EC}} .post td.bad,.post tr.bad td{{background:#FBEDEC}} .post td.hl{{background:#FBF5E6}}
 .post code,.post .mono{{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}}
-.post .code{{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
-.post pre{{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}}
+.post .code{{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}}
+.post code{{overflow-wrap:anywhere;word-break:keep-all}} .post td code{{overflow-wrap:normal}} .post .nb{{white-space:pre}} .nw{{white-space:nowrap}}
+.post pre{{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}}
 .post .note{{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}}
 .conv{{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
 .conv b{{color:#1F3A5F}} .conv span{{color:var(--muted);flex:1 1 260px}} .conv a{{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
@@ -101,7 +102,7 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main pre,main p{{max-
 {header}
 <main>
 <p class="meta">{date} · {cat}</p>
-<h1 class="t">{title}</h1>
+<h1 class="t">{title_h1}</h1>
 <div class="post">{body}</div>
 <aside class="conv"><b>{convh}</b><span>{convt}</span><a href="/csv-to-qbo">{convb}</a></aside>
 {refbox}
@@ -173,6 +174,38 @@ def kit_boxes(m, lang, folder, errors, qb=False):
 COMMON_HEAD = '<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">\n<link rel="stylesheet" href="/css/site.css">'
 NAV = {'ko': ('블로그', '도구', '소개'), 'en': ('Blog', 'Tools', 'About')}
 
+FORMULA_RE = re.compile(r'[A-Z]{2,}\(|=\s*[-(\$A-Z0-9\uac00-\ud7a3]')
+NW_RE = re.compile(r'\b(?:SEP|SIMPLE)-IRA\b|\b[CS]-[Cc]orp(?:oration)?s?\b|[\uac00-\ud7a3]{1,10}\([^\s()<]{1,10}\)?[\uac00-\ud7a3]{0,8}|[^\s(>]{1,12}\)[\uac00-\ud7a3]{1,8}|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{1,2}/\d{4}\b|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z0-9]-[A-Z0-9])[A-Z0-9]+(?:-[A-Z0-9]+)+(?![A-Za-z0-9])')
+SUB_RE = re.compile(r'(?<=\()|(?=[+*/&])|(?<=[A-Za-z0-9$)\]])(?=-)')
+
+
+def formula_breaks(body):
+    """Line breaks in formulas only after a comma; dates, form numbers and Korean ')+particle' never split.
+    Adds only <wbr> and <span> tags, so the text people copy stays exactly the same."""
+    def chunks(inner):
+        plain = html.unescape(re.sub(r'<[^>]+>', '', inner))
+        if not FORMULA_RE.search(plain):
+            return inner
+        out = []
+        for x in re.split(r'(<[^>]+>)', inner):
+            if x.startswith('<'):
+                out.append(x); continue
+            for piece in re.split(r'(?<=,)', x):
+                if not piece: continue
+                subs = [piece] if len(html.unescape(piece).strip()) <= 30 else [x for x in SUB_RE.split(piece) if x]
+                for k, sp in enumerate(subs):
+                    if k: out.append('<wbr>')
+                    out.append('<span class="nb">%s</span>' % sp if sp.strip() and len(html.unescape(sp).strip()) <= 30 else sp)
+                if piece.endswith(','): out.append('<wbr>')
+        return ''.join(out)
+    body = re.sub(r'(<code\b[^>]*>)(.*?)(</code>)', lambda m: m.group(1) + chunks(m.group(2)) + m.group(3), body, flags=re.S)
+    body = re.sub(r'(<(p|div|span) class="(?:code|mono)"[^>]*>)(.*?)(</\2>)', lambda m: m.group(1) + chunks(m.group(3)) + m.group(4), body, flags=re.S)
+    # keep dates, form numbers (1120-S, W-2, INV-1082) and Korean ")+particle" on one line, outside formulas
+    parts = re.split(r'(<code\b.*?</code>|<(?:p|div|span) class="(?:code|mono)".*?</(?:p|div|span)>|<[^>]+>)', body, flags=re.S)
+    body = ''.join(x if (not x or x.startswith('<')) else NW_RE.sub(lambda m: '<span class="nw">%s</span>' % m.group(0), x) for x in parts)
+    return body
+
+
 def site_header(lang, ko_href, en_href, current='blog'):
     """The one header shared by every page (styles in /css/site.css): logo · Blog · Tools · About · language."""
     b, t, a = NAV[lang]
@@ -215,6 +248,8 @@ def main():
             body = add_img_size(body, d)
             # inline styles in the sources are dropped here; the page CSS (.post) styles every article the same way
             body = restyle.restyle(body)
+            # long spreadsheet formulas: allow a line break only after a comma (<wbr> adds no character, so copy-paste stays exact)
+            body = formula_breaks(body)
             # the page template already prints the title as the only <h1>; drop any extra <h1> in the body
             body = re.sub(r'<h1\b[^>]*>.*?</h1>\s*', '', body, flags=re.S)
             seotitle = (m.get('seoTitle') or {}).get(lang) or title
@@ -236,7 +271,7 @@ def main():
                 ('제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.' if ko else 'Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.'))
                 if m['category'] in ('qbo', 'quickbooks', 'accounting', 'payroll') else '')
             sl = {lang: m['slug'][lang] + '.html', o: m['slug'][o] + '.html'}
-            page = PAGE.format(commonhead=COMMON_HEAD, header=site_header(lang, sl['ko'], sl['en']), refbox=refbox, lang=lang, title=html.escape(title), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o], olang=o,
+            page = PAGE.format(commonhead=COMMON_HEAD, header=site_header(lang, sl['ko'], sl['en']), refbox=refbox, lang=lang, title=html.escape(title), title_h1=NW_RE.sub(lambda x: '<span class="nw">%s</span>' % x.group(0), html.escape(title)), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o], olang=o,
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
                                convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'], cat=CAT[m['category']][0 if lang == 'ko' else 1],
@@ -270,7 +305,7 @@ def main():
     <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="/css/site.css">
     <style>
     :root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;background:#F5F6F4;color:#14202E}
-    body{word-break:keep-all;overflow-wrap:anywhere}
+    body{word-break:keep-all;overflow-wrap:break-word}
     .wrap{max-width:980px;margin:0 auto}
     .wrap{padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
     h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
@@ -295,7 +330,7 @@ def main():
     <nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page" data-ko="블로그" data-en="Blog">블로그</a><a href="/#tools" data-ko="도구" data-en="Tools">도구</a><a href="/#about" data-ko="소개" data-en="About">소개</a></nav>
     <div class="gh-lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
-    <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 한인 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
+    <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a> · <a href="/terms.html" style="color:inherit">이용약관·면책 · Terms</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
     </main>
@@ -336,6 +371,11 @@ def main():
     for f in pages:
         s = open(f, encoding='utf-8').read()
         s = re.sub(r'<!--cfwa-->.*?<!--/cfwa-->', '', s, flags=re.S)
+        # dates, form numbers and Korean "word(...)" stay on one line (js/nowrap.js; adds spans only, text unchanged)
+        s = re.sub(r'<!--nw--><script[^>]*></script><!--/nw-->', '', s)
+        i = s.rfind('</body>')
+        nw = '<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw-->'
+        s = s[:i] + nw + s[i:] if i >= 0 else s + nw
         if snip:
             i = s.rfind('</body>')
             s = s[:i] + snip + s[i:] if i >= 0 else s + snip

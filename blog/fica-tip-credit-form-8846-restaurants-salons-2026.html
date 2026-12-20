@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -107,9 +108,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>Type it into Excel or Google Sheets</h3>
 <p>Make one row per employee per month. Put hours in B2, cash wages in C2, reported tips in D2 and the rate (5.15 or 7.25) in E2. Then type:</p>
 <ul>
-<li>F2 (gap): <code>=MAX(0, B2*E2 - C2)</code></li>
-<li>G2 (creditable tips): <code>=D2 - MIN(D2, F2)</code></li>
-<li>H2 (credit): <code>=ROUND(G2*0.0765, 2)</code></li>
+<li>F2 (gap): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B2*E2 - C2)</span></code></li>
+<li>G2 (creditable tips): <code><span class="nb">=D2 - MIN(D2,</span><wbr><span class="nb"> F2)</span></code></li>
+<li>H2 (credit): <code><span class="nb">=ROUND(G2*0.0765,</span><wbr><span class="nb"> 2)</span></code></li>
 </ul>
 <p>Copy the row down for every employee and month, then add up column H. That total is a good estimate of Form 8846 line 4. Columns D, D minus G and G match lines 1, 2 and 3.</p>
 
@@ -143,7 +144,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <figure><img width="1200" height="319" src="img/2026-11-10_FICA_Tip_Credit/Fig04_Year_Timeline_EN.png" alt="Timeline: monthly tip reports by the 10th, employer FICA each payroll, log complete by December 31 2026, March 15 2027 for S corporations and partnerships, April 15 2027 for sole proprietors and C corporations, 3-year window to amend"><figcaption>Figure 4. The year at a glance for a calendar-year business.</figcaption></figure>
 <p>Employees must report cash tips of $20 or more in a month by the 10th of the following month. Form 8846 is filed with your income tax return: March 15, 2027 for calendar-year S corporations and partnerships, and April 15, 2027 for sole proprietors (Form 1040) and C corporations (Form 1120), unless you extend. You can claim the credit, or elect not to, within 3 years of the return due date, on an original or amended return.</p>
 
-<h2>Common mistakes</h2>
+<h2>Why the tip credit comes out too high</h2>
 <ul>
 <li>Using the state minimum wage instead of $5.15 or $7.25.</li>
 <li>Figuring the gap once for the whole year instead of month by month.</li>
@@ -190,4 +191,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

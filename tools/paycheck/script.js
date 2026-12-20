@@ -27,7 +27,7 @@ function fillSel(id,list,cur){$(id).innerHTML=list.map(([v,t])=>`<option value="
 function staticUI(){
   $('states').innerHTML=Object.keys(STATES).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===S.st}">${k}</button>`).join('');
   $('year').innerHTML=[2026,2027].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===S.year}">${y}</button>`).join('');
-  $('mode').innerHTML=[['p',T('Paycheck','실수령액')],['gu',T('Net → gross','실수령 → 세전')],['bo',T('Bonus','보너스')],['fp',T('Final paycheck','퇴사 정산')]].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===S.mode}">${t}</button>`).join('');
+  $('mode').innerHTML=[['p',T('Paycheck','실수령액')],['gu',T('Net → gross','세전 역산')],['bo',T('Bonus','보너스')],['fp',T('Final paycheck','퇴사 정산')]].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${k===S.mode}">${t}</button>`).join('');
   $('sep').innerHTML=[['fire',T('Fired or laid off','해고·감원')],['quit',T('Quit','자진 퇴사')]].map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${k===S.sep}">${t}</button>`).join('');
   $('tiprate').innerHTML=TIPR.map(([k,r,l])=>`<button type="button" data-r="${k}" aria-pressed="${k===S.trate}">${L(l)} ${(r*100).toFixed(1)}%</button>`).join('');
   $('tipapply').textContent=T('Use this estimate as tips per paycheck','이 추정치를 매 급여 팁으로 넣기');
