@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -77,9 +78,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>Most reconciliation problems come from a short list of causes:</p>
 <ul><li><b>The bank connection was reset.</b> Intuit's own help article warns that disconnecting and reconnecting "makes QuickBooks download past transactions again."</li><li><b>A transaction was entered by hand and then added again from the bank feed</b> instead of being matched.</li><li><b>A customer payment was recorded twice:</b> once as a payment on the invoice and once as a new deposit from the bank feed. Income is now doubled.</li><li><b>Bank fees, interest or returned items</b> are on the statement but not in the books.</li><li><b>A reconciled transaction was edited or deleted later,</b> so last month's ending balance no longer equals this month's beginning balance.</li><li><b>Timing items:</b> checks not yet cashed and deposits not yet credited. These are normal and are not errors.</li></ul>
 <p>The goal is to sort every difference into one of these buckets. Once you know the bucket, the fix is simple.</p>
-<figure><img src="img/2026-11-04_Duplicate_Recon_Finder/Fig01_Find_Flow_EN.png" alt="Flowchart of six steps: export bank and book data, clean the columns, flag duplicates in the books, match books to bank, list reconciling items, fix and re-reconcile" width="1200" height="606" /><figcaption>Figure 1. The six-step method. Steps 1-5 happen in a spreadsheet; only step 6 changes your books.</figcaption></figure>
+<figure><img src="img/2026-11-04_Duplicate_Recon_Finder/Fig01_Find_Flow_EN.png" alt="Flowchart of six steps: export bank and book data, clean the columns, flag duplicates in the books, match books to bank, list reconciling items, fix and re-reconcile" width="1200" height="606" /><figcaption>Figure 1. The six-step method. Steps <span class="nw">1-5</span> happen in a spreadsheet; only step 6 changes your books.</figcaption></figure>
 <h2>Step 1: Export both sides for the same period</h2>
-<p><b>From the bank:</b> download the statement period as CSV (or Excel). Use the exact statement dates, for example 11/01/2026 to 11/30/2026.</p>
+<p><b>From the bank:</b> download the statement period as CSV (or Excel). Use the exact statement dates, for example <span class="nw">11/01/2026</span> to <span class="nw">11/30/2026</span>.</p>
 <p><b>From your books:</b> export the register for the same account and dates.</p>
 <h3>QuickBooks Online</h3>
 <ol><li>Go to <b>All apps &gt; Accounting &gt; Chart of accounts</b>.</li><li>Find the bank account and select <b>View register</b>.</li><li>Set the date range to the statement period, then export or print to Excel.</li></ol>
@@ -87,19 +88,19 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ol><li>Open <b>Lists &gt; Chart of Accounts</b>, select the bank account, and open the register (or run a QuickReport on it).</li><li>Set the dates to the statement period and choose <b>Excel &gt; Create New Worksheet</b>.</li></ol>
 <h2>Step 2: Put both lists in the same shape</h2>
 <p>Paste each list on its own sheet, named <b>Bank</b> and <b>Books</b>. Keep three columns in the same order: <b>Date (A), Description (B), Amount (C)</b>. Deposits are positive, payments are negative. If your export has separate Debit and Credit columns, combine them in column C:</p>
-<p class="code">=IF(D2&lt;&gt;&quot;&quot;, D2, -E2)        (D = deposit column, E = payment column)</p>
-<p>Make sure dates are real dates, not text. A quick test: <span class="mono">=ISNUMBER(A2)</span> should return TRUE. Round amounts with <span class="mono">=ROUND(C2,2)</span> so 849.9999 does not hide a match.</p>
+<p class="code"><span class="nb">=IF(D2&lt;&gt;&quot;&quot;,</span><wbr><span class="nb"> D2,</span><wbr><span class="nb"> -E2)        (</span><wbr><span class="nb">D = deposit column,</span><wbr><span class="nb"> E = payment column)</span></p>
+<p>Make sure dates are real dates, not text. A quick test: <span class="mono"><span class="nb">=ISNUMBER(A2)</span></span> should return TRUE. Round amounts with <span class="mono"><span class="nb">=ROUND(C2,</span><wbr><span class="nb">2)</span></span> so 849.9999 does not hide a match.</p>
 <h2>Step 3: Flag possible duplicates inside your books</h2>
 <p>In the <b>Books</b> sheet, add this in column D and fill down:</p>
-<p class="code">=IF(COUNTIFS($C:$C,C2,$A:$A,&quot;&gt;=&quot;&amp;A2-3,$A:$A,&quot;&lt;=&quot;&amp;A2+3)&gt;1,&quot;Check&quot;,&quot;&quot;)</p>
+<p class="code"><span class="nb">=IF(COUNTIFS($C:$C,</span><wbr><span class="nb">C2,</span><wbr><span class="nb">$A:$A,</span><wbr><span class="nb">&quot;&gt;=&quot;&amp;<span class="nw">A2-3</span>,</span><wbr><span class="nb">$A:$A,</span><wbr><span class="nb">&quot;&lt;=&quot;&amp;A2+3)&gt;1,</span><wbr><span class="nb">&quot;Check&quot;,</span><wbr><span class="nb">&quot;&quot;)</span></p>
 <p>It marks any amount that appears more than once within three days. Not every "Check" is a duplicate: rent paid on the 1st every month will not be flagged because the dates are far apart, but two real $50 sales on the same day will be. The next step separates those.</p>
 <h2>Step 4: Match the books to the bank</h2>
 <p>Add two columns to the <b>Books</b> sheet:</p>
-<p class="code">E: =COUNTIF(Bank!$C:$C, C2)     how many times the bank shows this amount
-F: =COUNTIF($C:$C, C2)          how many times your books show it
-G: =IF(F2&gt;E2,&quot;Extra in books&quot;,IF(E2=0,&quot;Not on bank&quot;,&quot;&quot;))</p>
+<p class="code"><span class="nb">E: =COUNTIF(Bank!$C:$C,</span><wbr> C2)     how many times the bank shows this amount
+F: =COUNTIF(<wbr><span class="nb">$C:$C,</span><wbr> C2)          how many times your books show it
+G: =IF(<wbr><span class="nb">F2</span><wbr><span class="nb">&gt;E2,</span><wbr><span class="nb">&quot;Extra in books&quot;,</span><wbr><span class="nb">IF(E2=0,</span><wbr><span class="nb">&quot;Not on bank&quot;,</span><wbr><span class="nb">&quot;&quot;))</span></p>
 <p>And one column on the <b>Bank</b> sheet:</p>
-<p class="code">D: =IF(COUNTIF(Books!$C:$C, C2)&lt;COUNTIF($C:$C, C2),&quot;Missing in books&quot;,&quot;&quot;)</p>
+<p class="code"><span class="nb">D: =IF(COUNTIF(Books!$C:$C,</span><wbr><span class="nb"> C2)&lt;COUNTIF($C:$C,</span><wbr><span class="nb"> C2),</span><wbr><span class="nb">&quot;Missing in books&quot;,</span><wbr><span class="nb">&quot;&quot;)</span></p>
 <p>Now read the results:</p>
 <table><thead><tr><th>Flag</th><th>What it usually means</th><th>What to do</th></tr></thead><tbody><tr><td>"Check" + "Extra in books"</td><td>Likely duplicate in your books</td><td>Confirm and remove one copy (Step 6)</td></tr><tr><td>"Not on bank"</td><td>Outstanding check, deposit in transit, or an error</td><td>Look at the date: after the statement end = timing item</td></tr><tr><td>"Missing in books"</td><td>Bank fee, interest, or a transaction never entered</td><td>Add it to the books</td></tr><tr><td>"Check" only</td><td>Two real transactions with the same amount</td><td>Leave it</td></tr></tbody></table>
 <p class="fine">Table 1. How to read the flags. These columns are an organizing aid; you still confirm each line.</p>
@@ -110,7 +111,7 @@ G: =IF(F2&gt;E2,&quot;Extra in books&quot;,IF(E2=0,&quot;Not on bank&quot;,&quot
  + deposits in transit       (in books, not yet on bank)
  = book balance that SHOULD be</p>
 <p>Anything left over must be explained by the "Extra in books" and "Missing in books" lists. Here is a worked example (example values only):</p>
-<table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td>Bank statement ending balance, 11/30/2026</td><td class="nw">12,480.00</td></tr><tr><td>Less outstanding check #1045</td><td class="nw">-400.00</td></tr><tr><td>Plus deposit in transit (11/30, credited 12/01)</td><td class="nw">200.00</td></tr><tr><td>Adjusted bank balance</td><td class="nw">12,280.00</td></tr><tr><td>Book balance before fixes</td><td class="nw">13,155.00</td></tr><tr><td>Difference to explain</td><td class="nw">875.00</td></tr><tr><td>Duplicate deposit, Kim Dental, 11/04 (extra in books)</td><td class="nw">850.00</td></tr><tr><td>Bank service fee, 11/30 (missing in books)</td><td class="nw">25.00</td></tr><tr><td>Unexplained</td><td class="nw">0.00</td></tr></tbody></table>
+<table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td>Bank statement ending balance, <span class="nw">11/30/2026</span></td><td class="nw">12,480.00</td></tr><tr><td>Less outstanding check #1045</td><td class="nw">-400.00</td></tr><tr><td>Plus deposit in transit (11/30, credited 12/01)</td><td class="nw">200.00</td></tr><tr><td>Adjusted bank balance</td><td class="nw">12,280.00</td></tr><tr><td>Book balance before fixes</td><td class="nw">13,155.00</td></tr><tr><td>Difference to explain</td><td class="nw">875.00</td></tr><tr><td>Duplicate deposit, Kim Dental, 11/04 (extra in books)</td><td class="nw">850.00</td></tr><tr><td>Bank service fee, 11/30 (missing in books)</td><td class="nw">25.00</td></tr><tr><td>Unexplained</td><td class="nw">0.00</td></tr></tbody></table>
 <p class="fine">Table 2. Example values only. When "Unexplained" reaches 0.00, you know exactly what to fix.</p>
 <figure><img src="img/2026-11-04_Duplicate_Recon_Finder/Fig02_Before_After_EN.png" alt="Before and after tables: book register with a duplicated 850.00 deposit and a missing 25.00 fee, then the corrected register that matches the bank" width="1200" height="557" /><figcaption>Figure 2. Example values only. The duplicate deposit and the missing bank fee explain the whole 875.00 difference.</figcaption></figure>
 <p>A shortcut when you are stuck: divide the leftover by 2. If the result matches a transaction, it was probably entered with the wrong sign (a deposit recorded as a payment). If the leftover is divisible by 9, look for two swapped digits (for example 1,520 typed as 1,250).</p>
@@ -145,4 +146,4 @@ G: =IF(F2&gt;E2,&quot;Extra in books&quot;,IF(E2=0,&quot;Not on bank&quot;,&quot
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

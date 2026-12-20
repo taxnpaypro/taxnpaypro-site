@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -91,7 +92,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td class="nw"><b>U.S. Bank</b></td><td class="nw">All accounts</td><td><code>Date, Transaction, Name, Memo, Amount</code></td><td>Money out is negative. "Name" becomes the payee and "Memo" the memo in QuickBooks.</td></tr>
 <tr><td class="nw"><b>Wells Fargo</b></td><td class="nw">All accounts</td><td><code>No header row: Date, Amount, *, Check #, Description</code></td><td>The file has no column titles. The converter recognizes this layout when you pick Wells Fargo in the bank list.</td></tr></tbody></table></div>
 <p>Here is what three rows look like after the converter reads them. These are <b>example values</b>, not real transactions:</p>
-<div><table><thead><tr><th>Date</th><th>Payee</th><th>Amount (QuickBooks sign)</th></tr></thead><tbody><tr><td>10/03/2026</td><td>COFFEE SHOP #12 (example)</td><td>-8.75</td></tr><tr><td>10/05/2026</td><td>OFFICE SUPPLY STORE (example)</td><td>-142.30</td></tr><tr><td>10/07/2026</td><td>CLIENT DEPOSIT (example)</td><td>500.00</td></tr></tbody></table></div>
+<div><table><thead><tr><th>Date</th><th>Payee</th><th>Amount (QuickBooks sign)</th></tr></thead><tbody><tr><td><span class="nw">10/03/2026</span></td><td>COFFEE SHOP #12 (example)</td><td>-8.75</td></tr><tr><td><span class="nw">10/05/2026</span></td><td>OFFICE SUPPLY STORE (example)</td><td>-142.30</td></tr><tr><td><span class="nw">10/07/2026</span></td><td>CLIENT DEPOSIT (example)</td><td>500.00</td></tr></tbody></table></div>
 <h2>Step 3. Convert the CSV to a .qbo file</h2>
 <ol><li>Open <a href="https://taxnpaypro.com/csv-to-qbo">taxnpaypro.com/csv-to-qbo</a>. The file is read in your browser; nothing is uploaded.</li><li>Drop in your CSV and choose <b>your bank</b> in the bank list (or leave it on automatic).</li><li>Check the preview: dates, payees and especially the sign of each amount.</li><li>Enter the statement ending balance if you have it. The converter compares it with the file so you see a difference before you import.</li><li>Enter the last digits of the account number, then save the <b>.qbo</b> file (or <b>.iif</b> if your QuickBooks version no longer supports Web Connect).</li></ol>
 <h2>Step 4. Import into QuickBooks Desktop</h2>
@@ -136,4 +137,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

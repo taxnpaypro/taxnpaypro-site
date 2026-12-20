@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -75,7 +76,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <div><p><b>Who this is for:</b> owners of a sole proprietorship, a one-owner LLC, a partnership with a spouse, or an S or C corporation who want to pay a child for real work before December 31, 2026.</p></div>
 <h2>Step 1: Find out which payroll taxes apply</h2>
 <p>Under IRS rules, a child under 18 who works for a parent's sole proprietorship (or for a partnership where every partner is a parent of the child) is not subject to Social Security and Medicare taxes, and a child under 21 is not subject to FUTA. If the business is a corporation, or a partnership with any non-parent partner, those taxes apply at any age.</p>
-<div><table><thead><tr><th>Who owns the business</th><th>Child under 18</th><th>Child 18-20</th><th>Child 21+</th></tr></thead><tbody><tr><td>Parent as sole proprietor (incl. a 1-owner LLC not taxed as a corporation)</td><td>No Social Security/Medicare, no FUTA</td><td>Social Security/Medicare apply, no FUTA</td><td>All apply</td></tr><tr><td>Partnership where every partner is a parent of the child</td><td>No Social Security/Medicare, no FUTA</td><td>Social Security/Medicare apply, no FUTA</td><td>All apply</td></tr><tr><td>S corporation, C corporation, or partnership with a non-parent partner</td><td>All apply</td><td>All apply</td><td>All apply</td></tr></tbody></table></div><p class="fine">Federal income tax withholding rules apply at every age. Source: IRS, Family Employees.</p>
+<div><table><thead><tr><th>Who owns the business</th><th>Child under 18</th><th>Child <span class="nw">18-20</span></th><th>Child 21+</th></tr></thead><tbody><tr><td>Parent as sole proprietor (incl. a 1-owner LLC not taxed as a corporation)</td><td>No Social Security/Medicare, no FUTA</td><td>Social Security/Medicare apply, no FUTA</td><td>All apply</td></tr><tr><td>Partnership where every partner is a parent of the child</td><td>No Social Security/Medicare, no FUTA</td><td>Social Security/Medicare apply, no FUTA</td><td>All apply</td></tr><tr><td>S corporation, C corporation, or partnership with a non-parent partner</td><td>All apply</td><td>All apply</td><td>All apply</td></tr></tbody></table></div><p class="fine">Federal income tax withholding rules apply at every age. Source: IRS, Family Employees.</p>
 <figure><img src="img/2026-11-08_Hiring_Your_Child/Fig01_Decision_Tree_EN.png" alt="Decision tree: if a parent owns the business and the child is under 18, no Social Security, Medicare or FUTA; ages 18 to 20 only FUTA is exempt; corporations and partnerships with other partners pay all payroll taxes" width="1200" height="651" /><figcaption>Figure 1. Three questions decide which payroll taxes apply.</figcaption></figure>
 <h3>Two details that trip people up</h3>
 <ul>
@@ -85,10 +86,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Step 2: Estimate the savings with a few formulas</h2>
 <p>Put the wages in cell B1 and your federal bracket in B2 (for example 22%). For a parent-owned business with a child under 18:</p>
 <ol>
-<li>Income tax you save: <code>=B1*B2</code></li>
-<li>Self-employment tax you save: <code>=B1*0.9235*0.153</code> (use 0.029 instead of 0.153 if your self-employment earnings are already above $184,500)</li>
-<li>Child's standard deduction (2026, dependent with wages only): <code>=MIN(16100, MAX(1350, B1+450))</code></li>
-<li>Child's taxable income: <code>=MAX(0, B1 - B3)</code> where B3 holds the result of step 3</li>
+<li>Income tax you save: <code><span class="nb">=B1*B2</span></code></li>
+<li>Self-employment tax you save: <code><span class="nb">=B1*0.9235*0.153</span></code> (use 0.029 instead of 0.153 if your self-employment earnings are already above $184,500)</li>
+<li>Child's standard deduction (2026, dependent with wages only): <code><span class="nb">=MIN(16100,</span><wbr><span class="nb"> MAX(1350,</span><wbr><span class="nb"> B1+450))</span></code></li>
+<li>Child's taxable income: <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B1 - B3)</span></code> where B3 holds the result of step 3</li>
 <li>Family savings: steps 1 + 2, minus any payroll taxes and the child's tax</li>
 </ol>
 <p>With $12,000 of wages and a 22% bracket, that is $2,640 + $1,695.55 = <b>$4,335.55</b>, and the child owes no federal income tax because $12,000 is below the $16,100 standard deduction. Example values only.</p>
@@ -101,11 +102,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ol>
 <li><b>Write a short job description</b> with age-appropriate business tasks: filing, scanning, cleaning the shop, stocking, social media photos, data entry.</li>
 <li><b>Set a fair rate</b>: what you would pay an unrelated person for the same work. Pay far above market may not be deductible.</li>
-<li><b>Paperwork on day one</b>: Form W-4 and Form I-9, like any other employee, and a state new-hire report if your state requires it.</li>
-<li><b>Keep a timesheet</b>: date, task, start and end time. A simple spreadsheet works: <code>=(End-Start)*24</code> gives hours.</li>
+<li><b>Paperwork on day one</b>: Form <span class="nw">W-4</span> and Form <span class="nw">I-9</span>, like any other employee, and a state new-hire report if your state requires it.</li>
+<li><b>Keep a timesheet</b>: date, task, start and end time. A simple spreadsheet works: <code><span class="nb">=(End-Start)*24</span></code> gives hours.</li>
 <li><b>Pay from the business account</b> by check or direct deposit to an account in the child's name. Avoid cash.</li>
 <li><b>Run it through payroll</b>: include the wages on Form 941 (or 944). If the family rule applies, do not withhold Social Security or Medicare.</li>
-<li><b>Year end</b>: give the child a Form W-2 and file Form W-3. For 2026 wages the due date is <b>February 1, 2027</b>, because January 31 falls on a Sunday.</li>
+<li><b>Year end</b>: give the child a Form <span class="nw">W-2</span> and file Form <span class="nw">W-3</span>. For 2026 wages the due date is <b>February 1, 2027</b>, because January 31 falls on a Sunday.</li>
 </ol>
 <figure><img src="img/2026-11-08_Hiring_Your_Child/Fig03_Timeline_EN.png" alt="Timeline from November 2026 to April 2027: pay for real work before December 31, W-2 and W-3 and Form 941 by February 1, child's return and IRA contribution by April 15" width="1200" height="319" /><figcaption>Figure 3. Key dates for 2026 wages.</figcaption></figure>
 <h2>Common mistakes</h2>
@@ -113,7 +114,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>Claiming the family exemption for an S corporation or an LLC taxed as one.</li>
 <li>Paying a full year of "wages" in one December check with no record of the work.</li>
 <li>Paying cash, or paying for household chores rather than business work.</li>
-<li>Skipping the Form W-2 because no tax was withheld.</li>
+<li>Skipping the Form <span class="nw">W-2</span> because no tax was withheld.</li>
 <li>Forgetting state rules: child labor hours and permits, state unemployment insurance and state income tax.</li>
 <li>Paying a grandchild, niece or nephew and assuming the parent-child exemption applies. It does not.</li>
 </ul>
@@ -132,20 +133,20 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ul>
 <li>Business type confirmed (family rule only for parent-owned businesses)</li>
 <li>Job description and fair hourly rate written down</li>
-<li>W-4, I-9 and state new-hire report done</li>
+<li><span class="nw">W-4</span>, <span class="nw">I-9</span> and state new-hire report done</li>
 <li>Timesheet kept for every shift</li>
 <li>Paid from the business account, not in cash</li>
 <li>Wages included on Form 941 / 944</li>
-<li>W-2 and W-3 filed by February 1, 2027</li>
+<li><span class="nw">W-2</span> and <span class="nw">W-3</span> filed by February 1, 2027</li>
 <li>State child labor, unemployment and tax rules checked</li>
 </ul>
 <h2>Want a ready-made workbook?</h2>
 <p>You can download the ready-made <b>Hiring Your Child: 2026 Family Payroll Planner</b> (formulas, timesheet, pay log that checks the 18th birthday, and year-end checklist) for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
 <p class="fine">This article is for education only and is not tax, legal or financial advice. Figures are federal and for 2026; state rules vary. Confirm your situation with a qualified tax professional.</p>
-<p class="fine">Sources: IRS, Family Employees: https://www.irs.gov/businesses/small-businesses-self-employed/family-employees · IRS Publication 15 (2026), Employer's Tax Guide (Social Security wage base $184,500; FUTA 6.0% on the first $7,000, credit up to 5.4%): https://www.irs.gov/publications/p15 · IRS, Inflation-adjusted tax items by tax year (2026 standard deduction and brackets, Rev. Proc. 2025-32): https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year · IRS IR-2025-111 (2026 IRA limit $7,500): https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 · IRS Publication 926 (2026) for the February 1, 2027 W-2 date: https://www.irs.gov/publications/p926 · US Department of Labor, child labor: https://www.dol.gov/agencies/whd/child-labor</p>
+<p class="fine">Sources: IRS, Family Employees: https://www.irs.gov/businesses/small-businesses-self-employed/family-employees · IRS Publication 15 (2026), Employer's Tax Guide (Social Security wage base $184,500; FUTA 6.0% on the first $7,000, credit up to 5.4%): https://www.irs.gov/publications/p15 · IRS, Inflation-adjusted tax items by tax year (2026 standard deduction and brackets, Rev. Proc. <span class="nw">2025-32</span>): https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year · IRS <span class="nw">IR-2025-111</span> (2026 IRA limit $7,500): https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 · IRS Publication 926 (2026) for the February 1, 2027 <span class="nw">W-2</span> date: https://www.irs.gov/publications/p926 · US Department of Labor, child labor: https://www.dol.gov/agencies/whd/child-labor</p>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/hiring-your-child-payroll-planner/Hiring_Your_Child_Payroll_Planner_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Hiring_Your_Child_Payroll_Planner_2026_EN.xlsx · 38 KB</small></li><li><a href="/downloads/hiring-your-child-payroll-planner/Hiring_Your_Child_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Hiring_Your_Child_Guide_2026_EN.pdf · 157 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

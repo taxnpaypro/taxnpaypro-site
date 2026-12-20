@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,13 +71,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <main>
 <p class="meta">2026-11-20 · QuickBooks Online</p>
 <h1 class="t">사장님이 가져간 돈은 비용일까? QBO에서 Owner&#x27;s draw와 개인 카드로 낸 사업 비용 바르게 기록하는 법</h1>
-<div class="post"><p>월말에 손익계산서(P&amp;L)를 열었더니 이익이 생각보다 훨씬 적게 나오는 경우가 있습니다. 원인을 따라가 보면 사장님이 생활비로 가져간 돈이 "Wages"나 "Office expenses"로 분류되어 있고, 마트에서 집 장을 본 금액이 사업 비용 속에 섞여 있습니다. 반대로 사장님 개인 카드로 산 재료비는 장부 어디에도 없어서, 실제로 쓴 비용이 빠져 있기도 합니다.</p>
-<p>이 글은 QuickBooks Online(QBO)에서 <b>사장님과 사업 사이를 오가는 돈</b>을 기록하는 방법을 정리합니다. 사업 계좌에서 사장님이 가져간 돈(Owner's draw), 사업 계좌·카드로 낸 개인 지출, 그리고 사장님 개인 카드나 개인 계좌로 대신 낸 사업 비용과 그 비용을 돌려받는 과정까지 단계별로 다룹니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 언급한 내용을 자세히 풀어 쓴 글이며, <a href="qbo-bank-feeds-match-add-rules-korean.html">은행 연결과 Match·Add·Rule</a> 글을 먼저 읽어 두시면 이해가 빠릅니다.</p>
+<div class="post"><p>월말에 <span class="nw">손익계산서(P&amp;L)를</span> 열었더니 이익이 생각보다 훨씬 적게 나오는 경우가 있습니다. 원인을 따라가 보면 사장님이 생활비로 가져간 돈이 "Wages"나 "Office expenses"로 분류되어 있고, 마트에서 집 장을 본 금액이 사업 비용 속에 섞여 있습니다. 반대로 사장님 개인 카드로 산 재료비는 장부 어디에도 없어서, 실제로 쓴 비용이 빠져 있기도 합니다.</p>
+<p>이 글은 QuickBooks Online(<span class="nw">QBO)에서</span> <b>사장님과 사업 사이를 오가는 돈</b>을 기록하는 방법을 정리합니다. 사업 계좌에서 사장님이 가져간 <span class="nw">돈(Owner's</span> draw), 사업 계좌·카드로 낸 개인 지출, 그리고 사장님 개인 카드나 개인 계좌로 대신 낸 사업 비용과 그 비용을 돌려받는 과정까지 단계별로 다룹니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 언급한 내용을 자세히 풀어 쓴 글이며, <a href="qbo-bank-feeds-match-add-rules-korean.html">은행 연결과 Match·Add·Rule</a> 글을 먼저 읽어 두시면 이해가 빠릅니다.</p>
 <p><b>이런 분께 필요합니다</b> &nbsp; ☐ 사업 계좌에서 생활비를 이체해 쓰고 있는데 어떻게 분류해야 할지 모르는 분&nbsp; ☐ 사업 카드로 개인 물건을 산 적이 있는 분&nbsp; ☐ 급할 때 개인 카드로 사업 재료나 소모품을 산 분&nbsp; ☐ P&amp;L의 이익이 실제 장사와 맞지 않는다고 느끼는 분&nbsp; ☐ 연말에 회계사에게 "사장님 돈이 섞여 있다"는 말을 들은 분</p>
 
 <h2>1. 먼저 원칙: 사장님이 가져간 돈은 "비용"이 아닙니다</h2>
-<p>Intuit의 도움말은 Owner's draw 계정을, 사장님에게 지급하기 위해 회사 자산을 꺼낸 것을 추적하는 <b>자본(Equity) 계정</b>으로 설명합니다. 비용 계정이 아니기 때문에 P&amp;L에는 나타나지 않고, 대차대조표(Balance Sheet)의 자본 부분에서 자본을 줄이는 항목으로 보입니다. 사장님이 가져간 돈을 비용으로 넣으면 이익이 실제보다 작게 보이고, 사업이 얼마나 잘되고 있는지 판단하기 어려워집니다.</p>
-<p>IRS의 Publication 583(Rev. 12-2024)은 사업을 시작할 때 사업용 당좌 계좌를 따로 열고, 개인 계좌와 분리해 사업에만 쓰라고 안내합니다. 개인 용도로 돈을 꺼낼 때는 본인 앞으로 수표를 쓰는 식으로 기록을 남기라는 예도 듭니다. Intuit의 개인 자금 관련 도움말도 첫머리에서 사업 자금과 개인 자금을 섞지 말 것을 권합니다. 아래 방법들은 그래도 섞인 거래가 생겼을 때 장부를 바르게 남기는 방법입니다.</p>
+<p>Intuit의 도움말은 Owner's draw 계정을, 사장님에게 지급하기 위해 회사 자산을 꺼낸 것을 추적하는 <b><span class="nw">자본(Equity)</span> 계정</b>으로 설명합니다. 비용 계정이 아니기 때문에 P&amp;L에는 나타나지 않고, <span class="nw">대차대조표(Balance</span> <span class="nw">Sheet)의</span> 자본 부분에서 자본을 줄이는 항목으로 보입니다. 사장님이 가져간 돈을 비용으로 넣으면 이익이 실제보다 작게 보이고, 사업이 얼마나 잘되고 있는지 판단하기 어려워집니다.</p>
+<p>IRS의 Publication 583(Rev. <span class="nw">12-2024)은</span> 사업을 시작할 때 사업용 당좌 계좌를 따로 열고, 개인 계좌와 분리해 사업에만 쓰라고 안내합니다. 개인 용도로 돈을 꺼낼 때는 본인 앞으로 수표를 쓰는 식으로 기록을 남기라는 예도 듭니다. Intuit의 개인 자금 관련 도움말도 첫머리에서 사업 자금과 개인 자금을 섞지 말 것을 권합니다. 아래 방법들은 그래도 섞인 거래가 생겼을 때 장부를 바르게 남기는 방법입니다.</p>
 <p class="note"><b>팁</b> &nbsp; 계정 이름은 회사마다 조금씩 다릅니다. "Owner's draw", "Owner draws", "Partner distributions", "Owner investments", "Owner's investment" 등 QBO가 기본으로 만든 이름이나 회계사가 정한 이름을 그대로 쓰시고, 같은 성격의 계정을 두 개 만들지 않도록 주의하십시오.</p>
 
 <h2>2. 사업 형태별로 쓰는 계정이 다릅니다</h2>
@@ -84,10 +85,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <table>
 <thead><tr><th>사업 형태</th><th>사장님이 돈을 가져가는 방식</th><th>QBO에서 흔히 쓰는 계정</th><th>주의할 점</th></tr></thead>
 <tbody>
-<tr><td>개인사업자(Sole proprietor)</td><td>Owner's draw</td><td>Owner's draw, Owner investments (Equity)</td><td>Intuit 도움말은 개인사업자 본인을 Payroll 급여로 지급하지 말고 Owner's draw로 처리하라고 안내합니다.</td></tr>
-<tr><td>파트너십(Partnership)</td><td>분배(Distribution), Guaranteed payment</td><td>Partner distributions, Partner contributions (Equity)</td><td>IRS는 파트너가 직원이 아니며, 분배나 guaranteed payment에 대해 W-2를 받지 않고 Schedule K-1로 보고된다고 설명합니다.</td></tr>
-<tr><td>S corporation</td><td>임원 급여(W-2) + 분배</td><td>급여는 Payroll 비용, 분배는 Distributions 계정</td><td>IRS는 주주 겸 직원에게 분배 전에 합리적인 급여(reasonable compensation)를 지급해야 한다고 안내합니다.</td></tr>
-<tr><td>C corporation</td><td>임원 급여(W-2), 배당(Dividend)</td><td>급여는 Payroll 비용, 배당은 Dividends/Retained earnings</td><td>임원은 일반적으로 직원이며, 회사가 임원에게 빌려준 돈은 정식 대출 조건을 갖추지 않으면 다른 성격으로 볼 수 있다고 IRS는 설명합니다.</td></tr>
+<tr><td><span class="nw">개인사업자(Sole</span> proprietor)</td><td>Owner's draw</td><td>Owner's draw, Owner investments (Equity)</td><td>Intuit 도움말은 개인사업자 본인을 Payroll 급여로 지급하지 말고 Owner's draw로 처리하라고 안내합니다.</td></tr>
+<tr><td><span class="nw">파트너십(Partnershi</span>p)</td><td><span class="nw">분배(Distributi</span>on), Guaranteed payment</td><td>Partner distributions, Partner contributions (Equity)</td><td>IRS는 파트너가 직원이 아니며, 분배나 guaranteed payment에 대해 <span class="nw">W-2</span>를 받지 않고 Schedule <span class="nw">K-1</span>로 보고된다고 설명합니다.</td></tr>
+<tr><td>S corporation</td><td>임원 <span class="nw">급여(W-2)</span> + 분배</td><td>급여는 Payroll 비용, 분배는 Distributions 계정</td><td>IRS는 주주 겸 직원에게 분배 전에 합리적인 <span class="nw">급여(reasonable</span> <span class="nw">compensation)를</span> 지급해야 한다고 안내합니다.</td></tr>
+<tr><td>C corporation</td><td>임원 <span class="nw">급여(W-2)</span>, <span class="nw">배당(Dividend)</span></td><td>급여는 Payroll 비용, 배당은 Dividends/Retained earnings</td><td>임원은 일반적으로 직원이며, 회사가 임원에게 빌려준 돈은 정식 대출 조건을 갖추지 않으면 다른 성격으로 볼 수 있다고 IRS는 설명합니다.</td></tr>
 </tbody>
 </table>
 <p>S corporation이나 C corporation이라면 사장님 본인의 급여를 외부 급여 서비스로 처리하는 경우가 많습니다. 이 경우 기록 방법은 <a href="quickbooks-outside-payroll-clearing-korean.html">외부 Payroll을 QBO에 기록하는 Payroll clearing 방법</a> 글을 참고하십시오. 이 글의 나머지 부분은 개인사업자와 파트너십처럼 Owner's draw를 쓰는 경우를 중심으로 설명합니다.</p>
@@ -104,24 +105,24 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>4. Owner's draw 계정 만들기</h2>
 <p>Chart of Accounts에 Owner's draw 계정이 이미 있는지 먼저 확인합니다. 새 회사 파일에는 기본으로 만들어져 있는 경우가 많습니다.</p>
 <ol>
-<li>Settings ⚙ 메뉴나 왼쪽 메뉴의 회계(Accounting) 영역에서 <b>Chart of accounts</b>를 엽니다. 메뉴 위치가 바뀌었다면 상단 검색창에 "Chart of accounts"를 입력합니다.</li>
+<li>Settings ⚙ 메뉴나 왼쪽 메뉴의 <span class="nw">회계(Accounting)</span> 영역에서 <b>Chart of accounts</b>를 엽니다. 메뉴 위치가 바뀌었다면 상단 검색창에 "Chart of accounts"를 입력합니다.</li>
 <li>목록에서 "draw" 또는 "equity"로 검색해 같은 성격의 계정이 있는지 확인합니다.</li>
-<li>없다면 <b>New</b>를 눌러 계정 유형(Account type)으로 <b>Equity</b>(화면에 따라 Owner's Equity)를 고르고, 이름을 "Owner's draw"로 정합니다. 세부 유형(Detail type) 목록에 Owner's draw나 Partner distributions에 해당하는 항목이 있으면 그것을 고릅니다.</li>
+<li>없다면 <b>New</b>를 눌러 계정 <span class="nw">유형(Account</span> <span class="nw">type)으로</span> <b>Equity</b>(화면에 따라 Owner's <span class="nw">Equity)를</span> 고르고, 이름을 "Owner's draw"로 정합니다. 세부 <span class="nw">유형(Detail</span> type) 목록에 Owner's draw나 Partner distributions에 해당하는 항목이 있으면 그것을 고릅니다.</li>
 <li>사장님이 사업에 넣는 돈을 기록할 "Owner investments"(또는 Owner's investment, Partner contributions) 계정도 같은 방법으로 확인합니다.</li>
-<li>파트너가 여러 명이라면 파트너별로 하위 계정(Sub-account)을 만들어 두면 누가 얼마를 가져갔는지 한눈에 볼 수 있습니다. 하위 계정 구성은 회계사와 맞추는 것이 좋습니다.</li>
+<li>파트너가 여러 명이라면 파트너별로 하위 <span class="nw">계정(Sub-accoun</span><span class="nw">t)을</span> 만들어 두면 누가 얼마를 가져갔는지 한눈에 볼 수 있습니다. 하위 계정 구성은 회계사와 맞추는 것이 좋습니다.</li>
 </ol>
 <p>계정 과목 전체 구성은 <a href="qbo-opening-balances-chart-of-accounts-setup-korean.html">기초 잔액과 Chart of Accounts 세팅</a> 글에서 자세히 다루었습니다.</p>
 
 <h2>5. 경우 A: 사업 계좌에서 사장님이 돈을 가져갔을 때</h2>
 <h3>은행 피드로 들어온 이체를 분류하는 방법</h3>
 <ol>
-<li><b>Bank transactions</b> 화면(왼쪽 메뉴의 Accounting/Banking 영역 또는 검색창에 "Bank transactions")에서 해당 이체를 찾습니다.</li>
+<li><b>Bank transactions</b> <span class="nw">화면(왼쪽</span> 메뉴의 Accounting/Banking 영역 또는 검색창에 "Bank t<span class="nw">ransactions")에서</span> 해당 이체를 찾습니다.</li>
 <li>Payee에는 사장님 이름을 넣습니다. 고객이나 거래처와 겹치지 않게 이름 뒤에 "(Owner)"를 붙여 두면 구분이 쉽습니다.</li>
-<li>Category에서 <b>Owner's draw</b>를 고르고 추가(Add)합니다.</li>
-<li>매달 같은 계좌로 같은 금액이 이체된다면 Rule을 만들 수 있지만, 사업 비용과 섞일 수 있는 조건(예: "Transfer"라는 단어만)으로 만들지 마십시오.</li>
+<li>Category에서 <b>Owner's draw</b>를 고르고 <span class="nw">추가(Add)합니다</span>.</li>
+<li>매달 같은 계좌로 같은 금액이 이체된다면 Rule을 만들 수 있지만, 사업 비용과 섞일 수 있는 <span class="nw">조건(예:</span> "Transfer"라는 <span class="nw">단어만)으로</span> 만들지 마십시오.</li>
 </ol>
 <h3>수표나 직접 입력으로 기록하는 방법</h3>
-<p>Intuit 도움말은 개인사업자의 경우 Payroll을 거치지 않은 일반 수표(Check)를 쓰고, 계정을 Owner's draw 계정으로 지정하라고 안내합니다. <b>+ New → Check</b>(또는 Expense)를 열어 지급 계좌로 사업 은행 계좌를, Category로 Owner's draw를 고르고 금액을 넣으면 됩니다. 이후 은행 피드에 같은 거래가 들어오면 새로 추가하지 말고 <b>Match</b>로 연결해 중복을 막습니다.</p>
+<p>Intuit 도움말은 개인사업자의 경우 Payroll을 거치지 않은 일반 <span class="nw">수표(Check)를</span> 쓰고, 계정을 Owner's draw 계정으로 지정하라고 안내합니다. <b>+ New → Check</b>(또는 <span class="nw">Expense)를</span> 열어 지급 계좌로 사업 은행 계좌를, Category로 Owner's draw를 고르고 금액을 넣으면 됩니다. 이후 은행 피드에 같은 거래가 들어오면 새로 추가하지 말고 <b>Match</b>로 연결해 중복을 막습니다.</p>
 
 <h2>6. 경우 B: 사업 계좌·카드로 개인 물건을 샀을 때</h2>
 <p>사업 카드로 집 장보기를 하거나 개인 통신비를 사업 계좌에서 낸 경우입니다. 이런 거래를 은행 피드에서 <b>Exclude</b>로 빼 버리고 싶을 수 있지만, Intuit 도움말은 개인 지출은 제외하지 말고 장부에 추가해서 계좌 잔액이 은행 명세서와 맞도록 하라고 권합니다. 이때 쓰는 계정이 Owner's draw입니다. Exclude한 거래는 어떤 계좌 기록이나 리포트에도 나타나지 않으므로, 실제로 돈이 나간 거래를 제외하면 QBO의 계좌 잔액과 은행 잔액이 어긋나 Reconcile이 맞지 않게 됩니다.</p>
@@ -130,7 +131,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tbody>
 <tr><td>사업 카드로 마트 개인 장보기</td><td>Supplies 비용으로 분류 / Exclude</td><td>Owner's draw로 분류해 추가</td></tr>
 <tr><td>사업 계좌에서 개인 신용카드 대금 납부</td><td>Credit card 비용으로 분류</td><td>Owner's draw로 분류</td></tr>
-<tr><td>사업 계좌에서 사장님 개인 계좌로 이체</td><td>Wages 또는 Transfer(사업 계좌 간 이체처럼)로 분류</td><td>Owner's draw로 분류 (개인사업자 기준)</td></tr>
+<tr><td>사업 계좌에서 사장님 개인 계좌로 이체</td><td>Wages 또는 Transfer(사업 계좌 간 <span class="nw">이체처럼)로</span> 분류</td><td>Owner's draw로 분류 (개인사업자 기준)</td></tr>
 <tr><td>은행 피드에 같은 거래가 두 번 들어옴</td><td>둘 다 Owner's draw로 추가</td><td>하나만 기록하고 중복은 Exclude</td></tr>
 </tbody>
 </table>
@@ -141,7 +142,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>방법 1: Expense로 기록하기</h3>
 <ol>
 <li><b>+ New → Expense</b>를 엽니다. 영수증 사진을 올려 입력하거나 직접 입력합니다.</li>
-<li>첫째 줄 Category에 해당 비용 계정(예: Supplies)을 고르고 금액을 넣습니다.</li>
+<li>첫째 줄 Category에 해당 비용 <span class="nw">계정(예:</span> <span class="nw">Supplies)을</span> 고르고 금액을 넣습니다.</li>
 <li>둘째 줄 Category에 <b>Owner investments</b>를 고르고 같은 금액을 마이너스로 넣어 거래 합계가 <b>$0.00</b>이 되게 합니다.</li>
 <li>저장합니다. 비용은 P&amp;L에 잡히고, 합계가 $0이므로 선택한 은행 계좌 잔액은 변하지 않습니다.</li>
 </ol>
@@ -152,10 +153,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>사업 계좌에서 사장님 개인 계좌로 그 금액을 돌려받았다면, 그 이체를 <b>같은 Owner investments 계정</b>으로 분류합니다. 은행 피드에서 분류하거나 Check·Expense로 입력할 수 있습니다. 이렇게 하면 넣은 돈과 돌려받은 돈이 같은 계정에서 상계되고, 비용은 한 번만 기록됩니다. 돌려받은 이체를 다시 Supplies 같은 비용으로 분류하면 같은 비용이 두 번 잡히니 주의하십시오.</p>
 <p>Intuit의 "What is equity?" 도움말은 사장님이 대신 낸 비용을 사업이 갚을 계획이라면 "Loan from owner"나 "Due to owner" 같은 <b>부채</b>로, 갚지 않기로 하면 자본으로 다시 분류하는 방식도 소개합니다. 어느 방식을 쓸지는 회계사와 정해서 한 가지로 통일하는 것이 좋습니다.</p>
 <figure><img src="img/2026-11-20_QBO_Owner_Draw/Fig03_Personal_Card_Expense_Flow_KR.png" alt="개인 카드로 낸 사업 비용을 영수증 확보, Expense 입력, P&amp;L 반영, 돌려받기 순서로 처리하는 흐름도" width="1200" height="420" /><figcaption>그림 3. 개인 카드로 낸 사업 비용의 기록과 돌려받기 흐름 (이해를 돕기 위한 그림)</figcaption></figure>
-<p><b>법인이라면</b> &nbsp; S corporation이나 C corporation에서 사장님은 보통 회사의 직원(임원)입니다. IRS Publication 463은 회사가 직원의 비용을 돌려줄 때 <b>Accountable plan</b>의 요건(사업 관련성, 기한 내 증빙 제출, 초과분 반환)을 갖추지 못하면 그 금액이 W-2 급여에 포함된다고 설명합니다. 법인에서 대신 낸 비용을 돌려받는 방식은 회계사와 먼저 정하십시오.</p>
+<p><b>법인이라면</b> &nbsp; S corporation이나 C corporation에서 사장님은 보통 회사의 <span class="nw">직원(임원)입니다</span>. IRS Publication 463은 회사가 직원의 비용을 돌려줄 때 <b>Accountable plan</b>의 <span class="nw">요건(사업</span> 관련성, 기한 내 증빙 제출, 초과분 <span class="nw">반환)을</span> 갖추지 못하면 그 금액이 <span class="nw">W-2</span> 급여에 포함된다고 설명합니다. 법인에서 대신 낸 비용을 돌려받는 방식은 회계사와 먼저 정하십시오.</p>
 
 <h2>8. 예시: 가상의 1인 네일샵 한 달 정리</h2>
-<p>가상의 개인사업자 네일샵 "Sunny Nail Studio"(실제 업체 아님)의 한 달 장부를 예로 들어 보겠습니다. 이 달에 정리가 필요한 거래는 세 건입니다.</p>
+<p>가상의 개인사업자 네일샵 "Sunny Nail Studio"(실제 업체 <span class="nw">아님)의</span> 한 달 장부를 예로 들어 보겠습니다. 이 달에 정리가 필요한 거래는 세 건입니다.</p>
 <table>
 <thead><tr><th>거래 (예시 값 / Sample values)</th><th>금액</th><th>처음 기록</th><th>바르게 고친 기록</th></tr></thead>
 <tbody>
@@ -187,7 +188,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>Q3. 개인 카드로 낸 비용이 수십 건이면 하나씩 입력해야 하나요?</h3>
 <p>Intuit 도움말은 여러 건이 담긴 명세서를 올리고 필요 없는 줄을 지우는 방식이나, Journal entry 한 건에 여러 줄을 넣는 방식을 안내합니다. 어떤 방식이든 각 비용의 영수증은 따로 보관하십시오.</p>
 <h3>Q4. 사장님이 사업 계좌에 돈을 넣었는데 매출로 잡혔습니다.</h3>
-<p>매출(Income)이 아니라 Owner investments(갚지 않을 돈)나 Due to owner 같은 부채(갚을 돈)로 다시 분류해야 합니다. 이미 Reconcile한 기간이라면 <a href="qbo-fix-mistakes-void-delete-undo-korean.html">잘못 입력한 거래 고치기</a> 글의 주의 사항을 먼저 확인하십시오.</p>
+<p><span class="nw">매출(Income)이</span> 아니라 Owner investments(갚지 않을 <span class="nw">돈)나</span> Due to owner 같은 <span class="nw">부채(갚을</span> <span class="nw">돈)로</span> 다시 분류해야 합니다. 이미 Reconcile한 기간이라면 <a href="qbo-fix-mistakes-void-delete-undo-korean.html">잘못 입력한 거래 고치기</a> 글의 주의 사항을 먼저 확인하십시오.</p>
 <h3>Q5. 연말에 Owner's draw 잔액은 어떻게 하나요?</h3>
 <p>Owner's draw 잔액은 연말에 저절로 0이 되지 않을 수 있습니다. 자본 계정 정리 방식은 회사마다 다르므로, 연말 정리 때 회계사와 함께 처리하십시오.</p>
 
@@ -234,4 +235,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

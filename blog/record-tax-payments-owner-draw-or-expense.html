@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,7 +71,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <main>
 <p class="meta">2026-11-16 · Accounting</p>
 <h1 class="t">Where to Record Tax Payments in QuickBooks: Owner Draw, Liability or Expense?</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>Open almost any small business's books at year-end and look at the account called "Taxes" or "Taxes &amp; Licenses." You will often find a mix of very different payments: the owner's quarterly 1040-ES, payroll tax deposits, sales tax, a property tax bill and an IRS penalty, all in one expense account. The Profit &amp; Loss then looks worse than it is, payroll and sales tax liabilities never come down to zero, and the year-end cleanup takes days.</p>
+<div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>Open almost any small business's books at year-end and look at the account called "Taxes" or "Taxes &amp; Licenses." You will often find a mix of very different payments: the owner's quarterly <span class="nw">1040-ES</span>, payroll tax deposits, sales tax, a property tax bill and an IRS penalty, all in one expense account. The Profit &amp; Loss then looks worse than it is, payroll and sales tax liabilities never come down to zero, and the year-end cleanup takes days.</p>
 <p>This post shows a simple method you can use yourself, in QuickBooks Desktop, QuickBooks Online or a spreadsheet, to decide where every tax payment belongs and how to enter it. It matters most right now: the last 2026 estimated tax payment for individuals is due in January 2027, payroll year-end forms follow right after, and every misfiled payment has to be found before the books go to your tax preparer.</p>
 
 <h2>The short answer: three destinations</h2>
@@ -84,7 +85,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Step 1: Ask the four questions for each payment</h2>
 <ol>
-<li><b>Whose tax is it?</b> The owner's 1040, 1040-ES and personal state income tax are personal, even when paid from the business account. They are not business expenses.</li>
+<li><b>Whose tax is it?</b> The owner's 1040, <span class="nw">1040-ES</span> and personal state income tax are personal, even when paid from the business account. They are not business expenses.</li>
 <li><b>Was the money already collected or withheld?</b> Sales tax was collected from customers and payroll withholding was taken from employees. Paying them clears a liability. The employer share of payroll tax was booked as an expense when payroll was recorded, so the deposit is not a second expense.</li>
 <li><b>What type of business is it?</b> A sole proprietor records the owner's tax as Owner's Draw. A partnership charges it to that partner's distributions. An S corporation records a shareholder distribution (and should keep distributions in proportion to ownership). A C corporation generally should not pay an owner's personal tax at all: record it as a loan to the shareholder and talk to your tax preparer about repayment or wage treatment.</li>
 <li><b>Whose money paid it?</b> If the owner paid a business tax with personal money, record the business expense and credit an owner contribution (or a loan from the owner) instead of the bank. If the owner paid a personal tax with personal money, leave it out of the books.</li>
@@ -94,7 +95,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>Here is the map for an S corporation. The amounts are examples only.</p>
 <table>
 <tr class="hd"><th>Payment (EXAMPLE)</th><th class="r">Amount</th><th>Record to</th><th>On the P&amp;L?</th></tr>
-<tr><td>Owner's 1040-ES (two quarters)</td><td class="r">$9,000</td><td>Shareholder Distributions (equity)</td><td>No</td></tr>
+<tr><td>Owner's <span class="nw">1040-ES</span> (two quarters)</td><td class="r">$9,000</td><td>Shareholder Distributions (equity)</td><td>No</td></tr>
 <tr><td>Owner's state estimated tax</td><td class="r">$1,200</td><td>Shareholder Distributions (equity)</td><td>No</td></tr>
 <tr><td>Form 941 deposits</td><td class="r">$7,720</td><td>Payroll Liabilities</td><td>No</td></tr>
 <tr><td>Quarterly sales tax</td><td class="r">$2,315</td><td>Sales Tax Payable</td><td>No</td></tr>
@@ -108,7 +109,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>QuickBooks Online</h3>
 <p>Newer QuickBooks Online menus start from <b>All apps</b>; older ones show the same items in the left menu. These paths follow Intuit's help articles.</p>
 <ul>
-<li><b>Owner's personal tax:</b> first add an Equity account (Owner's Draw or Shareholder Distributions) in the Chart of accounts. Then select <b>+ New &gt; Expense</b>, payee IRS or the state, payment account your business bank, category the equity account, and a memo such as "2026 Q4 1040-ES."</li>
+<li><b>Owner's personal tax:</b> first add an Equity account (Owner's Draw or Shareholder Distributions) in the Chart of accounts. Then select <b>+ New &gt; Expense</b>, payee IRS or the state, payment account your business bank, category the equity account, and a memo such as "2026 Q4 <span class="nw">1040-ES</span>."</li>
 <li><b>Payroll tax deposits (QuickBooks Online Payroll):</b> go to <b>Payroll &gt; Payroll taxes &gt; Payments</b>. If the payment is listed, choose <b>Mark as paid</b> from the dropdown. If it is not listed, choose <b>Record tax payments (prior tax history)</b> &gt; <b>Add Payment</b>, enter the tax type, period, date and amount, and select <b>Submit payment</b>.</li>
 <li><b>Sales tax:</b> go to <b>Sales Tax &gt; Overview</b>, find the return, select <b>Review sales tax</b>, then <b>Record payment</b>.</li>
 <li><b>Business tax paid with personal money:</b> <b>+ New &gt; Journal entry</b>, debit the expense, credit Owner Contribution (or Loan from Owner).</li>
@@ -124,8 +125,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Step 4: Find and fix what is already wrong</h2>
 <p>Run <b>Transaction Detail by Account</b> (or a QuickReport) for every tax-related expense account and look for payees like the IRS or your state. List each payment in a spreadsheet with these columns: Date, Payee, Tax type, Amount, Destination. Then total by destination with a formula you can type in Excel or Google Sheets:</p>
-<p class="code">=SUMIFS($D:$D,$E:$E,"Owner draw")<br>=SUMIFS($D:$D,$E:$E,"Liability")<br>=SUMIFS($D:$D,$E:$E,"Expense")</p>
-<p>To fill the Destination column automatically, keep a small rule table (tax type in column H, destination in column I) and use <span class="mono">=IFERROR(VLOOKUP(C2,$H$2:$I$20,2,FALSE),"CHECK")</span>. Anything that shows CHECK needs a closer look.</p>
+<p class="code"><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Owner draw")</span><br><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Liability")</span><br><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Expense")</span></p>
+<p>To fill the Destination column automatically, keep a small rule table (tax type in column H, destination in column I) and use <span class="mono"><span class="nb">=IFERROR(VLOOKUP(C2,</span><wbr><span class="nb">$H$2:$I$20,</span><wbr><span class="nb">2,</span><wbr><span class="nb">FALSE),</span><wbr><span class="nb">"CHECK")</span></span>. Anything that shows CHECK needs a closer look.</p>
 <p>Compare each destination total with the account balance in QuickBooks:</p>
 <table>
 <tr class="hd"><th>Account (EXAMPLE)</th><th class="r">Your list</th><th class="r">QuickBooks shows</th><th class="r">Difference</th></tr>
@@ -177,7 +178,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>Intuit: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/prior-payroll/recording-prior-tax-payments/L5ohwtjAk_US_en_US">Record tax payments made outside of QuickBooks Online Payroll</a></li>
 <li>Intuit: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/pay-sales-taxes/file-sales-tax-return-record-tax-payment-online/L7ZeSlAr1_US_en_US">File your sales tax return and record sales tax payments in QuickBooks Online</a></li>
 <li>Intuit: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/payroll-setup/record-payroll-liability-refund-check/L44T8jLTp_US_en_US">Handle a payroll tax refund from an agency in QuickBooks Desktop Payroll</a></li>
-<li>IRS: <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf">2026 Form 1040-ES</a> and <a href="https://www.irs.gov/pub/irs-pdf/p509.pdf">Publication 509 (2026), Tax Calendars</a></li>
+<li>IRS: <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf">2026 Form <span class="nw">1040-ES</span></a> and <a href="https://www.irs.gov/pub/irs-pdf/p509.pdf">Publication 509 (2026), Tax Calendars</a></li>
 <li>Intuit Community threads: <a href="https://quickbooks.intuit.com/learn-support/en-us/taxes/s-corp-tax-payments/00/1312673">S corp tax payments</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/banking/owner-s-draw-corporation-for-personal-income-tax/00/1527073">Owner's draw for personal income tax</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-do-treat-an-irs-tax-payment-in-quickbooks-for-an-llc-since/00/1601539">IRS tax payment for an LLC</a></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/tax-payment-recording-map-2026/Tax_Payment_Recording_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Tax_Payment_Recording_Guide_2026_EN.pdf · 67 KB</small></li><li><a href="/downloads/tax-payment-recording-map-2026/Tax_Payment_Recording_Map_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Tax_Payment_Recording_Map_2026_EN.xlsx · 45 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section></div>
@@ -185,4 +186,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

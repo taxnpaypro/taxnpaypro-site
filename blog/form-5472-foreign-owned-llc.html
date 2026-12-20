@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -105,7 +106,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-11-23_Form_5472_Foreign_Owned_LLC/Fig2_Form_5472_Foreign_Owned_LLC_EN.png" alt="Table summarizing what to complete on each part of the pro forma Form 1120 and Form 5472" width="1200" height="646" /><figcaption>Figure 2. What to complete on the pro forma Form 1120 and Form 5472</figcaption></figure>
 <h3>Step by step</h3>
 <ol>
-<li><b>Confirm the LLC's EIN</b>: the DE files under its own name and EIN. The Form SS-4 instructions tell a foreign-owned DE requesting an EIN to file Form 5472 to check "Other" on line 9a and write "Foreign-owned U.S. disregarded entity-Form 5472." See <a href="ein-for-nonresident-llc-owners.html">EIN for nonresident LLC owners</a>.</li>
+<li><b>Confirm the LLC's EIN</b>: the DE files under its own name and EIN. The Form <span class="nw">SS-4</span> instructions tell a foreign-owned DE requesting an EIN to file Form 5472 to check "Other" on line 9a and write "Foreign-owned U.S. disregarded entity-Form 5472." See <a href="ein-for-nonresident-llc-owners.html">EIN for nonresident LLC owners</a>.</li>
 <li><b>Set the tax year</b>: per the instructions, it matches the owner's US filing year, or the calendar year if the owner has none.</li>
 <li><b>Form 1120 page 1</b>: name, address, items B and E only, with "Foreign-owned U.S. DE" across the top.</li>
 <li><b>Form 5472 Part I</b>: company details, total assets on line 1c, and on line 1g the total number of Forms 5472 filed for the year (one per related party).</li>
@@ -120,7 +121,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>To extend, file Form 7004 by the regular due date. The Form 7004 instructions say the automatic extension for Form 1120 is generally 6 months and that Form 7004 <b>does not extend the time to pay</b> any tax due. Under the Form 5472 instructions, a foreign-owned DE enters the Form 1120 code on Form 7004, Part I, line 1, and writes "Foreign-owned U.S. DE" across the top.</p>
 <table><thead><tr><th>Item</th><th>What the IRS instructions say</th></tr></thead><tbody>
 <tr><td>E-filing</td><td>Foreign-owned U.S. DEs cannot e-file Form 5472</td></tr>
-<tr><td>Fax</td><td>855-887-7737 (300 DPI or higher)</td></tr>
+<tr><td>Fax</td><td><span class="nw">855-887-7737</span> (300 DPI or higher)</td></tr>
 <tr><td>Mail</td><td>Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201</td></tr>
 <tr><td>Note</td><td>Do not use the regular Form 1120 address. Send Form 7004 to the same fax or address</td></tr>
 </tbody></table>
@@ -191,17 +192,17 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Sources</h2>
 <ul>
-<li><a href="https://www.irs.gov/instructions/i5472">IRS, Instructions for Form 5472 (Rev. 12/2024)</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/forms-pubs/about-form-5472">IRS, About Form 5472</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/instructions/i1120">IRS, Instructions for Form 1120 (2025)</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/instructions/i7004">IRS, Instructions for Form 7004 (Rev. 12/2025)</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/instructions/iss4">IRS, Instructions for Form SS-4 (Rev. 12/2025)</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
-<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies">IRS, Single Member Limited Liability Companies</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
-<li><a href="https://www.fincen.gov/boi">FinCEN, Beneficial Ownership Information Reporting</a> — checked 2026-11-23 · 확인일 2026-11-23</li>
+<li><a href="https://www.irs.gov/instructions/i5472">IRS, Instructions for Form 5472 (Rev. 12/2024)</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-5472">IRS, About Form 5472</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/instructions/i1120">IRS, Instructions for Form 1120 (2025)</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/instructions/i7004">IRS, Instructions for Form 7004 (Rev. 12/2025)</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/instructions/iss4">IRS, Instructions for Form <span class="nw">SS-4</span> (Rev. 12/2025)</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies">IRS, Single Member Limited Liability Companies</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
+<li><a href="https://www.fincen.gov/boi">FinCEN, Beneficial Ownership Information Reporting</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
 </ul>
 </div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

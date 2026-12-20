@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -73,7 +74,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>Open almost any small-business bank reconciliation and you will find them at the bottom: checks from last year, or from 2023, that never cleared. Maybe a deposit or two that never reached the bank. Every month they roll forward, every month someone scrolls past them, and at year-end they quietly overstate what you owe or what you have. This post walks through a clean, repeatable way to clear them out, using QuickBooks Desktop, QuickBooks Online or just a spreadsheet, without reopening a year whose tax return is already filed.</p>
 <h2>Why old uncleared checks are more than clutter</h2>
 <p>An uncleared check means your books say the money left, but the bank says it is still in your account. Three things make old ones a real problem:</p>
-<ul><li><b>They may never clear.</b> Under the Uniform Commercial Code (section 4-404, adopted by the states), a bank is not obliged to pay an ordinary, uncertified check presented more than six months after its date. A check older than about 180 days is called stale.</li>
+<ul><li><b>They may never clear.</b> Under the Uniform Commercial Code (section <span class="nw">4-404</span>, adopted by the states), a bank is not obliged to pay an ordinary, uncertified check presented more than six months after its date. A check older than about 180 days is called stale.</li>
 <li><b>The money is still owed to someone.</b> Every state has an unclaimed property law. After a dormancy period with no contact, an uncashed vendor or payroll check can become property your business must report and send to the state. Periods differ by state and by type of property.</li>
 <li><b>Phantom deposits inflate cash and income.</b> A deposit in your books that the bank never received is usually a duplicate, a bank-feed matching error, or a bounced payment.</li></ul>
 <figure><img width="1200" height="382" src="img/2026-11-10_Old_Uncleared_Checks/Fig03_Check_Timeline_EN.png" alt="Timeline of an uncashed check from the issue date to stale at about 180 days, the payee letter, dormancy and the state report"><figcaption>Figure 1. The life of one uncashed check (example; your state's periods may differ).</figcaption></figure>
@@ -86,16 +87,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ol><li>Select <b>Settings (gear) &gt; Reconcile</b>, then <b>History by account</b>. Choose the bank account and open the most recent reconciliation report; it shows the uncleared transactions as of that statement date.</li>
 <li>Or open the account register from the <b>Chart of accounts</b> (<b>View register</b>) and filter by reconcile status for items that are not cleared or reconciled.</li>
 <li>Export the report to Excel with the export icon. Menu names in QuickBooks Online change from time to time; if yours differ, search Intuit's help for "reconciliation report".</li></ol>
-<p>You only need five columns: Date, Type, Number, Name and Amount. Make check amounts positive with <span class="mono">=ABS(E5)</span>.</p>
+<p>You only need five columns: Date, Type, Number, Name and Amount. Make check amounts positive with <span class="mono"><span class="nb">=ABS(E5)</span></span>.</p>
 <h2>Step 2: Age each item with three formulas</h2>
-<p>Put your cleanup date (for example 12/31/2026) in cell <b>B1</b>, your last closed tax year (for example 2025) in <b>B2</b>, and the dormancy years from your state's rules in <b>B3</b>. With dates in column A starting in row 5, type:</p>
-<ul><li>Age in days: <span class="mono">=$B$1-A5</span></li>
-<li>Stale: <span class="mono">=IF($B$1-A5&gt;180,"Yes","No")</span></li>
-<li>In a closed year: <span class="mono">=IF(YEAR(A5)&lt;=$B$2,"Yes","No")</span></li>
-<li>Past dormancy: <span class="mono">=IF(EDATE(A5,12*$B$3)&lt;=$B$1,"Yes","No")</span></li></ul>
+<p>Put your cleanup date (for example <span class="nw">12/31/2026</span>) in cell <b>B1</b>, your last closed tax year (for example 2025) in <b>B2</b>, and the dormancy years from your state's rules in <b>B3</b>. With dates in column A starting in row 5, type:</p>
+<ul><li>Age in days: <span class="mono"><span class="nb">=$B$1-A5</span></span></li>
+<li>Stale: <span class="mono"><span class="nb">=IF($B$1-A5&gt;180,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li>
+<li>In a closed year: <span class="mono"><span class="nb">=IF(YEAR(A5)&lt;=$B$2,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li>
+<li>Past dormancy: <span class="mono"><span class="nb">=IF(EDATE(A5,</span><wbr><span class="nb">12*$B$3)&lt;=$B$1,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li></ul>
 <p>These formulas work the same in Excel and Google Sheets.</p>
-<table><tr><th>Date</th><th>Item</th><th>Amount</th><th>Age</th><th>Stale</th><th>Closed year</th><th>Past dormancy*</th></tr><tr><td>11/20/2026</td><td>Check #2210</td><td class="r">186.40</td><td class="r">41</td><td>No</td><td>No</td><td>No</td></tr><tr><td>04/02/2026</td><td>Check #2101</td><td class="r">950.00</td><td class="r">273</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>08/15/2025</td><td>Check #1987</td><td class="r">640.00</td><td class="r">503</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>06/30/2023</td><td>Check #1650</td><td class="r">1,200.00</td><td class="r">1280</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>10/30/2026</td><td>Deposit</td><td class="r">1,500.00</td><td class="r">62</td><td>Yes</td><td>No</td><td>n/a</td></tr></table>
-<p class="fine">Table 1. EXAMPLE values. Cleanup date 12/31/2026, last closed year 2025, *3-year dormancy used only as an example.</p>
+<table><tr><th>Date</th><th>Item</th><th>Amount</th><th>Age</th><th>Stale</th><th>Closed year</th><th>Past dormancy*</th></tr><tr><td><span class="nw">11/20/2026</span></td><td>Check #2210</td><td class="r">186.40</td><td class="r">41</td><td>No</td><td>No</td><td>No</td></tr><tr><td><span class="nw">04/02/2026</span></td><td>Check #2101</td><td class="r">950.00</td><td class="r">273</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><span class="nw">08/15/2025</span></td><td>Check #1987</td><td class="r">640.00</td><td class="r">503</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><span class="nw">06/30/2023</span></td><td>Check #1650</td><td class="r">1,200.00</td><td class="r">1280</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><span class="nw">10/30/2026</span></td><td>Deposit</td><td class="r">1,500.00</td><td class="r">62</td><td>Yes</td><td>No</td><td>n/a</td></tr></table>
+<p class="fine">Table 1. EXAMPLE values. Cleanup date <span class="nw">12/31/2026</span>, last closed year 2025, *3-year dormancy used only as an example.</p>
 <h2>Step 3: Decide what each item needs</h2>
 <p>Work down the decision tree below. The key idea: <b>never delete old checks, and never void a check dated in a year you already filed.</b> Voiding it there changes that year's expenses (and maybe a 1099 or payroll form). Instead, fix it with an entry dated in the current, open period.</p>
 <figure><img width="1200" height="856" src="img/2026-11-10_Old_Uncleared_Checks/Fig01_Decision_Tree_EN.png" alt="Decision tree for old uncleared checks: wait, contact the payee, move to a liability or report to the state"><figcaption>Figure 2. Decision tree used for each old check (example rules).</figcaption></figure>
@@ -133,7 +134,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="fine">This article is educational information, not tax, legal or accounting advice. Unclaimed property rules vary by state; confirm with your CPA or attorney. All example numbers are made up. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
 <h3>Sources</h3>
 <ul><li><a href="https://quickbooks.intuit.com/r/accounting-money/how-to-handle-stale-dated-checks/">Intuit: How to handle stale-dated checks</a></li>
-<li><a href="https://www.law.cornell.edu/ucc/4/4-404">UCC 4-404 (Cornell LII)</a></li>
+<li><a href="https://www.law.cornell.edu/ucc/4/4-404">UCC <span class="nw">4-404</span> (Cornell LII)</a></li>
 <li><a href="https://unclaimed.org/">NAUPA: unclaimed.org</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/statement-reconciliation/fix-issues-end-reconciliation-quickbooks-online/L3mZimyAb_US_en_US">Intuit help: Fix issues at the end of a reconciliation in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/banking/old-unreconciled-transactions-in-quickbooks-desktop/00/1533068">Intuit Community: Old unreconciled transactions in QuickBooks Desktop</a></li>
@@ -143,4 +144,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

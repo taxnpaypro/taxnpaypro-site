@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -74,7 +75,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>다만 많은 분이 헷갈리는 두 가지가 결과를 좌우합니다. <b>사업체를 누가 소유하는지</b>, 그리고 <b>급여일에 자녀가 몇 살인지</b>입니다. 하나라도 잘못 판단하면 혜택을 놓치거나 급여세를 덜 떼게 됩니다. 이 글은 규정, 계산, 서류를 순서대로 설명하고, 엑셀이나 구글 시트에 바로 입력할 수 있는 수식도 알려 드립니다.</p>
 <div><p><b>이런 분께 필요합니다:</b> 개인사업자, 1인 LLC, 배우자와의 파트너십, S 법인·C 법인을 운영하며 2026년 12월 31일 전에 실제 일한 자녀에게 급여를 주려는 분.</p></div>
 <h2>1단계: 어떤 급여세가 적용되는지 확인</h2>
-<p>IRS 규정에 따르면 부모의 개인사업체(또는 파트너 전원이 자녀의 부모인 파트너십)에서 일하는 18세 미만 자녀의 급여에는 사회보장세와 메디케어세가 붙지 않고, 21세 미만이면 FUTA(연방 실업세)도 붙지 않습니다. 사업체가 법인이거나 부모가 아닌 파트너가 있는 파트너십이면 나이와 관계없이 모두 적용됩니다.</p>
+<p>IRS 규정에 따르면 부모의 <span class="nw">개인사업체(또는</span> 파트너 전원이 자녀의 부모인 <span class="nw">파트너십)에서</span> 일하는 18세 미만 자녀의 급여에는 사회보장세와 메디케어세가 붙지 않고, 21세 미만이면 FUTA(연방 <span class="nw">실업세)도</span> 붙지 않습니다. 사업체가 법인이거나 부모가 아닌 파트너가 있는 파트너십이면 나이와 관계없이 모두 적용됩니다.</p>
 <div><table><thead><tr><th>사업체 소유 형태</th><th>18세 미만</th><th>18~20세</th><th>21세 이상</th></tr></thead><tbody><tr><td>부모 개인사업자 (법인 과세를 선택하지 않은 1인 LLC 포함)</td><td>사회보장·메디케어 없음, FUTA 없음</td><td>사회보장·메디케어 적용, FUTA 없음</td><td>모두 적용</td></tr><tr><td>파트너 전원이 자녀의 부모인 파트너십</td><td>사회보장·메디케어 없음, FUTA 없음</td><td>사회보장·메디케어 적용, FUTA 없음</td><td>모두 적용</td></tr><tr><td>S 법인, C 법인, 부모 외 파트너가 있는 파트너십</td><td>모두 적용</td><td>모두 적용</td><td>모두 적용</td></tr></tbody></table></div><p class="fine">연방소득세 원천징수 규정은 나이와 관계없이 적용됩니다. 출처: IRS, Family Employees.</p>
 <figure><img src="img/2026-11-08_Hiring_Your_Child/Fig01_Decision_Tree_KR.png" alt="판단 흐름도: 부모 소유 사업이고 18세 미만이면 사회보장·메디케어·FUTA 없음, 18~20세는 FUTA만 면제, 법인과 다른 파트너가 있는 파트너십은 모두 적용" width="1200" height="704" /><figcaption>그림 1. 질문 세 개로 적용되는 급여세가 정해집니다.</figcaption></figure>
 <h3>자주 헷갈리는 두 가지</h3>
@@ -83,12 +84,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>나이는 급여일마다 확인합니다.</b> 자녀가 8월에 18세가 되면 생일 이후 급여에는 사회보장세·메디케어세가 붙습니다.</li>
 </ul>
 <h2>2단계: 수식 몇 개로 절세액 계산</h2>
-<p>B1 칸에 급여, B2 칸에 부모의 연방 세율(예: 22%)을 넣으세요. 부모 소유 사업이고 자녀가 18세 미만이라면:</p>
+<p>B1 칸에 급여, B2 칸에 부모의 연방 <span class="nw">세율(예:</span> <span class="nw">22%)을</span> 넣으세요. 부모 소유 사업이고 자녀가 18세 미만이라면:</p>
 <ol>
-<li>부모가 줄이는 소득세: <code>=B1*B2</code></li>
-<li>부모가 줄이는 자영업세: <code>=B1*0.9235*0.153</code> (자영업 소득이 이미 $184,500을 넘으면 0.153 대신 0.029)</li>
-<li>자녀 표준공제 (2026년, 급여만 있는 부양가족): <code>=MIN(16100, MAX(1350, B1+450))</code></li>
-<li>자녀 과세소득: <code>=MAX(0, B1 - B3)</code> (B3에 3번 결과)</li>
+<li>부모가 줄이는 소득세: <code><span class="nb">=B1*B2</span></code></li>
+<li>부모가 줄이는 자영업세: <code><span class="nb">=B1*0.9235*0.153</span></code> (자영업 소득이 이미 $184,500을 넘으면 0.153 대신 0.029)</li>
+<li>자녀 표준공제 (2026년, 급여만 있는 부양가족): <code><span class="nb">=MIN(16100,</span><wbr><span class="nb"> MAX(1350,</span><wbr><span class="nb"> B1+450))</span></code></li>
+<li>자녀 과세소득: <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B1 - B3)</span></code> (B3에 3번 결과)</li>
 <li>가족 전체 절세액: 1번 + 2번 − 급여세 − 자녀 세금</li>
 </ol>
 <p>급여 $12,000, 세율 22%라면 $2,640 + $1,695.55 = <b>$4,335.55</b>이고, $12,000은 표준공제 $16,100 이하라 자녀의 연방소득세는 $0입니다. 모두 예시 값입니다.</p>
@@ -101,19 +102,19 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ol>
 <li><b>간단한 업무 설명서</b>: 나이에 맞는 사업 업무 (서류 정리, 스캔, 매장 청소, 진열, SNS 사진, 데이터 입력).</li>
 <li><b>적정 시급</b>: 가족이 아닌 사람에게 줄 금액 기준. 시세보다 훨씬 높은 급여는 비용으로 인정되지 않을 수 있습니다.</li>
-<li><b>첫날 서류</b>: 다른 직원처럼 Form W-4와 Form I-9, 주에서 요구하면 신규 고용 신고.</li>
-<li><b>근무 기록</b>: 날짜, 업무, 시작·종료 시간. 간단한 시트에서 <code>=(종료-시작)*24</code>로 시간을 계산합니다.</li>
+<li><b>첫날 서류</b>: 다른 직원처럼 Form <span class="nw">W-4</span>와 Form <span class="nw">I-9</span>, 주에서 요구하면 신규 고용 신고.</li>
+<li><b>근무 기록</b>: 날짜, 업무, 시작·종료 시간. 간단한 시트에서 <code><span class="nb">=(종료-시작)*24</span></code>로 시간을 계산합니다.</li>
 <li><b>사업 계좌에서 지급</b>: 수표 또는 자녀 명의 계좌로 이체. 현금은 피하세요.</li>
-<li><b>급여 처리</b>: Form 941(또는 944)에 급여를 포함합니다. 가족 예외가 적용되면 사회보장세·메디케어세를 원천징수하지 않습니다.</li>
-<li><b>연말</b>: 자녀에게 W-2를 주고 W-3를 제출합니다. 2026년 급여는 1월 31일이 일요일이라 <b>2027년 2월 1일</b>까지입니다.</li>
+<li><b>급여 처리</b>: Form 941(또는 <span class="nw">944)에</span> 급여를 포함합니다. 가족 예외가 적용되면 사회보장세·메디케어세를 원천징수하지 않습니다.</li>
+<li><b>연말</b>: 자녀에게 <span class="nw">W-2</span>를 주고 <span class="nw">W-3</span>를 제출합니다. 2026년 급여는 1월 31일이 일요일이라 <b>2027년 2월 1일</b>까지입니다.</li>
 </ol>
 <figure><img src="img/2026-11-08_Hiring_Your_Child/Fig03_Timeline_KR.png" alt="2026년 11월부터 2027년 4월까지 타임라인: 12월 31일 전 실제 근무와 급여 지급, 2월 1일까지 W-2·W-3·Form 941, 4월 15일까지 자녀 신고와 IRA 납입" width="1200" height="317" /><figcaption>그림 3. 2026년 급여의 주요 날짜.</figcaption></figure>
 <h2>흔한 실수</h2>
 <ul>
-<li>S 법인(또는 S 법인 과세 LLC)인데 가족 예외를 적용.</li>
+<li>S <span class="nw">법인(또는</span> S 법인 과세 <span class="nw">LLC)인데</span> 가족 예외를 적용.</li>
 <li>근무 기록 없이 12월에 1년치 '급여'를 한 번에 지급.</li>
 <li>현금 지급, 또는 사업 업무가 아닌 집안일에 대한 지급.</li>
-<li>원천징수한 세금이 없다고 W-2를 빠뜨림.</li>
+<li>원천징수한 세금이 없다고 <span class="nw">W-2</span>를 빠뜨림.</li>
 <li>주 규정 무시: 근무시간·노동 허가, 주 실업보험, 주 소득세.</li>
 <li>손주나 조카에게 지급하면서 부모-자녀 예외를 적용. 적용되지 않습니다.</li>
 </ul>
@@ -121,7 +122,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>자녀가 세금 신고를 해야 하나요?</h3>
 <p>급여만 있고 표준공제 이하라면 보통 신고 의무가 없습니다. 다만 원천징수된 연방소득세가 있다면 돌려받기 위해 신고할 수 있습니다. 부양가족 신고 기준은 해마다 IRS에서 확인하세요.</p>
 <h3>이 급여로 자녀 Roth IRA를 만들 수 있나요?</h3>
-<p>급여는 근로소득이므로 급여와 2026년 IRA 한도 $7,500 중 적은 금액까지 납입할 수 있습니다. 미성년자는 보통 보호자 관리 계좌(custodial)가 필요합니다.</p>
+<p>급여는 근로소득이므로 급여와 2026년 IRA 한도 $7,500 중 적은 금액까지 납입할 수 있습니다. 미성년자는 보통 보호자 관리 <span class="nw">계좌(custodial)가</span> 필요합니다.</p>
 <h3>연중에 18세가 되면요?</h3>
 <p>생일 전 급여는 면제, 생일 후 급여는 사회보장세·메디케어세 대상입니다 (부모 소유 사업이면 FUTA는 21세까지 면제). 급여일마다 나이를 확인하세요.</p>
 <h3>몇 살부터 가능한가요?</h3>
@@ -132,20 +133,20 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ul>
 <li>사업 형태 확인 (가족 예외는 부모 소유 사업만)</li>
 <li>업무 설명과 적정 시급 기록</li>
-<li>W-4, I-9, 주 신규 고용 신고 완료</li>
+<li><span class="nw">W-4</span>, <span class="nw">I-9</span>, 주 신규 고용 신고 완료</li>
 <li>근무할 때마다 근무 기록</li>
 <li>현금이 아닌 사업 계좌에서 지급</li>
 <li>Form 941 / 944에 급여 포함</li>
-<li>2027년 2월 1일까지 W-2·W-3 제출</li>
+<li>2027년 2월 1일까지 <span class="nw">W-2</span>·<span class="nw">W-3</span> 제출</li>
 <li>주 아동 노동·실업보험·세금 규정 확인</li>
 </ul>
 <h2>엑셀 파일이 필요하시면</h2>
-<p>위 수식, 근무 기록표, 18세 생일을 확인하는 급여 기록, 연말 체크리스트를 담은 <b>자녀 고용 급여 플래너(Hiring Your Child: 2026 Family Payroll Planner)</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 수식, 근무 기록표, 18세 생일을 확인하는 급여 기록, 연말 체크리스트를 담은 <b>자녀 고용 급여 <span class="nw">플래너(Hiring</span> Your Child: 2026 Family Payroll Planner)</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 <p class="fine">이 글은 교육용 자료이며 세무·법률·재무 자문이 아닙니다. 2026년 연방 기준이며 주 규정은 다릅니다. 실행 전 세무 전문가와 상황을 확인하세요.</p>
-<p class="fine">출처: IRS, Family Employees: https://www.irs.gov/businesses/small-businesses-self-employed/family-employees · IRS Publication 15 (2026), Employer's Tax Guide (Social Security wage base $184,500; FUTA 6.0% on the first $7,000, credit up to 5.4%): https://www.irs.gov/publications/p15 · IRS, Inflation-adjusted tax items by tax year (2026 standard deduction and brackets, Rev. Proc. 2025-32): https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year · IRS IR-2025-111 (2026 IRA limit $7,500): https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 · IRS Publication 926 (2026) for the February 1, 2027 W-2 date: https://www.irs.gov/publications/p926 · US Department of Labor, child labor: https://www.dol.gov/agencies/whd/child-labor</p>
+<p class="fine">출처: IRS, Family Employees: https://www.irs.gov/businesses/small-businesses-self-employed/family-employees · IRS Publication 15 (2026), Employer's Tax Guide (Social Security wage base $184,500; FUTA 6.0% on the first $7,000, credit up to 5.4%): https://www.irs.gov/publications/p15 · IRS, Inflation-adjusted tax items by tax year (2026 standard deduction and brackets, Rev. Proc. <span class="nw">2025-32</span>): https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year · IRS <span class="nw">IR-2025-111</span> (2026 IRA limit $7,500): https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 · IRS Publication 926 (2026) for the February 1, 2027 <span class="nw">W-2</span> date: https://www.irs.gov/publications/p926 · US Department of Labor, child labor: https://www.dol.gov/agencies/whd/child-labor</p>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/hiring-your-child-payroll-planner/Hiring_Your_Child_Payroll_Planner_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Hiring_Your_Child_Payroll_Planner_2026_EN_KR.xlsx · 45 KB</small></li><li><a href="/downloads/hiring-your-child-payroll-planner/Hiring_Your_Child_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Hiring_Your_Child_Guide_2026_EN_KR.pdf · 521 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

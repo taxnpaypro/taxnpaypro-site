@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -85,15 +86,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Step 2: Let keyword rules do the easy 60%</h2>
 <p>Most uncategorized rows are boring repeat vendors: fuel, phone, software, bank fees. Make a small rules table on the side — a keyword in column K and the category in column L (for example SHELL → Car &amp; Truck - Fuel, COMCAST → Telephone &amp; Internet). Then, with Name in column D and Memo in column E, this formula in the first row suggests a category:</p>
-<p class="code">=IFERROR(LOOKUP(2,1/((ISNUMBER(SEARCH($K$2:$K$40,D2&amp;" "&amp;E2)))*($K$2:$K$40&lt;&gt;"")),$L$2:$L$40),"ASK OWNER")</p>
+<p class="code"><span class="nb">=IFERROR(LOOKUP(2,</span><wbr><span class="nb">1</span><wbr><span class="nb">/(</span><wbr><span class="nb">(</span><wbr><span class="nb">ISNUMBER(</span><wbr><span class="nb">SEARCH(</span><wbr><span class="nb">$K$2:$K$40,</span><wbr><span class="nb">D2</span><wbr><span class="nb">&amp;" "</span><wbr><span class="nb">&amp;E2)))</span><wbr><span class="nb">*(</span><wbr><span class="nb">$K$2:$K$40</span><wbr><span class="nb">&lt;</span><wbr><span class="nb">&gt;"")),</span><wbr><span class="nb">$L$2:$L$40),</span><wbr><span class="nb">"ASK OWNER")</span></p>
 <p>If two keywords match, the lower rule in the list wins, so put specific rules (for example CARD PAYMENT) below general ones (TRANSFER). In Google Sheets, wrap the formula in ARRAYFORMULA( ). Copy it down. Every row that still says ASK OWNER is a real question.</p>
 
 <h2>Step 3: Add three warning formulas</h2>
 <p>A category suggestion is not enough. Three quick checks catch the expensive mistakes (Amount in column F, Date in column A):</p>
 <ul>
-<li><b>Possible duplicate:</b> <span class="mono">=COUNTIFS($A:$A,A2,$D:$D,D2,$F:$F,F2)&gt;1</span> — same date, name and amount, often a bank-feed row plus a manual entry.</li>
-<li><b>Round amount:</b> <span class="mono">=AND(MOD(ABS(F2),100)=0,ABS(F2)&gt;=500)</span> — $500, $1,000, $5,000 are usually transfers, loans or owner money, not purchases.</li>
-<li><b>Large amount:</b> <span class="mono">=ABS(F2)&gt;=2500</span> — ask for the receipt; equipment and loan proceeds hide here.</li>
+<li><b>Possible duplicate:</b> <span class="mono"><span class="nb">=COUNTIFS($A:$A,</span><wbr><span class="nb">A2,</span><wbr><span class="nb">$D:$D,</span><wbr><span class="nb">D2,</span><wbr><span class="nb">$F:$F,</span><wbr><span class="nb">F2)&gt;1</span></span> — same date, name and amount, often a bank-feed row plus a manual entry.</li>
+<li><b>Round amount:</b> <span class="mono"><span class="nb">=AND(MOD(ABS(F2),</span><wbr><span class="nb">100)=0,</span><wbr><span class="nb">ABS(F2)&gt;=500)</span></span> — $500, $1,000, $5,000 are usually transfers, loans or owner money, not purchases.</li>
+<li><b>Large amount:</b> <span class="mono"><span class="nb">=ABS(F2)&gt;=2500</span></span> — ask for the receipt; equipment and loan proceeds hide here.</li>
 </ul>
 <p>For every row from Uncategorized Income, also search your open invoices for the same amount. A deposit that matches an open invoice is a customer payment, not new income.</p>
 
@@ -118,7 +119,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>Loan payment</td><td>Principal plus interest</td><td>Split: loan liability + interest expense</td></tr>
 <tr><td>Payroll provider debit</td><td>Net pay, taxes, fees</td><td>Split using the payroll report</td></tr>
 <tr><td>IRS or state tax payment</td><td>Payroll, business or personal tax</td><td>Liability, tax expense or owner draw — check the notice</td></tr>
-<tr><td>Zelle or Venmo to a person</td><td>Contractor, refund or personal</td><td>Contract labor (get a W-9), refund or draw</td></tr>
+<tr><td>Zelle or Venmo to a person</td><td>Contractor, refund or personal</td><td>Contract labor (get a <span class="nw">W-9</span>), refund or draw</td></tr>
 </table>
 <p class="fine">Table 2. General patterns only; the right account depends on your entity type and your accountant's setup.</p>
 
@@ -138,7 +139,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="565" src="img/2026-11-11_Uncategorized_Cleanup/Fig02_Before_After_EN.png" alt="Before and after mock table: five rows in Uncategorized Expense moved to fuel, internet, credit card transfer, software and one duplicate removed"><figcaption>Example: the account goes to $0 and the credit card payment stops being counted as an expense.</figcaption></figure>
 
 <h2>Step 6: Re-run the report and check your 1099 list</h2>
-<p>Run the report again. Each uncategorized account should be $0, or a small balance you can explain in one sentence. Then total money paid per payee with <span class="mono">=SUMIFS($F:$F,$D:$D,D2)</span> and review anyone at $2,000 or more. For payments made in 2026, the IRS minimum for reporting nonemployee compensation on Form 1099-NEC is $2,000. Payments you made by credit card, debit card or a payment app are reported by the payment company on Form 1099-K, not by you on 1099-NEC. Form 1099-NEC is due January 31; for 2026 payments that date is a Sunday, so the due date is February 1, 2027.</p>
+<p>Run the report again. Each uncategorized account should be $0, or a small balance you can explain in one sentence. Then total money paid per payee with <span class="mono"><span class="nb">=SUMIFS($F:$F,</span><wbr><span class="nb">$D:$D,</span><wbr><span class="nb">D2)</span></span> and review anyone at $2,000 or more. For payments made in 2026, the IRS minimum for reporting nonemployee compensation on Form <span class="nw">1099-NEC</span> is $2,000. Payments you made by credit card, debit card or a payment app are reported by the payment company on Form <span class="nw">1099-K</span>, not by you on <span class="nw">1099-NEC</span>. Form <span class="nw">1099-NEC</span> is due January 31; for 2026 payments that date is a Sunday, so the due date is February 1, 2027.</p>
 <figure><img width="1200" height="323" src="img/2026-11-11_Uncategorized_Cleanup/Fig04_Year_End_Timeline_EN.png" alt="Timeline: November export and questions, December fixes and 1099 review, December 31 year end, February 1 2027 Form 1099-NEC due"><figcaption>Start in November so the answers arrive before the 1099 deadline.</figcaption></figure>
 
 <h2>Common mistakes</h2>
@@ -169,7 +170,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>One owner question list sent and answered</li>
 <li>Rows fixed in QuickBooks, largest first, category only</li>
 <li>Report re-run: $0 or explained</li>
-<li>Payees of $2,000+ reviewed for Form 1099-NEC (due February 1, 2027)</li>
+<li>Payees of $2,000+ reviewed for Form <span class="nw">1099-NEC</span> (due February 1, 2027)</li>
 </ul>
 
 <p>You can download the ready-made <b>Uncategorized Transactions Cleanup Kit</b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
@@ -177,7 +178,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="fine">This article is for education only and is not tax, legal or accounting advice. Rules change and every business is different; talk to your tax professional about your situation. All names and amounts shown are examples. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
 <h3>Sources</h3>
 <ul>
-<li>IRS — <a href="https://www.irs.gov/instructions/i1099mec">Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)</a></li>
+<li>IRS — <a href="https://www.irs.gov/instructions/i1099mec">Instructions for Forms <span class="nw">1099-MISC</span> and <span class="nw">1099-NEC</span> (Rev. December 2026)</a></li>
 <li>Intuit — <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/reclassify-transactions/reclassify-move-multiple-transactions/L249lPKyg_US_en_US">Reclassify or move multiple transactions (QuickBooks Online)</a></li>
 <li>Intuit — <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/reclassify-transactions/accountant-tools-reclassify-clients-transactions/L5ZJQODLR_US_en_US">Accountant tools: Reclassify your client's transactions (QuickBooks Desktop)</a></li>
 <li>Intuit Community — <a href="https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/how-to-clear-my-uncategorized-asset-chart-of-account/00/903142">How to clear my uncategorized asset account</a></li>
@@ -187,4 +188,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

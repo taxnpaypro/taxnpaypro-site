@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -69,7 +70,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">Blog</a><a href="/#tools">Tools</a><a href="/#about">About</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="true-cost-of-employee-korean-guide-2026.html" lang="ko">한국어</a><a href="true-cost-of-an-employee-2026-2027.html" lang="en" aria-current="true">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-13 · Payroll</p>
-<h1 class="t">How Much Does an Employee Really Cost? Calculate Payroll Taxes, Insurance and Benefits Before You Hire (2026-2027)</h1>
+<h1 class="t">How Much Does an Employee Really Cost? Calculate Payroll Taxes, Insurance and Benefits Before You Hire (<span class="nw">2026-2027</span>)</h1>
 <div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>You found a great candidate and agreed on $22 an hour. Then the first quarter ends and the bank account says the hire cost a lot more than $22 an hour. That gap is normal. On top of wages, an employer pays its own share of Social Security and Medicare, federal and state unemployment tax, workers' compensation insurance and any benefits it offers. This guide shows small business owners how to calculate the true yearly cost of one employee by hand, with formulas you can type into Excel or Google Sheets, so you can set a hiring budget and prices that actually cover it.</p>
 
 <p class="note"><b>Educational information only.</b> This post is not tax, legal or payroll advice. State and local payroll taxes, insurance prices and labor laws vary, so check your state agency, insurer and payroll provider before you decide. All dollar amounts in the examples are <b>example values</b>.</p>
@@ -94,19 +95,19 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="895" src="img/2026-11-13_True_Cost_of_an_Employee/Fig02_Five_Steps_EN.png" alt="Flowchart of five steps: gross pay, Social Security and Medicare, FUTA and SUTA, insurance and benefits, divide by hours worked"><figcaption>Figure 2. The five steps to the true cost.</figcaption></figure>
 
 <h3>Step 1. Gross pay</h3>
-<p>Gross pay = hourly rate x hours per week x weeks paid, plus any bonus. Include paid vacation and holidays, because they are paid weeks. For a salaried employee, gross pay is the salary plus bonus. In a sheet with the rate in B2, hours in B3, weeks in B4 and bonus in B5: <span class="mono">=B2*B3*B4+B5</span>.</p>
+<p>Gross pay = hourly rate x hours per week x weeks paid, plus any bonus. Include paid vacation and holidays, because they are paid weeks. For a salaried employee, gross pay is the salary plus bonus. In a sheet with the rate in B2, hours in B3, weeks in B4 and bonus in B5: <span class="mono"><span class="nb">=B2*B3*B4+B5</span></span>.</p>
 
 <h3>Step 2. Social Security and Medicare (employer share)</h3>
-<p>With gross pay in B6, for 2027 type <span class="mono">=MIN(B6,192300)*6.2%</span> for Social Security and <span class="mono">=B6*1.45%</span> for Medicare. For 2026 use 184500 instead of 192300. The MIN() keeps the 6.2% from going past the wage base.</p>
+<p>With gross pay in B6, for 2027 type <span class="mono"><span class="nb">=MIN(B6,</span><wbr><span class="nb">192300)*6.2%</span></span> for Social Security and <span class="mono"><span class="nb">=B6*1.45%</span></span> for Medicare. For 2026 use 184500 instead of 192300. The MIN() keeps the 6.2% from going past the wage base.</p>
 
 <h3>Step 3. Unemployment taxes (FUTA and SUTA)</h3>
-<p>FUTA: <span class="mono">=MIN(B6,7000)*0.6%</span>, which is at most $42 per employee per year. SUTA: <span class="mono">=MIN(B6,B7)*B8</span>, where B7 is your state's taxable wage base and B8 is the rate on your state notice. New employers usually get a standard new-employer rate. Do not copy another state's numbers; wage bases range from the federal minimum of $7,000 to much higher amounts.</p>
+<p>FUTA: <span class="mono"><span class="nb">=MIN(B6,</span><wbr><span class="nb">7000)*0.6%</span></span>, which is at most $42 per employee per year. SUTA: <span class="mono"><span class="nb">=MIN(B6,</span><wbr><span class="nb">B7)*B8</span></span>, where B7 is your state's taxable wage base and B8 is the rate on your state notice. New employers usually get a standard new-employer rate. Do not copy another state's numbers; wage bases range from the federal minimum of $7,000 to much higher amounts.</p>
 
 <h3>Step 4. Insurance, benefits and other costs</h3>
-<p>Workers' compensation is usually quoted per $100 of payroll: <span class="mono">=B6/100*B9</span>. Add your monthly share of health insurance x 12, any retirement match (for example <span class="mono">=B6*3%</span>) and other yearly costs such as payroll service fees, uniforms, equipment and training. Employer-paid health premiums and retirement contributions are generally not wages for Social Security and Medicare, so you do not add payroll tax on them.</p>
+<p>Workers' compensation is usually quoted per $100 of payroll: <span class="mono"><span class="nb">=B6/100*B9</span></span>. Add your monthly share of health insurance x 12, any retirement match (for example <span class="mono"><span class="nb">=B6*3%</span></span>) and other yearly costs such as payroll service fees, uniforms, equipment and training. Employer-paid health premiums and retirement contributions are generally not wages for Social Security and Medicare, so you do not add payroll tax on them.</p>
 
 <h3>Step 5. Total, and cost per hour actually worked</h3>
-<p>Add steps 1 to 4 for the true yearly cost. Then divide by the hours the person actually works: paid hours minus paid days off. With paid days off in B10: <span class="mono">=Total/(B3*B4-B10*B3/5)</span>. This is the number to use when you price a service or decide whether a shift pays for itself.</p>
+<p>Add steps 1 to 4 for the true yearly cost. Then divide by the hours the person actually works: paid hours minus paid days off. With paid days off in B10: <span class="mono"><span class="nb">=Total/(B3*B4-B10*B3/5)</span></span>. This is the number to use when you price a service or decide whether a shift pays for itself.</p>
 
 <h2>Worked examples (2027)</h2>
 <p>Here are three common jobs, calculated with the steps above. <b>All values are examples</b>, including the state rates and insurance prices.</p>
@@ -132,7 +133,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="654" src="img/2026-11-13_True_Cost_of_an_Employee/Fig03_Monthly_Spike_EN.png" alt="Monthly bar chart where January and February are higher because FUTA and SUTA are paid on the first $7,000 of wages, example values"><figcaption>Figure 4. Monthly employer cost for one employee; the orange part is FUTA plus SUTA. Example values.</figcaption></figure>
 
 <h2>How much more do you need to sell?</h2>
-<p>Wages are paid from gross profit, not from sales. If you keep 60 cents of every sales dollar after the cost of goods, the extra sales needed to cover a $57,561 employee are <span class="mono">=57561/60%</span> = $95,934 a year, about $7,995 a month or $1,845 a week. Run this number before you post the job, not after.</p>
+<p>Wages are paid from gross profit, not from sales. If you keep 60 cents of every sales dollar after the cost of goods, the extra sales needed to cover a $57,561 employee are <span class="mono"><span class="nb">=57561/60%</span></span> = $95,934 a year, about $7,995 a month or $1,845 a week. Run this number before you post the job, not after.</p>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -169,7 +170,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>First-quarter cash set aside for the January spike</li>
 </ul>
 
-<p>You can download the ready-made <b>True Cost of an Employee Calculator 2026-2027</b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
+<p>You can download the ready-made <b>True Cost of an Employee Calculator <span class="nw">2026-2027</span></b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
 
 <p class="fine"><b>Disclaimer:</b> This article is for educational purposes only and is not tax, legal or payroll advice. Rates and rules change; verify with the official sources below or a qualified professional before relying on any number.</p>
 
@@ -188,4 +189,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -93,7 +94,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p class="note"><b>Tip — leave the amount alone on reconciled transactions.</b> Changing the amount or payment account of a transaction you already reconciled changes the beginning balance of your next reconciliation. Changing only the category does not affect the bank balance. If the amount itself is wrong, look at sections 4 and 6 first. If your balance is already off, <a href="find-duplicate-transactions-reconciliation-difference.html">finding duplicate transactions and reconciliation differences</a> can help.</p>
 <h2>3. Void vs. Delete: what stays and what disappears</h2>
-<h3>3-1. How to void</h3>
+<h3><span class="nw">3-1</span>. How to void</h3>
 <p>Intuit's help gives the following paths. The left menu changes often, so it is usually faster to type the transaction number or payee in the search bar and open the transaction directly.</p>
 <ol>
 <li>Sales transactions: <b>Sales &amp; Get Paid → Sales transactions</b>. Expenses: <b>Expenses &amp; Bills → Expense transactions</b>.</li>
@@ -102,15 +103,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>Intuit lists which types can be voided: on the sales side, invoices, payments and similar; on the expense side, checks, expenses and bill payments. Other types may only show Delete in the More menu. If you don't see Void, pause and ask whether the transaction really should be deleted.</p>
 <table><thead><tr><th>Area</th><th>Types Intuit's help lists as voidable</th><th>Notes</th></tr></thead><tbody>
-<tr><td>Sales</td><td>Invoice, Payment, Sales order and similar</td><td>If the payment came through QuickBooks Payments, see 3-3</td></tr>
+<tr><td>Sales</td><td>Invoice, Payment, Sales order and similar</td><td>If the payment came through QuickBooks Payments, see <span class="nw">3-3</span></td></tr>
 <tr><td>Expenses</td><td>Check, Expense, Bill payment</td><td>Bills themselves are not on the list; check whether Void appears</td></tr>
 <tr><td>Bank feed Excluded tab</td><td>Bulk Delete only</td><td>Per Intuit, bulk delete is offered only for excluded transactions</td></tr>
 </tbody></table>
-<h3>3-2. How to delete, and what happens</h3>
+<h3><span class="nw">3-2</span>. How to delete, and what happens</h3>
 <p>Deleting uses the same More actions menu: choose <b>Delete</b>. Intuit is clear that a deleted transaction can't be restored. You find it in the audit log, read the original details, and <b>re-enter it with its original date</b>. There is no report that lists deleted transactions. That is why Intuit itself recommends voiding instead of deleting.</p>
 <p>Keep in mind that a void can't be reversed either. If you void by mistake, Intuit's answer is to delete the voided transaction and enter it again.</p>
 <figure><img src="img/2026-11-19_QBO_Fix_Mistakes/Fig02_Void_vs_Delete_Before_After_EN.png" alt="Before and after comparison table showing how an 850 dollar check looks in lists, amounts, check numbers, balances and the audit log after being voided versus deleted" width="1200" height="506" /><figcaption>Figure 2. Void means "keep the trail, set it to zero." Delete means "remove the trail too." (Sample values)</figcaption></figure>
-<h3>3-3. Customer payments processed through QuickBooks Payments</h3>
+<h3><span class="nw">3-3</span>. Customer payments processed through QuickBooks Payments</h3>
 <p>If you took a card or ACH payment through QBO's payment service, voiding in the books also cancels the payment. Intuit explains that a void cancels a payment before it processes, while a payment that has already settled must be refunded instead. Per that help article, card batches close at 3:00 PM Pacific; cutoffs can change, so check the <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/void-refund-customer-payments-quickbooks-online/L9hA2VNB2_US_en_US">current help article</a> before acting. Everyday refunds and credits are covered in <a href="qbo-invoices-payments-refunds-credits.html">invoices to payments: partial payments, discounts, refunds and credits</a>.</p>
 <h2>4. Undo: fixing a bank feed categorization</h2>
 <p>If you clicked Add or Match on the wrong thing in the bank feed, the right fix is <b>Undo</b>, not delete. Using the Bank transactions screen covered in <a href="qbo-bank-feeds-match-add-rules.html">our bank feeds guide</a>, Intuit's steps are:</p>
@@ -232,4 +233,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

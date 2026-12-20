@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -69,13 +70,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="eitc-2026-calculation-guide-korean.html" lang="ko" aria-current="true">한국어</a><a href="how-to-estimate-eitc-2026.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-22 · 세무</p>
-<h1 class="t">2026년 근로장려세제(EITC), 자영업자도 직접 계산해 보는 방법</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>연말이 되면 "올해 EITC를 받을 수 있을까, 받는다면 얼마쯤일까?"라는 질문을 많이 하십니다. EITC(Earned Income Tax Credit, 근로장려세제)는 일을 하면서 소득이 낮거나 중간 정도인 분께 주는 연방 세액공제이고, 낼 세금보다 공제가 크면 차액을 환급받을 수 있는 <b>환급 가능한 공제</b>입니다. 자녀가 있는 가정은 수천 달러가 되기도 합니다. 다만 금액이 매년 바뀌고, 소득이 늘면 공제가 커졌다가, 일정 구간에서 멈췄다가, 다시 줄어드는 독특한 구조라서 감으로 짐작하기 어렵습니다. 가게나 부업을 하시는 분이라면 사업 순이익도 근로소득으로 들어가기 때문에 한 번 더 따져 봐야 합니다.</p>
-<p>이 글에서는 IRS 공식 수치로 2026 과세연도(2027년에 신고하는 세금) EITC를 계산기나 엑셀로 직접 추정하는 방법을 순서대로 정리했습니다.</p>
+<h1 class="t">2026년 <span class="nw">근로장려세제(EITC)</span>, 자영업자도 직접 계산해 보는 방법</h1>
+<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>연말이 되면 "올해 EITC를 받을 수 있을까, 받는다면 얼마쯤일까?"라는 질문을 많이 하십니다. EITC(Earned Income Tax Credit, <span class="nw">근로장려세제)는</span> 일을 하면서 소득이 낮거나 중간 정도인 분께 주는 연방 세액공제이고, 낼 세금보다 공제가 크면 차액을 환급받을 수 있는 <b>환급 가능한 공제</b>입니다. 자녀가 있는 가정은 수천 달러가 되기도 합니다. 다만 금액이 매년 바뀌고, 소득이 늘면 공제가 커졌다가, 일정 구간에서 멈췄다가, 다시 줄어드는 독특한 구조라서 감으로 짐작하기 어렵습니다. 가게나 부업을 하시는 분이라면 사업 순이익도 근로소득으로 들어가기 때문에 한 번 더 따져 봐야 합니다.</p>
+<p>이 글에서는 IRS 공식 수치로 2026 <span class="nw">과세연도(2027년에</span> 신고하는 세금) EITC를 계산기나 엑셀로 직접 추정하는 방법을 순서대로 정리했습니다.</p>
 <p><i>이 글은 일반적인 교육용 정보이며 세무·법률 자문이 아닙니다. 본인 상황은 자격 있는 세무 전문가와 꼭 확인하세요.</i></p>
 
 <h2>2026년 EITC 핵심 숫자</h2>
-<p>EITC 금액은 매년 바뀝니다. 2026 과세연도 수치는 Revenue Procedure 2025-32의 4.06절에 있습니다. 공제액은 자격 요건을 갖춘 자녀 수와 신고 형태에 따라 달라집니다.</p>
+<p>EITC 금액은 매년 바뀝니다. 2026 과세연도 수치는 Revenue Procedure <span class="nw">2025-32</span>의 4.06절에 있습니다. 공제액은 자격 요건을 갖춘 자녀 수와 신고 형태에 따라 달라집니다.</p>
 <table>
 <tr class="hd"><th>자격 자녀 수</th><th>0명</th><th>1명</th><th>2명</th><th>3명 이상</th></tr>
 <tr><td>근로소득 기준 (공제가 더 이상 늘지 않는 금액)</td><td class="c">$8,680</td><td class="c">$13,020</td><td class="c">$18,290</td><td class="c">$18,290</td></tr>
@@ -85,7 +86,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>감소 시작 (부부 합산 신고)</td><td class="c">$18,140</td><td class="c">$31,160</td><td class="c">$31,160</td><td class="c">$31,160</td></tr>
 <tr><td>소득 한도 (부부 합산 신고)</td><td class="c">$26,820</td><td class="c">$58,863</td><td class="c">$65,899</td><td class="c">$70,244</td></tr>
 </table>
-<p class="fine">출처: IRS Rev. Proc. 2025-32, IRS EITC 표 페이지. 2026년 투자소득은 $12,200 이하여야 합니다.</p>
+<p class="fine">출처: IRS Rev. Proc. <span class="nw">2025-32</span>, IRS EITC 표 페이지. 2026년 투자소득은 $12,200 이하여야 합니다.</p>
 <figure><img width="1200" height="634" src="img/2026-11-22_EITC_Estimate_2026/Fig03_Income_Limits_KR.png" alt="2026년 자녀 수별 EITC 소득 한도를 단독 신고와 부부 합산 신고로 나눠 보여 주는 막대그래프"><figcaption>그림 1. 2026년 소득 한도. 이 금액 이상이면 공제는 0원입니다.</figcaption></figure>
 
 <h2>공제가 움직이는 모양부터 이해하기</h2>
@@ -95,16 +96,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>순서대로 직접 계산해 보기</h2>
 <ol>
 <li><b>기본 요건부터 확인합니다.</b> 아래 흐름도에서 '아니오'가 나오면 일반적으로 EITC 대상이 아니거나, 자녀 없는 공제만 해당될 수 있습니다.</li>
-<li><b>근로소득을 더합니다.</b> 과세 급여·팁(W-2 1번 칸)에 자영업 순소득을 더합니다. IRS는 자영업 순소득이 EITC 근로소득에 포함된다고 안내합니다. 자영업자의 정확한 금액은 Form 1040 안내서의 EIC Worksheet B로 계산하며, 사업 손실이 있으면 합계가 줄어들 수 있으니 EIC Worksheet B를 따르세요.</li>
+<li><b>근로소득을 더합니다.</b> 과세 급여·<span class="nw">팁(W-2</span> 1번 <span class="nw">칸)에</span> 자영업 순소득을 더합니다. IRS는 자영업 순소득이 EITC 근로소득에 포함된다고 안내합니다. 자영업자의 정확한 금액은 Form 1040 안내서의 EIC Worksheet B로 계산하며, 사업 손실이 있으면 합계가 줄어들 수 있으니 EIC Worksheet B를 따르세요.</li>
 <li><b>표에서 내 칸을 찾습니다.</b> 자녀 수 열과 신고 형태에 맞는 행을 고릅니다.</li>
 <li><b>비율 두 개를 구합니다.</b> 증가율 = 최대 공제 ÷ 근로소득 기준, 감소율 = 최대 공제 ÷ (소득 한도 − 감소 시작). 2026년 자녀 1명이면 34%와 약 15.98%입니다.</li>
-<li><b>증가 구간 공제</b> = (근로소득 × 증가율)과 최대 공제 중 작은 금액</li>
+<li><b>증가 구간 공제</b> = (근로소득 × <span class="nw">증가율)과</span> 최대 공제 중 작은 금액</li>
 <li><b>감소액</b> = 감소율 × (근로소득과 AGI 중 큰 금액 − 감소 시작). 결과가 음수면 0으로 봅니다.</li>
 <li><b>예상 공제</b> = 증가 구간 공제와 (최대 공제 − 감소액) 중 작은 금액 (0 미만이면 0). 소득이 한도 이상이거나 투자소득이 $12,200을 넘으면 0입니다.</li>
 </ol>
 <p>왜 근로소득과 AGI 중 큰 금액을 쓸까요? IRS Publication 596의 계산 예시를 보면, AGI가 근로소득과 다를 때 두 금액으로 각각 공제를 찾아 <b>작은 공제액</b>을 적용합니다. 아래 수식은 이 '작은 값' 규칙을 한 번에 계산합니다.</p>
 <p>엑셀이나 구글 시트에서는 B1에 근로소득, B2에 AGI, B3에 근로소득 기준, B4에 최대 공제, B5에 감소 시작, B6에 소득 한도를 넣고 아래 수식을 입력하면 됩니다.</p>
-<p class="code">=IF(MAX(B1,B2)&gt;=B6,0,MAX(0,ROUND(MIN(B1*B4/B3,B4-B4/(B6-B5)*MAX(0,MAX(B1,B2)-B5)),0)))</p>
+<p class="code"><span class="nb">=IF(MAX(B1,</span><wbr><span class="nb">B2)&gt;=B6,</span><wbr><span class="nb">0,</span><wbr><span class="nb">MAX(0,</span><wbr><span class="nb">ROUND(MIN(B1*B4/B3,</span><wbr><span class="nb"><span class="nw">B4-B4</span>/(<span class="nw">B6-B5</span>)*MAX(0,</span><wbr><span class="nb">MAX(B1,</span><wbr><span class="nb">B2)-B5)),</span><wbr><span class="nb">0)))</span></p>
 <figure><img width="1200" height="784" src="img/2026-11-22_EITC_Estimate_2026/Fig02_Eligibility_Flow_KR.png" alt="유효한 SSN, 투자소득 한도, 자녀 요건, 자녀 없을 때 25~64세 나이와 미국 거주 요건을 차례로 확인하는 EITC 흐름도"><figcaption>그림 3. 계산 전에 IRS 기본 요건을 간단히 점검하는 흐름도</figcaption></figure>
 
 <h2>예시 세 가지 (예시 값)</h2>
@@ -135,11 +136,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>자주 묻는 질문</h2>
 <h3>ITIN만 있어도 EITC를 받을 수 있나요?</h3>
-<p>IRS Publication 596에 따르면 SSN 대신 ITIN을 가진 경우(합산 신고라면 배우자 포함) 이 공제를 받을 수 없습니다. SSN은 신고 기한(연장 포함)까지 발급된 것이어야 합니다.</p>
+<p>IRS Publication 596에 따르면 SSN 대신 ITIN을 가진 <span class="nw">경우(합산</span> 신고라면 배우자 포함) 이 공제를 받을 수 없습니다. SSN은 신고 <span class="nw">기한(연장</span> <span class="nw">포함)까지</span> 발급된 것이어야 합니다.</p>
 <h3>자녀에게 SSN이 없으면 아무것도 못 받나요?</h3>
 <p>IRS 안내에 따르면 유효한 SSN이 없는 자녀는 EITC 자격 자녀로 계산되지 않습니다. 다만 본인이 25~64세 나이 요건 등 자녀 없는 공제의 요건을 갖추면 그보다 작은 '자녀 없는 공제'는 받을 수 있습니다.</p>
 <h3>2026년 신고에 새로 생긴 것이 있나요?</h3>
-<p>IRS는 2026 과세연도부터 EITC를 청구하면 Schedule 3-A (Federal Public Benefit)를 작성해야 할 수 있다고 안내합니다. 신고할 때 Form 1040 안내서를 확인하세요.</p>
+<p>IRS는 2026 과세연도부터 EITC를 청구하면 Schedule <span class="nw">3-A</span> (Federal Public <span class="nw">Benefit)를</span> 작성해야 할 수 있다고 안내합니다. 신고할 때 Form 1040 안내서를 확인하세요.</p>
 <h3>청구가 거부되면 어떻게 되나요?</h3>
 <p>IRS Publication 596에 따르면 규정을 무모하게 또는 고의로 무시해 거부된 경우 다음 2년, 사기인 경우 다음 10년 동안 EITC를 청구할 수 없습니다. 거부된 뒤 다시 청구할 때는 Form 8862 첨부가 필요할 수 있습니다.</p>
 
@@ -155,23 +156,23 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>☐ IRS EITC Assistant 또는 자격 있는 세무 전문가와 최종 확인</li>
 </ul>
 
-<p>위 과정을 그대로 해 주는 <b>EITC 예상 계산기 2026-2027 (EITC Estimator)</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 과정을 그대로 해 주는 <b>EITC 예상 계산기 <span class="nw">2026-2027</span> (EITC Estimator)</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 
-<p class="fine"><b>면책 안내:</b> 이 글은 일반적인 교육용 정보이며 세무·법률·재정 자문이 아닙니다. 자격 여부를 판정하거나 공제·환급 금액을 보장하지 않습니다. 세법은 바뀌고 개인 사정에 따라 결과가 달라지므로, 신고 전에 irs.gov의 IRS EITC Assistant 또는 자격 있는 세무 전문가와 본인 상황을 꼭 확인하세요. 주(州) 공제는 다루지 않습니다.</p>
+<p class="fine"><b>면책 안내:</b> 이 글은 일반적인 교육용 정보이며 세무·법률·재정 자문이 아닙니다. 자격 여부를 판정하거나 공제·환급 금액을 보장하지 않습니다. 세법은 바뀌고 개인 사정에 따라 결과가 달라지므로, 신고 전에 irs.gov의 IRS EITC Assistant 또는 자격 있는 세무 전문가와 본인 상황을 꼭 확인하세요. <span class="nw">주(州)</span> 공제는 다루지 않습니다.</p>
 
 <h3>출처</h3>
 <ul>
-<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32, 4.06절 (2026년 EITC 금액, 투자소득 한도 $12,200)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables">IRS: Earned income and EITC tables (2026·2025년 수치)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc">IRS: Who qualifies for the EITC (SSN·나이·거주·Schedule 3-A)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/qualifying-child-rules">IRS: Qualifying child rules (자녀 요건)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/tax-professionals/eitc-central/earned-income-self-employment-income-and-business-expenses">IRS: Earned income, self-employment income and business expenses</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/publications/p596">IRS Publication 596 (ITIN 규정, 계산 예시, 청구 제한, Form 8862)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/taxtopics/tc601">IRS Topic No. 601, Earned Income Credit</a> — 확인일 2026-11-22</li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. <span class="nw">2025-32</span>, 4.06절 (2026년 EITC 금액, 투자소득 한도 $12,200)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables">IRS: Earned income and EITC tables (2026·2025년 수치)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc">IRS: Who qualifies for the EITC (SSN·나이·거주·Schedule <span class="nw">3-A</span>)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/qualifying-child-rules">IRS: Qualifying child rules (자녀 요건)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/tax-professionals/eitc-central/earned-income-self-employment-income-and-business-expenses">IRS: Earned income, self-employment income and business expenses</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/publications/p596">IRS Publication 596 (ITIN 규정, 계산 예시, 청구 제한, Form 8862)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/taxtopics/tc601">IRS Topic No. 601, Earned Income Credit</a> — 확인일 <span class="nw">2026-11-22</span></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Estimator_2026_2027_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>EITC_Estimator_2026_2027_EN_KR.xlsx · 28 KB</small></li><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Guide_2026_2027_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>EITC_Guide_2026_2027_EN_KR.pdf · 357 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

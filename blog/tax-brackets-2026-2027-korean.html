@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -74,31 +75,31 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <p><i>이 글은 교육용 일반 정보이며 세무·법률 자문이 아닙니다.</i></p>
 <h2>1단계: 총급여가 아니라 과세소득에서 시작합니다</h2>
-<p>세율 구간은 <b>과세소득</b>에 적용됩니다. 과세소득 = 총소득 − 소득 조정(자영업세의 절반, 공제 가능한 IRA·HSA 납입 등) − 표준공제와 항목별 공제 중 큰 금액 − 기타 공제(사업소득 공제 QBI 등)입니다.</p>
+<p>세율 구간은 <b>과세소득</b>에 적용됩니다. 과세소득 = 총소득 − 소득 <span class="nw">조정(자영업세의</span> 절반, 공제 가능한 IRA·HSA 납입 등) − 표준공제와 항목별 공제 중 큰 금액 − 기타 <span class="nw">공제(사업소득</span> 공제 QBI <span class="nw">등)입니다</span>.</p>
 <figure><img width="1200" height="494" src="img/2026-11-21_Tax_Brackets_2026_2027/Fig01_Income_to_Tax_Flow_KR.png" alt='총소득에서 소득 조정, AGI, 공제, 과세소득, 세율 구간, 연방 소득세까지 이어지는 흐름도'><figcaption>그림 1. 세율 구간은 맨 마지막, 과세소득에만 적용됩니다.</figcaption></figure>
-<p>2026년 표준공제는 미혼·부부 개별 $16,100, 부부 합산 $32,200, 세대주 $24,150입니다. 2027년은 IRS 발표 기준 $16,600, $33,200, $24,925입니다. 65세 이상이거나 시각장애가 있으면 추가 표준공제가 있습니다(2026년: 미혼 $2,050, 부부는 1인당 $1,650).</p>
+<p>2026년 표준공제는 미혼·부부 개별 $16,100, 부부 합산 $32,200, 세대주 $24,150입니다. 2027년은 IRS 발표 기준 $16,600, $33,200, $24,925입니다. 65세 이상이거나 시각장애가 있으면 추가 표준공제가 <span class="nw">있습니다(2026년:</span> 미혼 $2,050, 부부는 1인당 $1,650).</p>
 
 <h2>2단계: 맞는 세율표를 고릅니다</h2>
 <p>각 세율은 과세소득의 어느 '경계선'에서 시작합니다. 경계선을 넘은 금액은 다음 경계선까지 그 세율로 과세됩니다. IRS 공식 숫자는 아래와 같습니다.</p>
-<h3>2026년 세율 구간 (IRS Rev. Proc. 2025-32)</h3>
-<table><tr><th class="c">신고 유형</th><th class="c">10%</th><th class="c">12%</th><th class="c">22%</th><th class="c">24%</th><th class="c">32%</th><th class="c">35%</th><th class="c">37%</th></tr><tr><td>미혼(Single)</td><td class="r">$0</td><td class="r">$12,400</td><td class="r">$50,400</td><td class="r">$105,700</td><td class="r">$201,775</td><td class="r">$256,225</td><td class="r">$640,600</td></tr><tr><td>부부 합산(MFJ)</td><td class="r">$0</td><td class="r">$24,800</td><td class="r">$100,800</td><td class="r">$211,400</td><td class="r">$403,550</td><td class="r">$512,450</td><td class="r">$768,700</td></tr><tr><td>부부 개별(MFS)</td><td class="r">$0</td><td class="r">$12,400</td><td class="r">$50,400</td><td class="r">$105,700</td><td class="r">$201,775</td><td class="r">$256,225</td><td class="r">$384,350</td></tr><tr><td>세대주(HOH)</td><td class="r">$0</td><td class="r">$17,700</td><td class="r">$67,450</td><td class="r">$105,700</td><td class="r">$201,750</td><td class="r">$256,200</td><td class="r">$640,600</td></tr></table>
+<h3>2026년 세율 구간 (IRS Rev. Proc. <span class="nw">2025-32</span>)</h3>
+<table><tr><th class="c">신고 유형</th><th class="c">10%</th><th class="c">12%</th><th class="c">22%</th><th class="c">24%</th><th class="c">32%</th><th class="c">35%</th><th class="c">37%</th></tr><tr><td><span class="nw">미혼(Single)</span></td><td class="r">$0</td><td class="r">$12,400</td><td class="r">$50,400</td><td class="r">$105,700</td><td class="r">$201,775</td><td class="r">$256,225</td><td class="r">$640,600</td></tr><tr><td>부부 <span class="nw">합산(MFJ)</span></td><td class="r">$0</td><td class="r">$24,800</td><td class="r">$100,800</td><td class="r">$211,400</td><td class="r">$403,550</td><td class="r">$512,450</td><td class="r">$768,700</td></tr><tr><td>부부 <span class="nw">개별(MFS)</span></td><td class="r">$0</td><td class="r">$12,400</td><td class="r">$50,400</td><td class="r">$105,700</td><td class="r">$201,775</td><td class="r">$256,225</td><td class="r">$384,350</td></tr><tr><td><span class="nw">세대주(HOH)</span></td><td class="r">$0</td><td class="r">$17,700</td><td class="r">$67,450</td><td class="r">$105,700</td><td class="r">$201,750</td><td class="r">$256,200</td><td class="r">$640,600</td></tr></table>
 <h3>2027년 세율 구간 (IRS 보도자료, 2026년 11월)</h3>
-<table><tr><th class="c">신고 유형</th><th class="c">10%</th><th class="c">12%</th><th class="c">22%</th><th class="c">24%</th><th class="c">32%</th><th class="c">35%</th><th class="c">37%</th></tr><tr><td>미혼(Single)</td><td class="r">$0</td><td class="r">$12,800</td><td class="r">$52,025</td><td class="r">$109,125</td><td class="r">$208,325</td><td class="r">$264,550</td><td class="r">$661,375</td></tr><tr><td>부부 합산(MFJ)</td><td class="r">$0</td><td class="r">$25,600</td><td class="r">$104,050</td><td class="r">$218,250</td><td class="r">$416,650</td><td class="r">$529,100</td><td class="r">$793,650</td></tr></table>
-<p>2027년 부부 개별 신고는 부부 합산 금액의 절반입니다(2026년과 같은 규칙). 12%는 $12,800, 37%는 $396,825부터입니다. 2027년 세대주 구간은 IRS 보도자료에 나오지 않았으니, 세대주로 2027년을 계획하실 때는 Rev. Proc. 2026-35에서 확인하세요.</p>
+<table><tr><th class="c">신고 유형</th><th class="c">10%</th><th class="c">12%</th><th class="c">22%</th><th class="c">24%</th><th class="c">32%</th><th class="c">35%</th><th class="c">37%</th></tr><tr><td><span class="nw">미혼(Single)</span></td><td class="r">$0</td><td class="r">$12,800</td><td class="r">$52,025</td><td class="r">$109,125</td><td class="r">$208,325</td><td class="r">$264,550</td><td class="r">$661,375</td></tr><tr><td>부부 <span class="nw">합산(MFJ)</span></td><td class="r">$0</td><td class="r">$25,600</td><td class="r">$104,050</td><td class="r">$218,250</td><td class="r">$416,650</td><td class="r">$529,100</td><td class="r">$793,650</td></tr></table>
+<p>2027년 부부 개별 신고는 부부 합산 금액의 <span class="nw">절반입니다(2026년과</span> 같은 규칙). 12%는 $12,800, 37%는 $396,825부터입니다. 2027년 세대주 구간은 IRS 보도자료에 나오지 않았으니, 세대주로 2027년을 계획하실 때는 Rev. Proc. <span class="nw">2026-35</span>에서 확인하세요.</p>
 
 <h2>3단계: 층마다 세금을 계산해 더합니다</h2>
 <p>과세소득을 층층이 쌓인 블록이라고 생각하시면 됩니다. 맨 아래 층은 10%, 그다음 층은 12% 식입니다. 경계선을 넘어도 그 아래 금액의 세금은 바뀌지 않습니다.</p>
 <figure><img width="1200" height="719" src="img/2026-11-21_Tax_Brackets_2026_2027/Fig02_Bracket_Layers_KR.png" alt='2026년 미혼, 과세소득 $60,000이 10%, 12%, 22% 층으로 나뉘어 과세되는 그림'><figcaption>그림 2. 예시: 2026년 미혼, 과세소득 $60,000 (예시 값).</figcaption></figure>
 <h3>예시 A (예시 값): 미혼, 2026년, 과세소득 $60,000</h3>
 <ol><li>처음 $12,400 × 10% = $1,240</li><li>$12,400~$50,400 구간 $38,000 × 12% = $4,560</li><li>$50,400~$60,000 구간 $9,600 × 22% = $2,112</li><li>연방 소득세 합계 = <b>$7,912</b></li></ol>
-<p>빠른 방법: 내 구간 시작점의 '기본 세액'($50,400에서 $5,800)에 경계선 초과 금액 × 세율을 더합니다. $5,800 + 22% × $9,600 = $7,912.</p>
+<p>빠른 방법: 내 구간 시작점의 '기본 세액'($50,400에서 <span class="nw">$5,800)에</span> 경계선 초과 금액 × 세율을 더합니다. $5,800 + 22% × $9,600 = $7,912.</p>
 <p><b>한계세율</b> = 22% (다음 1달러에 붙는 세율)<br><b>실효세율</b> = $7,912 ÷ $60,000 = 13.19%<br><b>22% 구간에 남은 금액</b> = $105,700 − $60,000 = $45,700</p>
 
 <h2>4단계: 엑셀·구글 시트로 계산하기</h2>
-<p>B2:H2에 해당 연도·신고 유형의 경계선 7개를 넣습니다(2026년 미혼: 0, 12400, 50400, 105700, 201775, 256225, 640600). B3:H3에는 바로 아래 세율보다 늘어난 만큼을 넣습니다: 10%, 2%, 10%, 2%, 8%, 3%, 2%. A1에 과세소득을 넣고 아래 수식을 씁니다.</p>
-<p class="code">세금:       =SUMPRODUCT((A1&gt;B2:H2)*(A1-B2:H2)*B3:H3)
-한계세율:   =INDEX({0.10,0.12,0.22,0.24,0.32,0.35,0.37},MATCH(A1,B2:H2,1))
-실효세율:   =IF(A1&gt;0,세금칸/A1,0)</p>
+<p>B2:H2에 해당 연도·신고 유형의 경계선 7개를 <span class="nw">넣습니다(2026년</span> 미혼: 0, 12400, 50400, 105700, 201775, 256225, 640600). B3:H3에는 바로 아래 세율보다 늘어난 만큼을 넣습니다: 10%, 2%, 10%, 2%, 8%, 3%, 2%. A1에 과세소득을 넣고 아래 수식을 씁니다.</p>
+<p class="code"><span class="nb">세금:       =SUMPRODUCT(</span><wbr><span class="nb">(</span><wbr><span class="nb">A1</span><wbr><span class="nb">&gt;B2:H2)</span><wbr><span class="nb">*(</span><wbr><span class="nb">A1</span><wbr><span class="nb">-B2:H2)</span><wbr><span class="nb">*B3:H3)
+한계세율:   =INDEX(</span><wbr><span class="nb">{0.10,</span><wbr><span class="nb">0.12,</span><wbr><span class="nb">0.22,</span><wbr><span class="nb">0.24,</span><wbr><span class="nb">0.32,</span><wbr><span class="nb">0.35,</span><wbr><span class="nb">0.37},</span><wbr><span class="nb">MATCH(A1,</span><wbr><span class="nb">B2:H2,</span><wbr><span class="nb">1))
+실효세율:   =IF(A1&gt;0,</span><wbr><span class="nb">세금칸/A1,</span><wbr><span class="nb">0)</span></p>
 <p>첫 수식은 경계선을 넘은 금액마다 늘어난 세율만큼 더하는 원리입니다. 예시 A의 $60,000을 넣으면 $7,912가 나옵니다.</p>
 
 <h2>5단계: 인상·보너스·공제 효과 확인하기</h2>
@@ -107,7 +108,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>A. 미혼 2026, 급여 $5,000 인상</td><td class="r">$60,000</td><td class="r b ok">$7,912</td><td class="r">22%</td><td class="r">13.19%</td><td class="r">+$5,000</td><td class="r">+$1,100</td></tr>
 <tr><td>B. 부부 합산 2026, 공제 $10,000 추가</td><td class="r">$220,000</td><td class="r b ok">$37,996</td><td class="r">24%</td><td class="r">17.27%</td><td class="r">−$10,000</td><td class="r">−$2,372</td></tr>
 <tr><td>C. 세대주 2026, 보너스 $3,000</td><td class="r">$85,000</td><td class="r b ok">$11,601</td><td class="r">22%</td><td class="r">13.65%</td><td class="r">+$3,000</td><td class="r">+$660</td></tr></table>
-<p>예시 A: 인상분은 22%로 과세되어 새로 번 1달러 중 78센트가 남습니다(급여세·주세 전). 예시 B: 공제가 두 구간에 걸칩니다. $8,600은 24% 층에서($2,064), $1,400은 22% 층에서($308) 빠지므로 절감액은 $2,372로, 24% × $10,000보다 작습니다. 예시 C: 보너스 전체가 22% 층에 있어 연방 소득세가 $660 늘어납니다.</p>
+<p>예시 A: 인상분은 22%로 과세되어 새로 번 1달러 중 78센트가 <span class="nw">남습니다(급여세·주세</span> 전). 예시 B: 공제가 두 구간에 걸칩니다. $8,600은 24% <span class="nw">층에서($2,064)</span>, $1,400은 22% <span class="nw">층에서($308)</span> 빠지므로 절감액은 $2,372로, 24% × $10,000보다 작습니다. 예시 C: 보너스 전체가 22% 층에 있어 연방 소득세가 $660 늘어납니다.</p>
 
 <h2>6단계: 12월 31일 전에 2026년과 2027년을 비교합니다</h2>
 <p>내년 과세소득이 줄어들 것 같다면, 소득을 2027년으로 미루거나 공제를 2026년으로 당기면 2년 합계 세금이 줄 수 있습니다. '옮기지 않을 때'와 '옮길 때' 두 해 세금을 각각 계산해 비교하세요.</p>
@@ -115,7 +116,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>이 예시에서는 약 $172가 줄어듭니다. 옮긴 금액 중 $8,600이 2026년의 24% 층에서 빠져 2027년 22% 층으로 들어가기 때문입니다. 두 해가 같은 구간이라면 옮겨도 거의 차이가 없습니다. 현금주의 사업자는 보통 돈을 받았거나 받을 수 있게 된 때 소득이 되므로, 12월에 이미 받은 수표는 12월 소득입니다.</p>
 
 <h2>자주 하는 실수</h2>
-<ul><li>전체 소득에 최고 구간 세율을 곱하기.</li><li>과세소득 대신 총급여로 계산하기.</li><li>구간 때문에 인상을 받으면 실수령이 줄어든다고 생각하기. 경계선을 넘은 금액에만 높은 세율이 붙습니다.</li><li>아래 구간에 걸치는 공제를 최고 세율로만 계산하기.</li><li>작년 세율표 쓰기. 경계선은 매년 물가에 맞춰 바뀝니다(같은 미혼 $60,000이 2027년 표로는 $7,741.50).</li><li>장기 양도차익·적격 배당을 함께 계산하기. 이들은 0%, 15%, 20% 세율을 씁니다.</li></ul>
+<ul><li>전체 소득에 최고 구간 세율을 곱하기.</li><li>과세소득 대신 총급여로 계산하기.</li><li>구간 때문에 인상을 받으면 실수령이 줄어든다고 생각하기. 경계선을 넘은 금액에만 높은 세율이 붙습니다.</li><li>아래 구간에 걸치는 공제를 최고 세율로만 계산하기.</li><li>작년 세율표 쓰기. 경계선은 매년 물가에 맞춰 <span class="nw">바뀝니다(같은</span> 미혼 $60,000이 2027년 표로는 $7,741.50).</li><li>장기 양도차익·적격 배당을 함께 계산하기. 이들은 0%, 15%, 20% 세율을 씁니다.</li></ul>
 
 <h2>자주 묻는 질문</h2>
 <h3>높은 구간으로 올라가면 소득 전체에 높은 세율이 붙나요?</h3><p>아닙니다. 경계선을 넘은 금액에만 높은 세율이 적용됩니다.</p>
@@ -126,12 +127,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>간단 체크리스트</h2>
 <ul><li>☐ 과세소득 계산 (처음에는 작년 신고서 숫자를 참고)</li><li>☐ 연도와 신고 유형 확인</li><li>☐ 층별로 세금 계산 후 기본 세액 방식으로 확인</li><li>☐ 한계세율·실효세율 기록</li><li>☐ 인상·보너스·공제 전후 비교</li><li>☐ 12월 31일 전에 2026년 vs 2027년 비교</li></ul>
 
-<p><i>이 글은 교육용 정보이며 세무·법률 자문이 아닙니다. 연방 일반 소득세만 다루며 주세, 자영업세, 양도소득 세율, 대체 최저세(AMT), 순투자소득세(NIIT), 세액공제는 포함하지 않습니다. 실행 전에 irs.gov 또는 세무 전문가를 통해 최신 규정을 확인하세요.</i></p>
-<p>위 과정을 그대로 해 주는 <b>연방 소득세 구간 계산기 2026-2027</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
-<h3>출처</h3><ul><li><a href='https://www.irs.gov/pub/irs-drop/rp-25-32.pdf'>IRS Rev. Proc. 2025-32 (2026 inflation adjustments)</a></li><li><a href='https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts'>IRS news release IR-2026-133: tax year 2027 inflation adjustments</a></li><li><a href='https://www.irs.gov/pub/irs-drop/rp-26-35.pdf'>IRS Rev. Proc. 2026-35 (2027 inflation adjustments)</a></li></ul>
+<p><i>이 글은 교육용 정보이며 세무·법률 자문이 아닙니다. 연방 일반 소득세만 다루며 주세, 자영업세, 양도소득 세율, 대체 <span class="nw">최저세(AMT)</span>, <span class="nw">순투자소득세(NIIT)</span>, 세액공제는 포함하지 않습니다. 실행 전에 irs.gov 또는 세무 전문가를 통해 최신 규정을 확인하세요.</i></p>
+<p>위 과정을 그대로 해 주는 <b>연방 소득세 구간 계산기 <span class="nw">2026-2027</span></b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
+<h3>출처</h3><ul><li><a href='https://www.irs.gov/pub/irs-drop/rp-25-32.pdf'>IRS Rev. Proc. <span class="nw">2025-32</span> (2026 inflation adjustments)</a></li><li><a href='https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts'>IRS news release <span class="nw">IR-2026-133</span>: tax year 2027 inflation adjustments</a></li><li><a href='https://www.irs.gov/pub/irs-drop/rp-26-35.pdf'>IRS Rev. Proc. <span class="nw">2026-35</span> (2027 inflation adjustments)</a></li></ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/tax-bracket-calculator-2026-2027/Tax_Bracket_Calculator_2026_2027_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Tax_Bracket_Calculator_2026_2027_EN_KR.xlsx · 28 KB</small></li><li><a href="/downloads/tax-bracket-calculator-2026-2027/Tax_Bracket_Guide_2026_2027_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Tax_Bracket_Guide_2026_2027_EN_KR.pdf · 409 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

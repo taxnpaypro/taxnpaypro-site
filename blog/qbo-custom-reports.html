@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -71,7 +72,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="meta">2026-12-07 · QuickBooks Online</p>
 <h1 class="t">Customizing QuickBooks Online Reports: Build a Monthly P&amp;L, Save It, and Get It Emailed Every Month</h1>
 <div class="post"><p>Maru Grill LLC (a fictional Las Vegas restaurant used throughout this post) has an owner who opens the Profit and Loss report every few weeks, changes the dates, squints at one total, and closes it again. The outside bookkeeper asks for "the October numbers" by email. Each time, someone rebuilds the same view by hand. This post replaces that with one saved, month-by-month P&amp;L, a second cash-basis copy, and a report group that QuickBooks Online (QBO) emails on the 1st of every month with an Excel file attached.</p>
-<p>The steps below follow Intuit's own help articles as checked on 2026-12-07. QBO is rolling out a newer report screen alongside the "classic view", so button names can differ slightly on your screen.</p>
+<p>The steps below follow Intuit's own help articles as checked on <span class="nw">2026-12-07</span>. QBO is rolling out a newer report screen alongside the "classic view", so button names can differ slightly on your screen.</p>
 <p class="note">This is general educational information, not tax, legal or accounting advice; confirm your own situation with a licensed CPA, EA or attorney.</p>
 
 <h2>The target: three saved reports and one monthly email</h2>
@@ -193,16 +194,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Sources</h2>
 <ul>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/run-reports-quickbooks-online/L7aILHhbl_US_en_US">Intuit – Run reports in QuickBooks Online</a> (확인일 2026-12-07)</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/memorize-reports/memorize-reports-quickbooks-online/L8iRmBp9q_US_en_US">Intuit – Save a customized report</a> (확인일 2026-12-07)</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/email-reports/set-schedule-email-information-memorized-report/L0pQ4ifGJ_US_en_US">Intuit – Set schedule and email information for custom reports</a> (확인일 2026-12-07)</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/common-custom-reports/L7K8b1pyW_US_en_US">Intuit – Common custom reports</a> (확인일 2026-12-07)</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-ca/help-article/customise-reports/customize-reports-quickbooks-online/L0gKmSawG_CA_en_CA">Intuit – Customize reports (Canada edition; classic and modern view sections)</a> (확인일 2026-12-07)</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/export-reports-lists-data-quickbooks-online/L1xleDrLp_US_en_US">Intuit – Export your QuickBooks Online data</a> (확인일 2026-12-07)</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/run-reports-quickbooks-online/L7aILHhbl_US_en_US">Intuit – Run reports in QuickBooks Online</a> (확인일 <span class="nw">2026-12-07</span>)</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/memorize-reports/memorize-reports-quickbooks-online/L8iRmBp9q_US_en_US">Intuit – Save a customized report</a> (확인일 <span class="nw">2026-12-07</span>)</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/email-reports/set-schedule-email-information-memorized-report/L0pQ4ifGJ_US_en_US">Intuit – Set schedule and email information for custom reports</a> (확인일 <span class="nw">2026-12-07</span>)</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/common-custom-reports/L7K8b1pyW_US_en_US">Intuit – Common custom reports</a> (확인일 <span class="nw">2026-12-07</span>)</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-ca/help-article/customise-reports/customize-reports-quickbooks-online/L0gKmSawG_CA_en_CA">Intuit – Customize reports (Canada edition; classic and modern view sections)</a> (확인일 <span class="nw">2026-12-07</span>)</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/export-reports-lists-data-quickbooks-online/L1xleDrLp_US_en_US">Intuit – Export your QuickBooks Online data</a> (확인일 <span class="nw">2026-12-07</span>)</li>
 </ul>
 </div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -75,7 +76,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="note">이 글은 일반 정보이며 세무·법률 자문이 아닙니다. 본인 상황은 반드시 세무 전문가와 확인하세요.</p>
 
 <h3>이런 분께 해당됩니다</h3>
-<p>미국(50개 주와 DC) 밖으로 업무 출장을 가면서 개인 일정을 더한 자영업자·소상공인 사장님. 회사 경비 정산을 받는 직원, 북미 밖에서 열리는 컨벤션, 크루즈 여행은 별도 규칙이 있어 이 글에서 다루지 않습니다.</p>
+<p><span class="nw">미국(50개</span> 주와 DC) 밖으로 업무 출장을 가면서 개인 일정을 더한 자영업자·소상공인 사장님. 회사 경비 정산을 받는 직원, 북미 밖에서 열리는 컨벤션, 크루즈 여행은 별도 규칙이 있어 이 글에서 다루지 않습니다.</p>
 
 <h3>1단계: 어떤 규칙이 적용되는지 정하기</h3>
 <p>Publication 463에 따르면 아래 네 가지 예외 중 하나라도 해당하면 미국 밖 출장이라도 전부 업무 출장으로 봅니다. 어느 것도 해당하지 않고 주된 목적이 업무라면 날짜 비율로 나눕니다. 주된 목적이 휴가였다면 왕복 교통비는 일반적으로 개인 비용입니다.</p>
@@ -106,11 +107,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>4단계: 엑셀·구글 시트로 계산하기</h3>
 <p>B1에 미국 출국일, B2에 귀국일, B3에 개인 일수, B4에 왕복 교통비를 넣고 아래 수식을 입력하세요.</p>
-<pre>1주 테스트 일수     =B2-B1
-해외 총 일수        =B2-B1+1
-개인 일수 비율      =B3/(B2-B1+1)
-적용 규칙           =IF(B2-B1&lt;=7,"1주 이하",IF(B3/(B2-B1+1)&lt;0.25,"25% 미만","배분"))
-공제 가능 교통비    =IF(B2-B1&lt;=7,B4,IF(B3/(B2-B1+1)&lt;0.25,B4,B4*(B2-B1+1-B3)/(B2-B1+1)))</pre>
+<pre>1주 테스트 일수     =<span class="nw">B2-B1</span>
+해외 총 일수        =<span class="nw">B2-B1</span>+1
+개인 일수 비율      =B3/(<span class="nw">B2-B1</span>+1)
+적용 규칙           =IF(<span class="nw">B2-B1</span>&lt;=7,"1주 이하",IF(B3/(<span class="nw">B2-B1</span>+1)&lt;0.25,"25% 미만","배분"))
+공제 가능 교통비    =IF(<span class="nw">B2-B1</span>&lt;=7,B4,IF(B3/(<span class="nw">B2-B1</span>+1)&lt;0.25,B4,B4*(<span class="nw">B2-B1</span>+<span class="nw">1-B3</span>)/(<span class="nw">B2-B1</span>+1)))</pre>
 <p>B1·B2는 날짜 형식으로 지정하세요. 이 수식은 주된 목적이 업무이고 예외 1·4는 해당하지 않는다고 가정합니다. 개인 경유지를 넣은 경우 Publication 463은 다른 방법을 보여 줍니다. 실제 낸 금액에서 <i>직항</i> 왕복 요금의 개인 몫을 빼는 방식입니다. 예시에서는 실제 $1,850, 직항 $1,250, 개인 7/18일 때 $1,850 − ($1,250 × 7/18) = 약 $1,364입니다.</p>
 
 <h3>5단계: 현지 비용 처리</h3>
@@ -130,7 +131,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p><b>8일 미만 출장이면 항공료 전액이 공제되나요?</b> 주된 목적이 업무이고 Publication 463 방식으로 센 해외 체류가 1주 이하라면 전부 업무 출장으로 봅니다. 다만 개인일의 관광 비용 같은 개인 경비는 여전히 개인 비용입니다.</p>
 <p><b>대부분 휴가였고 미팅이 한 번뿐이었다면요?</b> 주된 목적이 휴가였다면 왕복 교통비는 공제되지 않는 개인 비용입니다. 세미나 등록비처럼 업무와 직접 관련된 비용은 공제될 수 있습니다.</p>
 <p><b>토요일·일요일도 세나요?</b> 업무일 사이에 낀 주말은 일반적으로 업무일로 셉니다. 업무가 끝난 뒤 개인 사유로 머문 주말은 업무일이 아닙니다.</p>
-<p><b>한국 쪽 세금은요?</b> 이 글은 미국 연방 세금 기준입니다. 한국 거주자이거나 한국에서 소득이 있는 경우 한국 측 신고 의무가 있을 수 있으니 한국 세무사와 확인하세요(이 글의 범위 밖입니다).</p>
+<p><b>한국 쪽 세금은요?</b> 이 글은 미국 연방 세금 기준입니다. 한국 거주자이거나 한국에서 소득이 있는 경우 한국 측 신고 의무가 있을 수 있으니 한국 세무사와 <span class="nw">확인하세요(이</span> 글의 범위 밖입니다).</p>
 
 <h3>간단 체크리스트</h3>
 <ul>
@@ -140,15 +141,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>☐ 숙박은 모두, 그 외 $75 이상 지출은 영수증 보관</li>
 <li>☐ 적용한 규칙과 계산 과정 (일반적으로 신고일로부터 3년 보관)</li>
 </ul>
-<p>위 과정을 그대로 해 주는 <b>해외 출장 경비 배분 계산기 2026</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
-<p><b>안내:</b> 이 글은 교육용 일반 정보이며 세무·법률·회계 자문이 아닙니다. IRS Publication 463(2025년판)의 일반 규칙을 설명할 뿐, 개별 상황에 대한 판단이 아닙니다. 규정은 바뀔 수 있으므로 최신판을 확인하고, 본인 상황은 세무 전문가와 확인하세요. 모든 금액과 날짜는 예시입니다.</p>
+<p>위 과정을 그대로 해 주는 <b>해외 출장 경비 배분 계산기 2026</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
+<p><b>안내:</b> 이 글은 교육용 일반 정보이며 세무·법률·회계 자문이 아닙니다. IRS Publication 463(<span class="nw">2025년판)의</span> 일반 규칙을 설명할 뿐, 개별 상황에 대한 판단이 아닙니다. 규정은 바뀔 수 있으므로 최신판을 확인하고, 본인 상황은 세무 전문가와 확인하세요. 모든 금액과 날짜는 예시입니다.</p>
 <h3>출처</h3>
 <ul>
-<li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) 1장 — Travel Outside the United States (미국 밖 출장)</a> — 확인일 2026-11-23</li><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) 5장 — Recordkeeping (기록 보관)</a> — 확인일 2026-11-23</li>
+<li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) 1장 — Travel Outside the United States (미국 밖 출장)</a> — 확인일 <span class="nw">2026-11-23</span></li><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) 5장 — Recordkeeping (기록 보관)</a> — 확인일 <span class="nw">2026-11-23</span></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/foreign-trip-allocator-2026/Foreign_Trip_Allocator_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Foreign_Trip_Allocator_2026_EN_KR.xlsx · 31 KB</small></li><li><a href="/downloads/foreign-trip-allocator-2026/Foreign_Trip_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Foreign_Trip_Guide_2026_EN_KR.pdf · 316 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

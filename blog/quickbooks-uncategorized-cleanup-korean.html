@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -69,9 +70,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="quickbooks-uncategorized-cleanup-korean.html" lang="ko" aria-current="true">한국어</a><a href="fix-uncategorized-income-expense-year-end.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-11 · 회계</p>
-<h1 class="t">연말 전에 꼭 정리해야 할 QuickBooks 미분류 거래(Uncategorized·Ask My Accountant) 정리법</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>11월쯤 손익계산서(Profit and Loss)를 열어 보면 <b>Uncategorized Expense</b>나 <b>Uncategorized Income</b>이라는 줄에 생각보다 큰 금액이 들어 있는 경우가 많습니다. 대차대조표에는 <b>Uncategorized Asset</b>이, 오래 쓴 Desktop 파일에는 <b>Ask My Accountant</b> 계정이 보이기도 합니다. 은행 피드 거래를 계정 없이 추가하거나, 애매한 입금을 "나중에 보자" 하고 넘기거나, 파일을 가져오면서 계정이 비어 있던 거래들이 1년 동안 조용히 쌓인 결과입니다. 연말마다 회계 커뮤니티에 같은 질문이 올라오고, 답은 대개 "하나씩 보면서 고치세요"입니다. 맞는 말이지만 거래가 300건이면 막막하지요.</p>
-<p>이 돈이 미분류에 남아 있으면 세금 신고서의 올바른 줄에 들어가지 못합니다. 실제 비용이 빠지거나, 개인 지출이 사업 경비처럼 보이거나, 고객 수금이 매출로 두 번 잡히기도 합니다. $3,000을 준 외주 업체가 1099 목록에서 빠지는 일도 생깁니다. 아래에서는 직접 만든 엑셀(또는 구글 시트)로 따라 할 수 있는 방법과, QuickBooks Desktop·Online에서 각 거래를 고치는 위치를 차례로 설명합니다.</p>
+<h1 class="t">연말 전에 꼭 정리해야 할 QuickBooks 미분류 <span class="nw">거래(Uncategori</span>zed·Ask My Accountant) 정리법</h1>
+<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>11월쯤 <span class="nw">손익계산서(Profit</span> and <span class="nw">Loss)를</span> 열어 보면 <b>Uncategorized Expense</b>나 <b>Uncategorized Income</b>이라는 줄에 생각보다 큰 금액이 들어 있는 경우가 많습니다. 대차대조표에는 <b>Uncategorized Asset</b>이, 오래 쓴 Desktop 파일에는 <b>Ask My Accountant</b> 계정이 보이기도 합니다. 은행 피드 거래를 계정 없이 추가하거나, 애매한 입금을 "나중에 보자" 하고 넘기거나, 파일을 가져오면서 계정이 비어 있던 거래들이 1년 동안 조용히 쌓인 결과입니다. 연말마다 회계 커뮤니티에 같은 질문이 올라오고, 답은 대개 "하나씩 보면서 고치세요"입니다. 맞는 말이지만 거래가 300건이면 막막하지요.</p>
+<p>이 돈이 미분류에 남아 있으면 세금 신고서의 올바른 줄에 들어가지 못합니다. 실제 비용이 빠지거나, 개인 지출이 사업 경비처럼 보이거나, 고객 수금이 매출로 두 번 잡히기도 합니다. $3,000을 준 외주 업체가 1099 목록에서 빠지는 일도 생깁니다. 아래에서는 직접 만든 <span class="nw">엑셀(또는</span> 구글 <span class="nw">시트)로</span> 따라 할 수 있는 방법과, QuickBooks Desktop·Online에서 각 거래를 고치는 위치를 차례로 설명합니다.</p>
 
 <figure><img width="1200" height="367" src="img/2026-11-11_Uncategorized_Cleanup/Fig01_Cleanup_Flow_KR.png" alt="미분류 정리 6단계 흐름도: 보고서 뽑기, 붙여넣기와 규칙, 경고 확인, 사장님 질문지, QuickBooks 수정, 보고서 재실행"><figcaption>전체 과정을 6단계로 정리했습니다.</figcaption></figure>
 
@@ -79,21 +80,21 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>무엇이든 바꾸기 전에 Desktop은 회사 파일을 백업하고, Online은 현재 보고서를 저장해 두세요. 그다음 <b>Transaction Detail by Account</b> 보고서를 1년 전체 기간으로, 미분류 계정 하나씩 필터해서 뽑습니다.</p>
 <ul>
 <li><b>QuickBooks Desktop:</b> Reports › Accountant &amp; Taxes › Transaction Detail by Account › Customize Report. Display 탭에서 기간을, Filters 탭에서 Account를 골라 미분류 계정을 선택합니다. Excel › Create New Worksheet로 내보냅니다.</li>
-<li><b>QuickBooks Online:</b> Reports에서 "Transaction Detail by Account"를 검색하고 기간을 1년 전체로 바꾼 뒤, 보고서 필터에서 미분류 계정만 남깁니다(화면 버전에 따라 필터 이름이 Account 또는 Distribution account입니다). Export › Export to Excel로 내보냅니다. Desktop만 써 오신 분은 메뉴가 왼쪽 세로 메뉴에 있다는 점만 기억하시면 됩니다.</li>
+<li><b>QuickBooks Online:</b> Reports에서 "Transaction Detail by Account"를 검색하고 기간을 1년 전체로 바꾼 뒤, 보고서 필터에서 미분류 계정만 <span class="nw">남깁니다(화면</span> 버전에 따라 필터 이름이 Account 또는 Distribution account입니다). Export › Export to Excel로 내보냅니다. Desktop만 써 오신 분은 메뉴가 왼쪽 세로 메뉴에 있다는 점만 기억하시면 됩니다.</li>
 </ul>
-<p>남길 열은 Date(날짜), Type(유형), Num(번호), Name(거래처), Memo/Description(메모), Amount(금액)입니다. <b>Source</b>라는 열을 하나 만들어 어느 미분류 계정에서 온 거래인지 적고, 누적 Balance 열은 지웁니다.</p>
+<p>남길 열은 Date(날짜), Type(유형), Num(번호), Name(거래처), Memo/Description(메모), Amount(<span class="nw">금액)입니다</span>. <b>Source</b>라는 열을 하나 만들어 어느 미분류 계정에서 온 거래인지 적고, 누적 Balance 열은 지웁니다.</p>
 
 <h2>2단계: 쉬운 60%는 키워드 규칙에 맡기기</h2>
-<p>미분류 거래 대부분은 주유, 전화, 소프트웨어, 은행 수수료처럼 매달 반복되는 거래입니다. 옆에 작은 규칙표를 만드세요. K열에 키워드, L열에 계정을 적습니다(예: SHELL → 차량 주유, COMCAST → 전화·인터넷). Name이 D열, Memo가 E열이라면 첫 행에 아래 수식을 넣으면 계정이 제안됩니다.</p>
-<p class="code">=IFERROR(LOOKUP(2,1/((ISNUMBER(SEARCH($K$2:$K$40,D2&amp;" "&amp;E2)))*($K$2:$K$40&lt;&gt;"")),$L$2:$L$40),"ASK OWNER")</p>
-<p>키워드가 두 개 걸리면 표에서 아래쪽 규칙이 이깁니다. 그래서 구체적인 규칙(CARD PAYMENT)을 일반적인 규칙(TRANSFER)보다 아래에 두세요. 구글 시트에서는 수식 전체를 ARRAYFORMULA( )로 감싸야 합니다. 아래로 복사한 뒤에도 ASK OWNER로 남는 행이 진짜 질문거리입니다.</p>
+<p>미분류 거래 대부분은 주유, 전화, 소프트웨어, 은행 수수료처럼 매달 반복되는 거래입니다. 옆에 작은 규칙표를 만드세요. K열에 키워드, L열에 계정을 <span class="nw">적습니다(예:</span> SHELL → 차량 주유, COMCAST → 전화·인터넷). Name이 D열, Memo가 E열이라면 첫 행에 아래 수식을 넣으면 계정이 제안됩니다.</p>
+<p class="code"><span class="nb">=IFERROR(LOOKUP(2,</span><wbr><span class="nb">1</span><wbr><span class="nb">/(</span><wbr><span class="nb">(</span><wbr><span class="nb">ISNUMBER(</span><wbr><span class="nb">SEARCH(</span><wbr><span class="nb">$K$2:$K$40,</span><wbr><span class="nb">D2</span><wbr><span class="nb">&amp;" "</span><wbr><span class="nb">&amp;E2)))</span><wbr><span class="nb">*(</span><wbr><span class="nb">$K$2:$K$40</span><wbr><span class="nb">&lt;</span><wbr><span class="nb">&gt;"")),</span><wbr><span class="nb">$L$2:$L$40),</span><wbr><span class="nb">"ASK OWNER")</span></p>
+<p>키워드가 두 개 걸리면 표에서 아래쪽 규칙이 이깁니다. 그래서 구체적인 <span class="nw">규칙(CARD</span> <span class="nw">PAYMENT)을</span> 일반적인 <span class="nw">규칙(TRANSFER)보다</span> 아래에 두세요. 구글 시트에서는 수식 전체를 ARRAYFORMULA( )로 감싸야 합니다. 아래로 복사한 뒤에도 ASK OWNER로 남는 행이 진짜 질문거리입니다.</p>
 
 <h2>3단계: 경고 수식 세 개 추가하기</h2>
 <p>계정 제안만으로는 부족합니다. 금액이 F열, 날짜가 A열일 때 아래 세 가지 확인으로 비싼 실수를 잡을 수 있습니다.</p>
 <ul>
-<li><b>중복 가능:</b> <span class="mono">=COUNTIFS($A:$A,A2,$D:$D,D2,$F:$F,F2)&gt;1</span> — 날짜·이름·금액이 같으면 은행 피드 거래와 수기 입력이 겹친 경우가 많습니다.</li>
-<li><b>딱 떨어지는 금액:</b> <span class="mono">=AND(MOD(ABS(F2),100)=0,ABS(F2)&gt;=500)</span> — $500, $1,000, $5,000은 구매보다 이체·대출·사장님 돈일 때가 많습니다.</li>
-<li><b>큰 금액:</b> <span class="mono">=ABS(F2)&gt;=2500</span> — 영수증을 받으세요. 장비 구매나 대출금이 여기에 숨어 있습니다.</li>
+<li><b>중복 가능:</b> <span class="mono"><span class="nb">=COUNTIFS($A:$A,</span><wbr><span class="nb">A2,</span><wbr><span class="nb">$D:$D,</span><wbr><span class="nb">D2,</span><wbr><span class="nb">$F:$F,</span><wbr><span class="nb">F2)&gt;1</span></span> — 날짜·이름·금액이 같으면 은행 피드 거래와 수기 입력이 겹친 경우가 많습니다.</li>
+<li><b>딱 떨어지는 금액:</b> <span class="mono"><span class="nb">=AND(MOD(ABS(F2),</span><wbr><span class="nb">100)=0,</span><wbr><span class="nb">ABS(F2)&gt;=500)</span></span> — $500, $1,000, $5,000은 구매보다 이체·대출·사장님 돈일 때가 많습니다.</li>
+<li><b>큰 금액:</b> <span class="mono"><span class="nb">=ABS(F2)&gt;=2500</span></span> — 영수증을 받으세요. 장비 구매나 대출금이 여기에 숨어 있습니다.</li>
 </ul>
 <p>Uncategorized Income에서 온 입금은 열린 인보이스에 같은 금액이 있는지도 꼭 찾아보세요. 열린 인보이스와 금액이 같다면 새 매출이 아니라 고객의 대금 결제입니다.</p>
 
@@ -118,7 +119,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>대출 상환</td><td>원금 + 이자</td><td>대출 부채와 이자 비용으로 나누기</td></tr>
 <tr><td>급여 대행사 출금</td><td>실수령액·세금·수수료</td><td>급여 보고서 기준으로 나누기</td></tr>
 <tr><td>IRS·주정부 세금 납부</td><td>급여세·사업세·개인세</td><td>부채·세금 비용·인출 — 통지서로 확인</td></tr>
-<tr><td>개인에게 Zelle·Venmo 송금</td><td>외주·환불·개인 송금</td><td>외주비(W-9 받기)·환불·인출</td></tr>
+<tr><td>개인에게 Zelle·Venmo 송금</td><td>외주·환불·개인 송금</td><td><span class="nw">외주비(W-9</span> 받기)·환불·인출</td></tr>
 </table>
 <p class="fine">표 2. 일반적인 경우입니다. 정확한 계정은 사업 형태와 담당 회계사의 계정 구성에 따라 다릅니다.</p>
 
@@ -127,18 +128,18 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ol>
 <li>같은 Transaction Detail by Account 보고서를 QuickBooks 안에서 열고 행을 더블클릭합니다.</li>
 <li>그 줄의 계정만 바꾸고 Save &amp; Close를 누릅니다. 날짜·금액·은행 계좌를 그대로 두어야 은행 대조 결과가 바뀌지 않습니다.</li>
-<li>Accountant·Enterprise 버전은 여러 건을 한 번에 바꿀 수 있습니다. Accountant › Client Data Review › Reclassify Transactions에서 거래를 고르고 Account to에 체크한 뒤 새 계정을 골라 Reclassify를 누릅니다. Intuit 안내에 따르면 A/R·A/P를 쓰는 거래(인보이스·청구서)나 다른 거래에 연결된 거래는 이 기능으로 바꿀 수 없으니 한 건씩 여세요.</li>
+<li>Accountant·Enterprise 버전은 여러 건을 한 번에 바꿀 수 있습니다. Accountant › Client Data Review › Reclassify Transactions에서 거래를 고르고 Account to에 체크한 뒤 새 계정을 골라 Reclassify를 누릅니다. Intuit 안내에 따르면 A/R·A/P를 쓰는 <span class="nw">거래(인보이스·청구서)나</span> 다른 거래에 연결된 거래는 이 기능으로 바꿀 수 없으니 한 건씩 여세요.</li>
 </ol>
 <h3>QuickBooks Online (Desktop과 다른 점 위주로)</h3>
 <ol>
 <li>보고서를 QuickBooks Online에서 실행하고 행을 클릭하면 거래가 열립니다. 그 줄의 Category를 바꾸고 저장합니다.</li>
 <li>은행 피드로 들어온 거래는 Banking › Bank transactions에서 이미 추가된 거래가 모인 탭을 열고, 해당 행에서 Undo를 누른 뒤 다시 분류해도 됩니다. 엉뚱한 거래와 매칭된 경우에는 이 방법이 가장 깔끔합니다. 탭 이름은 버전에 따라 바뀌어 왔으니, 추가된 거래가 모인 탭을 찾으시면 됩니다.</li>
-<li>QuickBooks Online Advanced를 쓰거나 회계사가 QuickBooks Online Accountant로 접속하면 Settings(톱니바퀴) › Reclassify transactions(버전에 따라 Dimensions › Dimension assignment 아래)에서 여러 건을 한 번에 바꿀 수 있습니다. 계정 종류와 미분류 계정을 고르고, 거래 선택 → Reclassify → 새 계정 → Apply 순서입니다. Intuit가 밝힌 제한: 비용 거래의 은행 계좌는 여기서 못 바꾸고, 품목이 있는 거래는 Class만 바꿀 수 있으며, 급여 거래는 바꿀 수 없습니다.</li>
+<li>QuickBooks Online Advanced를 쓰거나 회계사가 QuickBooks Online Accountant로 접속하면 Settings(톱니바퀴) › Reclassify transactions(버전에 따라 Dimensions › Dimension assignment <span class="nw">아래)에서</span> 여러 건을 한 번에 바꿀 수 있습니다. 계정 종류와 미분류 계정을 고르고, 거래 선택 → Reclassify → 새 계정 → Apply 순서입니다. Intuit가 밝힌 제한: 비용 거래의 은행 계좌는 여기서 못 바꾸고, 품목이 있는 거래는 Class만 바꿀 수 있으며, 급여 거래는 바꿀 수 없습니다.</li>
 </ol>
 <figure><img width="1200" height="589" src="img/2026-11-11_Uncategorized_Cleanup/Fig02_Before_After_KR.png" alt="정리 전후 예시 표: Uncategorized Expense 다섯 건이 주유, 인터넷, 카드 대금 이체, 소프트웨어로 옮겨지고 중복 한 건 삭제"><figcaption>예시: 미분류가 $0이 되고, 카드 대금 납부가 더 이상 비용으로 잡히지 않습니다.</figcaption></figure>
 
 <h2>6단계: 보고서 다시 뽑고 1099 대상 확인</h2>
-<p>보고서를 다시 실행했을 때 미분류 계정이 $0이거나, 한 문장으로 설명할 수 있는 작은 잔액이면 됩니다. 이어서 <span class="mono">=SUMIFS($F:$F,$D:$D,D2)</span>로 지급처별 합계를 내고 $2,000 이상인 곳을 살펴보세요. 2026년에 지급한 금액부터 Form 1099-NEC의 비직원 보수 보고 기준이 $2,000입니다(이전 $600). 신용카드·직불카드·결제 앱으로 지급한 금액은 결제 회사가 Form 1099-K로 보고하므로 1099-NEC 대상이 아닙니다. 1099-NEC 마감은 1월 31일인데 2027년 1월 31일이 일요일이라 2026년 지급분 마감은 2027년 2월 1일입니다.</p>
+<p>보고서를 다시 실행했을 때 미분류 계정이 $0이거나, 한 문장으로 설명할 수 있는 작은 잔액이면 됩니다. 이어서 <span class="mono"><span class="nb">=SUMIFS($F:$F,</span><wbr><span class="nb">$D:$D,</span><wbr><span class="nb">D2)</span></span>로 지급처별 합계를 내고 $2,000 이상인 곳을 살펴보세요. 2026년에 지급한 금액부터 Form <span class="nw">1099-NEC</span>의 비직원 보수 보고 기준이 $2,000<span class="nw">입니다(이전</span> $600). 신용카드·직불카드·결제 앱으로 지급한 금액은 결제 회사가 Form <span class="nw">1099-K</span>로 보고하므로 <span class="nw">1099-NEC</span> 대상이 아닙니다. <span class="nw">1099-NEC</span> 마감은 1월 31일인데 2027년 1월 31일이 일요일이라 2026년 지급분 마감은 2027년 2월 1일입니다.</p>
 <figure><img width="1200" height="343" src="img/2026-11-11_Uncategorized_Cleanup/Fig04_Year_End_Timeline_KR.png" alt="연말 일정: 11월 보고서와 질문지, 12월 수정과 1099 확인, 12월 31일 연도 종료, 2027년 2월 1일 1099-NEC 마감"><figcaption>11월에 시작해야 1099 마감 전에 답을 다 받을 수 있습니다.</figcaption></figure>
 
 <h2>자주 하는 실수</h2>
@@ -147,14 +148,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>카드 대금 납부를 비용으로 잡기.</b> 카드로 산 물건이 이미 비용입니다.</li>
 <li><b>계정을 고치면서 금액이나 은행 계좌까지 바꾸기.</b> 끝내 놓은 은행 대조가 깨집니다.</li>
 <li><b>이미 신고한 연도를 수정하기.</b> 올해 조정으로 처리할지 회계사와 먼저 상의하세요.</li>
-<li><b>전부 "기타(Miscellaneous)"로 옮기기.</b> 계정은 비지만 문제는 그대로입니다.</li>
+<li><b>전부 "<span class="nw">기타(Miscellane</span>ous)"로 옮기기.</b> 계정은 비지만 문제는 그대로입니다.</li>
 <li><b>사장님께 스무 번 따로 묻기.</b> 정렬된 목록 한 장은 답이 오고, 문자 스무 통은 답이 안 옵니다.</li>
 </ul>
 
 <h2>자주 묻는 질문</h2>
-<h3>계정을 바꾸면 은행 대조(Reconcile)가 풀리나요?</h3>
+<h3>계정을 바꾸면 은행 <span class="nw">대조(Reconcile)가</span> 풀리나요?</h3>
 <p>수입·비용 계정만 바꾸면 대조된 금액은 그대로라서 대조 결과도 유지됩니다. 날짜·금액·은행 계좌를 바꾸면 달라질 수 있습니다.</p>
-<h3>분개(Journal Entry) 한 번으로 잔액을 통째로 옮기면 안 되나요?</h3>
+<h3><span class="nw">분개(Journal</span> Entry) 한 번으로 잔액을 통째로 옮기면 안 되나요?</h3>
 <p>합계는 옮길 수 있지만, 원래 거래는 틀린 계정에 남고 거래처별 보고서와 1099 합계도 고쳐지지 않습니다. 한 건씩 고치는 쪽이 느려도 깔끔합니다. 분개를 원하시면 회계사와 상의하세요.</p>
 <h3>Uncategorized Asset은 무엇이고 꼭 0이어야 하나요?</h3>
 <p>한쪽이 빠진 이체, 기초잔액, 계정 없이 들어온 입금이 모여 있는 경우가 많습니다. 은행·대출 명세서와 비교하고, 오래된 잔액을 자본으로 옮기기 전에는 회계사와 상의하세요.</p>
@@ -169,15 +170,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>사장님 질문지 한 번에 보내고 답 받기</li>
 <li>QuickBooks에서 큰 금액부터, 계정만 수정</li>
 <li>보고서 재실행: $0 또는 설명 가능</li>
-<li>$2,000 이상 지급처 1099-NEC 검토 (2027년 2월 1일 마감)</li>
+<li>$2,000 이상 지급처 <span class="nw">1099-NEC</span> 검토 (2027년 2월 1일 마감)</li>
 </ul>
 
-<p>위 과정을 그대로 해 주는 <b>미분류 거래 연말 정리 키트</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 과정을 그대로 해 주는 <b>미분류 거래 연말 정리 키트</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 
 <p class="fine">이 글은 교육용 정보이며 세무·법률·회계 자문이 아닙니다. 규정은 바뀔 수 있고 사업마다 상황이 다르니 담당 세무 전문가와 상의하세요. 표와 그림의 이름·금액은 모두 예시입니다. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit. (QuickBooks는 Intuit Inc.의 등록 상표이며, BIZLEX는 Intuit 추천 파트너로 소개 수수료를 받을 수 있으며, 이 글은 Intuit의 승인을 받은 것이 아닙니다.)</p>
 <h3>출처</h3>
 <ul>
-<li>IRS — <a href="https://www.irs.gov/instructions/i1099mec">Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)</a></li>
+<li>IRS — <a href="https://www.irs.gov/instructions/i1099mec">Instructions for Forms <span class="nw">1099-MISC</span> and <span class="nw">1099-NEC</span> (Rev. December 2026)</a></li>
 <li>Intuit — <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/reclassify-transactions/reclassify-move-multiple-transactions/L249lPKyg_US_en_US">Reclassify or move multiple transactions (QuickBooks Online)</a></li>
 <li>Intuit — <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/reclassify-transactions/accountant-tools-reclassify-clients-transactions/L5ZJQODLR_US_en_US">Accountant tools: Reclassify your client's transactions (QuickBooks Desktop)</a></li>
 <li>Intuit Community — <a href="https://quickbooks.intuit.com/learn-support/en-us/reports-and-accounting/how-to-clear-my-uncategorized-asset-chart-of-account/00/903142">How to clear my uncategorized asset account</a></li>
@@ -187,4 +188,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

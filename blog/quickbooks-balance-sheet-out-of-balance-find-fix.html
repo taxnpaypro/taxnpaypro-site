@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -96,12 +97,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="fine">Sample values for a sample company.</p>
 <p>Copying the columns into a sheet makes the first OUT easy to spot. Put Period in column A, Total Assets in B and Total Liabilities &amp; Equity in C, starting in row 2, then type:</p>
 <ul>
-<li>Difference, D2: <code>=ROUND(B2-C2,2)</code></li>
-<li>Status, E2: <code>=IF(ABS(D2)&lt;0.005,"OK","OUT")</code></li>
-<li>Change from the row above, F2: <code>=D2</code>, and F3: <code>=ROUND(D3-D2,2)</code> filled down</li>
-<li>First period that is off: <code>=INDEX(A2:A40,MATCH("OUT",E2:E40,0))</code></li>
+<li>Difference, D2: <code><span class="nb">=ROUND(B2-C2,</span><wbr><span class="nb">2)</span></code></li>
+<li>Status, E2: <code><span class="nb">=IF(ABS(D2)&lt;0.005,</span><wbr><span class="nb">"OK",</span><wbr><span class="nb">"OUT")</span></code></li>
+<li>Change from the row above, F2: <code><span class="nb">=D2</span></code>, and F3: <code><span class="nb">=ROUND(D3-D2,</span><wbr><span class="nb">2)</span></code> filled down</li>
+<li>First period that is off: <code><span class="nb">=INDEX(A2:A40,</span><wbr><span class="nb">MATCH("OUT",</span><wbr><span class="nb">E2:E40,</span><wbr><span class="nb">0))</span></code></li>
 </ul>
-<p>The Change column matters. In the sample, the difference appears in March and then stays at exactly $1,250.00 for every later month. A constant gap usually points to one problem transaction. If the gap changes again later (say it grows again in July), there is a second problem in July; fix the oldest one first and re-run the report after each repair. Running the month columns for March 2026 and then the day columns shows the first OUT on 03/14/2026.</p>
+<p>The Change column matters. In the sample, the difference appears in March and then stays at exactly $1,250.00 for every later month. A constant gap usually points to one problem transaction. If the gap changes again later (say it grows again in July), there is a second problem in July; fix the oldest one first and re-run the report after each repair. Running the month columns for March 2026 and then the day columns shows the first OUT on <span class="nw">03/14/2026</span>.</p>
 <figure><img width="1200" height="567" src="img/2026-12-02_Find-Out-of-Balance-Balance-Sheet-QuickBooks/Fig01_Date_Narrowing_EN.png" alt="Three rows of boxes showing years, months and days; 2026, March 2026 and March 14 are the first boxes marked OUT $1,250.00"><figcaption>Figure 1. Narrowing the date in three passes (sample values).</figcaption></figure>
 
 <h2>Find the $1,250.00 on March 14 with the Paid Amount column</h2>
@@ -113,22 +114,22 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>According to Intuit, the ending balance of the Paid Amount column should equal the out-of-balance amount, and the transactions that add up to it are your suspects. On a busy day you may have 40 rows, so let the sheet do the matching. With Paid Amount in column F (rows 2 to 40) and the gap in H1:</p>
 <ul>
-<li>One row equal to the gap: <code>=IF(ABS(ABS(F2)-$H$1)&lt;0.005,"SINGLE","")</code></li>
-<li>Two rows that add up to the gap: <code>=IF(AND(F2&lt;&gt;0,ROUND($H$1-F2,2)&lt;&gt;0,COUNTIF($F$2:$F$40,ROUND($H$1-F2,2))-(ROUND($H$1-F2,2)=F2)&gt;0),"PAIR","")</code></li>
+<li>One row equal to the gap: <code><span class="nb">=IF(ABS(ABS(F2)-$H$1)&lt;0.005,</span><wbr><span class="nb">"SINGLE",</span><wbr><span class="nb">"")</span></code></li>
+<li>Two rows that add up to the gap: <code><span class="nb">=IF(AND(F2&lt;&gt;0,</span><wbr><span class="nb">ROUND($H$1-F2,</span><wbr><span class="nb">2)&lt;&gt;0,</span><wbr><span class="nb">COUNTIF($F$2:$F$40,</span><wbr><span class="nb">ROUND($H$1-F2,</span><wbr><span class="nb">2))-(ROUND($H$1-F2,</span><wbr><span class="nb">2)=F2)&gt;0),</span><wbr><span class="nb">"PAIR",</span><wbr><span class="nb">"")</span></code></li>
 </ul>
 <table>
 <tr class="hd"><th>Type</th><th>Num</th><th class="r">Amount</th><th class="r">Paid Amount</th><th>Flag</th></tr>
 <tr><td>Invoice</td><td>1048</td><td class="r">4,800.00</td><td class="r">0.00</td><td></td></tr>
 <tr><td>Payment</td><td>5521</td><td class="r">3,550.00</td><td class="r">0.00</td><td></td></tr>
-<tr><td>Credit Memo</td><td>1048-CR</td><td class="r">-1,250.00</td><td class="r">1,250.00</td><td><strong>SINGLE</strong></td></tr>
+<tr><td>Credit Memo</td><td><span class="nw">1048-CR</span></td><td class="r">-1,250.00</td><td class="r">1,250.00</td><td><strong>SINGLE</strong></td></tr>
 <tr><td>Deposit</td><td></td><td class="r">3,550.00</td><td class="r">0.00</td><td></td></tr>
 <tr><td>Bill</td><td>2231</td><td class="r">612.18</td><td class="r">0.00</td><td></td></tr>
 </table>
 <p class="fine">Sample values. Ending Paid Amount = 1,250.00, equal to the gap.</p>
-<p>A credit memo for a returned item, written against an invoice that also carried a discount, is exactly the pattern Intuit lists as a known cause (an inventory return and a discount on the same invoice). That makes credit memo 1048-CR the first suspect.</p>
+<p>A credit memo for a returned item, written against an invoice that also carried a discount, is exactly the pattern Intuit lists as a known cause (an inventory return and a discount on the same invoice). That makes credit memo <span class="nw">1048-CR</span> the first suspect.</p>
 
 <h2>The repair Intuit describes: re-date 20 years ahead, then date back</h2>
-<p>Open the suspect transaction, change its date to a day 20 years in the future, save, and refresh the Transaction Detail report. If the Paid Amount total drops to zero, change the date back to 03/14/2026 and save again. Intuit explains that this re-links the transaction and can repair it. If re-dating does not clear the gap, delete the transaction and enter it again. For the return-plus-discount pattern, Intuit's advanced troubleshooting article suggests entering the sale and discount on an invoice, the return on a separate credit memo, and linking the credit memo to the invoice in <strong>Receive Payments</strong>.</p>
+<p>Open the suspect transaction, change its date to a day 20 years in the future, save, and refresh the Transaction Detail report. If the Paid Amount total drops to zero, change the date back to <span class="nw">03/14/2026</span> and save again. Intuit explains that this re-links the transaction and can repair it. If re-dating does not clear the gap, delete the transaction and enter it again. For the return-plus-discount pattern, Intuit's advanced troubleshooting article suggests entering the sale and discount on an invoice, the return on a separate credit memo, and linking the credit memo to the invoice in <strong>Receive Payments</strong>.</p>
 <figure><img width="1200" height="571" src="img/2026-12-02_Find-Out-of-Balance-Balance-Sheet-QuickBooks/Fig02_Paid_Amount_Before_After_EN.png" alt="Two tables of the March 14 transactions; before the fix the credit memo shows a Paid Amount of 1,250.00, after re-dating and dating back every Paid Amount is 0.00"><figcaption>Figure 2. Paid Amount before and after the re-date (sample values).</figcaption></figure>
 <p>Two judgement calls here. First, log what you change (date, transaction number, original date, result) before you change it, so a second person can retrace it. Second, if the transaction sits in a period you already filed a return for, or a period your accountant closed with a closing date, stop and talk to them before saving. Re-dating and dating back returns the transaction to its original date, but deleting and re-entering can move amounts, and in that case the usual approach is a correcting entry the two of you agree on rather than quietly changing filed numbers.</p>
 
@@ -140,7 +141,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>Accounts Receivable</td><td class="r"></td><td class="r">1,250.00</td></tr>
 </table>
 <p class="fine">Sample values for illustration; the accounts in your file depend on how the item is set up.</p>
-<p>If a journal you paste into a sheet shows Trans # 613 with a $1,250.00 debit and no matching credit, you have found the damaged entry. With Trans # in column A, Debit in F and Credit in G, <code>=SUMIF($A$2:$A$200,A2,$F$2:$F$200)-SUMIF($A$2:$A$200,A2,$G$2:$G$200)</code> returns the net for each transaction number (wrap it in ROUND(...,2), and fill the Trans # down to every line first, because exports often show it only on the first line); any result other than zero is unbalanced.</p>
+<p>If a journal you paste into a sheet shows Trans # 613 with a $1,250.00 debit and no matching credit, you have found the damaged entry. With Trans # in column A, Debit in F and Credit in G, <code><span class="nb">=SUMIF($A$2:$A$200,</span><wbr><span class="nb">A2,</span><wbr><span class="nb">$F$2:$F$200)</span><wbr><span class="nb">-SUMIF(</span><wbr><span class="nb">$A$2:$A$200,</span><wbr><span class="nb">A2,</span><wbr><span class="nb">$G$2:$G$200)</span></code> returns the net for each transaction number (wrap it in ROUND(...,2), and fill the Trans # down to every line first, because exports often show it only on the first line); any result other than zero is unbalanced.</p>
 
 <h2>In QuickBooks Online you drill down instead of rebuilding</h2>
 <p>Verify Data and Rebuild Data are QuickBooks Desktop utilities. For Online, Intuit's "Run a Balance Sheet report" article says assets should always equal liabilities plus equity, and suggests drilling into each account, starting from year to date and narrowing month by month until you reach the day the balance sheet goes off, then fixing the transaction behind it.</p>
@@ -155,7 +156,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>When no single row matches the gap</h2>
 <ul>
-<li><strong>Two rows add up to it.</strong> In a second sample, the cash-basis report is off $312.40 from June 2026, and invoice 1102 ($200.00) plus inventory adjustment IA-07 ($112.40) make up the gap. The PAIR formula above flags both. Re-date both.</li>
+<li><strong>Two rows add up to it.</strong> In a second sample, the cash-basis report is off $312.40 from June 2026, and invoice 1102 ($200.00) plus inventory adjustment <span class="nw">IA-07</span> ($112.40) make up the gap. The PAIR formula above flags both. Re-date both.</li>
 <li><strong>Three or more rows.</strong> Subtract one known row from the gap, put the remainder in H1 and run the formulas again.</li>
 <li><strong>Off on Cash only.</strong> Intuit's advanced troubleshooting article links negative inventory to cash-basis imbalances and warns that correcting those transactions may change earlier periods' statements. Check items with negative quantity on hand around that date.</li>
 <li><strong>Right after a version upgrade.</strong> Intuit suggests restoring the pre-upgrade backup, preparing the file and upgrading again.</li>
@@ -175,16 +176,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>Sources</h3>
 <ul>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/balance-sheet/fix-balance-sheet-balance/L8kZRMMIu_US_en_US">Intuit: Fix a Balance Sheet that's out of balance (QuickBooks Desktop)</a> — checked 2026-12-02</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/balance-sheet/advanced-troubleshooting-balance-sheets-balance/L5dtVxHSE_US_en_US">Intuit: Advanced troubleshooting for balance sheets out of balance</a> — checked 2026-12-02</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/damaged-data/verify-rebuild-data-quickbooks-desktop/L30pINADU_US_en_US">Intuit: Verify and rebuild data in QuickBooks Desktop</a> — checked 2026-12-02</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/transaction-reports/view-transaction-journal-report-quickbooks-desktop/L944aaidk_US_en_US">Intuit: Use the transaction journal report in QuickBooks Desktop</a> — checked 2026-12-02</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/balance-sheet/balance-sheet-report/L9NRqupae_US_en_US">Intuit: Run a Balance Sheet report (QuickBooks Online)</a> — checked 2026-12-02</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customize-reports/customize-reports-quickbooks-online/L0gKmSawG_US_en_US">Intuit: Customize reports (QuickBooks Online)</a> — checked 2026-12-02</li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/balance-sheet/fix-balance-sheet-balance/L8kZRMMIu_US_en_US">Intuit: Fix a Balance Sheet that's out of balance (QuickBooks Desktop)</a> — checked <span class="nw">2026-12-02</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/balance-sheet/advanced-troubleshooting-balance-sheets-balance/L5dtVxHSE_US_en_US">Intuit: Advanced troubleshooting for balance sheets out of balance</a> — checked <span class="nw">2026-12-02</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/damaged-data/verify-rebuild-data-quickbooks-desktop/L30pINADU_US_en_US">Intuit: Verify and rebuild data in QuickBooks Desktop</a> — checked <span class="nw">2026-12-02</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/transaction-reports/view-transaction-journal-report-quickbooks-desktop/L944aaidk_US_en_US">Intuit: Use the transaction journal report in QuickBooks Desktop</a> — checked <span class="nw">2026-12-02</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/balance-sheet/balance-sheet-report/L9NRqupae_US_en_US">Intuit: Run a Balance Sheet report (QuickBooks Online)</a> — checked <span class="nw">2026-12-02</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customize-reports/customize-reports-quickbooks-online/L0gKmSawG_US_en_US">Intuit: Customize reports (QuickBooks Online)</a> — checked <span class="nw">2026-12-02</span></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/balance-sheet-out-of-balance-finder/Balance_Sheet_Out_of_Balance_Finder_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Balance_Sheet_Out_of_Balance_Finder_2026_EN.xlsx · 30 KB</small></li><li><a href="/downloads/balance-sheet-out-of-balance-finder/Balance_Sheet_Out_of_Balance_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Balance_Sheet_Out_of_Balance_Guide_2026_EN.pdf · 61 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

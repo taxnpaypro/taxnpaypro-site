@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,11 +71,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <main>
 <p class="meta">2026-11-10 · 회계</p>
 <h1 class="t">은행 대사에 몇 년째 남은 미결제 수표, 신고 끝난 연도를 건드리지 않고 정리하는 법</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>은행 대사(Bank reconciliation) 화면 맨 아래에 작년, 혹은 2023년에 쓴 수표가 아직도 "미결제"로 남아 있지 않으신가요? 은행에는 들어오지 않은 입금 한두 건도 같이요. 매달 다음 달로 넘어가고, 매달 그냥 지나치다 보면 연말 장부의 현금과 부채가 실제와 달라집니다. 이 글은 QuickBooks Desktop, QuickBooks Online, 또는 엑셀만으로 이런 항목을 정리하는 방법을 순서대로 설명합니다. 핵심은 <b>세금 신고가 끝난 연도의 숫자를 건드리지 않는 것</b>입니다.</p>
+<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>은행 <span class="nw">대사(Bank</span> reconciliation) 화면 맨 아래에 작년, 혹은 2023년에 쓴 수표가 아직도 "미결제"로 남아 있지 않으신가요? 은행에는 들어오지 않은 입금 한두 건도 같이요. 매달 다음 달로 넘어가고, 매달 그냥 지나치다 보면 연말 장부의 현금과 부채가 실제와 달라집니다. 이 글은 QuickBooks Desktop, QuickBooks Online, 또는 엑셀만으로 이런 항목을 정리하는 방법을 순서대로 설명합니다. 핵심은 <b>세금 신고가 끝난 연도의 숫자를 건드리지 않는 것</b>입니다.</p>
 <h2>오래된 미결제 수표가 문제인 이유</h2>
 <p>미결제 수표는 장부에서는 돈이 나갔는데 은행에는 아직 돈이 남아 있다는 뜻입니다. 오래된 것은 세 가지 이유로 꼭 정리해야 합니다.</p>
-<ul><li><b>결제되지 않을 수 있습니다.</b> 각 주가 채택한 통일상법전(UCC) 4-404조에 따르면 은행은 발행일로부터 6개월이 지나 제시된 일반 수표를 지급할 의무가 없습니다. 약 180일이 지난 수표를 Stale check라고 부릅니다.</li>
-<li><b>그 돈은 여전히 누군가의 돈입니다.</b> 모든 주에 미청구 재산(Unclaimed property)법이 있습니다. 연락 없이 휴면 기간이 지나면, 결제되지 않은 거래처·급여 수표 금액을 주정부에 신고하고 보내야 할 수 있습니다. 기간은 주와 종류마다 다릅니다.</li>
+<ul><li><b>결제되지 않을 수 있습니다.</b> 각 주가 채택한 <span class="nw">통일상법전(UCC)</span> <span class="nw">4-404</span>조에 따르면 은행은 발행일로부터 6개월이 지나 제시된 일반 수표를 지급할 의무가 없습니다. 약 180일이 지난 수표를 Stale check라고 부릅니다.</li>
+<li><b>그 돈은 여전히 누군가의 돈입니다.</b> 모든 주에 미청구 <span class="nw">재산(Unclaimed</span> <span class="nw">property)법이</span> 있습니다. 연락 없이 휴면 기간이 지나면, 결제되지 않은 거래처·급여 수표 금액을 주정부에 신고하고 보내야 할 수 있습니다. 기간은 주와 종류마다 다릅니다.</li>
 <li><b>유령 입금은 현금과 매출을 부풀립니다.</b> 장부에만 있는 입금은 대개 중복 입력, 은행피드 매칭 실수, 부도 수표입니다.</li></ul>
 <figure><img width="1200" height="419" src="img/2026-11-10_Old_Uncleared_Checks/Fig03_Check_Timeline_KR.png" alt="수표 발행일부터 약 180일 경과, 안내 편지, 휴면 기간, 주정부 신고까지의 시간표"><figcaption>그림 1. 결제되지 않은 수표 한 장의 시간표 (예시, 우리 주 기간은 다를 수 있음)</figcaption></figure>
 <h2>1단계: 미결제 목록 뽑기</h2>
@@ -83,39 +84,39 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>또는 <b>Reports &gt; Custom Reports &gt; Transaction Detail</b>을 만들고 날짜를 정리 기준일까지, <b>Filters</b> 탭에서 은행 계정과 <b>Cleared = No</b>를 지정합니다.</li>
 <li><b>Excel &gt; Create New Worksheet</b>로 내보냅니다.</li></ol>
 <h3>QuickBooks Online</h3>
-<p>Desktop만 써 오신 분들을 위해 조금 자세히 적습니다. Online은 메뉴가 화면 오른쪽 위 톱니바퀴(Settings) 안에 모여 있습니다.</p>
-<ol><li><b>Settings(톱니바퀴) &gt; Reconcile</b>을 누른 뒤 <b>History by account</b>를 선택합니다. 은행 계정을 고르고 가장 최근 대사 리포트를 열면, 그 명세서 날짜 기준 미결제 거래(Uncleared transactions)가 나옵니다.</li>
-<li>또는 <b>Chart of accounts</b>에서 은행 계정의 <b>View register</b>를 열고, 필터에서 대사 상태(Reconcile status)를 결제·대사되지 않은 항목으로 지정합니다.</li>
+<p>Desktop만 써 오신 분들을 위해 조금 자세히 적습니다. Online은 메뉴가 화면 오른쪽 위 <span class="nw">톱니바퀴(Settings)</span> 안에 모여 있습니다.</p>
+<ol><li><b>Settings(톱니바퀴) &gt; Reconcile</b>을 누른 뒤 <b>History by account</b>를 선택합니다. 은행 계정을 고르고 가장 최근 대사 리포트를 열면, 그 명세서 날짜 기준 미결제 <span class="nw">거래(Uncleared</span> <span class="nw">transactions)가</span> 나옵니다.</li>
+<li>또는 <b>Chart of accounts</b>에서 은행 계정의 <b>View register</b>를 열고, 필터에서 대사 <span class="nw">상태(Reconcile</span> <span class="nw">status)를</span> 결제·대사되지 않은 항목으로 지정합니다.</li>
 <li>리포트 위의 내보내기 아이콘으로 엑셀 파일을 받습니다. Online 메뉴 이름은 가끔 바뀌므로, 화면이 다르면 Intuit 도움말에서 "reconciliation report"를 검색하세요.</li></ol>
-<p>필요한 칸은 날짜, 종류, 번호, 이름, 금액 다섯 개뿐입니다. 수표 금액은 <span class="mono">=ABS(E5)</span>로 양수로 바꿉니다.</p>
+<p>필요한 칸은 날짜, 종류, 번호, 이름, 금액 다섯 개뿐입니다. 수표 금액은 <span class="mono"><span class="nb">=ABS(E5)</span></span>로 양수로 바꿉니다.</p>
 <h2>2단계: 수식 세 개로 경과일 계산</h2>
-<p><b>B1</b>에 정리 기준일(예: 12/31/2026), <b>B2</b>에 마지막으로 신고를 마친 연도(예: 2025), <b>B3</b>에 우리 주 휴면 기간(년)을 넣습니다. A열 5행부터 날짜가 있다면:</p>
-<ul><li>경과일: <span class="mono">=$B$1-A5</span></li>
-<li>오래됨(180일 초과): <span class="mono">=IF($B$1-A5&gt;180,"Yes","No")</span></li>
-<li>마감 연도 여부: <span class="mono">=IF(YEAR(A5)&lt;=$B$2,"Yes","No")</span></li>
-<li>휴면 기간 경과: <span class="mono">=IF(EDATE(A5,12*$B$3)&lt;=$B$1,"Yes","No")</span></li></ul>
+<p><b>B1</b>에 정리 <span class="nw">기준일(예:</span> <span class="nw">12/31/2026</span>), <b>B2</b>에 마지막으로 신고를 마친 <span class="nw">연도(예:</span> 2025), <b>B3</b>에 우리 주 휴면 <span class="nw">기간(년)을</span> 넣습니다. A열 5행부터 날짜가 있다면:</p>
+<ul><li>경과일: <span class="mono"><span class="nb">=$B$1-A5</span></span></li>
+<li><span class="nw">오래됨(180일</span> 초과): <span class="mono"><span class="nb">=IF($B$1-A5&gt;180,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li>
+<li>마감 연도 여부: <span class="mono"><span class="nb">=IF(YEAR(A5)&lt;=$B$2,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li>
+<li>휴면 기간 경과: <span class="mono"><span class="nb">=IF(EDATE(A5,</span><wbr><span class="nb">12*$B$3)&lt;=$B$1,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li></ul>
 <p>엑셀과 구글 시트에서 똑같이 작동합니다.</p>
-<table><tr><th>날짜</th><th>항목</th><th>금액</th><th>경과일</th><th>오래됨</th><th>마감 연도</th><th>휴면 경과*</th></tr><tr><td>11/20/2026</td><td>수표 #2210</td><td class="r">186.40</td><td class="r">41</td><td>No</td><td>No</td><td>No</td></tr><tr><td>04/02/2026</td><td>수표 #2101</td><td class="r">950.00</td><td class="r">273</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>08/15/2025</td><td>수표 #1987</td><td class="r">640.00</td><td class="r">503</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>06/30/2023</td><td>수표 #1650</td><td class="r">1,200.00</td><td class="r">1280</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>10/30/2026</td><td>입금</td><td class="r">1,500.00</td><td class="r">62</td><td>Yes</td><td>No</td><td>해당 없음</td></tr></table>
-<p class="fine">표 1. 모두 예시 값입니다. 기준일 2026-12-31, 마지막 마감 연도 2025, *휴면 3년은 예시일 뿐입니다.</p>
+<table><tr><th>날짜</th><th>항목</th><th>금액</th><th>경과일</th><th>오래됨</th><th>마감 연도</th><th>휴면 경과*</th></tr><tr><td><span class="nw">11/20/2026</span></td><td>수표 #2210</td><td class="r">186.40</td><td class="r">41</td><td>No</td><td>No</td><td>No</td></tr><tr><td><span class="nw">04/02/2026</span></td><td>수표 #2101</td><td class="r">950.00</td><td class="r">273</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><span class="nw">08/15/2025</span></td><td>수표 #1987</td><td class="r">640.00</td><td class="r">503</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><span class="nw">06/30/2023</span></td><td>수표 #1650</td><td class="r">1,200.00</td><td class="r">1280</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><span class="nw">10/30/2026</span></td><td>입금</td><td class="r">1,500.00</td><td class="r">62</td><td>Yes</td><td>No</td><td>해당 없음</td></tr></table>
+<p class="fine">표 1. 모두 예시 값입니다. 기준일 <span class="nw">2026-12-31</span>, 마지막 마감 연도 2025, *휴면 3년은 예시일 뿐입니다.</p>
 <h2>3단계: 항목별로 처리 방법 정하기</h2>
-<p>아래 순서대로 판단합니다. 원칙은 하나입니다. <b>옛 수표를 지우지 말고, 이미 신고한 연도의 수표는 Void 하지 않는다.</b> 그 연도에서 Void 하면 그해 비용(그리고 1099나 급여 서식)이 바뀝니다. 대신 지금 열려 있는 기간의 날짜로 분개해서 고칩니다.</p>
+<p>아래 순서대로 판단합니다. 원칙은 하나입니다. <b>옛 수표를 지우지 말고, 이미 신고한 연도의 수표는 Void 하지 않는다.</b> 그 연도에서 Void 하면 그해 <span class="nw">비용(그리고</span> 1099나 급여 <span class="nw">서식)이</span> 바뀝니다. 대신 지금 열려 있는 기간의 날짜로 분개해서 고칩니다.</p>
 <figure><img width="1200" height="894" src="img/2026-11-10_Old_Uncleared_Checks/Fig01_Decision_Tree_KR.png" alt="오래된 미결제 수표 판단 순서: 대기, 수취인 연락, 부채 이동, 주정부 신고"><figcaption>그림 2. 오래된 수표 한 장씩 판단하는 순서 (예시 기준)</figcaption></figure>
 <ul><li><b>아직 180일 전:</b> 기다립니다.</li>
 <li><b>실수·중복, 미마감 연도:</b> 원래 날짜에서 Void.</li>
 <li><b>실수·받을 돈 없음, 마감 연도:</b> 오늘 날짜 분개로 차변 은행, 대변 원래 계정 (대변 계정은 CPA와 상의).</li>
 <li><b>오래됐고 아직 줄 돈:</b> 먼저 수취인에게 연락합니다.</li></ul>
 <h2>4단계: 수취인에게 연락</h2>
-<p>짧은 편지면 충분합니다. 수표 번호·날짜·금액, 답장 기한(보통 30일), 그리고 답이 없으면 주정부에 미청구 재산으로 신고해야 할 수 있다는 문장을 넣습니다. 미국 거래처에게 보내므로 편지는 영어로 씁니다. 사본과 발송일을 꼭 보관하세요. 많은 주가 신고 전에 이 안내(Due diligence)의 증빙을 요구합니다. 수취인이 새 수표를 원하면 재발행하되, 5단계처럼 처리해 비용이 두 번 잡히지 않게 합니다.</p>
+<p>짧은 편지면 충분합니다. 수표 번호·날짜·금액, 답장 <span class="nw">기한(보통</span> 30일), 그리고 답이 없으면 주정부에 미청구 재산으로 신고해야 할 수 있다는 문장을 넣습니다. 미국 거래처에게 보내므로 편지는 영어로 씁니다. 사본과 발송일을 꼭 보관하세요. 많은 주가 신고 전에 이 <span class="nw">안내(Due</span> <span class="nw">diligence)의</span> 증빙을 요구합니다. 수취인이 새 수표를 원하면 재발행하되, 5단계처럼 처리해 비용이 두 번 잡히지 않게 합니다.</p>
 <h2>5단계: 정리 분개 입력</h2>
 <p>먼저 계정을 하나 만듭니다. 유형 <b>Other Current Liability</b>, 이름 <b>Uncashed Checks Payable</b>(미지급 수표). Desktop은 <b>Lists &gt; Chart of Accounts &gt; Account &gt; New</b>, Online은 <b>Chart of accounts &gt; New</b>입니다. 그다음 정리 기준일 날짜로 분개 하나를 입력합니다 (Desktop: <b>Company &gt; Make General Journal Entries</b>, Online: <b>+ New &gt; Journal entry</b>).</p>
 <table><tr><th>계정</th><th>차변</th><th>대변</th><th>적요</th></tr><tr><td>Checking (은행)</td><td class="r">1,998.90</td><td class="r"></td><td>미결제 수표 #1987, #1650, #2005</td></tr><tr><td>Uncashed Checks Payable</td><td class="r"></td><td class="r">1,998.90</td><td>수취인 또는 주정부에 줄 돈</td></tr></table>
 <p class="fine">표 2. 예시 분개: $640.00 + $1,200.00 + $158.90 = $1,998.90</p>
 <p>나중에 수표를 재발행하거나 주정부에 납부할 때는 원래 비용 계정이 아니라 <b>Uncashed Checks Payable</b> 계정으로 지정합니다.</p>
 <h2>6단계: 양쪽을 함께 대사</h2>
-<p>다음 대사(Desktop: <b>Banking &gt; Reconcile</b>, Online: <b>Settings &gt; Reconcile</b>)에서 옛 수표 <b>와</b> 분개 줄을 함께 체크합니다. 서로 상계되어 0원이므로 Cleared 잔액은 은행 명세서와 그대로 맞고, 옛 항목은 드디어 미결제 목록에서 사라집니다. Online에서는 이 분개를 은행피드에서 매칭하려고 하지 마세요. 피드에는 나타나지 않습니다.</p>
+<p>다음 <span class="nw">대사(Desktop:</span> <b>Banking &gt; Reconcile</b>, Online: <b>Settings &gt; Reconcile</b>)에서 옛 수표 <b>와</b> 분개 줄을 함께 체크합니다. 서로 상계되어 0원이므로 Cleared 잔액은 은행 명세서와 그대로 맞고, 옛 항목은 드디어 미결제 목록에서 사라집니다. Online에서는 이 분개를 은행피드에서 매칭하려고 하지 마세요. 피드에는 나타나지 않습니다.</p>
 <figure><img width="1200" height="679" src="img/2026-11-10_Old_Uncleared_Checks/Fig02_Before_After_KR.png" alt="옛 수표 3장과 분개 1줄이 은행 대사에서 0원으로 상계되는 정리 전후 표"><figcaption>그림 3. 정리 전후: 옛 수표와 분개가 0원으로 상계 (예시)</figcaption></figure>
 <h2>7단계: 필요하면 주정부에 신고</h2>
-<p>unclaimed.org(미국 미청구재산 관리자 협회 NAUPA)에서 우리 주 프로그램을 찾아, 거래처·급여 수표의 휴면 기간, 안내 편지 규정, 연간 신고일을 확인합니다. 보통 수취인의 마지막 주소지 주에 신고합니다. 기한 안에 신고하고 부채 계정에서 납부합니다.</p>
+<p>unclaimed.org(미국 미청구재산 관리자 협회 <span class="nw">NAUPA)에서</span> 우리 주 프로그램을 찾아, 거래처·급여 수표의 휴면 기간, 안내 편지 규정, 연간 신고일을 확인합니다. 보통 수취인의 마지막 주소지 주에 신고합니다. 기한 안에 신고하고 부채 계정에서 납부합니다.</p>
 <h2>자주 하는 실수</h2>
 <ul><li>대사 화면을 깨끗하게 보이려고 옛 수표를 삭제하기. 기록이 사라지고 Cleared 잔액이 틀어집니다.</li>
 <li>신고가 끝난 연도에서 Void 하기. 그해 숫자가 바뀝니다.</li>
@@ -130,11 +131,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>결제되지 않은 옛 입금은요?</h3><p>먼저 은행 명세서에서 찾아보세요. 두 번 기록된 것이라면 미마감 연도는 중복 건을 Void, 마감 연도는 현재 기간 분개로 은행 계정을 대변 처리합니다.</p>
 <h2>체크리스트</h2>
 <ul><li>정리 기준일까지 대사</li><li>미결제 목록 내보내기</li><li>경과일·마감 연도·휴면 여부 계산</li><li>미마감 연도 오류는 Void</li><li>오래된 수표 수취인에게 편지</li><li>현재 기간 분개 입력</li><li>옛 항목과 분개를 함께 체크</li><li>주 신고일을 달력에 기록</li></ul>
-<p>위 과정을 그대로 해 주는 <b>오래된 미결제 수표·미확인 입금 정리 키트</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 과정을 그대로 해 주는 <b>오래된 미결제 수표·미확인 입금 정리 키트</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 <p class="fine">이 글은 교육용 정보이며 세무·법률·회계 자문이 아닙니다. 미청구 재산 규정은 주마다 다르므로 CPA나 변호사와 확인하세요. 예시 숫자는 모두 가상입니다. QuickBooks는 Intuit Inc.의 등록상표이며, BIZLEX는 Intuit 추천 파트너로 소개 수수료를 받을 수 있으며, 이 글은 Intuit의 승인을 받은 것이 아닙니다. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
 <h3>출처</h3>
 <ul><li><a href="https://quickbooks.intuit.com/r/accounting-money/how-to-handle-stale-dated-checks/">Intuit: How to handle stale-dated checks</a></li>
-<li><a href="https://www.law.cornell.edu/ucc/4/4-404">UCC 4-404 (Cornell LII)</a></li>
+<li><a href="https://www.law.cornell.edu/ucc/4/4-404">UCC <span class="nw">4-404</span> (Cornell LII)</a></li>
 <li><a href="https://unclaimed.org/">NAUPA: unclaimed.org</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/statement-reconciliation/fix-issues-end-reconciliation-quickbooks-online/L3mZimyAb_US_en_US">Intuit 도움말: Fix issues at the end of a reconciliation in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/banking/old-unreconciled-transactions-in-quickbooks-desktop/00/1533068">Intuit 커뮤니티: Old unreconciled transactions in QuickBooks Desktop</a></li>
@@ -144,4 +145,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

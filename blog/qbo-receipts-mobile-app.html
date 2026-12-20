@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -134,7 +135,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>Upload first</b>: Settings ⚙ → <b>Attachments</b>, upload the file, then use the row menu to Create expense or Create invoice with the file already attached.</li>
 <li><b>Accepted formats</b>: PDF, JPEG, PNG, DOC, XLSX, CSV, TIFF, GIF, XML. Avoid special characters in file names.</li>
 </ul>
-<p>A name such as "2026-11-03_EastsideSupply_184-20.pdf" (date, vendor, amount) makes files easy to find in the Attachments list. Skip periods inside the name, commas and symbols like &amp;.</p>
+<p>A name such as "<span class="nw">2026-11-03</span>_EastsideSupply_184-20.pdf" (date, vendor, amount) makes files easy to find in the Attachments list. Skip periods inside the name, commas and symbols like &amp;.</p>
 <h2>7. Worked example: one week at a fictional dry cleaner</h2>
 <p>"Sunrise Cleaners" (fictional) uses a business debit card plus a little cash. The owner snaps every receipt on the spot and spends ten minutes each Friday clearing For review. Here are the five receipts from one week.</p>
 <table><thead><tr><th>Date</th><th>Receipt (fictional vendor)</th><th>Amount (Sample values)</th><th>Paid with</th><th>Same item in feed?</th><th>Action</th></tr></thead><tbody>
@@ -149,7 +150,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-11-17_QBO_Receipts_Mobile_App/Fig03_Receipts_Before_After_EN.png" alt="Before-and-after table comparing a receipt shoebox with snapping receipts right away across storage, month-end work, bank linking, cash spending and answering questions" width="1200" height="451" /><figcaption>Figure 3. Receipt handling before and after (fictional example)</figcaption></figure>
 <figure><img src="img/2026-11-17_QBO_Receipts_Mobile_App/Fig04_Receipts_Screen_Map_EN.png" alt="Screen map showing where the upload buttons, Forward from email, Manage forwarding email, the For review and Reviewed tabs, and match suggestions sit on the Receipts page" width="1200" height="548" /><figcaption>Figure 4. Receipts page layout (illustration, not an actual QuickBooks screen)</figcaption></figure>
 <h2>8. Can you toss the paper, and how long should you keep records?</h2>
-<p>IRS Publication 583 says all the requirements for paper books and records also apply to electronic storage systems. The system must index, store, preserve, retrieve and <b>reproduce records in legible form</b>, and provide a complete and accurate record the IRS can access. Paper originals may be destroyed once the system has been tested to show it reproduces them in line with IRS requirements and procedures are in place to keep it compliant; the publication points to Revenue Procedure 97-22 for details. A blurry or cropped photo may not meet that bar, so check image quality before discarding originals, and keep the paper too if you are unsure.</p>
+<p>IRS Publication 583 says all the requirements for paper books and records also apply to electronic storage systems. The system must index, store, preserve, retrieve and <b>reproduce records in legible form</b>, and provide a complete and accurate record the IRS can access. Paper originals may be destroyed once the system has been tested to show it reproduces them in line with IRS requirements and procedures are in place to keep it compliant; the publication points to Revenue Procedure <span class="nw">97-22</span> for details. A blurry or cropped photo may not meet that bar, so check image quality before discarding originals, and keep the paper too if you are unsure.</p>
 <p>Retention follows the period of limitations for the return the record supports. Publication 583's table, summarized below, counts from the date you filed; a return filed early is treated as filed on the due date.</p>
 <table><thead><tr><th>Situation (Publication 583 summary)</th><th>Keep records for</th></tr></thead><tbody>
 <tr><td>You owe additional tax and none of the cases below apply</td><td>3 years</td></tr>
@@ -216,4 +217,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

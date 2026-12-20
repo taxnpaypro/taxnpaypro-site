@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -69,15 +70,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">Blog</a><a href="/#tools">Tools</a><a href="/#about">About</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="self-employment-tax-2026-korean-guide.html" lang="ko">한국어</a><a href="self-employment-tax-2026-w2-side-gig.html" lang="en" aria-current="true">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-24 · Tax</p>
-<h1 class="t">Self-Employment Tax in 2026: How to Estimate It Yourself (Even With a W-2 Job)</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>If you freelance, drive for an app, sell online or run a side business, your profit carries a second tax on top of income tax: self-employment (SE) tax. It is Social Security and Medicare for people who work for themselves, and it often surprises people who also have a W-2 job, because part of the math depends on how much their employer already withheld. With the last 2026 estimated payment due on January 15, 2027, late November is a good time to run the numbers.</p>
+<h1 class="t">Self-Employment Tax in 2026: How to Estimate It Yourself (Even With a <span class="nw">W-2</span> Job)</h1>
+<div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>If you freelance, drive for an app, sell online or run a side business, your profit carries a second tax on top of income tax: self-employment (SE) tax. It is Social Security and Medicare for people who work for themselves, and it often surprises people who also have a <span class="nw">W-2</span> job, because part of the math depends on how much their employer already withheld. With the last 2026 estimated payment due on January 15, 2027, late November is a good time to run the numbers.</p>
 <p><em>This post is general educational information, not tax or legal advice; confirm your own situation with a licensed tax professional.</em></p>
 
 <h2>The rules in one minute</h2>
-<p>The IRS lists <strong>12.4%</strong> for Social Security and <strong>2.9%</strong> for Medicare, <strong>15.3%</strong> combined. It generally applies to <strong>92.35%</strong> of your net earnings from self-employment, and you usually must pay it when your net earnings are <strong>$400 or more</strong>. The Social Security part stops at a yearly wage base, which counts your W-2 wages and your self-employment earnings together. The Medicare part has no cap.</p>
+<p>The IRS lists <strong>12.4%</strong> for Social Security and <strong>2.9%</strong> for Medicare, <strong>15.3%</strong> combined. It generally applies to <strong>92.35%</strong> of your net earnings from self-employment, and you usually must pay it when your net earnings are <strong>$400 or more</strong>. The Social Security part stops at a yearly wage base, which counts your <span class="nw">W-2</span> wages and your self-employment earnings together. The Medicare part has no cap.</p>
 <table>
 <tr><th>Item</th><th class="r">2026</th><th class="r">2027</th></tr>
-<tr><td>Social Security wage base (W-2 + SE combined)</td><td class="r">$184,500</td><td class="r">$192,300</td></tr>
+<tr><td>Social Security wage base (<span class="nw">W-2</span> + SE combined)</td><td class="r">$184,500</td><td class="r">$192,300</td></tr>
 <tr><td>Social Security part / Medicare part</td><td class="r">12.4% / 2.9%</td><td class="r">12.4% / 2.9%</td></tr>
 <tr><td>Share of net profit that counts</td><td class="r">92.35%</td><td class="r">92.35%</td></tr>
 <tr><td>Additional Medicare Tax on SE income above the threshold</td><td class="r">0.9%</td><td class="r">0.9%</td></tr>
@@ -90,29 +91,29 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <ol>
 <li><strong>Add up your net profit from self-employment.</strong> Use profit after business expenses. If you have more than one business, Schedule SE generally works from the combined result, so a loss in one can offset profit in another.</li>
 <li><strong>Multiply by 92.35%.</strong> This is your net earnings from self-employment. If the result is under $400, you generally have no SE tax. (A profit of about $433.14 reaches $400.)</li>
-<li><strong>Find your W-2 Social Security wages.</strong> Add the Social Security wages and tips from every W-2. Leave it at zero if you have no job.</li>
-<li><strong>Find the wage base left.</strong> Subtract those W-2 wages from the wage base ($184,500 for 2026). It can't go below zero.</li>
+<li><strong>Find your <span class="nw">W-2</span> Social Security wages.</strong> Add the Social Security wages and tips from every <span class="nw">W-2</span>. Leave it at zero if you have no job.</li>
+<li><strong>Find the wage base left.</strong> Subtract those <span class="nw">W-2</span> wages from the wage base ($184,500 for 2026). It can't go below zero.</li>
 <li><strong>Social Security part:</strong> the smaller of step 2 or step 4, times 12.4%.</li>
 <li><strong>Medicare part:</strong> step 2 times 2.9%, with no cap.</li>
 <li><strong>SE tax</strong> = step 5 + step 6. Half of it is an adjustment that lowers your income tax, not your SE tax.</li>
-<li><strong>Check the Additional Medicare Tax.</strong> Take your threshold ($200,000 single, head of household or qualifying surviving spouse; $250,000 married filing jointly; $125,000 married filing separately), subtract your W-2 Medicare wages and tips, and apply 0.9% to the part of step 2 above what is left. A self-employment loss is not used here.</li>
+<li><strong>Check the Additional Medicare Tax.</strong> Take your threshold ($200,000 single, head of household or qualifying surviving spouse; $250,000 married filing jointly; $125,000 married filing separately), subtract your <span class="nw">W-2</span> Medicare wages and tips, and apply 0.9% to the part of step 2 above what is left. A self-employment loss is not used here.</li>
 </ol>
-<p>To do this in Excel or Google Sheets, put net profit in B1, W-2 Social Security wages in B2, Medicare wages in B3, the wage base in B4 (184500) and your threshold in B5 (200000 for single). Then type:</p>
+<p>To do this in Excel or Google Sheets, put net profit in B1, <span class="nw">W-2</span> Social Security wages in B2, Medicare wages in B3, the wage base in B4 (184500) and your threshold in B5 (200000 for single). Then type:</p>
 <ul class="code">
 <li>B6 net earnings: =IF(MAX(0,B1)*0.9235&gt;=400, MAX(0,B1)*0.9235, 0)</li>
-<li>B7 Social Security part: =ROUND(MIN(B6, MAX(0,B4-B2))*0.124, 2)</li>
+<li>B7 Social Security part: =ROUND(MIN(B6, MAX(0,<span class="nw">B4-B2</span>))*0.124, 2)</li>
 <li>B8 Medicare part: =ROUND(B6*0.029, 2)</li>
 <li>B9 SE tax: =B7+B8</li>
-<li>B10 Additional Medicare: =ROUND(MAX(0, B6-MAX(0,B5-B3))*0.009, 2)</li>
+<li>B10 Additional Medicare: =ROUND(MAX(0, <span class="nw">B6-MAX</span>(0,<span class="nw">B5-B3</span>))*0.009, 2)</li>
 <li>B11 half-SE-tax deduction: =ROUND(B9/2, 2)</li>
 </ul>
 
 <h2>Three worked examples (example values, 2026)</h2>
 <table>
-<tr><th>Example</th><th class="r">Side gig + W-2</th><th class="r">Full-time freelancer</th><th class="r">High earner + W-2</th></tr>
+<tr><th>Example</th><th class="r">Side gig + <span class="nw">W-2</span></th><th class="r">Full-time freelancer</th><th class="r">High earner + <span class="nw">W-2</span></th></tr>
 <tr><td>Filing status</td><td class="r">Single</td><td class="r">Married filing jointly</td><td class="r">Single</td></tr>
 <tr><td>Net profit</td><td class="r">$30,000</td><td class="r">$120,000</td><td class="r">$150,000</td></tr>
-<tr><td>W-2 wages (Social Security and Medicare)</td><td class="r">$60,000</td><td class="r">none</td><td class="r">$120,000</td></tr>
+<tr><td><span class="nw">W-2</span> wages (Social Security and Medicare)</td><td class="r">$60,000</td><td class="r">none</td><td class="r">$120,000</td></tr>
 <tr><td>Net earnings (× 92.35%)</td><td class="r">$27,705.00</td><td class="r">$110,820.00</td><td class="r">$138,525.00</td></tr>
 <tr><td>Social Security part</td><td class="r">$3,435.42</td><td class="r">$13,741.68</td><td class="r">$7,998.00</td></tr>
 <tr><td>Medicare part</td><td class="r">$803.45</td><td class="r">$3,213.78</td><td class="r">$4,017.23</td></tr>
@@ -120,18 +121,18 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>Additional Medicare Tax (0.9%)</td><td class="r">$0.00</td><td class="r">$0.00</td><td class="r">$526.73</td></tr>
 <tr><td>Half-SE-tax deduction (income tax)</td><td class="r">$2,119.44</td><td class="r">$8,477.73</td><td class="r">$6,007.62</td></tr>
 </table>
-<p>In the third example, $120,000 of W-2 wages already used most of the $184,500 wage base, so only $64,500 of the $138,525 gets the 12.4% Social Security rate. The Additional Medicare threshold left for SE income is $200,000 − $120,000 = $80,000, so 0.9% applies to $58,525.</p>
-<figure><img width="1200" height="625" src="img/2026-11-24_Self_Employment_Tax_2026/Fig02_Wage_Base_Split_EN.png" alt="Bar showing 120,000 dollars of W-2 wages, then 64,500 dollars of SE earnings taxed at 12.4 percent up to the 184,500 dollar wage base, and 74,025 dollars above it taxed for Medicare only"><figcaption>Figure 2. How a W-2 job uses up the Social Security wage base (example 3).</figcaption></figure>
-<p>Two edge cases: a profit of exactly $400 gives $369.40 of net earnings, which is under $400, so no SE tax. And if W-2 wages are already above the wage base (say $190,000), only the 2.9% Medicare part, plus any 0.9% Additional Medicare Tax, applies to the side profit.</p>
+<p>In the third example, $120,000 of <span class="nw">W-2</span> wages already used most of the $184,500 wage base, so only $64,500 of the $138,525 gets the 12.4% Social Security rate. The Additional Medicare threshold left for SE income is $200,000 − $120,000 = $80,000, so 0.9% applies to $58,525.</p>
+<figure><img width="1200" height="625" src="img/2026-11-24_Self_Employment_Tax_2026/Fig02_Wage_Base_Split_EN.png" alt="Bar showing 120,000 dollars of W-2 wages, then 64,500 dollars of SE earnings taxed at 12.4 percent up to the 184,500 dollar wage base, and 74,025 dollars above it taxed for Medicare only"><figcaption>Figure 2. How a <span class="nw">W-2</span> job uses up the Social Security wage base (example 3).</figcaption></figure>
+<p>Two edge cases: a profit of exactly $400 gives $369.40 of net earnings, which is under $400, so no SE tax. And if <span class="nw">W-2</span> wages are already above the wage base (say $190,000), only the 2.9% Medicare part, plus any 0.9% Additional Medicare Tax, applies to the side profit.</p>
 
 <h2>Set it aside each quarter</h2>
-<p>SE tax is paid together with income tax through estimated payments (or extra W-2 withholding). For 2026 income, the IRS due dates are April 15, June 15 and September 15, 2026, and January 15, 2027. If a date falls on a weekend or legal holiday, paying on the next business day counts as on time. A simple habit: after each quarter, run the numbers on your profit so far and move the difference into a separate savings account. Remember that income tax is extra.</p>
+<p>SE tax is paid together with income tax through estimated payments (or extra <span class="nw">W-2</span> withholding). For 2026 income, the IRS due dates are April 15, June 15 and September 15, 2026, and January 15, 2027. If a date falls on a weekend or legal holiday, paying on the next business day counts as on time. A simple habit: after each quarter, run the numbers on your profit so far and move the difference into a separate savings account. Remember that income tax is extra.</p>
 <figure><img width="1200" height="414" src="img/2026-11-24_Self_Employment_Tax_2026/Fig03_Payment_Timeline_EN.png" alt="Timeline of 2026 estimated tax due dates: April 15, June 15, September 15, 2026 and January 15, 2027, with today marked in late November"><figcaption>Figure 3. 2026 estimated tax payment dates.</figcaption></figure>
 
 <h2>Common mistakes</h2>
 <ul>
 <li>Multiplying the whole profit by 15.3% and skipping the 92.35% step, which overstates the tax.</li>
-<li>Ignoring W-2 wages that already used part or all of the Social Security wage base.</li>
+<li>Ignoring <span class="nw">W-2</span> wages that already used part or all of the Social Security wage base.</li>
 <li>Thinking the half-SE-tax deduction lowers SE tax. It lowers income tax only.</li>
 <li>Using last year's wage base ($176,100 was the 2025 figure) for 2026.</li>
 <li>Saving only for income tax and forgetting SE tax, or the other way around.</li>
@@ -140,7 +141,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>FAQ</h2>
 <h3>Do I owe SE tax if I also have a full-time job?</h3>
-<p>Generally yes, if your self-employment net earnings are $400 or more. The W-2 job mainly affects the Social Security part: wages already counted toward the wage base reduce how much SE income gets the 12.4% rate.</p>
+<p>Generally yes, if your self-employment net earnings are $400 or more. The <span class="nw">W-2</span> job mainly affects the Social Security part: wages already counted toward the wage base reduce how much SE income gets the 12.4% rate.</p>
 <h3>What if my side business has a loss?</h3>
 <p>A net loss generally means no SE tax for that year, and the IRS says not to consider a self-employment loss for the Additional Medicare Tax. How a loss affects your income tax depends on your situation, so confirm it with a tax professional.</p>
 <h3>My spouse and I both freelance. Do we file one Schedule SE?</h3>
@@ -151,30 +152,30 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Year-end checklist</h2>
 <ul>
 <li>☐ Total your 2026 net profit from all businesses so far.</li>
-<li>☐ Collect your W-2 Social Security and Medicare wages and tips (or your latest pay stub).</li>
+<li>☐ Collect your <span class="nw">W-2</span> Social Security and Medicare wages and tips (or your latest pay stub).</li>
 <li>☐ Run the eight steps above, or the spreadsheet formulas.</li>
 <li>☐ Compare the result with what you have already set aside or paid.</li>
 <li>☐ Plan the January 15, 2027 payment, including income tax.</li>
 <li>☐ For 2027, use the $192,300 wage base and check the 2027 IRS forms.</li>
 </ul>
 
-<p>You can download the ready-made <b>Self-Employment Tax Calculator 2026-2027</b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
+<p>You can download the ready-made <b>Self-Employment Tax Calculator <span class="nw">2026-2027</span></b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
 
 <p class="note fine"><strong>Disclaimer:</strong> This article is for general educational purposes only and is not tax, legal or financial advice. It does not tell you what to file, and no result is guaranteed. Tax rules change and depend on your specific facts, and the examples use made-up numbers. Please confirm your own situation with a licensed tax professional before acting.</p>
 
 <h3>Sources</h3>
 <ul>
-<li><a href="https://www.irs.gov/taxtopics/tc554">IRS Topic No. 554, Self-employment tax</a> — 확인일 2026-11-24</li>
-<li><a href="https://www.irs.gov/instructions/i1040sse">IRS Instructions for Schedule SE (Form 1040) (2026)</a> — 확인일 2026-11-24</li>
-<li><a href="https://www.irs.gov/taxtopics/tc560">IRS Topic No. 560, Additional Medicare tax</a> — 확인일 2026-11-24</li>
-<li><a href="https://www.irs.gov/instructions/i8959">IRS Instructions for Form 8959</a> — 확인일 2026-11-24</li>
-<li><a href="https://www.irs.gov/faqs/estimated-tax">IRS Estimated tax FAQ (due dates)</a> — 확인일 2026-11-24</li>
-<li><a href="https://www.ssa.gov/oact/cola/cbb.html">SSA Contribution and Benefit Base</a> — 확인일 2026-11-24</li>
-<li><a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html">SSA 2027 COLA Fact Sheet</a> — 확인일 2026-11-24</li>
+<li><a href="https://www.irs.gov/taxtopics/tc554">IRS Topic No. 554, Self-employment tax</a> — 확인일 <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.irs.gov/instructions/i1040sse">IRS Instructions for Schedule SE (Form 1040) (2026)</a> — 확인일 <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.irs.gov/taxtopics/tc560">IRS Topic No. 560, Additional Medicare tax</a> — 확인일 <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.irs.gov/instructions/i8959">IRS Instructions for Form 8959</a> — 확인일 <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.irs.gov/faqs/estimated-tax">IRS Estimated tax FAQ (due dates)</a> — 확인일 <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.ssa.gov/oact/cola/cbb.html">SSA Contribution and Benefit Base</a> — 확인일 <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html">SSA 2027 COLA Fact Sheet</a> — 확인일 <span class="nw">2026-11-24</span></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/self-employment-tax-calculator-2026-2027/SE_Tax_Calculator_2026_2027_EN.xlsx" download>Excel workbook (.xlsx)</a><small>SE_Tax_Calculator_2026_2027_EN.xlsx · 17 KB</small></li><li><a href="/downloads/self-employment-tax-calculator-2026-2027/SE_Tax_Guide_2026_2027_EN.pdf" download>Step-by-step guide (PDF)</a><small>SE_Tax_Guide_2026_2027_EN.pdf · 75 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -95,7 +96,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>Maximum</td><td>$200,000</td></tr>
 </table>
 <p>Put authorized shares in cell B1 and type this formula:</p>
-<p class="code">=MIN(IF(B1&lt;=5000,175,IF(B1&lt;=10000,250,250+CEILING((B1-10000)/10000,1)*85)),200000)</p>
+<p class="code"><span class="nb">=MIN(IF(B1&lt;=5000,</span><wbr><span class="nb">175,</span><wbr><span class="nb">IF(B1&lt;=10000,</span><wbr><span class="nb">250,</span><wbr><span class="nb">250+CEILING((<span class="nw">B1-10000</span>)/10000,</span><wbr><span class="nb">1)*85)),</span><wbr><span class="nb">200000)</span></p>
 <p>For 10,000,000 authorized shares: 9,990,000 shares above the first 10,000 make 999 blocks. 999 &times; $85 = $84,915, plus $250 = <b>$85,165</b>. That is where the scary number comes from.</p>
 
 <h2>Step 3: Figure the Assumed Par Value Capital method</h2>
@@ -106,8 +107,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>The tax is <b>$400 for each $1,000,000 or portion</b>, so round up to the next million. The minimum is $400 and the maximum is $200,000.</li>
 </ol>
 <p>With gross assets in B2, issued shares in B3 and par value in B4 (one class), these formulas do it:</p>
-<p class="code">B5 (assumed par): =ROUND(B2/B3,6)<br>B6 (capital): =IF(B4&lt;B5,B5,B4)*B1<br>B7 (tax): =MIN(MAX(400,CEILING(B6/1000000,1)*400),200000)</p>
-<p>Then the tax you pay is the lower one: <span class="mono">=MIN(B7, Authorized Shares result)</span>. The annual report filing fee of $50 for a non-exempt domestic corporation is added on top.</p>
+<p class="code"><span class="nb">B5 (</span><wbr><span class="nb">assumed par): =ROUND(</span><wbr><span class="nb">B2</span><wbr><span class="nb">/B3,</span><wbr><span class="nb">6)</span><br><span class="nb">B6 (capital): =IF(B4&lt;B5,</span><wbr><span class="nb">B5,</span><wbr><span class="nb">B4)*B1</span><br><span class="nb">B7 (tax): =MIN(MAX(400,</span><wbr><span class="nb">CEILING(B6/1000000,</span><wbr><span class="nb">1)*400),</span><wbr><span class="nb">200000)</span></p>
+<p>Then the tax you pay is the lower one: <span class="mono"><span class="nb">=MIN(B7,</span><wbr><span class="nb"> Authorized Shares result)</span></span>. The annual report filing fee of $50 for a non-exempt domestic corporation is added on top.</p>
 
 <h2>A worked example</h2>
 <p>Example values: a seed-stage startup with 10,000,000 authorized shares at $0.00001 par, 8,000,000 shares issued and $250,000 of total assets on Schedule L.</p>
@@ -189,4 +190,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

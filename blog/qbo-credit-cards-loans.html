@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -101,7 +102,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="note"><b>Tip:</b> when you first add a card you have used for months or a loan you are already repaying, you enter the starting balance as an opening balance. Opening balances post to Opening Balance Equity, which needs cleanup later. See <a href="qbo-opening-balances-chart-of-accounts-setup.html">Opening Balances and Chart of Accounts Setup</a> and <a href="clean-up-opening-balance-equity-quickbooks.html">Clean Up Opening Balance Equity</a>.</p>
 
 <h2>3. Recording card purchases and refunds</h2>
-<h3>3-1. Purchases: bank feed first, Expense for manual entry</h3>
+<h3><span class="nw">3-1</span>. Purchases: bank feed first, Expense for manual entry</h3>
 <p>When the card account is connected to the card issuer, purchases arrive in Bank transactions, and you categorize them or automate them with rules exactly as you would bank activity. For a card that is not connected, enter purchases manually:</p>
 <ol>
 <li>Select <b>+ Create</b> (or + New on some screens), then <b>Expense</b>.</li>
@@ -112,7 +113,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>Select <b>Save and close</b>.</li>
 </ol>
 <p>The <a href="qbo-receipts-mobile-app.html">receipts post</a> shows how to snap a receipt and attach it to the card transaction. If a card is connected, avoid entering its purchases by hand as well; match the downloaded transaction instead, or the same purchase will be recorded twice.</p>
-<h3>3-2. Refunds and returns: Credit card credit</h3>
+<h3><span class="nw">3-2</span>. Refunds and returns: Credit card credit</h3>
 <ol>
 <li>Select <b>+ Create</b> → <b>Credit card credit</b>.</li>
 <li>Choose the vendor that issued the refund in <b>Payee</b>.</li>
@@ -129,7 +130,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>B. Check</td><td>+ Create → under Vendors, Check</td><td>You mailed a check to the card company</td><td>Uncheck Print later if the check was already written</td></tr>
 <tr><td>C. Credit Card Payment in Bank transactions</td><td>All apps → Accounting → Bank transactions</td><td><b>Both</b> the bank and the card are connected</td><td>The payment arrives in both feeds and must be paired</td></tr>
 </tbody></table>
-<h3>4-1. Method C in detail: both accounts connected</h3>
+<h3><span class="nw">4-1</span>. Method C in detail: both accounts connected</h3>
 <p>With both accounts connected, one payment shows up twice: as a withdrawal in the bank feed and as a payment in the card feed. Adding one as an expense and the other as income throws the books off badly. Instead:</p>
 <ol>
 <li>In Bank transactions, select the bank account and open the card payment withdrawal.</li>
@@ -150,16 +151,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>If a difference remains, find the cause instead of covering it with an adjustment. Duplicates and missing refunds are the usual suspects; see <a href="find-duplicate-transactions-reconciliation-difference.html">Find Duplicate Transactions and Reconciliation Differences</a>.</p>
 
 <h2>6. Recording loans: receiving and repaying</h2>
-<h3>6-1. Loan proceeds deposited to your bank account</h3>
+<h3><span class="nw">6-1</span>. Loan proceeds deposited to your bank account</h3>
 <ol>
 <li>Create the loan account using the table in section 2. For a new loan, Intuit's help says to leave the account's opening balance at <b>$0</b>.</li>
 <li>When the loan deposit arrives in the bank feed, categorize it to the <b>loan account</b>. Loan proceeds are money you must repay, so they are not sales or other income.</li>
 <li>If you do not use bank feeds, record the deposit with a Bank deposit form and choose the loan account; the result is the same.</li>
 </ol>
 <p>If you start tracking a loan you are already repaying, enter the balance as of your tracking start date as the opening balance. That balance posts to Opening Balance Equity, and Intuit notes an additional journal entry may be needed depending on the situation. It is safest to review this with your accountant.</p>
-<h3>6-2. Loan paid directly to the equipment or vehicle seller</h3>
+<h3><span class="nw">6-2</span>. Loan paid directly to the equipment or vehicle seller</h3>
 <p>If the lender paid the seller directly and the money never touched your bank account, Intuit's help uses a <b>Journal entry</b>: + Create → Journal entry, first line the loan account with the loan amount in <b>Credits</b>, next line the fixed asset account (equipment, vehicle) with the same amount in <b>Debits</b>. Down payments, trade-ins, fees and taxes affect the asset's recorded cost, and Intuit suggests consulting an accountant about them.</p>
-<h3>6-3. Monthly payments: split one payment into principal and interest</h3>
+<h3><span class="nw">6-3</span>. Monthly payments: split one payment into principal and interest</h3>
 <p>Record each loan payment as one Check (or an Expense, for an automatic debit or card payment) with two category lines:</p>
 <ol>
 <li>Open <b>+ Create</b> → <b>Check</b> (Expense for an automatic debit).</li>
@@ -259,4 +260,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

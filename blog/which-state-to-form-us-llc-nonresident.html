@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -94,7 +95,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 
 <h2>3. Formation fees and yearly state costs</h2>
-<p>The figures below come from each state's official pages (checked 2026-11-24). Registered agent service fees, local licenses and adviser fees are not included.</p>
+<p>The figures below come from each state's official pages (checked <span class="nw">2026-11-24</span>). Registered agent service fees, local licenses and adviser fees are not included.</p>
 <table>
 <thead><tr><th>State</th><th>Formation filing fee</th><th>Yearly filing / cost</th><th>Yearly due date</th></tr></thead>
 <tbody>
@@ -108,7 +109,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </tbody>
 </table>
 <p>Two official Georgia Secretary of State pages list different online service charges for formation ($5 and $10), so this guide leaves that amount out; check the final amount on the filing screen. The Wyoming license tax wording follows the official fee schedule: "$60 or two-tenths of one mill on the dollar ($.0002), whichever is greater."</p>
-<figure><img src="img/2026-11-24_Which_State_US_LLC_Nonresident/Fig1_Which_State_US_LLC_Nonresident_EN.png" alt="Table comparing formation fees, yearly state costs and state personal income tax for seven states" width="1200" height="724" /><figcaption>Figure 1. Formation fees and yearly state costs in 7 states (checked 2026-11-24)</figcaption></figure>
+<figure><img src="img/2026-11-24_Which_State_US_LLC_Nonresident/Fig1_Which_State_US_LLC_Nonresident_EN.png" alt="Table comparing formation fees, yearly state costs and state personal income tax for seven states" width="1200" height="724" /><figcaption>Figure 1. Formation fees and yearly state costs in 7 states (checked <span class="nw">2026-11-24</span>)</figcaption></figure>
 
 <h2>4. State tax structure compared</h2>
 <p>Separate from how the LLC is taxed federally, each state has its own income or revenue-based taxes. A nonresident can still have state filing duties on income sourced to that state. For example, California FTB Publication 1100 explains that California taxes nonresidents on California-source income, and the Delaware Division of Revenue gives examples of nonresidents with Delaware-source income filing a nonresident return (PIT-NON).</p>
@@ -118,7 +119,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td class="nw">Nevada</td><td>No individual income tax (Department of Taxation)</td><td>Not separately described on the Department's page — check directly</td><td>Commerce Tax: Nevada gross revenue over $4,000,000 per fiscal year (no filing requirement at or below)</td></tr>
 <tr><td class="nw">Wyoming</td><td>None (Wyoming Business Council)</td><td>None (same source)</td><td>None described there</td></tr>
 <tr><td class="nw">Delaware</td><td>Yes (examples of nonresident filing with Delaware-source income)</td><td>8.7% of federal taxable income allocated and apportioned to Delaware</td><td>Gross receipts tax and annual business license requirement</td></tr>
-<tr><td class="nw">Florida</td><td>None (Department of Revenue)</td><td>5.5% (per the Department's Form F-1120A); includes entities taxed federally as corporations</td><td>None described there</td></tr>
+<tr><td class="nw">Florida</td><td>None (Department of Revenue)</td><td>5.5% (per the Department's Form <span class="nw">F-1120A</span>); includes entities taxed federally as corporations</td><td>None described there</td></tr>
 <tr><td class="nw">Texas</td><td>None (Texas Comptroller)</td><td>Franchise tax instead of a corporate income tax</td><td>Franchise tax: no-tax-due threshold $2,650,000 for 2026 and 2027; rates 0.375% retail/wholesale, 0.75% other</td></tr>
 <tr><td class="nw">California</td><td>Yes (nonresidents taxed on California-source income)</td><td>Yes; corporate minimum franchise tax $800</td><td>LLC fee from $900 to $11,790 once California income reaches $250,000 (see below)</td></tr>
 <tr><td class="nw">Georgia</td><td>Yes; flat 4.99% for 2026</td><td>4.99% (Department of Revenue)</td><td>Separate corporate net worth tax</td></tr>
@@ -203,9 +204,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>Q1. With no US office, does the state matter?</h3>
 <p>With no physical US presence, the formation state's costs and filings are often the main comparison. If the situation changes, for example inventory in a US warehouse or a US employee, check that state's rules again.</p>
 <h3>Q2. My LLC is in Wyoming and I am starting business in California. What happens?</h3>
-<p>Generally the LLC registers with the California Secretary of State as a foreign LLC (Form LLC-5, $70) and reviews FTB's $800 annual tax, the LLC fee if applicable and the Form 568 return. Moving the company to California is another route, but discuss the process and tax effects with a professional.</p>
+<p>Generally the LLC registers with the California Secretary of State as a foreign LLC (Form <span class="nw">LLC-5</span>, $70) and reviews FTB's $800 annual tax, the LLC fee if applicable and the Form 568 return. Moving the company to California is another route, but discuss the process and tax effects with a professional.</p>
 <h3>Q3. Delaware is said to suit investors. Does that apply to LLCs?</h3>
-<p>Delaware asks LLCs for no annual report and a $400 annual tax. Whether it fits an investment structure depends on investor requirements and entity type, so check with an attorney. The tax differences between an LLC and a C-Corp are covered in the next post of this series.</p>
+<p>Delaware asks LLCs for no annual report and a $400 annual tax. Whether it fits an investment structure depends on investor requirements and entity type, so check with an attorney. The tax differences between an LLC and a <span class="nw">C-Corp</span> are covered in the next post of this series.</p>
 <h3>Q4. If I choose a state whose filings show no names, can owners stay hidden?</h3>
 <p>No. Only the content of public state filings differs; true owner information must still be reported accurately to the IRS, to banks under their customer checks and on other required filings.</p>
 <h3>Q5. Does a US-formed LLC have to file a FinCEN BOI report?</h3>
@@ -235,52 +236,52 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Sources</h2>
 <ul>
-<li><a href="https://nvsos.prod.govaccess.org/home/showpublisheddocument/1047/638308047406100000">Nevada Secretary of State, Fee Schedule – LLC (August 1, 2023 version)</a> — checked 2026-11-24</li>
-<li><a href="https://www.leg.state.nv.us/nrs/nrs-086.html">Nevada Revised Statutes chapter 86 (NRS 86.231, 86.263)</a> — checked 2026-11-24</li>
-<li><a href="https://tax.nv.gov/commerce-tax/">Nevada Department of Taxation, Commerce Tax</a> — checked 2026-11-24</li>
-<li><a href="https://tax.nv.gov/faqs/commerce-tax-faq/">Nevada Department of Taxation, Commerce Tax FAQs</a> — checked 2026-11-24</li>
-<li><a href="https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada">Nevada Department of Taxation, Income Tax in Nevada</a> — checked 2026-11-24</li>
-<li><a href="https://sos.wyo.gov/Business/docs/BusinessFees.pdf">Wyoming Secretary of State, Business Division Filing Fee Schedule (revised June 2026)</a> — checked 2026-11-24</li>
-<li><a href="https://sos.wyo.gov/forms/business/llc/llc-articlesorganization.pdf">Wyoming Secretary of State, LLC Articles of Organization and instructions</a> — checked 2026-11-24</li>
-<li><a href="https://sos.wyo.gov/FAQS.aspx?root=RAO">Wyoming Secretary of State, Registered Agents FAQ</a> — checked 2026-11-24</li>
-<li><a href="https://wyomingbusiness.org/?p=1222">Wyoming Business Council, Business Resources</a> — checked 2026-11-24</li>
-<li><a href="https://corp.delaware.gov/alt-entitytaxinstructions">Delaware Division of Corporations, Pay LLC/LP/GP Taxes</a> — checked 2026-11-24</li>
-<li><a href="https://corpfiles.delaware.gov/Fee_Schedule/AugustFee2026.pdf">Delaware Division of Corporations, Fee Schedule (revised August 1, 2026)</a> — checked 2026-11-24</li>
-<li><a href="https://corpfiles.delaware.gov/LLC_Forms/LLC%20Formation.pdf">Delaware Division of Corporations, LLC Certificate of Formation form</a> — checked 2026-11-24</li>
-<li><a href="https://revenue.delaware.gov/business-tax-forms/filing-corporate-income-tax">Delaware Division of Revenue, Corporate Income Tax</a> — checked 2026-11-24</li>
-<li><a href="https://revenue.delaware.gov/business-tax-forms/doing-business-in-delaware">Delaware Division of Revenue, Doing Business in Delaware</a> — checked 2026-11-24</li>
-<li><a href="https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs">Delaware Division of Revenue, Personal Income Tax FAQs</a> — checked 2026-11-24</li>
-<li><a href="https://dos.fl.gov/sunbiz/forms/fees/llc-fees/">Florida Division of Corporations (Sunbiz), LLC Fees</a> — checked 2026-11-24</li>
-<li><a href="https://efile.sunbiz.org/llc_ar_help.html">Sunbiz, LLC Annual Report help</a> — checked 2026-11-24</li>
-<li><a href="https://dos.fl.gov/sunbiz/start-business/efile/fl-llc/instructions/">Sunbiz, Instructions for Articles of Organization</a> — checked 2026-11-24</li>
-<li><a href="https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx">Florida Department of Revenue, Corporate Income Tax</a> — checked 2026-11-24</li>
-<li><a href="https://www.floridarevenue.com/rules/pdf/F-1120A_2026.pdf">Florida Department of Revenue, Form F-1120A (R. 12/26, 5.5% rate)</a> — checked 2026-11-24</li>
-<li><a href="https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466">Florida Department of Revenue FAQ (personal income tax)</a> — checked 2026-11-24</li>
-<li><a href="https://www.sos.state.tx.us/corp/instructions/205.shtml">Texas Secretary of State, Form 205 instructions</a> — checked 2026-11-24</li>
-<li><a href="https://www.sos.state.tx.us/corp/forms/205_boc.pdf">Texas Secretary of State, Form 205</a> — checked 2026-11-24</li>
-<li><a href="https://www.sos.state.tx.us/corp/foreign_outofstate.shtml">Texas Secretary of State, Foreign or Out-of-State Entities</a> — checked 2026-11-24</li>
-<li><a href="https://www.comptroller.texas.gov/taxes/franchise">Texas Comptroller, Franchise Tax</a> — checked 2026-11-24</li>
-<li><a href="https://comptroller.texas.gov/taxes/franchise/ntd-rpt-updates-2024.php">Texas Comptroller, No Tax Due Reporting for Report Years 2024 and Later</a> — checked 2026-11-24</li>
-<li><a href="https://comptroller.texas.gov/economy/fiscal-notes/archive/2016/february/starting.php">Texas Comptroller, Fiscal Notes (no personal income tax)</a> — checked 2026-11-24</li>
-<li><a href="https://sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic">California Secretary of State, Domestic LLC Forms and Fees</a> — checked 2026-11-24</li>
-<li><a href="https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-foreign-out-state-or-out-country">California Secretary of State, Foreign LLC Forms and Fees</a> — checked 2026-11-24</li>
-<li><a href="https://bpd.cdn.sos.ca.gov/llc/forms/llc-12-112021.pdf">California Secretary of State, Form LLC-12 and instructions</a> — checked 2026-11-24</li>
-<li><a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html">California FTB, Limited Liability Company</a> — checked 2026-11-24</li>
-<li><a href="https://www.ftb.ca.gov/file/business/doing-business-in-california.html">California FTB, Doing Business in California</a> — checked 2026-11-24</li>
-<li><a href="https://www.ftb.ca.gov/file/business/types/corporations/index.html">California FTB, Corporations</a> — checked 2026-11-24</li>
-<li><a href="https://www.ftb.ca.gov/forms/misc/1100.html">California FTB, Pub. 1100 Taxation of Nonresidents</a> — checked 2026-11-24</li>
-<li><a href="https://georgia.gov/register-llc-georgia-secretary-state">Georgia.gov, Register an LLC with Georgia Secretary of State</a> — checked 2026-11-24</li>
-<li><a href="https://sos.ga.gov/how-to-guide/how-guide-register-domestic-entity">Georgia Secretary of State, How to Guide: Register a Domestic Entity</a> — checked 2026-11-24</li>
-<li><a href="https://sos.ga.gov/index.php/node/1895">Georgia Secretary of State, Filing Procedures for Forming a Georgia LLC</a> — checked 2026-11-24</li>
-<li><a href="https://dor.georgia.gov/taxes/important-tax-updates">Georgia Department of Revenue, Important Tax Updates</a> — checked 2026-11-24</li>
-<li><a href="https://dor.georgia.gov/corporate-income-and-net-worth-tax">Georgia Department of Revenue, Corporate Income and Net Worth Tax</a> — checked 2026-11-24</li>
-<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc">IRS, Limited Liability Company (LLC)</a> — checked 2026-11-24</li>
-<li><a href="https://www.irs.gov/instructions/i5472">IRS, Instructions for Form 5472</a> — checked 2026-11-24</li>
-<li><a href="https://www.fincen.gov/boi">FinCEN, Beneficial Ownership Information Reporting</a> — checked 2026-11-24</li>
+<li><a href="https://nvsos.prod.govaccess.org/home/showpublisheddocument/1047/638308047406100000">Nevada Secretary of State, Fee Schedule – LLC (August 1, 2023 version)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.leg.state.nv.us/nrs/nrs-086.html">Nevada Revised Statutes chapter 86 (NRS 86.231, 86.263)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://tax.nv.gov/commerce-tax/">Nevada Department of Taxation, Commerce Tax</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://tax.nv.gov/faqs/commerce-tax-faq/">Nevada Department of Taxation, Commerce Tax FAQs</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada">Nevada Department of Taxation, Income Tax in Nevada</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://sos.wyo.gov/Business/docs/BusinessFees.pdf">Wyoming Secretary of State, Business Division Filing Fee Schedule (revised June 2026)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://sos.wyo.gov/forms/business/llc/llc-articlesorganization.pdf">Wyoming Secretary of State, LLC Articles of Organization and instructions</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://sos.wyo.gov/FAQS.aspx?root=RAO">Wyoming Secretary of State, Registered Agents FAQ</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://wyomingbusiness.org/?p=1222">Wyoming Business Council, Business Resources</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://corp.delaware.gov/alt-entitytaxinstructions">Delaware Division of Corporations, Pay LLC/LP/GP Taxes</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://corpfiles.delaware.gov/Fee_Schedule/AugustFee2026.pdf">Delaware Division of Corporations, Fee Schedule (revised August 1, 2026)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://corpfiles.delaware.gov/LLC_Forms/LLC%20Formation.pdf">Delaware Division of Corporations, LLC Certificate of Formation form</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://revenue.delaware.gov/business-tax-forms/filing-corporate-income-tax">Delaware Division of Revenue, Corporate Income Tax</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://revenue.delaware.gov/business-tax-forms/doing-business-in-delaware">Delaware Division of Revenue, Doing Business in Delaware</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs">Delaware Division of Revenue, Personal Income Tax FAQs</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://dos.fl.gov/sunbiz/forms/fees/llc-fees/">Florida Division of Corporations (Sunbiz), LLC Fees</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://efile.sunbiz.org/llc_ar_help.html">Sunbiz, LLC Annual Report help</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://dos.fl.gov/sunbiz/start-business/efile/fl-llc/instructions/">Sunbiz, Instructions for Articles of Organization</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx">Florida Department of Revenue, Corporate Income Tax</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.floridarevenue.com/rules/pdf/F-1120A_2026.pdf">Florida Department of Revenue, Form <span class="nw">F-1120A</span> (R. 12/26, 5.5% rate)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466">Florida Department of Revenue FAQ (personal income tax)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.sos.state.tx.us/corp/instructions/205.shtml">Texas Secretary of State, Form 205 instructions</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.sos.state.tx.us/corp/forms/205_boc.pdf">Texas Secretary of State, Form 205</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.sos.state.tx.us/corp/foreign_outofstate.shtml">Texas Secretary of State, Foreign or Out-of-State Entities</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.comptroller.texas.gov/taxes/franchise">Texas Comptroller, Franchise Tax</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://comptroller.texas.gov/taxes/franchise/ntd-rpt-updates-2024.php">Texas Comptroller, No Tax Due Reporting for Report Years 2024 and Later</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://comptroller.texas.gov/economy/fiscal-notes/archive/2016/february/starting.php">Texas Comptroller, Fiscal Notes (no personal income tax)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic">California Secretary of State, Domestic LLC Forms and Fees</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-foreign-out-state-or-out-country">California Secretary of State, Foreign LLC Forms and Fees</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://bpd.cdn.sos.ca.gov/llc/forms/llc-12-112021.pdf">California Secretary of State, Form <span class="nw">LLC-12</span> and instructions</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html">California FTB, Limited Liability Company</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.ftb.ca.gov/file/business/doing-business-in-california.html">California FTB, Doing Business in California</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.ftb.ca.gov/file/business/types/corporations/index.html">California FTB, Corporations</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.ftb.ca.gov/forms/misc/1100.html">California FTB, Pub. 1100 Taxation of Nonresidents</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://georgia.gov/register-llc-georgia-secretary-state">Georgia.gov, Register an LLC with Georgia Secretary of State</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://sos.ga.gov/how-to-guide/how-guide-register-domestic-entity">Georgia Secretary of State, How to Guide: Register a Domestic Entity</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://sos.ga.gov/index.php/node/1895">Georgia Secretary of State, Filing Procedures for Forming a Georgia LLC</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://dor.georgia.gov/taxes/important-tax-updates">Georgia Department of Revenue, Important Tax Updates</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://dor.georgia.gov/corporate-income-and-net-worth-tax">Georgia Department of Revenue, Corporate Income and Net Worth Tax</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc">IRS, Limited Liability Company (LLC)</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.irs.gov/instructions/i5472">IRS, Instructions for Form 5472</a> — checked <span class="nw">2026-11-24</span></li>
+<li><a href="https://www.fincen.gov/boi">FinCEN, Beneficial Ownership Information Reporting</a> — checked <span class="nw">2026-11-24</span></li>
 </ul>
 </div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

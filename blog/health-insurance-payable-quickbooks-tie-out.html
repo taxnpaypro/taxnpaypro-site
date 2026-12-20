@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -101,8 +102,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>C Employee share</td><td>employee part of that invoice</td><td>typed</td></tr>
 <tr><td>D Deductions</td><td>withheld in payroll that month</td><td>typed</td></tr>
 <tr><td>E Paid</td><td>paid for that invoice</td><td>typed</td></tr>
-<tr><td>F Employee share paid</td><td>employee part of the payment</td><td><code>=IF(B2=0,0,ROUND(C2*E2/B2,2))</code></td></tr>
-<tr><td>G Correct balance</td><td>running liability</td><td><code>=N(G1)+D2-F2</code> (copy down)</td></tr></table>
+<tr><td>F Employee share paid</td><td>employee part of the payment</td><td><code><span class="nb">=IF(B2=0,</span><wbr><span class="nb">0,</span><wbr><span class="nb">ROUND(C2*E2/B2,</span><wbr><span class="nb">2))</span></code></td></tr>
+<tr><td>G Correct balance</td><td>running liability</td><td><code><span class="nb">=N(G1)+D2-F2</span></code> (copy down)</td></tr></table>
 <p class="fine">Table 1. The month table. In row 2, <code>N(G1)</code> treats the header as zero; if you know the correct balance on January 1, add it there.</p>
 <p>The last value in column G is the <b>correct balance</b> on your tie-out date. The <b>amount to fix</b> is the QuickBooks balance minus the correct balance. Here is a worked example for a company with four covered employees, biweekly payroll starting January 9, 2026, and a $4,500 monthly invoice of which $1,220 is the employee share:</p>
 <table>
@@ -118,9 +119,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Step 3: Separate timing from real errors</h2>
 <p>Not every balance is a mistake. Add two quick checks to your sheet:</p>
 <ul>
-<li><b>Deductions minus share billed</b> (<code>=SUM(D:D)-SUM(C:C)</code>). With biweekly payroll this swings with 3-paycheck months and should come back close to zero by year-end. A gap that keeps growing, or that matches one person's share, points to a missed or wrong deduction.</li>
-<li><b>Billed share not yet paid</b> (<code>=SUM(C:C)-SUM(F:F)</code>). If you pay each invoice the following month, this is normal at month-end.</li></ul>
-<p>To see your 3-paycheck months, list your paydays in a column (for example, column P) and count them per month with <code>=COUNTIFS(P:P,"&gt;="&amp;DATE(2026,5,1),P:P,"&lt;="&amp;EOMONTH(DATE(2026,5,1),0))</code>. With paydays every other Friday from January 9, 2026, May and October each have three paydays and the year has 26.</p>
+<li><b>Deductions minus share billed</b> (<code><span class="nb">=SUM(D:D)-SUM(C:C)</span></code>). With biweekly payroll this swings with 3-paycheck months and should come back close to zero by year-end. A gap that keeps growing, or that matches one person's share, points to a missed or wrong deduction.</li>
+<li><b>Billed share not yet paid</b> (<code><span class="nb">=SUM(C:C)-SUM(F:F)</span></code>). If you pay each invoice the following month, this is normal at month-end.</li></ul>
+<p>To see your 3-paycheck months, list your paydays in a column (for example, column P) and count them per month with <code><span class="nb">=COUNTIFS(P:P,</span><wbr><span class="nb">"&gt;="&amp;DATE(2026,</span><wbr><span class="nb">5,</span><wbr><span class="nb">1),</span><wbr><span class="nb">P:P,</span><wbr><span class="nb">"&lt;="&amp;EOMONTH(DATE(2026,</span><wbr><span class="nb">5,</span><wbr><span class="nb">1),</span><wbr><span class="nb">0))</span></code>. With paydays every other Friday from January 9, 2026, May and October each have three paydays and the year has 26.</p>
 <figure><img width="1200" height="692" src="img/2026-11-22_Health_Insurance_Payroll_Liability_QuickBooks/Fig03_Paycheck_Timeline_EN.png" alt="Bar chart of the month-end correct balance for biweekly payroll in 2026, negative in two-paycheck months and positive in May and October, ending near zero in December"><figcaption>Figure 2. Biweekly timing in 2026 (example values). The balance evens out by December.</figcaption></figure>
 <p>If a calendar year happens to have an extra payday for your schedule, per-paycheck deductions set for the usual number of paydays will collect more than the annual employee share. Ask your payroll provider how they handle that year.</p>
 
@@ -133,7 +134,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="492" src="img/2026-11-22_Health_Insurance_Payroll_Liability_QuickBooks/Fig02_Before_After_EN.png" alt="Before and after table: Health Insurance Payable drops from 12,387.76 to 187.76 and expense from 45,000 to 32,800 after one journal entry, example values"><figcaption>Figure 3. Balances before and after the correcting entry (example values).</figcaption></figure>
 
 <h2>Step 5: Split every future payment</h2>
-<p>Split each insurer payment the same way: employee share to the liability, employer share to expense. In the example, each $4,500 payment becomes $1,220 to Health Insurance Payable and $3,280 to Health Insurance Expense. A spreadsheet formula for the liability line is <code>=ROUND(Paid*EmployeeShare/InvoiceTotal,2)</code>.</p>
+<p>Split each insurer payment the same way: employee share to the liability, employer share to expense. In the example, each $4,500 payment becomes $1,220 to Health Insurance Payable and $3,280 to Health Insurance Expense. A spreadsheet formula for the liability line is <code><span class="nb">=ROUND(</span><wbr><span class="nb">Paid</span><wbr><span class="nb">*EmployeeShare</span><wbr><span class="nb">/InvoiceTotal,</span><wbr><span class="nb">2)</span></code>.</p>
 <ul>
 <li><b>QuickBooks Desktop payroll:</b> pay the insurer through Employees &gt; Payroll Taxes &amp; Liabilities &gt; Pay Scheduled Liability, or Employees &gt; Payroll Center &gt; Pay Liabilities &gt; Create Custom Payments. Intuit has a help article on correcting liability payments made in Write Checks instead of Pay Liabilities.</li>
 <li><b>QuickBooks Online payroll:</b> Intuit's help says payroll does not create the check for non-tax liabilities such as health insurance premiums. Create it with + Create &gt; Check and pick the liability account in Category; add a second Category line for the employer share.</li>
@@ -151,11 +152,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>Should the liability ever be exactly zero?</h3>
 <p>Not necessarily. With monthly payroll and invoices paid in the same month, it often is. With biweekly payroll or invoices paid the following month, a small balance at month-end can be normal timing.</p>
 <h3>Are employee premium deductions pre-tax?</h3>
-<p>It depends on your plan. IRS Publication 15-B (2026) explains that a cafeteria plan lets participants receive qualified benefits on a pre-tax basis, and that employers can generally exclude the value of accident or health benefits they provide from employees' wages, with an exception for 2% shareholder-employees of S corporations. Check your plan documents and payroll setup with your benefits or payroll provider. The tie-out method above is the same either way.</p>
+<p>It depends on your plan. IRS Publication <span class="nw">15-B</span> (2026) explains that a cafeteria plan lets participants receive qualified benefits on a pre-tax basis, and that employers can generally exclude the value of accident or health benefits they provide from employees' wages, with an exception for 2% shareholder-employees of S corporations. Check your plan documents and payroll setup with your benefits or payroll provider. The tie-out method above is the same either way.</p>
 <h3>What if my employer pays the full premium?</h3>
 <p>Then there are no deductions, the employee share is zero, the whole payment is expense, and the liability should stay at zero.</p>
 <h3>I am an S corporation owner on the plan. Does this cover me?</h3>
-<p>IRS Publication 15-B treats 2% shareholder-employees of S corporations differently for these benefits, so keep those premiums separate and confirm the handling with your CPA.</p>
+<p>IRS Publication <span class="nw">15-B</span> treats 2% shareholder-employees of S corporations differently for these benefits, so keep those premiums separate and confirm the handling with your CPA.</p>
 
 <h2>Checklist</h2>
 <ul class="nl">
@@ -173,16 +174,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>Sources</h3>
 <ul>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/insurance-medical-benefits/set-payroll-item-insurance/L22HEIwnU_US_en_US">Intuit: Set up and manage payroll items for your insurance benefit plan</a> — 확인일 2026-11-22</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/payroll-additions-deductions/set-voluntary-deductions-online-payroll/L2Kl3md0R_US_en_US">Intuit: Set up, change, or delete employee-paid payroll deductions</a> — 확인일 2026-11-22</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/liability-schedules/set-pay-scheduled-custom-unscheduled-liabilities/L0hYor6qT_US_en_US">Intuit: Pay your non-tax liabilities in payroll</a> — 확인일 2026-11-22</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/liability-accounts/correct-liability-payments-made-write-checks-pay/L3cSzx2D5_US_en_US">Intuit: Correct liability payments made in Write Checks instead of Pay Liabilities</a> — 확인일 2026-11-22</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/create-journal-entry-quickbooks-online/L6Bzy9mT9_US_en_US">Intuit: Create journal entries in QuickBooks Online and Intuit Enterprise Suite</a> — 확인일 2026-11-22</li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/create-journal-entry-quickbooks-desktop-windows/L3UuQaxmb_US_en_US">Intuit: Create a journal entry in QuickBooks Desktop for Windows or Mac</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/publications/p15b">IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits</a> — 확인일 2026-11-22</li></ul>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/insurance-medical-benefits/set-payroll-item-insurance/L22HEIwnU_US_en_US">Intuit: Set up and manage payroll items for your insurance benefit plan</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/payroll-additions-deductions/set-voluntary-deductions-online-payroll/L2Kl3md0R_US_en_US">Intuit: Set up, change, or delete employee-paid payroll deductions</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/liability-schedules/set-pay-scheduled-custom-unscheduled-liabilities/L0hYor6qT_US_en_US">Intuit: Pay your non-tax liabilities in payroll</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/liability-accounts/correct-liability-payments-made-write-checks-pay/L3cSzx2D5_US_en_US">Intuit: Correct liability payments made in Write Checks instead of Pay Liabilities</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/create-journal-entry-quickbooks-online/L6Bzy9mT9_US_en_US">Intuit: Create journal entries in QuickBooks Online and Intuit Enterprise Suite</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/create-journal-entry-quickbooks-desktop-windows/L3UuQaxmb_US_en_US">Intuit: Create a journal entry in QuickBooks Desktop for Windows or Mac</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/publications/p15b">IRS Publication <span class="nw">15-B</span> (2026), Employer's Tax Guide to Fringe Benefits</a> — 확인일 <span class="nw">2026-11-22</span></li></ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/health-insurance-premium-tie-out-2026/Health_Insurance_Premium_Tie_Out_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Health_Insurance_Premium_Tie_Out_2026_EN.xlsx · 33 KB</small></li><li><a href="/downloads/health-insurance-premium-tie-out-2026/Health_Insurance_Premium_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Health_Insurance_Premium_Guide_2026_EN.pdf · 138 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

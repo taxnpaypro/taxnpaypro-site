@@ -9,6 +9,7 @@
 }
 body{font-family:var(--font);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word}
 /* keep-all: Korean lines break between words (spaces), never inside a word */
+.nw{white-space:nowrap}
 button,input,select,textarea{font-family:inherit}
 
 /* header */

@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -69,13 +70,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="minister-housing-allowance-korean.html" lang="ko" aria-current="true">한국어</a><a href="minister-housing-allowance-2026-tax-free-limit.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-09 · 세무</p>
-<h1 class="t">목회자 주택수당(Housing Allowance) 2026: 비과세 한도 계산, 자영업세, 2027년 지정 방법</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>해마다 12월이 되면 교회 재정부와 목사님들이 같은 질문을 하십니다. 올해 받은 주택수당 중 정말 세금이 안 붙는 금액은 얼마인지, 그리고 내년 1월 첫 사례비가 나가기 전에 당회에서 얼마를 지정해야 하는지입니다. 두 가지 모두 자주 틀리는 부분이지만, 규정을 알고 나면 엑셀 수식 몇 줄로 정리됩니다. 이 글에서는 규정, 예시 세 가지, 많이 놓치는 자영업세(SE tax), 그리고 연말 체크리스트까지 차례대로 설명합니다.</p>
+<h1 class="t">목회자 <span class="nw">주택수당(Housing</span> Allowance) 2026: 비과세 한도 계산, 자영업세, 2027년 지정 방법</h1>
+<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>해마다 12월이 되면 교회 재정부와 목사님들이 같은 질문을 하십니다. 올해 받은 주택수당 중 정말 세금이 안 붙는 금액은 얼마인지, 그리고 내년 1월 첫 사례비가 나가기 전에 당회에서 얼마를 지정해야 하는지입니다. 두 가지 모두 자주 틀리는 부분이지만, 규정을 알고 나면 엑셀 수식 몇 줄로 정리됩니다. 이 글에서는 규정, 예시 세 가지, 많이 놓치는 <span class="nw">자영업세(SE</span> tax), 그리고 연말 체크리스트까지 차례대로 설명합니다.</p>
 
-<p>이 글은 교육용 정보이며 세무·법률 자문이 아닙니다. 아래 숫자는 모두 예시입니다. 연방 규정 기준이며 주(State) 규정은 다를 수 있으니, 실제 적용은 세무 전문가와 확인하세요.</p>
+<p>이 글은 교육용 정보이며 세무·법률 자문이 아닙니다. 아래 숫자는 모두 예시입니다. 연방 규정 기준이며 <span class="nw">주(State)</span> 규정은 다를 수 있으니, 실제 적용은 세무 전문가와 확인하세요.</p>
 
 <h2>이런 분께 필요한 글입니다</h2>
-<p>사례비 일부를 주택수당(parsonage allowance, rental allowance라고도 합니다)으로 받는 목사님·사역자, 교회 사택에 사시는 분, 그리고 주택수당을 정하고 W-2를 준비하는 교회 재정 담당자를 위한 글입니다. 주택수당은 목회자 세금 신고에서 가장 큰 항목인 경우가 많아서, 지정을 빠뜨리거나 금액을 잘못 정하면 비과세였어야 할 돈이 그대로 과세 급여가 됩니다.</p>
+<p>사례비 일부를 <span class="nw">주택수당(parsonage</span> allowance, rental allowance라고도 <span class="nw">합니다)으로</span> 받는 목사님·사역자, 교회 사택에 사시는 분, 그리고 주택수당을 정하고 <span class="nw">W-2</span>를 준비하는 교회 재정 담당자를 위한 글입니다. 주택수당은 목회자 세금 신고에서 가장 큰 항목인 경우가 많아서, 지정을 빠뜨리거나 금액을 잘못 정하면 비과세였어야 할 돈이 그대로 과세 급여가 됩니다.</p>
 
 <h2>1단계: "세 금액 중 가장 작은 금액" 규정 이해하기</h2>
 <p>IRS 안내에 따르면, 목회자가 <strong>지급 전에 공식적으로 지정된</strong> 주택수당을 받고 총 사례가 업무에 비해 적정하다면, 다음 세 금액 중 <strong>가장 작은 금액</strong>을 총소득에서 제외할 수 있습니다.</p>
@@ -99,23 +100,23 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </table>
 
 <h2>2단계: 실제 주거비 합산하기</h2>
-<p>날짜, 분류, 지급처, 금액 네 칸짜리 기록표를 만들고 지급할 때마다 한 줄씩 적습니다. 보통 인정되는 비용은 월세, 모기지 상환액(원금+이자), 공과금, 주택 보험, 재산세, HOA 관리비, 수리·관리비, 집에 들이는 가구·가전입니다. 식비, 청소 서비스, 별장, 교회가 이미 직접 낸 비용은 보통 들어가지 않습니다.</p>
+<p>날짜, 분류, 지급처, 금액 네 칸짜리 기록표를 만들고 지급할 때마다 한 줄씩 적습니다. 보통 인정되는 비용은 월세, 모기지 <span class="nw">상환액(원금+이자)</span>, 공과금, 주택 보험, 재산세, HOA 관리비, 수리·관리비, 집에 들이는 가구·가전입니다. 식비, 청소 서비스, 별장, 교회가 이미 직접 낸 비용은 보통 들어가지 않습니다.</p>
 <p>A~D열에 기록하고 B열이 분류, D열이 금액이라면 다음 수식으로 합계를 냅니다.</p>
 <ul>
-<li>분류별 합계 (F2에 분류 이름): <code>=SUMIFS(D:D, B:B, F2)</code></li>
-<li>전체 주거비: <code>=SUM(D:D)</code></li>
-<li>분류가 빠진 줄 확인: G2:G10에 분류별 합계가 있다면 <code>=SUM(D:D)-SUM(G2:G10)</code> 결과가 0이어야 합니다.</li>
+<li>분류별 합계 (F2에 분류 이름): <code><span class="nb">=SUMIFS(D:D,</span><wbr><span class="nb"> B:B,</span><wbr><span class="nb"> F2)</span></code></li>
+<li>전체 주거비: <code><span class="nb">=SUM(D:D)</span></code></li>
+<li>분류가 빠진 줄 확인: G2:G10에 분류별 합계가 있다면 <code><span class="nb">=SUM(D:D)-SUM(G2:G10)</span></code> 결과가 0이어야 합니다.</li>
 </ul>
 
 <h2>3단계: 공정 임대가치 추정하기</h2>
-<p>공정 임대가치는 그 집을 가구와 공과금 포함으로 세를 준다면 받을 금액입니다. IRS가 정해 주는 표는 없으니 근거를 남겨야 합니다. 근처의 비슷한 임대 매물 2~3곳을 찾아 가구 포함 월세를 쓰거나(없으면 가구 값을 적정하게 더하고), 월평균 공과금을 더한 뒤 12를 곱합니다. 매물 화면은 기록과 함께 보관하세요. 이 금액이 한도가 되기 때문에, 이보다 훨씬 크게 지정해도 그 부분은 비과세가 되지 않습니다.</p>
+<p>공정 임대가치는 그 집을 가구와 공과금 포함으로 세를 준다면 받을 금액입니다. IRS가 정해 주는 표는 없으니 근거를 남겨야 합니다. 근처의 비슷한 임대 매물 2~3곳을 찾아 가구 포함 월세를 <span class="nw">쓰거나(없으면</span> 가구 값을 적정하게 더하고), 월평균 공과금을 더한 뒤 12를 곱합니다. 매물 화면은 기록과 함께 보관하세요. 이 금액이 한도가 되기 때문에, 이보다 훨씬 크게 지정해도 그 부분은 비과세가 되지 않습니다.</p>
 
 <h2>4단계: 엑셀로 계산하기</h2>
 <p>B1에 지정액, B2에 실제 지급액, B3에 실제 주거비, B4에 공정 임대가치를 넣습니다.</p>
 <ul>
-<li>비과세 금액 (B6): <code>=MAX(0, MIN(B1, B2, B3, B4))</code></li>
-<li>과세 초과분 (B7): <code>=MAX(0, B2-B6)</code></li>
-<li>한도를 넘은 주거비 (B8): <code>=MAX(0, B3-B6)</code></li>
+<li>비과세 금액 (B6): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> MIN(B1,</span><wbr><span class="nb"> B2,</span><wbr><span class="nb"> B3,</span><wbr><span class="nb"> B4))</span></code></li>
+<li>과세 초과분 (B7): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B2-B6)</span></code></li>
+<li>한도를 넘은 주거비 (B8): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B3-B6)</span></code></li>
 </ul>
 <p>MIN 안에 "실제 지급액"을 넣는 이유는, 교회가 지정액보다 적게 지급했을 때 실제로 받은 돈까지만 제외할 수 있기 때문입니다.</p>
 
@@ -127,14 +128,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>IRS는 주택수당이 소득세에서는 제외되지만 <strong>자영업세에서는 제외되지 않는다</strong>고 분명히 안내합니다. 교회 사택의 임대가치도 자영업세 계산 순소득에 들어갑니다. 교회는 목회자 사례비에서 사회보장세·메디케어를 원천징수하지 않으므로, 목회자가 Schedule SE로 직접 냅니다.</p>
 <table>
 <tr><th>예시 A, 2026년 (예시 값)</th><th class="r">금액</th></tr>
-<tr><td>교회 사례비 (W-2 1번 칸)</td><td class="r">$48,000.00</td></tr>
+<tr><td>교회 사례비 (<span class="nw">W-2</span> 1번 칸)</td><td class="r">$48,000.00</td></tr>
 <tr><td>+ 지급된 주택수당</td><td class="r">$30,000.00</td></tr>
 <tr><td>× 92.35% = 자영업 순소득</td><td class="r">$72,033.00</td></tr>
 <tr><td>사회보장세 12.4% (상한 $184,500까지)</td><td class="r">$8,932.09</td></tr>
 <tr><td>메디케어 2.9%</td><td class="r">$2,088.96</td></tr>
 <tr><td class="ok"><strong>자영업세 추정액</strong></td><td class="r ok"><strong>$11,021.05</strong></td></tr>
 </table>
-<p>C1에 순소득을 넣었다면: <code>=IF(C1&lt;400, 0, ROUND(MIN(C1,184500)*12.4%,2) + ROUND(C1*2.9%,2))</code>. 고소득자에게 붙는 추가 메디케어 0.9%는 빠져 있습니다. 분기별 Form 1040-ES로 내거나, 교회에 매 사례비마다 연방 소득세를 조금 더 원천징수해 달라고 요청하는 방법이 있습니다.</p>
+<p>C1에 순소득을 넣었다면: <code><span class="nb">=IF(C1&lt;400,</span><wbr><span class="nb"> 0,</span><wbr><span class="nb"> ROUND(MIN(C1,</span><wbr><span class="nb">184500)*12.4%,</span><wbr><span class="nb">2) + ROUND(C1*2.9%,</span><wbr><span class="nb">2))</span></code>. 고소득자에게 붙는 추가 메디케어 0.9%는 빠져 있습니다. 분기별 Form <span class="nw">1040-ES</span>로 내거나, 교회에 매 사례비마다 연방 소득세를 조금 더 원천징수해 달라고 요청하는 방법이 있습니다.</p>
 
 <h3>예시 C: 교회 사택 + 공과금 수당 (예시 값)</h3>
 <p>교회가 임대가치 $21,600인 사택을 제공하고 공과금 수당 $4,800을 지정했는데, 실제 공과금은 $3,900이었습니다. 소득세에서는 사택 임대가치가 제외되고, 수당 중 $3,900이 비과세, $900은 초과분입니다. 자영업세에서는 모두 포함됩니다: 사례비 $52,000 + 수당 $4,800 + 사택 임대가치 $21,600 = $78,400, 여기에 92.35%를 곱하면 $72,402.40이고 자영업세는 약 $11,077.57입니다.</p>
@@ -148,7 +149,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><strong>지정을 안 하거나 늦게 함.</strong> 지정 전에 나간 사례비는 제외할 수 없습니다.</li>
 <li><strong>공정 임대가치보다 훨씬 크게 지정함.</strong> 넘는 부분은 어차피 과세됩니다.</li>
 <li><strong>자영업세에서 주택수당을 빠뜨림.</strong> 4월에 예상보다 세금이 많이 나오는 가장 흔한 이유입니다.</li>
-<li><strong>W-2 실수.</strong> 지정된 주택수당을 1번 칸에 넣거나, 목회자 사례비에서 사회보장세·메디케어를 원천징수함.</li>
+<li><strong><span class="nw">W-2</span> 실수.</strong> 지정된 주택수당을 1번 칸에 넣거나, 목회자 사례비에서 사회보장세·메디케어를 원천징수함.</li>
 <li><strong>기록 없음.</strong> 회의록, 지급 기록, 명세서, 영수증, 임대 매물 자료를 최소 3년 보관하세요.</li>
 </ol>
 
@@ -157,7 +158,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>3월 이후 지급분부터 적용됩니다. 1~2월에 이미 지급한 사례비는 소급되지 않습니다. 그래서 많은 교회가 "변경될 때까지 매년 유지한다"는 문구를 결의문에 넣습니다.</p>
 <h3>모기지 이자와 재산세도 따로 공제받을 수 있나요?</h3>
 <p>일반적으로 항목별 공제를 하신다면 비과세 주택수당으로 낸 비용이라도 공제할 수 있습니다. 항목별 공제가 유리한지는 전체 신고 내용에 따라 다르니 세무 전문가와 확인하세요.</p>
-<h3>주택수당은 W-2에 어떻게 표시하나요?</h3>
+<h3>주택수당은 <span class="nw">W-2</span>에 어떻게 표시하나요?</h3>
 <p>지정된 주택수당은 1번 칸 급여에 넣지 않습니다. 많은 교회가 14번 칸이나 별도 안내문에 금액을 적어 목회자가 신고할 때 쓰도록 합니다.</p>
 <h3>지정한 금액보다 적게 지급했다면요?</h3>
 <p>계산에는 실제로 지급한 금액을 씁니다. 받지 않은 돈은 제외할 수 없습니다.</p>
@@ -169,11 +170,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>세 금액 비교 계산, 초과분은 1h줄용으로 메모</li>
 <li>2027년 비용 추정 후 2027년 1월 1일 전에 당회 지정 결의</li>
 <li>2026년 4분기 예정세 2027년 1월 15일까지 납부</li>
-<li>교회가 2027년 2월 1일까지 W-2 발급 (주택수당은 1번 칸 제외)</li>
+<li>교회가 2027년 2월 1일까지 <span class="nw">W-2</span> 발급 (주택수당은 1번 칸 제외)</li>
 <li>2027년 4월 15일까지 Form 1040과 Schedule SE 신고</li>
 </ul>
 
-<p>이 수식과 주거비 기록부, 지정 결의문 예시, 체크리스트를 담은 <b>목회자 주택수당 플래너</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>이 수식과 주거비 기록부, 지정 결의문 예시, 체크리스트를 담은 <b>목회자 주택수당 플래너</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 
 <p class="fine">면책: 이 글은 일반적인 교육용 정보이며 세무·법률·재무 자문이 아닙니다. 규정과 수치는 바뀔 수 있으니 IRS.gov를 확인하고 세무 전문가와 상담하세요.</p>
 
@@ -184,11 +185,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.irs.gov/forms-pubs/correction-to-the-2022-publication-517-excess-rental-allowance">IRS: Publication 517 정정 안내 (초과분 1h줄)</a></li>
 <li><a href="https://www.irs.gov/publications/p15">IRS Publication 15 (2026), 사회보장세 상한</a></li>
 <li><a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040">IRS: Schedule SE (Form 1040)</a></li>
-<li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es">IRS: Form 1040-ES</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es">IRS: Form <span class="nw">1040-ES</span></a></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/minister-housing-allowance-planner/Minister_Housing_Allowance_Planner_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Minister_Housing_Allowance_Planner_2026_EN_KR.xlsx · 36 KB</small></li><li><a href="/downloads/minister-housing-allowance-planner/Minister_Housing_Allowance_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Minister_Housing_Allowance_Guide_2026_EN_KR.pdf · 439 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
