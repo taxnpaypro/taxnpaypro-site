@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -75,7 +76,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p class="note"><b>교육용 정보입니다.</b> 이 글은 세무·법률·급여 자문이 아닙니다. 주·지방 급여세, 보험료, 노동법은 지역마다 다르므로 결정 전에 주정부 기관, 보험사, 급여 대행사에 꼭 확인하세요. 예시에 나오는 금액은 모두 <b>예시 값</b>입니다.</p>
 
 <h2>시급이 곧 비용이 아닌 이유</h2>
-<p>급여를 처리할 때 돈은 두 종류로 나뉩니다. 첫째는 직원 급여에서 <b>떼는 돈(원천징수)</b>입니다. 직원 몫 사회보장세 6.2%, 메디케어 1.45%, 소득세가 여기에 해당하고, 이미 총급여 안에 들어 있으므로 사장님의 추가 비용이 아닙니다. 둘째는 총급여 <b>위에 더 내는 돈</b>입니다. 고용주 몫 6.2%와 1.45%, 실업세, 보험, 복리후생이 여기에 해당합니다. 실제로 비용을 늘리는 것은 두 번째이고, 많은 채용 예산에서 빠지는 것도 바로 이 부분입니다.</p>
+<p>급여를 처리할 때 돈은 두 종류로 나뉩니다. 첫째는 직원 급여에서 <b>떼는 <span class="nw">돈(원천징수)</span></b>입니다. 직원 몫 사회보장세 6.2%, 메디케어 1.45%, 소득세가 여기에 해당하고, 이미 총급여 안에 들어 있으므로 사장님의 추가 비용이 아닙니다. 둘째는 총급여 <b>위에 더 내는 돈</b>입니다. 고용주 몫 6.2%와 1.45%, 실업세, 보험, 복리후생이 여기에 해당합니다. 실제로 비용을 늘리는 것은 두 번째이고, 많은 채용 예산에서 빠지는 것도 바로 이 부분입니다.</p>
 
 <figure><img width="1200" height="459" src="img/2026-11-13_True_Cost_of_an_Employee/Fig04_Who_Pays_What_KR.png" alt="급여 $1,000에서 직원 몫 원천징수 세금과 고용주 몫 추가 비용을 비교한 두 개의 표, 예시 값"><figcaption>그림 1. 급여 $1,000 기준으로 직원 몫은 $1,000 안에서 나가고, 고용주 몫은 그 위에 더해집니다. 예시 값.</figcaption></figure>
 
@@ -88,25 +89,25 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><td>FUTA (연방 실업세)</td><td class="r">0.6%</td><td class="r">0.6%</td><td>첫 $7,000에 6.0%, 최대 5.4% 크레딧 차감</td></tr>
 <tr><td>SUTA (주 실업보험료)</td><td class="r">주 통지 세율</td><td class="r">주 통지 세율</td><td>세율과 과세 한도는 주마다 다름</td></tr>
 </table>
-<p>$200,000 초과 급여에 붙는 추가 메디케어세 0.9%는 직원 급여에서만 떼고, 고용주가 같은 금액을 내지는 않습니다. FUTA의 5.4% 크레딧은 주 실업세를 제때 냈다는 전제입니다. '크레딧 감액 주(credit reduction state)'에서는 크레딧이 줄어 Form 940으로 더 내야 하며, 미국 노동부(DOL)가 매년 11월 최종 목록을 발표하므로 연말 예산을 마무리하기 전에 확인하세요.</p>
+<p>$200,000 초과 급여에 붙는 추가 메디케어세 0.9%는 직원 급여에서만 떼고, 고용주가 같은 금액을 내지는 않습니다. FUTA의 5.4% 크레딧은 주 실업세를 제때 냈다는 전제입니다. '크레딧 감액 <span class="nw">주(credit</span> reduction state)'에서는 크레딧이 줄어 Form 940으로 더 내야 하며, 미국 <span class="nw">노동부(DOL)가</span> 매년 11월 최종 목록을 발표하므로 연말 예산을 마무리하기 전에 확인하세요.</p>
 
 <h2>직원 1명 실제 비용 계산 5단계</h2>
 <figure><img width="1200" height="945" src="img/2026-11-13_True_Cost_of_an_Employee/Fig02_Five_Steps_KR.png" alt="총급여, 사회보장세와 메디케어, FUTA와 SUTA, 보험과 복리후생, 실제 근무 시간으로 나누기의 5단계 흐름도"><figcaption>그림 2. 실제 비용을 구하는 5단계.</figcaption></figure>
 
 <h3>1단계. 총급여</h3>
-<p>총급여 = 시급 x 주당 시간 x 유급 주 수 + 보너스입니다. 유급 휴가와 공휴일도 급여를 주는 주이므로 포함합니다. 연봉제라면 연봉 + 보너스입니다. B2에 시급, B3에 주당 시간, B4에 주 수, B5에 보너스가 있다면: <span class="mono">=B2*B3*B4+B5</span></p>
+<p>총급여 = 시급 x 주당 시간 x 유급 주 수 + 보너스입니다. 유급 휴가와 공휴일도 급여를 주는 주이므로 포함합니다. 연봉제라면 연봉 + 보너스입니다. B2에 시급, B3에 주당 시간, B4에 주 수, B5에 보너스가 있다면: <span class="mono"><span class="nb">=B2*B3*B4+B5</span></span></p>
 
 <h3>2단계. 사회보장세·메디케어 (고용주 몫)</h3>
-<p>B6에 총급여가 있을 때 2027년 사회보장세는 <span class="mono">=MIN(B6,192300)*6.2%</span>, 메디케어는 <span class="mono">=B6*1.45%</span>입니다. 2026년이면 192300 대신 184500을 넣습니다. MIN() 함수가 6.2%가 과세 상한을 넘지 않게 막아 줍니다.</p>
+<p>B6에 총급여가 있을 때 2027년 사회보장세는 <span class="mono"><span class="nb">=MIN(B6,</span><wbr><span class="nb">192300)*6.2%</span></span>, 메디케어는 <span class="mono"><span class="nb">=B6*1.45%</span></span>입니다. 2026년이면 192300 대신 184500을 넣습니다. MIN() 함수가 6.2%가 과세 상한을 넘지 않게 막아 줍니다.</p>
 
 <h3>3단계. 실업세 (FUTA·SUTA)</h3>
-<p>FUTA는 <span class="mono">=MIN(B6,7000)*0.6%</span>로, 직원 1인당 1년에 최대 $42입니다. SUTA는 <span class="mono">=MIN(B6,B7)*B8</span>이며, B7은 우리 주의 과세 임금 한도, B8은 주정부 통지서에 적힌 세율입니다. 새로 시작한 고용주는 보통 신규 고용주 표준 세율을 받습니다. 다른 주 숫자를 그대로 쓰면 안 됩니다. 과세 한도는 연방 최소 기준인 $7,000부터 그보다 훨씬 높은 주까지 다양합니다.</p>
+<p>FUTA는 <span class="mono"><span class="nb">=MIN(B6,</span><wbr><span class="nb">7000)*0.6%</span></span>로, 직원 1인당 1년에 최대 $42입니다. SUTA는 <span class="mono"><span class="nb">=MIN(B6,</span><wbr><span class="nb">B7)*B8</span></span>이며, B7은 우리 주의 과세 임금 한도, B8은 주정부 통지서에 적힌 세율입니다. 새로 시작한 고용주는 보통 신규 고용주 표준 세율을 받습니다. 다른 주 숫자를 그대로 쓰면 안 됩니다. 과세 한도는 연방 최소 기준인 $7,000부터 그보다 훨씬 높은 주까지 다양합니다.</p>
 
 <h3>4단계. 보험·복리후생·기타 비용</h3>
-<p>산재보험(workers' comp)은 보통 급여 $100당 요율로 견적이 나옵니다: <span class="mono">=B6/100*B9</span>. 여기에 건강보험 고용주 부담 월액 x 12, 은퇴연금 매칭(예: <span class="mono">=B6*3%</span>), 급여 대행 수수료·유니폼·장비·교육비 같은 기타 연간 비용을 더합니다. 고용주가 내는 건강보험료와 은퇴연금 납입은 일반적으로 사회보장세·메디케어 과세 급여가 아니므로 여기에 급여세를 다시 붙이지 않습니다.</p>
+<p><span class="nw">산재보험(workers'</span> <span class="nw">comp)은</span> 보통 급여 $100당 요율로 견적이 나옵니다: <span class="mono"><span class="nb">=B6/100*B9</span></span>. 여기에 건강보험 고용주 부담 월액 x 12, 은퇴연금 <span class="nw">매칭(예:</span> <span class="mono"><span class="nb">=B6*3%</span></span>), 급여 대행 수수료·유니폼·장비·교육비 같은 기타 연간 비용을 더합니다. 고용주가 내는 건강보험료와 은퇴연금 납입은 일반적으로 사회보장세·메디케어 과세 급여가 아니므로 여기에 급여세를 다시 붙이지 않습니다.</p>
 
 <h3>5단계. 합계와 실제 근무 1시간당 비용</h3>
-<p>1~4단계를 모두 더하면 1년 실제 비용입니다. 이것을 직원이 실제로 일한 시간, 즉 유급 시간에서 유급 휴일을 뺀 시간으로 나눕니다. B10에 유급 휴일 수가 있다면: <span class="mono">=합계/(B3*B4-B10*B3/5)</span>. 서비스 가격을 정하거나 한 타임 근무가 수지가 맞는지 판단할 때는 이 숫자를 쓰세요.</p>
+<p>1~4단계를 모두 더하면 1년 실제 비용입니다. 이것을 직원이 실제로 일한 시간, 즉 유급 시간에서 유급 휴일을 뺀 시간으로 나눕니다. B10에 유급 휴일 수가 있다면: <span class="mono"><span class="nb">=합계/(B3*B4-B10*B3/5)</span></span>. 서비스 가격을 정하거나 한 타임 근무가 수지가 맞는지 판단할 때는 이 숫자를 쓰세요.</p>
 
 <h2>계산 예시 (2027년)</h2>
 <p>한인 업소에서 흔한 세 가지 경우를 위 순서대로 계산했습니다. 주 세율과 보험료를 포함해 <b>모든 값은 예시</b>입니다.</p>
@@ -132,7 +133,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <figure><img width="1200" height="672" src="img/2026-11-13_True_Cost_of_an_Employee/Fig03_Monthly_Spike_KR.png" alt="FUTA와 SUTA가 첫 $7,000에 붙어 1월과 2월 비용이 더 높은 월별 막대 그래프, 예시 값"><figcaption>그림 4. 직원 1명의 월별 고용주 비용. 주황색 부분이 FUTA + SUTA입니다. 예시 값.</figcaption></figure>
 
 <h2>매출이 얼마나 더 필요할까?</h2>
-<p>직원 급여는 매출이 아니라 매출총이익에서 나갑니다. 원가를 빼고 매출 1달러당 60센트가 남는다면, 1년 $57,561짜리 직원을 감당하려면 <span class="mono">=57561/60%</span> = 연 $95,934, 월 약 $7,995, 주 약 $1,845의 추가 매출이 필요합니다. 구인 공고를 내기 전에 이 숫자부터 계산해 보세요.</p>
+<p>직원 급여는 매출이 아니라 매출총이익에서 나갑니다. 원가를 빼고 매출 1달러당 60센트가 남는다면, 1년 $57,561짜리 직원을 감당하려면 <span class="mono"><span class="nb">=57561/60%</span></span> = 연 $95,934, 월 약 $7,995, 주 약 $1,845의 추가 매출이 필요합니다. 구인 공고를 내기 전에 이 숫자부터 계산해 보세요.</p>
 
 <h2>흔히 하는 실수</h2>
 <ul>
@@ -142,7 +143,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><b>다른 주의 SUTA 세율·한도 쓰기.</b> 우리 주 통지서를 쓰세요.</li>
 <li><b>시간당 가격을 정할 때 유급 휴일 빼먹기.</b></li>
 <li><b>시간제 직원마다 $7,000 한도가 따로라는 점 잊기.</b> 총급여가 같아도 시간제 5명이 정규직 1명보다 실업세가 많을 수 있습니다.</li>
-<li><b>비용을 아끼려고 직원을 계약자(1099)로 처리하기.</b> 잘못 분류하면 밀린 세금과 가산세가 생길 수 있습니다.</li>
+<li><b>비용을 아끼려고 직원을 <span class="nw">계약자(1099)로</span> 처리하기.</b> 잘못 분류하면 밀린 세금과 가산세가 생길 수 있습니다.</li>
 </ul>
 
 <h2>자주 묻는 질문</h2>
@@ -160,7 +161,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>채용 전 간단 점검표</h2>
 <ul>
 <li>보너스와 유급 휴일을 포함한 총급여 계산</li>
-<li>고용주 사회보장세(과세 상한 적용)와 메디케어 추가</li>
+<li>고용주 <span class="nw">사회보장세(과세</span> 상한 <span class="nw">적용)와</span> 메디케어 추가</li>
 <li>FUTA, 그리고 우리 주 통지서 기준 SUTA</li>
 <li>해당 직종의 산재보험 견적</li>
 <li>건강보험 부담분, 은퇴연금 매칭, 급여 대행 수수료, 기타 비용</li>
@@ -169,7 +170,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>1월 비용 증가에 대비한 1분기 자금 준비</li>
 </ul>
 
-<p>위 과정을 그대로 해 주는 <b>직원 1명 실제 고용 비용 계산기 2026-2027</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 과정을 그대로 해 주는 <b>직원 1명 실제 고용 비용 계산기 <span class="nw">2026-2027</span></b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 
 <p class="fine"><b>고지:</b> 이 글은 교육용 정보이며 세무·법률·급여 자문이 아닙니다. 세율과 규정은 바뀔 수 있으니 숫자를 쓰기 전에 아래 공식 출처나 전문가에게 확인하세요.</p>
 
@@ -188,4 +189,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

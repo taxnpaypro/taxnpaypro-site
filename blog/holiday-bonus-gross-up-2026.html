@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -95,10 +96,10 @@ B9  Check net:     =B4 - SUM(B5:B8)</pre>
 <h3>Step 2. Look up year-to-date wages</h3>
 <p>Social security stops once the employee's 2026 wages reach $184,500. Additional Medicare withholding (0.9%) starts on wages above $200,000. Both depend on year-to-date wages before the bonus.</p>
 <h3>Step 3. Handle the social security cap</h3>
-<p>If year-to-date wages are close to $184,500, only the part of the bonus below the cap carries 6.2%. Let <code>Y</code> be year-to-date wages and <code>R = 184500 − Y</code> (the room left). If the gross will be larger than <code>R</code>:</p>
+<p>If year-to-date wages are close to $184,500, only the part of the bonus below the cap carries 6.2%. Let <code>Y</code> be year-to-date wages and <code><span class="nb">R = 184500 − Y</span></code> (the room left). If the gross will be larger than <code>R</code>:</p>
 <pre>Gross = (Net + 0.062 × R) ÷ (1 − 0.22 − 0.0145 − state rate)</pre>
 <h3>Step 4. Handle the $200,000 Additional Medicare threshold</h3>
-<p>If the gross pushes wages over $200,000, add 0.9% on the part above $200,000. With <code>Y</code> already above $184,500 and below $200,000, and <code>M = 200000 − Y</code>:</p>
+<p>If the gross pushes wages over $200,000, add 0.9% on the part above $200,000. With <code>Y</code> already above $184,500 and below $200,000, and <code><span class="nb">M = 200000 − Y</span></code>:</p>
 <pre>Gross = (Net − 0.009 × M) ÷ (1 − 0.22 − 0.0145 − 0.009 − state rate)</pre>
 <h3>Step 5. Verify by recomputing forward</h3>
 <p>Always calculate each withholding from your gross and subtract. If the result matches the promised take-home, you are done.</p>
@@ -124,7 +125,7 @@ Total cost (before SUTA)   $1,647.28</pre>
 <h2>Year-end timeline</h2>
 <figure><img src="img/2026-11-05_Bonus_Gross_Up_2026/Fig03_Year_End_Timeline_EN.png" alt="Timeline of year-end bonus and gift steps from December 2026 to February 1, 2027" width="1200" height="482" /><figcaption>Figure 3. When to do each step.</figcaption></figure>
 <h2>Common mistakes</h2>
-<ul><li><b>Announcing a gross amount and expecting it to feel like take-home.</b> Say clearly whether the number is "before taxes" or "in your pocket."</li><li><b>Forgetting the employer's share.</b> The real cost is the gross plus about 7.65%.</li><li><b>Using the formula at the wage base.</b> Employees near $184,500 or $200,000 need Steps 3 and 4.</li><li><b>Handing out gift cards outside payroll.</b> They are wages and belong on the W-2.</li><li><b>Ignoring the state.</b> A 0% state and a 6% state produce different gross amounts for the same take-home.</li><li><b>Paying in January and calling it a 2026 bonus.</b> It is 2027 wages.</li></ul>
+<ul><li><b>Announcing a gross amount and expecting it to feel like take-home.</b> Say clearly whether the number is "before taxes" or "in your pocket."</li><li><b>Forgetting the employer's share.</b> The real cost is the gross plus about 7.65%.</li><li><b>Using the formula at the wage base.</b> Employees near $184,500 or $200,000 need Steps 3 and 4.</li><li><b>Handing out gift cards outside payroll.</b> They are wages and belong on the <span class="nw">W-2</span>.</li><li><b>Ignoring the state.</b> A 0% state and a 6% state produce different gross amounts for the same take-home.</li><li><b>Paying in January and calling it a 2026 bonus.</b> It is 2027 wages.</li></ul>
 <h2>FAQ</h2>
 <h3>Is the 22% rate the employee's real tax rate?</h3>
 <p>No. It is a withholding rate. The employee's actual tax depends on their total income and filing status and is settled on their return.</p>
@@ -139,10 +140,10 @@ Total cost (before SUTA)   $1,647.28</pre>
 <p>You can download the ready-made <b>Holiday Bonus Gross-Up Calculator 2026 (with a business gift log)</b> for free in the <a href="#kit">Free kit download</a> box below: the Excel workbook plus a PDF guide, no sign-up needed.</p>
 <p><i>This article is for education only and is not tax, legal or payroll advice, and it does not guarantee any result. Withholding methods and state rules vary; confirm with your payroll provider or a qualified professional before you run payroll.</i></p>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/holiday-bonus-gross-up/Holiday_Bonus_Gross_Up_Calculator_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Holiday_Bonus_Gross_Up_Calculator_2026_EN.xlsx · 43 KB</small></li><li><a href="/downloads/holiday-bonus-gross-up/Year_End_Bonus_and_Gift_Checklist_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Year_End_Bonus_and_Gift_Checklist_2026_EN.pdf · 56 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section><h2>Sources</h2>
-<ul><li><a href="https://www.irs.gov/publications/p15">IRS Publication 15 (2026), Employer's Tax Guide</a></li><li><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic No. 751, Social Security and Medicare withholding rates</a></li><li><a href="https://www.irs.gov/publications/p15b">IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits</a></li><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025), Travel, Gift, and Car Expenses</a></li></ul>
+<ul><li><a href="https://www.irs.gov/publications/p15">IRS Publication 15 (2026), Employer's Tax Guide</a></li><li><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic No. 751, Social Security and Medicare withholding rates</a></li><li><a href="https://www.irs.gov/publications/p15b">IRS Publication <span class="nw">15-B</span> (2026), Employer's Tax Guide to Fringe Benefits</a></li><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025), Travel, Gift, and Car Expenses</a></li></ul>
 </div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

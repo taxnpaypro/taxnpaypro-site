@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -71,18 +72,18 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p class="meta">2026-11-12 · 세무</p>
 <h1 class="t">델라웨어 프랜차이즈세가 수만 달러? 의제 액면가 자본 방식으로 다시 계산하는 법 (2026년분 연례보고서)</h1>
 <div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>델라웨어에 C-corporation을 세운 대표님들이 첫 프랜차이즈세 안내를 받고 가장 많이 놀라는 숫자가 <b>$85,165</b> 같은 금액입니다. 통장에 몇십만 달러밖에 없는 초기 회사에게는 말이 안 되는 금액이지요. 그런데 이런 경우 대부분은 실제로 내야 할 금액이 아닙니다. 델라웨어가 허용하는 두 계산법 중 한 가지로 계산한 숫자일 뿐이고, 다른 방법으로 계산하면 몇백 달러로 줄어드는 경우가 많습니다.</p>
-<p>이 글에서는 엑셀이나 구글 시트에 직접 입력할 수 있는 수식으로 두 방법을 모두 계산해 보고, <b>2027년 3월 1일</b> 마감 전에 2026년분 연례보고서 금액을 확인하는 방법을 정리했습니다. 미국 밖에 사시면서 델라웨어 법인을 운영하는 분들도 그대로 따라 하실 수 있습니다. 델라웨어 <b>법인(corporation)</b>에 해당하는 내용이며, LLC·LP·GP는 정액세를 내므로 맨 끝에 짧게 설명합니다.</p>
+<p>이 글에서는 엑셀이나 구글 시트에 직접 입력할 수 있는 수식으로 두 방법을 모두 계산해 보고, <b>2027년 3월 1일</b> 마감 전에 2026년분 연례보고서 금액을 확인하는 방법을 정리했습니다. 미국 밖에 사시면서 델라웨어 법인을 운영하는 분들도 그대로 따라 하실 수 있습니다. 델라웨어 <b><span class="nw">법인(corporatio</span>n)</b>에 해당하는 내용이며, LLC·LP·GP는 정액세를 내므로 맨 끝에 짧게 설명합니다.</p>
 
 <h2>한 문장으로 정리하면</h2>
-<p>델라웨어 Division of Corporations는 세금을 <b>수권 주식 방식(Authorized Shares Method)</b> 또는 <b>의제 액면가 자본 방식(Assumed Par Value Capital Method)</b>으로 계산할 수 있고, <b>세금이 더 적게 나오는 방법을 사용하라</b>고 안내합니다. 첫 번째 방법은 정관이 허용한 주식 수만 보고, 두 번째 방법은 실제 발행한 주식 수와 회사의 총자산까지 함께 봅니다.</p>
+<p>델라웨어 Division of Corporations는 세금을 <b>수권 주식 <span class="nw">방식(Authorized</span> Shares Method)</b> 또는 <b>의제 액면가 자본 <span class="nw">방식(Assumed</span> Par Value Capital Method)</b>으로 계산할 수 있고, <b>세금이 더 적게 나오는 방법을 사용하라</b>고 안내합니다. 첫 번째 방법은 정관이 허용한 주식 수만 보고, 두 번째 방법은 실제 발행한 주식 수와 회사의 총자산까지 함께 봅니다.</p>
 
 <figure><img width="1200" height="654" src="img/2026-11-12_Delaware_Franchise_Tax/Fig01_Two_Methods_Flow_KR.png" alt="흐름도: 수권 주식 수는 수권 주식 방식으로, 발행 주식 수와 총자산은 의제 액면가 자본 방식으로 들어가고 두 결과 중 낮은 쪽이 세금"><figcaption>그림 1. 두 가지 방법, 답은 하나: 낮은 쪽을 냅니다.</figcaption></figure>
 
 <h2>1단계: 숫자 네 개 준비하기</h2>
 <ol>
-<li><b>수권 주식 수</b>와 주당 <b>액면가(par value)</b>: 설립 증서(Certificate of Incorporation)와 모든 변경 서류에서 확인합니다. 보통주·우선주처럼 종류가 여러 개면 종류별로 따로 적어 둡니다.</li>
-<li>연말 기준 <b>발행 주식 수</b>: 자기주식(treasury shares)을 포함합니다. 주주명부나 캡 테이블에서 확인합니다.</li>
-<li><b>총자산(total gross assets)</b>: 2026년에 끝나는 회계연도의 Form 1120 Schedule L에 적힌 'total assets' 금액입니다.</li>
+<li><b>수권 주식 수</b>와 주당 <b><span class="nw">액면가(par</span> value)</b>: 설립 <span class="nw">증서(Certificat</span>e of I<span class="nw">ncorporation)와</span> 모든 변경 서류에서 확인합니다. 보통주·우선주처럼 종류가 여러 개면 종류별로 따로 적어 둡니다.</li>
+<li>연말 기준 <b>발행 주식 수</b>: <span class="nw">자기주식(treasury</span> <span class="nw">shares)을</span> 포함합니다. 주주명부나 캡 테이블에서 확인합니다.</li>
+<li><b><span class="nw">총자산(total</span> gross assets)</b>: 2026년에 끝나는 회계연도의 Form 1120 Schedule L에 적힌 'total assets' 금액입니다.</li>
 </ol>
 
 <h2>2단계: 수권 주식 방식 계산</h2>
@@ -91,11 +92,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><th>수권 주식 수</th><th>세금</th></tr>
 <tr><td>5,000주 이하</td><td>$175 (최저세)</td></tr>
 <tr><td>5,001 ~ 10,000주</td><td>$250</td></tr>
-<tr><td>그 이후 10,000주(또는 일부)마다</td><td>$85 추가</td></tr>
+<tr><td>그 이후 10,000<span class="nw">주(또는</span> <span class="nw">일부)마다</span></td><td>$85 추가</td></tr>
 <tr><td>최고</td><td>$200,000</td></tr>
 </table>
 <p>B1 셀에 수권 주식 수를 넣고 아래 수식을 입력하세요.</p>
-<p class="code">=MIN(IF(B1&lt;=5000,175,IF(B1&lt;=10000,250,250+CEILING((B1-10000)/10000,1)*85)),200000)</p>
+<p class="code"><span class="nb">=MIN(IF(B1&lt;=5000,</span><wbr><span class="nb">175,</span><wbr><span class="nb">IF(B1&lt;=10000,</span><wbr><span class="nb">250,</span><wbr><span class="nb">250+CEILING((<span class="nw">B1-10000</span>)/10000,</span><wbr><span class="nb">1)*85)),</span><wbr><span class="nb">200000)</span></p>
 <p>수권 주식이 1,000만 주라면 첫 1만 주를 넘는 9,990,000주가 999구간이 됩니다. 999 &times; $85 = $84,915에 $250을 더하면 <b>$85,165</b>. 깜짝 놀랄 금액은 여기서 나옵니다.</p>
 
 <h2>3단계: 의제 액면가 자본 방식 계산</h2>
@@ -103,14 +104,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><b>의제 액면가</b> = 총자산 &divide; 발행 주식 수 (소수점 6자리)</li>
 <li>액면가가 의제 액면가보다 <b>낮은</b> 주식 종류는 의제 액면가 &times; 그 종류의 수권 주식 수, 액면가가 더 <b>높은</b> 종류는 그 액면가 &times; 수권 주식 수로 계산합니다.</li>
 <li>이 금액들을 더한 것이 <b>의제 액면가 자본</b>입니다.</li>
-<li>세금은 <b>100만 달러(또는 일부)마다 $400</b>입니다. 다음 100만 단위로 올려 계산하며 최저 $400, 최고 $200,000입니다.</li>
+<li>세금은 <b>100만 <span class="nw">달러(또는</span> <span class="nw">일부)마다</span> $400</b>입니다. 다음 100만 단위로 올려 계산하며 최저 $400, 최고 $200,000입니다.</li>
 </ol>
-<p>B2에 총자산, B3에 발행 주식 수, B4에 액면가(주식 종류가 하나일 때)를 넣고 아래처럼 입력합니다.</p>
-<p class="code">B5 (의제 액면가): =ROUND(B2/B3,6)<br>B6 (자본): =IF(B4&lt;B5,B5,B4)*B1<br>B7 (세금): =MIN(MAX(400,CEILING(B6/1000000,1)*400),200000)</p>
-<p>실제로 낼 세금은 두 결과 중 낮은 쪽입니다: <span class="mono">=MIN(B7, 수권 주식 방식 결과)</span>. 여기에 비면세 국내 법인의 연례보고서 수수료 $50이 더해집니다.</p>
+<p>B2에 총자산, B3에 발행 주식 수, B4에 <span class="nw">액면가(주식</span> 종류가 하나일 <span class="nw">때)를</span> 넣고 아래처럼 입력합니다.</p>
+<p class="code"><span class="nb">B5 (의제 액면가): =ROUND(B2/B3,</span><wbr><span class="nb">6)</span><br><span class="nb">B6 (자본): =IF(B4&lt;B5,</span><wbr><span class="nb">B5,</span><wbr><span class="nb">B4)*B1</span><br><span class="nb">B7 (세금): =MIN(MAX(400,</span><wbr><span class="nb">CEILING(B6/1000000,</span><wbr><span class="nb">1)*400),</span><wbr><span class="nb">200000)</span></p>
+<p>실제로 낼 세금은 두 결과 중 낮은 쪽입니다: <span class="mono"><span class="nb">=MIN(B7,</span><wbr><span class="nb"> 수권 주식 방식 결과)</span></span>. 여기에 비면세 국내 법인의 연례보고서 수수료 $50이 더해집니다.</p>
 
 <h2>계산 예시</h2>
-<p>예시 값: 수권 주식 1,000만 주(액면가 $0.00001), 발행 주식 800만 주, Schedule L 총자산 $250,000인 초기 스타트업</p>
+<p>예시 값: 수권 주식 1,000만 <span class="nw">주(액면가</span> $0.00001), 발행 주식 800만 주, Schedule L 총자산 $250,000인 초기 스타트업</p>
 <table>
 <tr><th>단계 (예시 값)</th><th>계산</th><th>결과</th></tr>
 <tr><td>수권 주식 방식</td><td>$250 + 999 &times; $85</td><td>$85,165</td></tr>
@@ -125,9 +126,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>알아 두면 좋은 사례 세 가지</h2>
 <table>
 <tr><th>사례 (예시 값)</th><th>수권 주식 방식</th><th>의제 액면가 방식</th><th>낮은 세금</th></tr>
-<tr><td>시리즈 A: 보통주 1,500만 + 우선주 500만(액면가 $0.0001), 발행 1,200만, 자산 $8M</td><td>$170,165</td><td>$5,600</td><td>$5,600</td></tr>
+<tr><td>시리즈 A: 보통주 1,500만 + 우선주 500<span class="nw">만(액면가</span> $0.0001), 발행 1,200만, 자산 $8M</td><td>$170,165</td><td>$5,600</td><td>$5,600</td></tr>
 <tr><td>소규모 가족 법인: 무액면 1,500주, 발행 1,000주, 자산 $600,000</td><td>$175</td><td>$400</td><td>$175</td></tr>
-<tr><td>높은 액면가: 500만 주(액면가 $1.00), 발행 100만 주, 자산 $500,000</td><td>$42,665</td><td>$2,000</td><td>$2,000</td></tr>
+<tr><td>높은 액면가: 500만 <span class="nw">주(액면가</span> $1.00), 발행 100만 주, 자산 $500,000</td><td>$42,665</td><td>$2,000</td><td>$2,000</td></tr>
 </table>
 <p>시리즈 A 사례의 의제 액면가는 $8,000,000 &divide; 12,000,000 = $0.666667입니다. 두 종류 모두 액면가가 더 낮으므로 2,000만 주 전체에 의제 액면가를 적용해 $13,333,340, 100만 단위로 올리면 14 &times; $400 = $5,600입니다. 높은 액면가 사례는 액면가 $1.00이 의제 액면가 $0.50보다 높아 액면가를 그대로 씁니다. 무액면 소규모 법인은 수권 주식 방식 최저세 $175가 더 낮고, 주정부도 무액면 주식은 이 방식이 항상 더 낮다고 안내합니다.</p>
 
@@ -135,10 +136,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <h2>4단계: 신고·납부, 그리고 다음 해 준비</h2>
 <ul>
-<li><b>2027년 3월 1일(월):</b> 2026년분 연례보고서와 프랜차이즈세 마감, 온라인 신고입니다. 보고서에 발행 주식 수와 총자산을 <b>둘 다</b> 입력하세요. 의제 액면가 자본 방식은 이 두 숫자로 계산됩니다.</li>
+<li><b>2027년 3월 1<span class="nw">일(월)</span>:</b> 2026년분 연례보고서와 프랜차이즈세 마감, 온라인 신고입니다. 보고서에 발행 주식 수와 총자산을 <b>둘 다</b> 입력하세요. 의제 액면가 자본 방식은 이 두 숫자로 계산됩니다.</li>
 <li><b>세금 $5,000 이상:</b> 분납 대상입니다. 6월 1일 40%, 9월 1일 20%, 12월 1일 20%, 나머지는 3월 1일.</li>
-<li><b>연체:</b> 가산금 $200과 (세금+가산금)에 월 1.5% 이자</li>
-<li><b>연중 주식 수가 바뀌었다면:</b> 기간별로 (적용 일수 / 365)로 나눠 계산한 뒤 더합니다.</li>
+<li><b>연체:</b> 가산금 $200과 (<span class="nw">세금+가산금)에</span> 월 1.5% 이자</li>
+<li><b>연중 주식 수가 바뀌었다면:</b> 기간별로 (적용 일수 / <span class="nw">365)로</span> 나눠 계산한 뒤 더합니다.</li>
 </ul>
 
 <figure><img width="1200" height="455" src="img/2026-11-12_Delaware_Franchise_Tax/Fig04_Timeline_KR.png" alt="일정표: 2027년 3월 1일 연례보고서·세금, 6월 1일 1차 40%, 9월 1일 20%, 12월 1일 20%, 2028년 3월 1일 잔액"><figcaption>그림 4. 델라웨어 주요 일정 (분납 일정은 세금이 $5,000 이상일 때만)</figcaption></figure>
@@ -175,7 +176,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <p><i>이 글은 교육용 정보이며 세무·법률 자문이 아닙니다. 규정과 금액은 바뀔 수 있으니 신고 전에 델라웨어 Division of Corporations에서 확인하세요. 위의 금액은 모두 예시입니다.</i></p>
 
-<p>위 과정을 그대로 해 주는 <b>델라웨어 프랜차이즈세 계산기 2026</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 과정을 그대로 해 주는 <b>델라웨어 프랜차이즈세 계산기 2026</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 
 <h3>출처</h3>
 <ul>
@@ -189,4 +190,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

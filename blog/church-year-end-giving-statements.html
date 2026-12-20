@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -92,7 +93,7 @@ G  $250 acknowledgment:    =IF(F2&gt;=250, &quot;Required&quot;, &quot;Recommend
 <h3>Step 3. Gifts tab (the log)</h3>
 <p>One row per gift, entered from each deposit: <code>A</code> date, <code>B</code> donor ID, <code>C</code> fund, <code>D</code> method (cash, check, card, online, stock, goods), <code>E</code> amount (cash gifts only), <code>F</code> value of anything the donor received (dinner ticket, T-shirt), <code>G</code> description of noncash items (no value). Add two helper columns:</p>
 <pre>H  Disclosure flag:   =IF(AND(E2&gt;75, F2&gt;0), &quot;Quid pro quo - disclose&quot;, &quot;&quot;)
-I  Deductible part:   =MAX(0, E2-F2)</pre>
+I  Deductible part:   =MAX(0, <span class="nw">E2-F2</span>)</pre>
 <div><table><thead><tr><th>Date</th><th>Donor ID</th><th>Fund</th><th>Method</th><th>Amount</th><th>Received</th><th>H flag</th><th>I deductible</th></tr></thead><tbody><tr><td>01/04</td><td>1001</td><td>General</td><td>Check</td><td>$100</td><td>$0</td><td></td><td>$100</td></tr><tr><td>03/15</td><td>1001</td><td>Building</td><td>Online</td><td>$300</td><td>$0</td><td></td><td>$300</td></tr><tr><td>05/09</td><td>1002</td><td>Missions</td><td>Cash</td><td>$150</td><td>$60</td><td>Quid pro quo - disclose</td><td>$90</td></tr><tr><td>11/30</td><td>1003</td><td>General</td><td>Goods</td><td>$0</td><td>$0</td><td></td><td>$0 (described)</td></tr></tbody></table></div><p class="fine">Table 2. Gifts tab with the two helper columns. All rows are example data.</p>
 <p>Column H matters because when a donor pays <b>more than $75</b> and receives something in return, the IRS requires your organization to give a written disclosure: a good-faith estimate of what they received and a note that only the excess is deductible. The penalty for skipping it is $10 per contribution, up to $5,000 per fundraising event or mailing.</p>
 <h3>Step 4. Statement tab</h3>
@@ -109,7 +110,7 @@ Received:    =SUMIFS(Gifts!$F:$F, Gifts!$B:$B, $B$2)</pre>
 <pre>Totals tie:        =SUM(Donors!E:E) - SUM(Gifts!E:E)
 Unknown IDs:       =SUMPRODUCT((Gifts!B2:B3000&lt;&gt;&quot;&quot;)*(COUNTIF(Donors!A:A, Gifts!B2:B3000)=0))
 Deposits tie:      =SUM(Gifts!E:E) - [total contributions in your accounting software]
-Wrong year dates:  =COUNTIFS(Gifts!A:A, &quot;&lt;1/1/2026&quot;) + COUNTIFS(Gifts!A:A, &quot;&gt;12/31/2026&quot;)</pre>
+Wrong year dates:  =COUNTIFS(Gifts!A:A, &quot;&lt;<span class="nw">1/1/2026</span>&quot;) + COUNTIFS(Gifts!A:A, &quot;&gt;<span class="nw">12/31/2026</span>&quot;)</pre>
 <p>The deposit test is the most important. If the gift log does not match the contributions recorded in your accounting software for the year, find the difference before anyone gets a statement.</p>
 <div><table><thead><tr><th>Donor</th><th>Gifts</th><th>Total</th><th>Largest gift</th><th>Needs $250 letter?</th></tr></thead><tbody><tr><td>1001 (example)</td><td>52 weekly checks + 1 online</td><td>$5,500</td><td>$300</td><td>Yes (the $300 gift)</td></tr><tr><td>1002 (example)</td><td>12 monthly cash gifts + gala</td><td>$1,350</td><td>$150</td><td>Recommended; gala needs disclosure</td></tr><tr><td>1003 (example)</td><td>Clothing donation</td><td>Description only</td><td>n/a</td><td>Describe items, no value</td></tr></tbody></table></div><p class="fine">Table 3. What the Donors tab shows for three example donors.</p>
 <h2>When to send: a simple calendar</h2>
@@ -137,4 +138,4 @@ Wrong year dates:  =COUNTIFS(Gifts!A:A, &quot;&lt;1/1/2026&quot;) + COUNTIFS(Gif
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

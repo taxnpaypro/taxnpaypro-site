@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -75,7 +76,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>This article is for education only. It is not tax or legal advice, and every number below is an example. Federal rules only; state rules can differ. Confirm your own situation with a qualified tax professional.</p>
 
 <h2>Who this is for</h2>
-<p>This is for ministers who receive part of their pay as a housing allowance (also called a parsonage allowance or rental allowance), for ministers who live in a church-provided parsonage, and for the church treasurers and finance committees who set the allowance and prepare Form W-2. It matters because the allowance is often the largest single tax item in a minister's return, and a missing or badly sized designation can turn tax-free pay into taxable wages.</p>
+<p>This is for ministers who receive part of their pay as a housing allowance (also called a parsonage allowance or rental allowance), for ministers who live in a church-provided parsonage, and for the church treasurers and finance committees who set the allowance and prepare Form <span class="nw">W-2</span>. It matters because the allowance is often the largest single tax item in a minister's return, and a missing or badly sized designation can turn tax-free pay into taxable wages.</p>
 
 <h2>Step 1: Understand the "smallest of three" rule</h2>
 <p>According to the IRS, if a minister receives an amount <strong>officially designated in advance of payment</strong> as a housing allowance, and total pay is not more than reasonable pay for the services, the minister can exclude from gross income the <strong>smallest</strong> of these three amounts:</p>
@@ -102,9 +103,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>Build a simple log with four columns: Date, Category, Paid to, Amount. Enter one row per payment. Costs that usually count include rent, mortgage payments (principal and interest), utilities, home insurance, property tax, HOA dues, repairs and upkeep, and furniture or appliances for the home. Costs that usually do not count include food, a cleaning service, a second home, and anything the church already paid directly.</p>
 <p>If your log is in columns A to D with categories in column B and amounts in column D, these formulas give the totals:</p>
 <ul>
-<li>Total for one category (category name typed in F2): <code>=SUMIFS(D:D, B:B, F2)</code></li>
-<li>Total of all housing costs: <code>=SUM(D:D)</code></li>
-<li>Check that no row is missing a category: <code>=SUM(D:D)-SUM(G2:G10)</code> should be 0, where G2:G10 hold the category totals.</li>
+<li>Total for one category (category name typed in F2): <code><span class="nb">=SUMIFS(D:D,</span><wbr><span class="nb"> B:B,</span><wbr><span class="nb"> F2)</span></code></li>
+<li>Total of all housing costs: <code><span class="nb">=SUM(D:D)</span></code></li>
+<li>Check that no row is missing a category: <code><span class="nb">=SUM(D:D)-SUM(G2:G10)</span></code> should be 0, where G2:G10 hold the category totals.</li>
 </ul>
 
 <h2>Step 3: Estimate fair rental value</h2>
@@ -113,9 +114,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>Step 4: Run the test in a spreadsheet</h2>
 <p>Put Designated in B1, Paid in B2, Actual costs in B3 and Fair rental value in B4. Then:</p>
 <ul>
-<li>Tax-free part (B6): <code>=MAX(0, MIN(B1, B2, B3, B4))</code></li>
-<li>Excess, taxable as wages (B7): <code>=MAX(0, B2-B6)</code></li>
-<li>Housing costs above the limit (B8): <code>=MAX(0, B3-B6)</code></li>
+<li>Tax-free part (B6): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> MIN(B1,</span><wbr><span class="nb"> B2,</span><wbr><span class="nb"> B3,</span><wbr><span class="nb"> B4))</span></code></li>
+<li>Excess, taxable as wages (B7): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B2-B6)</span></code></li>
+<li>Housing costs above the limit (B8): <code><span class="nb">=MAX(0,</span><wbr><span class="nb"> B3-B6)</span></code></li>
 </ul>
 <p>Including "Paid" in the MIN matters when the church paid less than it designated: only money actually received can be excluded.</p>
 
@@ -127,14 +128,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>The IRS is clear that a housing allowance is excludable for income tax purposes but <strong>not</strong> for self-employment tax purposes. For a church-provided parsonage, the rental value of the home is also included in net earnings for self-employment tax. Churches do not withhold Social Security and Medicare for ministers, so the minister pays it through SE tax on Schedule SE.</p>
 <table>
 <tr><th>Example A, 2026 (example values)</th><th class="r">Amount</th></tr>
-<tr><td>Church salary (W-2 box 1)</td><td class="r">$48,000.00</td></tr>
+<tr><td>Church salary (<span class="nw">W-2</span> box 1)</td><td class="r">$48,000.00</td></tr>
 <tr><td>+ Housing allowance paid</td><td class="r">$30,000.00</td></tr>
 <tr><td>× 92.35% = net self-employment earnings</td><td class="r">$72,033.00</td></tr>
 <tr><td>Social Security 12.4% (on earnings up to the $184,500 wage base)</td><td class="r">$8,932.09</td></tr>
 <tr><td>Medicare 2.9%</td><td class="r">$2,088.96</td></tr>
 <tr><td class="ok"><strong>Estimated SE tax</strong></td><td class="r ok"><strong>$11,021.05</strong></td></tr>
 </table>
-<p>Spreadsheet version, with net earnings in C1: <code>=IF(C1&lt;400, 0, ROUND(MIN(C1,184500)*12.4%,2) + ROUND(C1*2.9%,2))</code>. This leaves out the extra 0.9% Medicare tax on high earners. Plan to pay it with quarterly Form 1040-ES payments, or ask the church to withhold extra federal income tax from each paycheck.</p>
+<p>Spreadsheet version, with net earnings in C1: <code><span class="nb">=IF(C1&lt;400,</span><wbr><span class="nb"> 0,</span><wbr><span class="nb"> ROUND(MIN(C1,</span><wbr><span class="nb">184500)*12.4%,</span><wbr><span class="nb">2) + ROUND(C1*2.9%,</span><wbr><span class="nb">2))</span></code>. This leaves out the extra 0.9% Medicare tax on high earners. Plan to pay it with quarterly Form <span class="nw">1040-ES</span> payments, or ask the church to withhold extra federal income tax from each paycheck.</p>
 
 <h3>Worked example C: a parsonage with a utilities allowance (example values)</h3>
 <p>The church provides a home with a rental value of $21,600 and designates a $4,800 utilities allowance. Utilities actually cost $3,900. For income tax, the home's rental value is excluded, $3,900 of the allowance is tax-free, and $900 is excess. For SE tax, everything counts: $52,000 salary + $4,800 allowance + $21,600 rental value = $78,400, times 92.35% = $72,402.40, so estimated SE tax is about $11,077.57.</p>
@@ -148,7 +149,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><strong>No designation, or a late one.</strong> Pay made before the designation cannot be excluded.</li>
 <li><strong>Designating far above fair rental value.</strong> The extra is taxable anyway.</li>
 <li><strong>Leaving housing out of SE tax.</strong> It is the most common reason ministers owe more than expected in April.</li>
-<li><strong>W-2 errors.</strong> Including the designated allowance in box 1, or withholding Social Security and Medicare from a minister's pay.</li>
+<li><strong><span class="nw">W-2</span> errors.</strong> Including the designated allowance in box 1, or withholding Social Security and Medicare from a minister's pay.</li>
 <li><strong>No records.</strong> Keep minutes, pay records, statements, receipts and rent listings for at least three years.</li>
 </ol>
 
@@ -157,7 +158,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>It can designate in March for pay from that point on. Pay already made in January and February cannot be covered retroactively. Many churches word the resolution so it continues each year until changed.</p>
 <h3>Can a minister still deduct mortgage interest and property tax?</h3>
 <p>Generally, yes, if the minister itemizes, even when those costs were paid with a tax-free allowance. Whether itemizing helps depends on the whole return, so ask a tax professional.</p>
-<h3>Does the housing allowance go on Form W-2?</h3>
+<h3>Does the housing allowance go on Form <span class="nw">W-2</span>?</h3>
 <p>The designated allowance is not included in box 1 wages. Many churches show it in box 14 or in a separate letter so the minister has the number at tax time.</p>
 <h3>What if we paid less than we designated?</h3>
 <p>Use the amount actually paid in the test. You cannot exclude money you did not receive.</p>
@@ -169,7 +170,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>Run the smallest-of-three test and note any excess for line 1h.</li>
 <li>Estimate 2027 costs and have the board adopt the designation before January 1, 2027.</li>
 <li>Pay the 4th-quarter 2026 estimated tax by January 15, 2027.</li>
-<li>Church gives the minister Form W-2 by February 1, 2027, with the allowance left out of box 1.</li>
+<li>Church gives the minister Form <span class="nw">W-2</span> by February 1, 2027, with the allowance left out of box 1.</li>
 <li>File Form 1040 by April 15, 2027, with Schedule SE.</li>
 </ul>
 
@@ -184,11 +185,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><a href="https://www.irs.gov/forms-pubs/correction-to-the-2022-publication-517-excess-rental-allowance">IRS: Correction to Publication 517, excess rental allowance (line 1h)</a></li>
 <li><a href="https://www.irs.gov/publications/p15">IRS Publication 15 (2026), Social Security wage base</a></li>
 <li><a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040">IRS: About Schedule SE (Form 1040)</a></li>
-<li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es">IRS: About Form 1040-ES</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es">IRS: About Form <span class="nw">1040-ES</span></a></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/minister-housing-allowance-planner/Minister_Housing_Allowance_Planner_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Minister_Housing_Allowance_Planner_2026_EN.xlsx · 29 KB</small></li><li><a href="/downloads/minister-housing-allowance-planner/Minister_Housing_Allowance_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Minister_Housing_Allowance_Guide_2026_EN.pdf · 61 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

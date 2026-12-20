@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,7 +71,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <main>
 <p class="meta">2026-11-14 · Tax</p>
 <h1 class="t">How Long Should a Small Business Keep Tax and Payroll Records? Calculate the Exact Shred Date (2026)</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>It is the end of the year, the storage closet is full, and there are boxes of receipts, bank statements and payroll reports going back a decade. Can you shred the 2021 box? What about old time cards, a former employee's Form I-9, or the papers for a truck you bought in 2019? Shred too early and you may have nothing to show the IRS if a year is questioned. Keep everything forever and you pay for storage and leave Social Security numbers and account numbers lying around. This guide turns the federal record-keeping rules into dates you can calculate yourself, with formulas you can type into Excel or Google Sheets.</p>
+<div class="post"><p class="kittop"><a href="#kit">↓ Get the free Excel + PDF kit for this article</a></p><p>It is the end of the year, the storage closet is full, and there are boxes of receipts, bank statements and payroll reports going back a decade. Can you shred the 2021 box? What about old time cards, a former employee's Form <span class="nw">I-9</span>, or the papers for a truck you bought in 2019? Shred too early and you may have nothing to show the IRS if a year is questioned. Keep everything forever and you pay for storage and leave Social Security numbers and account numbers lying around. This guide turns the federal record-keeping rules into dates you can calculate yourself, with formulas you can type into Excel or Google Sheets.</p>
 
 <h2>Why there is a date at all</h2>
 <p>The IRS can generally assess more tax for a year only during a set period, called the period of limitations. The IRS says to keep records that support a return until that period runs out. For most business owners, that is <b>3 years</b> from the date the return was filed. Some situations make it longer, and payroll and immigration records have their own clocks. Once you know which clock applies and when it starts, the shred date is simple math.</p>
@@ -82,10 +83,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><td>Income and expense records (receipts, invoices, bank and card statements)</td><td><b>3 years</b></td><td>Date filed, or the due date if you filed early</td></tr>
 <tr><td>Records for a refund claim or amended return</td><td><b>3 years after filing or 2 years after paying, whichever is later</b></td><td>Original return / tax paid</td></tr>
 <tr><td>Asset records (purchase, improvements, depreciation)</td><td><b>While you own it, then 3 years</b></td><td>Return for the year you sell</td></tr>
-<tr><td>Employment tax records (Forms 941, 940, W-2, W-4, deposits)</td><td><b>At least 4 years</b></td><td>Tax due date or date paid, whichever is later</td></tr>
+<tr><td>Employment tax records (Forms 941, 940, <span class="nw">W-2</span>, <span class="nw">W-4</span>, deposits)</td><td><b>At least 4 years</b></td><td>Tax due date or date paid, whichever is later</td></tr>
 <tr><td>FLSA payroll records (pay, hours, totals)</td><td><b>3 years</b></td><td>Record date</td></tr>
 <tr><td>Time cards and wage-rate tables</td><td><b>2 years</b></td><td>Record date</td></tr>
-<tr><td>Form I-9</td><td><b>3 years after hire or 1 year after employment ends, whichever is later</b></td><td>Hire date / last day</td></tr>
+<tr><td>Form <span class="nw">I-9</span></td><td><b>3 years after hire or 1 year after employment ends, whichever is later</b></td><td>Hire date / last day</td></tr>
 <tr><td>FBAR (foreign bank account) records</td><td><b>5 years</b></td><td>April 15 of the year after the year reported</td></tr>
 <tr><td>Copies of filed tax returns</td><td><b>Keep them</b> (the IRS says to keep copies)</td><td>-</td></tr>
 </table>
@@ -93,7 +94,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>Step 2: Find the date the clock starts</h2>
 <p>This is where most people get the date wrong. A return filed before its due date is treated as filed on the due date. So if you filed your 2022 Schedule C early, on March 1, 2023, the clock did not start until the due date. And the due date itself moves when the 15th falls on a weekend or a legal holiday. In 2023, April 15 was a Saturday and Monday, April 17 was Emancipation Day in Washington, DC, so the 2022 individual return was due on April 18, 2023. Three years later is <b>April 18, 2026</b>.</p>
 <figure><img width="1200" height="492" src="img/2026-11-14_How_Long_to_Keep_Business_Records/Fig01_Clock_Timeline_EN.png" alt="Timeline showing a 2022 return filed early on March 1, 2023, the clock starting at the April 18, 2023 due date, and the 3-year period ending April 18, 2026 (example values)"><figcaption>Figure 1. Filing early does not start the clock early.</figcaption></figure>
-<p>If you filed late or on extension, the clock starts on the day you actually filed. A 2023 return filed on extension on October 15, 2024 is safe to review on October 15, 2027, not in April. Due dates for calendar-year filers are the 15th of the 4th month after year-end for Form 1040 (including Schedule C) and Form 1120, and the 15th of the 3rd month for Forms 1120-S and 1065.</p>
+<p>If you filed late or on extension, the clock starts on the day you actually filed. A 2023 return filed on extension on October 15, 2024 is safe to review on October 15, 2027, not in April. Due dates for calendar-year filers are the 15th of the 4th month after year-end for Form 1040 (including Schedule C) and Form 1120, and the 15th of the 3rd month for Forms <span class="nw">1120-S</span> and 1065.</p>
 <p>For payroll, the last return for a year (the fourth-quarter Form 941) is due January 31 of the next year. Use that date, or the date you actually paid if you paid late, and add 4 years. Payroll for 2022 paid on time can be reviewed after January 31, 2027.</p>
 
 <h2>Step 3: Check the special situations</h2>
@@ -109,21 +110,21 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>Step 4: Build a dated inventory in a spreadsheet</h2>
 <p>Make one row per box or digital folder. Use these columns: A label, B tax year, C date filed (blank if you do not know it), D years to keep, E keep-until date, F status. Put your clean-out date in cell H1. Then type these formulas in row 2 and copy them down.</p>
 <ol>
-<li>Due date for a 1040 or 1120 filer (helper cell G2): <span class="mono">=WORKDAY(DATE(B2+1,4,15)-1,1)</span>. For 1120-S or 1065, change the 4 to a 3. To match holiday moves exactly, add a list of holidays as the third argument.</li>
-<li>Keep-until date (E2): <span class="mono">=EDATE(MAX(G2,C2),12*D2)</span>. MAX picks the later of the due date and the filed date, so early filing is handled for you.</li>
-<li>Status (F2): <span class="mono">=IF($H$1&gt;E2,"OK to review","KEEP")</span></li>
-<li>Payroll rows: <span class="mono">=EDATE(MAX(WORKDAY(DATE(B2+1,1,31)-1,1),C2),48)</span>, where C2 is the date you paid if you paid late.</li>
-<li>Form I-9 rows, with the hire date in J2 and the last day in K2: <span class="mono">=MAX(EDATE(J2,36),EDATE(K2,12))</span></li>
+<li>Due date for a 1040 or 1120 filer (helper cell G2): <span class="mono"><span class="nb">=WORKDAY(DATE(B2+1,</span><wbr><span class="nb">4,</span><wbr><span class="nb">15)-1,</span><wbr><span class="nb">1)</span></span>. For <span class="nw">1120-S</span> or 1065, change the 4 to a 3. To match holiday moves exactly, add a list of holidays as the third argument.</li>
+<li>Keep-until date (E2): <span class="mono"><span class="nb">=EDATE(MAX(G2,</span><wbr><span class="nb">C2),</span><wbr><span class="nb">12*D2)</span></span>. MAX picks the later of the due date and the filed date, so early filing is handled for you.</li>
+<li>Status (F2): <span class="mono"><span class="nb">=IF($H$1&gt;E2,</span><wbr><span class="nb">"OK to review",</span><wbr><span class="nb">"KEEP")</span></span></li>
+<li>Payroll rows: <span class="mono"><span class="nb">=EDATE(MAX(WORKDAY(DATE(B2+1,</span><wbr><span class="nb">1,</span><wbr><span class="nb">31)-1,</span><wbr><span class="nb">1),</span><wbr><span class="nb">C2),</span><wbr><span class="nb">48)</span></span>, where C2 is the date you paid if you paid late.</li>
+<li>Form <span class="nw">I-9</span> rows, with the hire date in J2 and the last day in K2: <span class="mono"><span class="nb">=MAX(EDATE(J2,</span><wbr><span class="nb">36),</span><wbr><span class="nb">EDATE(K2,</span><wbr><span class="nb">12))</span></span></li>
 </ol>
 <p>The same functions work in Google Sheets. Format column E as a date. Here is what the inventory looks like with a clean-out date of December 31, 2026.</p>
 <table>
-<tr><th>Folder (example values)</th><th>Rule</th><th>Keep until</th><th>Status on 12/31/2026</th></tr>
-<tr><td>2021 receipts, filed 3/2/2022</td><td>3 yrs from due date 4/18/2022</td><td><b>4/18/2025</b></td><td>OK to review</td></tr>
-<tr><td>2023 bank statements, filed on extension 10/10/2024</td><td>3 yrs from filing</td><td><b>10/10/2027</b></td><td>KEEP</td></tr>
-<tr><td>2022 payroll (941, W-2), paid on time</td><td>4 yrs from 1/31/2023</td><td><b>1/31/2027</b></td><td>KEEP</td></tr>
-<tr><td>2023 time cards</td><td>2 yrs from 12/31/2023</td><td><b>12/31/2025</b></td><td>OK to review</td></tr>
-<tr><td>Form I-9, hired 3/1/2021, left 6/28/2024</td><td>Later of hire + 3 yrs, last day + 1 yr</td><td><b>6/28/2025</b></td><td>OK to review</td></tr>
-<tr><td>2023 bad debt deduction records</td><td>7 yrs from due date 4/15/2024</td><td><b>4/15/2031</b></td><td>KEEP</td></tr>
+<tr><th>Folder (example values)</th><th>Rule</th><th>Keep until</th><th>Status on <span class="nw">12/31/2026</span></th></tr>
+<tr><td>2021 receipts, filed <span class="nw">3/2/2022</span></td><td>3 yrs from due date <span class="nw">4/18/2022</span></td><td><b><span class="nw">4/18/2025</span></b></td><td>OK to review</td></tr>
+<tr><td>2023 bank statements, filed on extension <span class="nw">10/10/2024</span></td><td>3 yrs from filing</td><td><b><span class="nw">10/10/2027</span></b></td><td>KEEP</td></tr>
+<tr><td>2022 payroll (941, <span class="nw">W-2</span>), paid on time</td><td>4 yrs from <span class="nw">1/31/2023</span></td><td><b><span class="nw">1/31/2027</span></b></td><td>KEEP</td></tr>
+<tr><td>2023 time cards</td><td>2 yrs from <span class="nw">12/31/2023</span></td><td><b><span class="nw">12/31/2025</span></b></td><td>OK to review</td></tr>
+<tr><td>Form <span class="nw">I-9</span>, hired <span class="nw">3/1/2021</span>, left <span class="nw">6/28/2024</span></td><td>Later of hire + 3 yrs, last day + 1 yr</td><td><b><span class="nw">6/28/2025</span></b></td><td>OK to review</td></tr>
+<tr><td>2023 bad debt deduction records</td><td>7 yrs from due date <span class="nw">4/15/2024</span></td><td><b><span class="nw">4/15/2031</span></b></td><td>KEEP</td></tr>
 <tr><td>Truck bought in 2019, still owned</td><td>While owned</td><td><b>-</b></td><td>KEEP</td></tr>
 </table>
 <p class="fine">All values are examples. The workbook in the free kit handles weekends and due-date holidays for you.</p>
@@ -138,7 +139,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><b>Forgetting extensions.</b> An October filing pushes the date six months later.</li>
 <li><b>Shredding asset records after 3 years.</b> Purchase and improvement records are needed until 3 years after the year you sell.</li>
 <li><b>Treating payroll like income records.</b> Employment tax records need at least 4 years, and qualified sick and family leave and employee retention credit wage records at least 6.</li>
-<li><b>Throwing away a former employee's I-9 too early</b>, or keeping I-9s mixed into personnel files.</li>
+<li><b>Throwing away a former employee's <span class="nw">I-9</span> too early</b>, or keeping I-9s mixed into personnel files.</li>
 <li><b>Ignoring state rules.</b> Your state can have its own period. Check it and add the extra years.</li>
 </ul>
 
@@ -173,7 +174,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><a href="https://www.irs.gov/taxtopics/tc305">IRS Topic No. 305, Recordkeeping</a></li>
 <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping">IRS: Employment tax recordkeeping</a></li>
 <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping">US Department of Labor: Fact Sheet #21, FLSA recordkeeping</a></li>
-<li><a href="https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/100-retaining-form-i-9">USCIS: Handbook for Employers M-274, 10.0 Retaining Form I-9</a></li>
+<li><a href="https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/100-retaining-form-i-9">USCIS: Handbook for Employers <span class="nw">M-274</span>, 10.0 Retaining Form <span class="nw">I-9</span></a></li>
 <li><a href="https://www.fincen.gov/record-keeping">FinCEN: Record keeping (FBAR)</a></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/business-record-retention-planner/Record_Retention_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Record_Retention_Guide_2026_EN.pdf · 63 KB</small></li><li><a href="/downloads/business-record-retention-planner/Record_Retention_Planner_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Record_Retention_Planner_2026_EN.xlsx · 34 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
@@ -181,4 +182,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

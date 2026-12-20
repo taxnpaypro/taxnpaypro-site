@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -77,18 +78,18 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p><b>Expected income = Bank deposits − Non-income deposits + Add-backs ± Timing</b>. Then <b>Gap = Income on your P&amp;L − Expected income</b>. A gap close to zero means your books tie out.</p>
 <figure><img width="1200" height="479" src="img/2026-11-12_Bank_Deposits_vs_Income/Fig01_TieOut_Flow_EN.png" alt="Flowchart: bank deposits minus non-income deposits plus add-backs equals expected income, compared with P&L income"><figcaption>Figure 1. The tie-out flow (example).</figcaption></figure>
 <h3>Step 1: Total your bank deposits</h3>
-<p>Add the "total deposits" line from all twelve monthly statements for every business account. The bank's number is your anchor. In Excel or Google Sheets, put the monthly totals in B2:B13 and type <code>=SUM(B2:B13)</code>.</p>
+<p>Add the "total deposits" line from all twelve monthly statements for every business account. The bank's number is your anchor. In Excel or Google Sheets, put the monthly totals in B2:B13 and type <code><span class="nb">=SUM(B2:B13)</span></code>.</p>
 <h3>Step 2: List deposits that are not income</h3>
-<p>Go through the statements and list transfers from your own accounts, loan or credit-line money, owner money you put in, vendor refunds and rebates, and sales tax you collected. With a type in column C and amounts in column D, <code>=SUMIF(C:C,"Loan",D:D)</code> totals each type and <code>=SUM(D:D)</code> gives the total to subtract.</p>
+<p>Go through the statements and list transfers from your own accounts, loan or credit-line money, owner money you put in, vendor refunds and rebates, and sales tax you collected. With a type in column C and amounts in column D, <code><span class="nb">=SUMIF(C:C,</span><wbr><span class="nb">"Loan",</span><wbr><span class="nb">D:D)</span></code> totals each type and <code><span class="nb">=SUM(D:D)</span></code> gives the total to subtract.</p>
 <h3>Step 3: Add back income that never reached the bank</h3>
 <p>Card processors and marketplaces deduct fees before paying you, so your sales are higher than your deposits. Add those fees back, plus cash sales you spent before depositing and any payments still sitting in Undeposited Funds on December 31.</p>
 <h3>Step 4: Adjust for January and December timing</h3>
 <p>Subtract last year's sales that were deposited this January; add this year's sales deposited next January. If your P&amp;L is on the accrual basis, also add the increase in accounts receivable for the year.</p>
 <h3>Step 5: Compare and read the gap</h3>
 <table><thead><tr><th>Line (EXAMPLE VALUES)</th><th>Amount</th></tr></thead><tbody><tr><td>Total bank deposits</td><td class="r">$186,450</td></tr><tr><td>− Non-income deposits (transfer, loan, owner money, refund)</td><td class="r">($22,850)</td></tr><tr><td>+ Processor fees, cash spent, Undeposited Funds</td><td class="r">+$3,940</td></tr><tr><td>− Last year's sales deposited in January</td><td class="r">($3,400)</td></tr><tr><td>+ This year's sales deposited next January</td><td class="r">+$2,750</td></tr><tr><td><b>= Expected income</b></td><td class="r"><b>$166,890</b></td></tr><tr><td>Income on the P&amp;L</td><td class="r">$171,690</td></tr><tr><td><b>Gap</b></td><td class="r"><b>+$4,800</b></td></tr></tbody></table>
-<p>In Excel: <code>=B1-B2+B3-B4+B5</code> for expected income and <code>=B7-B6</code> for the gap. A positive gap usually means something was counted twice. A negative gap usually means a sale is missing or a deposit went to a balance-sheet account.</p>
+<p>In Excel: <code><span class="nb">=B1-B2+B3-B4+B5</span></code> for expected income and <code><span class="nb">=B7-B6</span></code> for the gap. A positive gap usually means something was counted twice. A negative gap usually means a sale is missing or a deposit went to a balance-sheet account.</p>
 <h2>Finding a double count</h2>
-<p>Export your income transactions (QuickBooks report: Transaction Detail by Account, income accounts only) to a sheet with Date in A, Type in B and Amount in E. Next to each Deposit row, this formula flags a sale with the same amount within 7 days: <code>=IF(B2="Deposit",IF(COUNTIFS(B:B,"&lt;&gt;Deposit",E:E,E2,A:A,"&gt;="&amp;A2-7,A:A,"&lt;="&amp;A2+7)&gt;0,"CHECK",""),"")</code>.</p>
+<p>Export your income transactions (QuickBooks report: Transaction Detail by Account, income accounts only) to a sheet with Date in A, Type in B and Amount in E. Next to each Deposit row, this formula flags a sale with the same amount within 7 days: <code><span class="nb">=IF(B2="Deposit",</span><wbr><span class="nb">IF(COUNTIFS(B:B,</span><wbr><span class="nb">"&lt;&gt;Deposit",</span><wbr><span class="nb">E:E,</span><wbr><span class="nb">E2,</span><wbr><span class="nb">A:A,</span><wbr><span class="nb">"&gt;="&amp;A2-7,</span><wbr><span class="nb">A:A,</span><wbr><span class="nb">"&lt;="&amp;A2+7)&gt;0,</span><wbr><span class="nb">"CHECK",</span><wbr><span class="nb">""),</span><wbr><span class="nb">"")</span></code>.</p>
 <figure><img width="1200" height="335" src="img/2026-11-12_Bank_Deposits_vs_Income/Fig02_Before_After_EN.png" alt="Before and after table: an invoice and a deposit both coded to income, then the deposit matched to the payment"><figcaption>Figure 2. The same $4,800 counted twice, and the fix (example).</figcaption></figure>
 <h3>Fix it in QuickBooks Desktop</h3>
 <ol><li>Record the customer payment with Receive Payments (or a sales receipt) so the money goes to Undeposited Funds.</li>
@@ -110,11 +111,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>Leaving out a second business account, which makes every transfer look like income.</li>
 <li>Comparing a cash-basis tax return with an accrual-basis P&amp;L (or the reverse).</li>
 <li>Deleting transactions in a period your tax preparer already used, without telling them.</li>
-<li>Comparing a Form 1099-K with deposits. The 1099-K shows gross payments before fees and refunds, so compare it with gross sales.</li></ul>
+<li>Comparing a Form <span class="nw">1099-K</span> with deposits. The <span class="nw">1099-K</span> shows gross payments before fees and refunds, so compare it with gross sales.</li></ul>
 <h2>FAQ</h2>
 <h3>How close is close enough?</h3><p>Many owners accept a gap of a few dollars (rounding, small bank interest timing). Anything close to a single deposit or a round number deserves a look.</p>
 <h3>Is bank interest a problem?</h3><p>No. Interest is income on the P&amp;L and is also a deposit, so it needs no adjustment.</p>
-<h3>Will I get a Form 1099-K for 2026?</h3><p>For 2026, payment apps and marketplaces generally issue one when payments for goods or services exceed $20,000 and 200 transactions, per the IRS. You still report all business income whether or not you receive one.</p>
+<h3>Will I get a Form <span class="nw">1099-K</span> for 2026?</h3><p>For 2026, payment apps and marketplaces generally issue one when payments for goods or services exceed $20,000 and 200 transactions, per the IRS. You still report all business income whether or not you receive one.</p>
 <h3>What about refunds I received from vendors?</h3><p>They are deposits but not sales. Record them against the original expense, and list them as non-income in the tie-out.</p>
 <h2>Quick checklist</h2>
 <ul><li>All business bank accounts reconciled through 12/31</li><li>Non-income deposits listed and totaled</li><li>Fees, cash spent and Undeposited Funds added back</li><li>January and December timing adjusted</li><li>P&amp;L run on the same basis as your tax return</li><li>Every flagged deposit checked and fixed</li><li>Final tie-out saved as a PDF with your year-end files</li></ul>
@@ -126,10 +127,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-transactions/match-transactions-quickbooks-online/L0MF3Fn6y_US_en_US">Intuit: Match transactions in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/banking/fix-mismatched-miscategorized-bank-transactions/L1yowJr3i_US_en_US">Intuit: Fix downloaded bank transactions</a></li>
 <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">IRS: What kind of records should I keep</a></li>
-<li><a href="https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000">IRS: Form 1099-K threshold FAQs under the One, Big, Beautiful Bill</a></li></ul>
+<li><a href="https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000">IRS: Form <span class="nw">1099-K</span> threshold FAQs under the One, Big, Beautiful Bill</a></li></ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/deposit-income-tie-out/Deposit_Income_TieOut_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Deposit_Income_TieOut_2026_EN.xlsx · 45 KB</small></li><li><a href="/downloads/deposit-income-tie-out/Deposit_Income_TieOut_2026_Guide_EN.pdf" download>Step-by-step guide (PDF)</a><small>Deposit_Income_TieOut_2026_Guide_EN.pdf · 136 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

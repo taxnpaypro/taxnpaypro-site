@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -75,7 +76,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p><i>This post is general educational information, not tax or legal advice; please confirm your own situation with a licensed tax professional.</i></p>
 
 <h2>The 2026 EITC numbers at a glance</h2>
-<p>The EITC amounts change every year. For tax year 2026 they come from Revenue Procedure 2025-32, section 4.06. Your credit depends on the number of qualifying children and your filing status.</p>
+<p>The EITC amounts change every year. For tax year 2026 they come from Revenue Procedure <span class="nw">2025-32</span>, section 4.06. Your credit depends on the number of qualifying children and your filing status.</p>
 <table>
 <tr class="hd"><th>Qualifying children</th><th>0</th><th>1</th><th>2</th><th>3 or more</th></tr>
 <tr><td>Earned income amount (credit stops growing)</td><td class="c">$8,680</td><td class="c">$13,020</td><td class="c">$18,290</td><td class="c">$18,290</td></tr>
@@ -85,7 +86,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><td>Phase-out starts, married filing jointly</td><td class="c">$18,140</td><td class="c">$31,160</td><td class="c">$31,160</td><td class="c">$31,160</td></tr>
 <tr><td>Income limit, married filing jointly</td><td class="c">$26,820</td><td class="c">$58,863</td><td class="c">$65,899</td><td class="c">$70,244</td></tr>
 </table>
-<p class="fine">Source: IRS Rev. Proc. 2025-32 and the IRS EITC tables page. Investment income must be $12,200 or less for 2026.</p>
+<p class="fine">Source: IRS Rev. Proc. <span class="nw">2025-32</span> and the IRS EITC tables page. Investment income must be $12,200 or less for 2026.</p>
 <figure><img width="1200" height="618" src="img/2026-11-22_EITC_Estimate_2026/Fig03_Income_Limits_EN.png" alt="Bar chart of 2026 EITC income limits by number of children for single filers and married couples filing jointly"><figcaption>Figure 1. 2026 income limits. At or above these amounts the credit is $0.</figcaption></figure>
 
 <h2>How the credit is shaped</h2>
@@ -95,7 +96,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>Step by step: estimate it yourself</h2>
 <ol>
 <li><b>Check the basic rules first.</b> Use the flowchart below. If any answer is "No", the credit is generally not available, or only the no-child credit may apply.</li>
-<li><b>Add up your earned income.</b> Taxable wages, salaries and tips (W-2 box 1) plus net earnings from self-employment. The IRS says net earnings from self-employment are included in earned income for the EITC. If you are self-employed, the exact amount is worked out on EIC Worksheet B in the Form 1040 instructions. A business loss can lower the total; follow EIC Worksheet B.</li>
+<li><b>Add up your earned income.</b> Taxable wages, salaries and tips (<span class="nw">W-2</span> box 1) plus net earnings from self-employment. The IRS says net earnings from self-employment are included in earned income for the EITC. If you are self-employed, the exact amount is worked out on EIC Worksheet B in the Form 1040 instructions. A business loss can lower the total; follow EIC Worksheet B.</li>
 <li><b>Find your row in the table.</b> Pick the column for your number of qualifying children and the rows for your filing status.</li>
 <li><b>Work out two rates.</b> Phase-in rate = maximum credit ÷ earned income amount. Phase-out rate = maximum credit ÷ (income limit − phase-out start). For one child in 2026 these come to 34% and about 15.98%.</li>
 <li><b>Phase-in credit</b> = the smaller of (earned income × phase-in rate) and the maximum credit.</li>
@@ -104,13 +105,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 </ol>
 <p>Why the larger of earned income and AGI? IRS Publication 596 shows this in its worked example: when AGI is different from earned income, the IRS worksheet looks up both amounts and the smaller credit applies.</p>
 <p>In Excel or Google Sheets, put earned income in B1, AGI in B2, the earned income amount in B3, the maximum credit in B4, the phase-out start in B5 and the income limit in B6, then type:</p>
-<p class="code">=IF(MAX(B1,B2)&gt;=B6,0,MAX(0,ROUND(MIN(B1*B4/B3,B4-B4/(B6-B5)*MAX(0,MAX(B1,B2)-B5)),0)))</p>
+<p class="code"><span class="nb">=IF(MAX(B1,</span><wbr><span class="nb">B2)&gt;=B6,</span><wbr><span class="nb">0,</span><wbr><span class="nb">MAX(0,</span><wbr><span class="nb">ROUND(MIN(B1*B4/B3,</span><wbr><span class="nb"><span class="nw">B4-B4</span>/(<span class="nw">B6-B5</span>)*MAX(0,</span><wbr><span class="nb">MAX(B1,</span><wbr><span class="nb">B2)-B5)),</span><wbr><span class="nb">0)))</span></p>
 <figure><img width="1200" height="768" src="img/2026-11-22_EITC_Estimate_2026/Fig02_Eligibility_Flow_EN.png" alt="Flowchart of the basic EITC checks: valid SSN, investment income limit, qualifying child tests, and for workers without a child the age 25 to 64 and US residence tests"><figcaption>Figure 3. A simplified check of the IRS basic rules before you estimate.</figcaption></figure>
 
 <h2>Three worked examples (example values)</h2>
 <table>
 <tr class="hd"><th>Example (2026)</th><th>Earned income</th><th>Phase-in credit</th><th>Reduction</th><th>Estimate</th></tr>
-<tr><td>A. Single parent, 1 child, W-2 job</td><td class="c">$28,000</td><td class="c">$4,427</td><td class="c">15.98% × $4,110 = $657</td><td class="c"><b>$3,770</b></td></tr>
+<tr><td>A. Single parent, 1 child, <span class="nw">W-2</span> job</td><td class="c">$28,000</td><td class="c">$4,427</td><td class="c">15.98% × $4,110 = $657</td><td class="c"><b>$3,770</b></td></tr>
 <tr><td>B. Married filing jointly, 2 children, wages $22,000 + side business $18,000</td><td class="c">$40,000</td><td class="c">$7,316</td><td class="c">21.06% × $8,840 = $1,862</td><td class="c"><b>$5,454</b></td></tr>
 <tr><td>C. Self-employed, no child, age 30</td><td class="c">$12,500</td><td class="c">$664</td><td class="c">7.65% × $1,640 = $125</td><td class="c"><b>$539</b></td></tr>
 </table>
@@ -139,7 +140,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>My child has no SSN. Can I still claim something?</h3>
 <p>According to the IRS, a child without a valid SSN does not count as a qualifying child for the EITC, but you may still qualify for the smaller credit for workers without a qualifying child if you meet those rules, including the age 25 to 64 test.</p>
 <h3>Is there anything new on the 2026 return?</h3>
-<p>The IRS says that beginning with tax year 2026, you may have to complete Schedule 3-A, Federal Public Benefit, if you claim the EITC. Check the Form 1040 instructions when you file.</p>
+<p>The IRS says that beginning with tax year 2026, you may have to complete Schedule <span class="nw">3-A</span>, Federal Public Benefit, if you claim the EITC. Check the Form 1040 instructions when you file.</p>
 <h3>What happens if a claim is denied?</h3>
 <p>IRS Publication 596 explains that if the credit was denied because of reckless or intentional disregard of the rules, you cannot claim it for the next 2 years, and for fraud, the next 10 years. After a denial you may need to attach Form 8862 to claim it again.</p>
 
@@ -155,23 +156,23 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>☐ Result confirmed with the IRS EITC Assistant or a licensed tax professional</li>
 </ul>
 
-<p>You can download the ready-made <b>EITC Estimator 2026-2027</b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
+<p>You can download the ready-made <b>EITC Estimator <span class="nw">2026-2027</span></b> for free in the <a href="#kit">Free kit download</a> box below (Excel + PDF guide, no sign-up).</p>
 
 <p class="fine"><b>Disclaimer:</b> This article is general educational information only. It is not tax, legal or financial advice, and it does not decide whether you qualify or guarantee any credit or refund amount. Tax rules change and individual facts matter, so please confirm your own situation with the IRS EITC Assistant on irs.gov or a licensed tax professional before you file. State credits are not covered.</p>
 
 <h3>Sources</h3>
 <ul>
-<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32, sec. 4.06 (2026 EITC amounts, $12,200 investment income limit)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables">IRS: Earned income and EITC tables (2026 and 2025 figures)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc">IRS: Who qualifies for the EITC (SSN, age, residency, Schedule 3-A)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/qualifying-child-rules">IRS: Qualifying child rules</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/tax-professionals/eitc-central/earned-income-self-employment-income-and-business-expenses">IRS: Earned income, self-employment income and business expenses</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/publications/p596">IRS Publication 596, Earned Income Credit (ITIN rule, worked example, disallowance, Form 8862)</a> — 확인일 2026-11-22</li>
-<li><a href="https://www.irs.gov/taxtopics/tc601">IRS Topic No. 601, Earned Income Credit</a> — 확인일 2026-11-22</li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. <span class="nw">2025-32</span>, sec. 4.06 (2026 EITC amounts, $12,200 investment income limit)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables">IRS: Earned income and EITC tables (2026 and 2025 figures)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc">IRS: Who qualifies for the EITC (SSN, age, residency, Schedule <span class="nw">3-A</span>)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/qualifying-child-rules">IRS: Qualifying child rules</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/tax-professionals/eitc-central/earned-income-self-employment-income-and-business-expenses">IRS: Earned income, self-employment income and business expenses</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/publications/p596">IRS Publication 596, Earned Income Credit (ITIN rule, worked example, disallowance, Form 8862)</a> — 확인일 <span class="nw">2026-11-22</span></li>
+<li><a href="https://www.irs.gov/taxtopics/tc601">IRS Topic No. 601, Earned Income Credit</a> — 확인일 <span class="nw">2026-11-22</span></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Estimator_2026_2027_EN.xlsx" download>Excel workbook (.xlsx)</a><small>EITC_Estimator_2026_2027_EN.xlsx · 22 KB</small></li><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Guide_2026_2027_EN.pdf" download>Step-by-step guide (PDF)</a><small>EITC_Guide_2026_2027_EN.pdf · 61 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
 <aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

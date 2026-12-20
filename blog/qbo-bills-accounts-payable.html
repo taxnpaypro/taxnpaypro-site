@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -151,8 +152,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>Intuit's year-end guide says to check vendor balances under <b>Reports → Standard reports</b> with <b>Accounts payable aging summary</b> or <b>Accounts payable aging detail</b>, and notes these reports are available in Essentials, Plus and Advanced. The columns mean:</p>
 <table><thead><tr><th>Column</th><th>Meaning (Intuit's help, summarized)</th><th>Sample values (Maple Table below, as of Dec 3)</th></tr></thead><tbody>
 <tr><td>Current</td><td>Not yet due</td><td>$180.00 (Prime Linen, due 12/05)</td></tr>
-<tr><td>1-30</td><td>1 to 30 days past the due date</td><td>$4,500.00 (rent, due 12/01)</td></tr>
-<tr><td>Later columns (31-60 etc.)</td><td>Amounts grouped by days past due; ranges can depend on report settings</td><td>$0.00</td></tr>
+<tr><td><span class="nw">1-30</span></td><td>1 to 30 days past the due date</td><td>$4,500.00 (rent, due 12/01)</td></tr>
+<tr><td>Later columns (<span class="nw">31-60</span> etc.)</td><td>Amounts grouped by days past due; ranges can depend on report settings</td><td>$0.00</td></tr>
 </tbody></table>
 <p>Per Intuit, aging is based on the <b>Due date</b>. A transaction with no due date is treated as due on receipt, so it shows as past due after just one day. That is why every bill needs terms and a due date. The A/P total on the aging report should equal Accounts Payable on the Balance Sheet for the same date. If it does not, look for journal entries posted straight to A/P.</p>
 <h2>8. Worked Example: November Payables at "Maple Table"</h2>
@@ -226,7 +227,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/vendor-management/applying-vendor-credits/L5WWJm80b_US_en_US">Intuit QuickBooks Help: Enter vendor credits and refunds in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/memorize-transactions/set-recurring-bill/L4i07ozSS_US_en_US">Intuit QuickBooks Help: How to set up a recurring bill</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/recurring-transactions/create-recurring-transactions-quickbooks-online/L3WoKX2R8_US_en_US">Intuit QuickBooks Help: Create recurring invoices and other transactions in QuickBooks Online</a></li>
-<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounts-payable-reports/aging-reports-current-1-30/L43pItdAj_US_en_US">Intuit QuickBooks Help: Why aging reports have both Current and 1-30</a></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounts-payable-reports/aging-reports-current-1-30/L43pItdAj_US_en_US">Intuit QuickBooks Help: Why aging reports have both Current and <span class="nw">1-30</span></a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/year-end-processes/year-end-guide-quickbooks-online/L12AH6Ukb_US_en_US">Intuit QuickBooks Help: Year-end guide for QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/community/getting-the-most-out-of-quickbooks-11/how-to-record-and-pay-bills-in-quickbooks-online-376025">QuickBooks Community (Community Manager post): How to Record and Pay Bills in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/online/simple-start/">Intuit: QuickBooks Online Simple Start page</a></li>
@@ -238,4 +239,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

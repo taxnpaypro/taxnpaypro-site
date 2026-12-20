@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -76,7 +77,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 
 <h2>1. The core rule: money the owner takes out is not an expense</h2>
 <p>Intuit's help describes an owner's draw account as an <b>equity account</b> that tracks company assets withdrawn to pay an owner. Because it is not an expense account, it does not appear on the P&amp;L; it shows on the Balance Sheet, reducing equity. If owner withdrawals are booked as expenses, profit looks smaller than it really is and it becomes hard to tell how the business is performing.</p>
-<p>IRS Publication 583 (Rev. 12-2024) advises opening a separate business checking account when you start a business, keeping it apart from your personal account, and using it only for business. It also gives the example of writing a check to yourself when you take money out for personal use, so there is a record. Intuit's help on personal funds likewise opens by recommending that you not mix business and personal money. The methods below are for keeping the books right when mixed transactions happen anyway.</p>
+<p>IRS Publication 583 (Rev. <span class="nw">12-2024</span>) advises opening a separate business checking account when you start a business, keeping it apart from your personal account, and using it only for business. It also gives the example of writing a check to yourself when you take money out for personal use, so there is a record. Intuit's help on personal funds likewise opens by recommending that you not mix business and personal money. The methods below are for keeping the books right when mixed transactions happen anyway.</p>
 <p class="note"><b>Tip</b> &nbsp; Account names vary by company: "Owner's draw," "Owner draws," "Partner distributions," "Owner investments," "Owner's investment," and so on. Use the names QBO created or your accountant chose, and avoid creating two accounts that do the same job.</p>
 
 <h2>2. The accounts depend on your business type</h2>
@@ -85,9 +86,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <thead><tr><th>Business type</th><th>How the owner takes money</th><th>Accounts commonly used in QBO</th><th>Watch out for</th></tr></thead>
 <tbody>
 <tr><td>Sole proprietorship</td><td>Owner's draw</td><td>Owner's draw, Owner investments (Equity)</td><td>Intuit's help says to pay a sole proprietor with an owner's draw, not a paycheck through payroll.</td></tr>
-<tr><td>Partnership</td><td>Distributions, guaranteed payments</td><td>Partner distributions, Partner contributions (Equity)</td><td>The IRS explains that partners are not employees, don't get a W-2 for distributions or guaranteed payments, and are reported on Schedule K-1.</td></tr>
-<tr><td>S corporation</td><td>Officer wages (W-2) plus distributions</td><td>Wages as payroll expense; distributions to a distributions account</td><td>The IRS says an S corporation must pay a shareholder-employee reasonable compensation before non-wage distributions.</td></tr>
-<tr><td>C corporation</td><td>Officer wages (W-2), dividends</td><td>Wages as payroll expense; dividends via Dividends/Retained earnings</td><td>Officers are generally employees; the IRS notes a loan to an officer without real loan terms may be treated as something else.</td></tr>
+<tr><td>Partnership</td><td>Distributions, guaranteed payments</td><td>Partner distributions, Partner contributions (Equity)</td><td>The IRS explains that partners are not employees, don't get a <span class="nw">W-2</span> for distributions or guaranteed payments, and are reported on Schedule <span class="nw">K-1</span>.</td></tr>
+<tr><td>S corporation</td><td>Officer wages (<span class="nw">W-2</span>) plus distributions</td><td>Wages as payroll expense; distributions to a distributions account</td><td>The IRS says an S corporation must pay a shareholder-employee reasonable compensation before non-wage distributions.</td></tr>
+<tr><td>C corporation</td><td>Officer wages (<span class="nw">W-2</span>), dividends</td><td>Wages as payroll expense; dividends via Dividends/Retained earnings</td><td>Officers are generally employees; the IRS notes a loan to an officer without real loan terms may be treated as something else.</td></tr>
 </tbody>
 </table>
 <p>S and C corporations often run the owner's wages through an outside payroll service; for that, see <a href="outside-payroll-quickbooks-payroll-clearing.html">Recording Outside Payroll with a Payroll Clearing Account</a>. The rest of this guide focuses on businesses that use an owner's draw, such as sole proprietorships and partnerships.</p>
@@ -152,7 +153,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p>When the business account repays you, categorize that transfer to <b>the same Owner investments account</b>, either from the bank feed or with a Check or Expense. The money in and the money back cancel out in that account, and the expense is recorded only once. Categorizing the repayment to Supplies again would double-count the cost.</p>
 <p>Intuit's "What is equity?" article also describes recording an owner-paid expense as a <b>liability</b> such as "Loan from owner" or "Due to owner" when the business plans to repay it, and reclassifying it to equity if the owner forgives it. Decide on one method with your accountant and use it consistently.</p>
 <figure><img src="img/2026-11-20_QBO_Owner_Draw/Fig03_Personal_Card_Expense_Flow_EN.png" alt="Flowchart for a business cost paid with a personal card: keep the receipt, enter an Expense, the cost shows on the P&amp;L, then record the repayment" width="1200" height="444" /><figcaption>Figure 3. Recording and repaying a business cost paid personally (illustration)</figcaption></figure>
-<p><b>If you're a corporation</b> &nbsp; In an S or C corporation the owner is usually an employee (an officer). IRS Publication 463 explains that if an employer's reimbursement arrangement doesn't meet the <b>accountable plan</b> rules (business connection, adequate accounting within a reasonable period, and returning any excess), the reimbursements are included in W-2 wages. Settle how the company reimburses you with your accountant first.</p>
+<p><b>If you're a corporation</b> &nbsp; In an S or C corporation the owner is usually an employee (an officer). IRS Publication 463 explains that if an employer's reimbursement arrangement doesn't meet the <b>accountable plan</b> rules (business connection, adequate accounting within a reasonable period, and returning any excess), the reimbursements are included in <span class="nw">W-2</span> wages. Settle how the company reimburses you with your accountant first.</p>
 
 <h2>8. Worked example: a fictional one-owner nail salon</h2>
 <p>Take one month at "Sunny Nail Studio," a fictional sole proprietorship (not a real business). Three transactions need cleaning up.</p>
@@ -234,4 +235,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,11 +71,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <main>
 <p class="meta">2026-11-15 · QuickBooks Online</p>
 <h1 class="t">인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법</h1>
-<div class="post"><p>인보이스를 보내는 것까지는 어렵지 않습니다. 문제는 그다음입니다. 고객이 절반만 보내 오고, 일부 품목을 깎아 달라고 하고, 이미 받은 돈 일부를 돌려줘야 하고, 어떤 고객은 금액보다 더 많이 보내기도 합니다. 이때마다 "입금"으로 그냥 기록하거나 인보이스 금액을 직접 고쳐 버리면, 외상매출금(Accounts Receivable, A/R) 잔액과 은행 잔액이 서로 맞지 않게 되고 월말 Reconcile에서 원인을 찾느라 시간이 걸립니다.</p>
-<p>이 글은 QuickBooks Online(QBO)에서 <b>Invoice → Receive payment</b>의 기본 흐름을 정리한 뒤, 부분 결제, 할인, 크레딧(Credit memo·Delayed credit), 환불(Refund receipt), 초과 입금, 받지 못할 돈(Bad debt)을 각각 어떤 거래로 기록해야 하는지 단계별로 설명합니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 "판매 흐름"과 바로 앞 글 <a href="qbo-estimates-to-invoices-korean.html">견적서(Estimate)에서 인보이스까지</a>의 다음 단계에 해당합니다.</p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 고객이 인보이스 금액을 나눠서 보내는 분&nbsp; ☐ 할인을 줄 때 인보이스 금액을 손으로 고쳐 온 분&nbsp; ☐ 환불을 그냥 "지출"로 기록해 매출이 부풀려진 것 같은 분&nbsp; ☐ 고객 잔액이 마이너스(−)로 나와 이유를 모르는 분&nbsp; ☐ 몇 달째 안 들어오는 인보이스를 어떻게 정리할지 고민인 분</p>
+<div class="post"><p>인보이스를 보내는 것까지는 어렵지 않습니다. 문제는 그다음입니다. 고객이 절반만 보내 오고, 일부 품목을 깎아 달라고 하고, 이미 받은 돈 일부를 돌려줘야 하고, 어떤 고객은 금액보다 더 많이 보내기도 합니다. 이때마다 "입금"으로 그냥 기록하거나 인보이스 금액을 직접 고쳐 버리면, <span class="nw">외상매출금(Accounts</span> Receivable, A/R) 잔액과 은행 잔액이 서로 맞지 않게 되고 월말 Reconcile에서 원인을 찾느라 시간이 걸립니다.</p>
+<p>이 글은 QuickBooks Online(<span class="nw">QBO)에서</span> <b>Invoice → Receive payment</b>의 기본 흐름을 정리한 뒤, 부분 결제, 할인, <span class="nw">크레딧(Credit</span> memo·Delayed credit), <span class="nw">환불(Refund</span> receipt), 초과 입금, 받지 못할 <span class="nw">돈(Bad</span> <span class="nw">debt)을</span> 각각 어떤 거래로 기록해야 하는지 단계별로 설명합니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 "판매 흐름"과 바로 앞 글 <a href="qbo-estimates-to-invoices-korean.html"><span class="nw">견적서(Estimate)에서</span> 인보이스까지</a>의 다음 단계에 해당합니다.</p>
+<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 고객이 인보이스 금액을 나눠서 보내는 분&nbsp; ☐ 할인을 줄 때 인보이스 금액을 손으로 고쳐 온 분&nbsp; ☐ 환불을 그냥 "지출"로 기록해 매출이 부풀려진 것 같은 분&nbsp; ☐ 고객 잔액이 <span class="nw">마이너스(−)로</span> 나와 이유를 모르는 분&nbsp; ☐ 몇 달째 안 들어오는 인보이스를 어떻게 정리할지 고민인 분</p>
 <h2>1. 기본 흐름: 인보이스는 "받을 돈", 입금 기록은 "받은 돈"</h2>
-<p>Intuit 도움말에 따르면 인보이스를 기록하면 고객이 갚아야 할 금액이 생기고, 아직 받지 못한 인보이스는 대차대조표의 외상매출금(A/R)에 쌓입니다. 고객이 돈을 보내면 <b>Receive payment</b>로 해당 인보이스에 입금을 연결해야 A/R이 줄어듭니다. 인보이스를 만들어 놓고 입금은 은행 피드에서 "매출"로 따로 추가하면, 매출이 두 번 잡히고 인보이스는 계속 미수로 남습니다.</p>
+<p>Intuit 도움말에 따르면 인보이스를 기록하면 고객이 갚아야 할 금액이 생기고, 아직 받지 못한 인보이스는 대차대조표의 <span class="nw">외상매출금(A/R)에</span> 쌓입니다. 고객이 돈을 보내면 <b>Receive payment</b>로 해당 인보이스에 입금을 연결해야 A/R이 줄어듭니다. 인보이스를 만들어 놓고 입금은 은행 피드에서 "매출"로 따로 추가하면, 매출이 두 번 잡히고 인보이스는 계속 미수로 남습니다.</p>
 <figure><img src="img/2026-11-15_QBO_Invoices_Payments_Credits/Fig01_Invoice_Payment_Flow_KR.png" alt="인보이스 작성, 발송, Receive payment, 은행 거래 확인으로 이어지는 흐름과 할인·크레딧·환불·못 받는 돈 네 가지 예외 상황을 정리한 흐름도" width="1200" height="500" /><figcaption>그림 1. 인보이스에서 입금까지의 기본 흐름과 예외 상황 (이해를 돕기 위한 그림, 실제 화면 아님)</figcaption></figure>
 <p>금액이 바뀌는 상황마다 쓰는 거래가 다릅니다. 아래 표를 먼저 보고 본문을 읽으면 이해가 빠릅니다.</p>
 <table><thead><tr><th>상황</th><th>사용하는 거래</th><th>장부 효과 (요약)</th></tr></thead><tbody>
@@ -87,15 +88,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><td>이미 결제된 인보이스를 환불 (반품 없음)</td><td><b>Credit memo + Expense</b> → Receive payment로 연결</td><td>A/R과 은행 잔액이 함께 맞춰짐</td></tr>
 <tr><td>끝내 받지 못할 돈</td><td><b>Bad debt</b> 처리 (Credit memo 방식)</td><td>손익계산서에 Bad debts 비용</td></tr>
 </tbody></table>
-<p class="note"><b>팁</b> &nbsp; 위 표의 "장부 효과"는 Intuit 도움말 설명을 요약한 것입니다. 세금 신고에서 어떻게 다뤄지는지는 장부 방식(현금주의·발생주의)과 상황에 따라 다르므로 회계사와 확인하십시오.</p>
+<p class="note"><b>팁</b> &nbsp; 위 표의 "장부 효과"는 Intuit 도움말 설명을 요약한 것입니다. 세금 신고에서 어떻게 다뤄지는지는 장부 <span class="nw">방식(현금주의·발생주의)과</span> 상황에 따라 다르므로 회계사와 확인하십시오.</p>
 <h2>2. 인보이스 만들기: 나중에 덜 고치려면</h2>
-<p>인보이스를 정확히 만들어 두면 이후 입금·크레딧 처리가 훨씬 단순해집니다. 고객과 상품·서비스 목록이 미리 등록되어 있으면 좋습니다(목록 정리는 <a href="qbo-import-customers-vendors-products-korean.html">고객·거래처·상품 목록, 엑셀로 한 번에 가져오기</a> 참고).</p>
+<p>인보이스를 정확히 만들어 두면 이후 입금·크레딧 처리가 훨씬 단순해집니다. 고객과 상품·서비스 목록이 미리 등록되어 있으면 <span class="nw">좋습니다(목록</span> 정리는 <a href="qbo-import-customers-vendors-products-korean.html">고객·거래처·상품 목록, 엑셀로 한 번에 가져오기</a> 참고).</p>
 <ol>
 <li><b>+ Create</b>(화면에 따라 <b>+ New</b>)를 누르고 <b>Invoice</b>를 고릅니다. 또는 <b>Sales</b>(Sales &amp; Get Paid) → <b>Invoices</b> → <b>New invoice</b>로 들어갑니다. 메뉴 위치가 다르면 검색창에 "invoice"를 입력하십시오.</li>
 <li>고객을 선택합니다. 목록에 없으면 <b>+ Add new</b>로 추가합니다.</li>
 <li><b>Invoice date</b>, <b>Terms</b>, <b>Due date</b>를 확인합니다. Terms의 "Net 30"은 30일 안에 지급하라는 뜻이며, 만기일 계산의 기준이 됩니다.</li>
 <li>줄마다 상품·서비스를 고르고 수량과 단가를 입력합니다.</li>
-<li>할인이 있으면 인보이스 하단의 <b>Discount</b> 칸에 넣습니다(3장 참고). 판매세 대상 품목이 있으면 Sales tax가 표시됩니다.</li>
+<li>할인이 있으면 인보이스 하단의 <b>Discount</b> 칸에 <span class="nw">넣습니다(3장</span> 참고). 판매세 대상 품목이 있으면 Sales tax가 표시됩니다.</li>
 <li>바로 보낼 때는 <b>Review and send</b>, 나중에 보낼 때는 <b>Save</b>를 누릅니다.</li>
 </ol>
 <p><b>주의</b> &nbsp; Intuit 안내에 따르면 인보이스 기능은 QuickBooks Online Free와 Lite 요금제에서 제한됩니다. 요금제별 기능과 가격은 자주 바뀌므로 현재 구독 화면에서 확인하십시오.</p>
@@ -114,7 +115,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><td>정액 할인 ($)</td><td>Discount 칸에서 $ 선택 후 금액 입력</td><td>"이번 건 $100 할인"</td><td>—</td></tr>
 <tr><td>할인 품목 (음수 줄)</td><td>할인용 상품·서비스를 만들고 단가를 음수로 입력</td><td>특정 프로모션 이름을 남기고 싶을 때</td><td>Intuit 안내상 이 방식은 정액만 가능하며 % 입력은 안 됨</td></tr>
 </tbody></table>
-<p>판매세가 있는 업종은 할인을 세금 계산 전에 적용할지 확인해야 합니다. Intuit 안내에 따르면 할인 칸 옆의 양쪽 화살표 아이콘으로 세금 칸과 할인 칸의 순서를 바꿀 수 있고, 이렇게 하면 할인이 판매세 계산 전에 적용됩니다. 어떤 순서가 맞는지는 주(州)와 할인 성격에 따라 다를 수 있으므로 해당 주의 판매세 안내를 확인하십시오(판매세는 시리즈 13편에서 따로 다룹니다).</p>
+<p>판매세가 있는 업종은 할인을 세금 계산 전에 적용할지 확인해야 합니다. Intuit 안내에 따르면 할인 칸 옆의 양쪽 화살표 아이콘으로 세금 칸과 할인 칸의 순서를 바꿀 수 있고, 이렇게 하면 할인이 판매세 계산 전에 적용됩니다. 어떤 순서가 맞는지는 <span class="nw">주(州)와</span> 할인 성격에 따라 다를 수 있으므로 해당 주의 판매세 안내를 <span class="nw">확인하십시오(판매세는</span> 시리즈 13편에서 따로 다룹니다).</p>
 <h2>4. 입금 기록과 부분 결제</h2>
 <h3>Receive payment 단계</h3>
 <ol>
@@ -146,26 +147,26 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>"Automatically apply credits" 설정 확인</h3>
 <p>Credit memo가 어디에 적용되는지는 <b>Settings ⚙ → Account and settings → Advanced</b> 탭의 <b>Automation</b> 섹션에 있는 <b>Automatically apply credits</b> 설정에 따라 달라집니다.</p>
 <ul>
-<li><b>켜져 있으면</b>: 크레딧이 가장 오래된 미결 인보이스에 자동으로 적용되고, 남으면 그다음 오래된 인보이스로 넘어갑니다. 미결 인보이스가 없으면 Credit memo는 미적용 상태로 남고 고객 잔액은 마이너스(−)로 표시됩니다.</li>
+<li><b>켜져 있으면</b>: 크레딧이 가장 오래된 미결 인보이스에 자동으로 적용되고, 남으면 그다음 오래된 인보이스로 넘어갑니다. 미결 인보이스가 없으면 Credit memo는 미적용 상태로 남고 고객 잔액은 <span class="nw">마이너스(−)로</span> 표시됩니다.</li>
 <li><b>꺼져 있으면</b>: Receive payment 화면에 <b>Credits</b> 영역이 나타나며, 어떤 인보이스에 언제 적용할지 직접 고릅니다. 적용하지 않으면 고객 잔액 리포트에 인보이스와 Credit memo가 둘 다 열린 상태로 보입니다.</li>
 </ul>
-<p>자동 적용을 끈 상태에서 수동으로 적용하려면 Receive payment에서 고객을 고르고, 인보이스와 Credit memo를 함께 체크한 뒤 인보이스의 PAYMENT 칸에 크레딧 금액을 넣습니다. 이때 실제로 받은 돈이 없으므로 Amount received 등은 비워 둡니다(Intuit 안내 기준).</p>
+<p>자동 적용을 끈 상태에서 수동으로 적용하려면 Receive payment에서 고객을 고르고, 인보이스와 Credit memo를 함께 체크한 뒤 인보이스의 PAYMENT 칸에 크레딧 금액을 넣습니다. 이때 실제로 받은 돈이 없으므로 Amount received 등은 비워 <span class="nw">둡니다(Intuit</span> 안내 기준).</p>
 <p><b>주의</b> &nbsp; Intuit 안내에 따르면 이전 기간의 인보이스에 Delayed credit을 넣으면 그 기간의 잔액이 바뀝니다. 이미 마감했거나 회계사에게 넘긴 기간이라면 날짜를 꼭 확인하십시오.</p>
 <h2>6. 환불: 반품이 있었는지부터 확인</h2>
 <figure><img src="img/2026-11-15_QBO_Invoices_Payments_Credits/Fig02_Refund_Credit_Decision_KR.png" alt="돈을 실제로 돌려주는지, 반품이 있었는지, 지금 잔액을 줄이는지에 따라 Refund receipt, Credit memo와 Expense, Credit memo, Delayed credit 중 하나를 고르는 판단 나무" width="1200" height="545" /><figcaption>그림 3. 환불·크레딧 거래 선택 판단 순서 (이해를 돕기 위한 그림)</figcaption></figure>
 <h3>A. 반품·취소된 상품이나 서비스의 환불: Refund receipt</h3>
 <ol>
-<li><b>+ Create</b> → <b>Refund receipt</b>(화면에 따라 Give refund)를 고릅니다.</li>
-<li>고객과 <b>Payment method</b>(환불 방법)를 고릅니다.</li>
+<li><b>+ Create</b> → <b>Refund receipt</b>(화면에 따라 Give <span class="nw">refund)를</span> 고릅니다.</li>
+<li>고객과 <b>Payment method</b>(환불 <span class="nw">방법)를</span> 고릅니다.</li>
 <li><b>Refund From</b>에서 고객의 돈이 입금됐던 은행 계정을 고릅니다.</li>
 <li>반품된 상품·서비스와 수량, 단가를 입력합니다.</li>
 <li><b>Save and close</b>를 누릅니다.</li>
 </ol>
-<p>Intuit 안내는 품목 환불에 Credit memo를 따로 또 만들지 말라고 강조합니다. 같은 환불이 두 번 기록되기 때문입니다. 또 Refund receipt는 장부에 "기록"만 할 뿐이므로, 수표 발행이나 외부 결제 서비스(카드 단말기, 온라인 결제 업체 등)에서의 실제 환불은 따로 처리해야 합니다.</p>
+<p>Intuit 안내는 품목 환불에 Credit memo를 따로 또 만들지 말라고 강조합니다. 같은 환불이 두 번 기록되기 때문입니다. 또 Refund receipt는 장부에 "기록"만 할 뿐이므로, 수표 발행이나 외부 결제 <span class="nw">서비스(카드</span> 단말기, 온라인 결제 업체 <span class="nw">등)에서의</span> 실제 환불은 따로 처리해야 합니다.</p>
 <h3>B. 반품 없이 이미 결제된 인보이스를 환불: Credit memo + Expense</h3>
 <ol>
 <li>인보이스 목록에서 해당 인보이스를 찾아 <b>More actions</b> → <b>Create a credit memo</b>로 Credit memo를 만듭니다. 금액은 환불할 만큼만 남깁니다.</li>
-<li><b>+ Create</b> → <b>Expense</b>로 환불 지출을 기록합니다. Payee는 고객, Payment account는 돈이 나간 은행 계정, Category는 Intuit 안내대로 외상매출금(A/R) 계정을 고릅니다.</li>
+<li><b>+ Create</b> → <b>Expense</b>로 환불 지출을 기록합니다. Payee는 고객, Payment account는 돈이 나간 은행 계정, Category는 Intuit 안내대로 <span class="nw">외상매출금(A/R)</span> 계정을 고릅니다.</li>
 <li><b>+ Create</b> → <b>Receive payment</b>에서 같은 고객을 고르고 Credit memo와 Expense를 함께 체크합니다. 둘이 서로 상쇄되어 합계가 $0이 되면 저장합니다.</li>
 </ol>
 <p>이렇게 하면 A/R과 은행 잔액이 함께 맞춰집니다. 환불이 은행 피드에 뜨면 새로 추가하지 말고 위 Expense와 Match합니다.</p>
@@ -180,7 +181,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>그 항목으로 Credit memo를 만들고, Receive payment에서 해당 인보이스에 적용합니다.</li>
 <li>손익계산서의 Bad debts 항목에 금액이 나타나는지 확인합니다.</li>
 </ol>
-<p><b>주의</b> &nbsp; Intuit 안내는 발생주의(accrual)로 장부를 쓰는 경우 이런 대손이 일정 조건에서 공제될 수 있다고 설명하면서, 처리 전에 회계사와 상의할 것을 권합니다. 현금주의 장부라면 애초에 매출로 신고되지 않은 금액일 수 있으므로 처리 방법이 달라질 수 있습니다. 반드시 회계사와 먼저 확인하십시오.</p>
+<p><b>주의</b> &nbsp; Intuit 안내는 <span class="nw">발생주의(accrual)로</span> 장부를 쓰는 경우 이런 대손이 일정 조건에서 공제될 수 있다고 설명하면서, 처리 전에 회계사와 상의할 것을 권합니다. 현금주의 장부라면 애초에 매출로 신고되지 않은 금액일 수 있으므로 처리 방법이 달라질 수 있습니다. 반드시 회계사와 먼저 확인하십시오.</p>
 <h2>9. 따라 해 보기: 한 인보이스에 부분 결제·크레딧·초과 입금이 모두 생긴 경우</h2>
 <p>가상의 케이터링 업체 "한빛 케이터링"이 고객 "Maple Office Group"에게 11월 1일 행사 케이터링을 청구했습니다. 판매세는 예시를 단순하게 하려고 생략했습니다.</p>
 <table><thead><tr><th>항목</th><th>수량</th><th>단가</th><th>금액 (예시 값 / Sample values)</th></tr></thead><tbody>
@@ -210,12 +211,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h2>11. 자주 묻는 질문 (FAQ)</h2>
 <h3>Q1. 고객 한 명이 인보이스 세 장을 한 번에 결제했습니다. 어떻게 기록하나요?</h3>
 <p>Receive payment에서 고객을 고르면 열린 인보이스가 모두 나타납니다. 해당 인보이스들을 체크하고 각 PAYMENT 칸 금액의 합계가 실제 받은 금액과 같은지 확인한 뒤 저장합니다. 이렇게 하면 은행 피드의 입금 한 건과 Match하기도 쉽습니다.</p>
-<h3>Q2. 고객 잔액이 마이너스(−)로 나옵니다. 오류인가요?</h3>
+<h3>Q2. 고객 잔액이 <span class="nw">마이너스(−)로</span> 나옵니다. 오류인가요?</h3>
 <p>대부분 미적용 크레딧이나 초과 입금이 남아 있다는 뜻입니다. 고객 화면에서 Credit memo나 미적용 입금을 찾아 다음 인보이스에 적용하거나 환불하십시오.</p>
 <h3>Q3. 카드 결제 수수료가 빠지고 입금됐습니다. 인보이스는 어떻게 처리하나요?</h3>
 <p>인보이스 금액은 그대로 두고, 은행에 실제로 들어온 금액과의 차이는 수수료 비용으로 기록하는 것이 일반적입니다. Intuit 안내에 따르면 QuickBooks Payments로 받은 결제는 QuickBooks가 해당 계정에 기록해 주고, 외부 결제 업체로 받은 결제는 직접 기록해야 합니다. 구체적인 방법은 결제 업체와 사용 중인 연동 방식에 따라 다르므로 회계 담당자와 정해 두십시오.</p>
 <h3>Q4. Credit memo와 Refund receipt 중 무엇을 써야 할지 헷갈립니다.</h3>
-<p>돈이 실제로 고객에게 나가면서 반품·취소된 품목이 있다면 Refund receipt, 돈은 나가지 않고 받을 금액만 줄여 주면 Credit memo입니다. 반품 없이 이미 결제된 인보이스를 환불하면 Credit memo와 Expense를 함께 씁니다(그림 3).</p>
+<p>돈이 실제로 고객에게 나가면서 반품·취소된 품목이 있다면 Refund receipt, 돈은 나가지 않고 받을 금액만 줄여 주면 Credit memo입니다. 반품 없이 이미 결제된 인보이스를 환불하면 Credit memo와 Expense를 함께 <span class="nw">씁니다(그림</span> 3).</p>
 <h3>Q5. 지난달 인보이스에 크레딧을 적용해도 되나요?</h3>
 <p>가능하지만 적용 날짜에 따라 이미 확인한 기간의 숫자가 바뀔 수 있습니다. 이미 마감했거나 세금 신고에 쓴 기간이라면 회계사와 먼저 상의하십시오.</p>
 <h2>12. 셀프 체크리스트</h2>
@@ -237,7 +238,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><a href="qbo-import-customers-vendors-products-korean.html">고객·거래처·상품 목록, 엑셀로 한 번에 가져오기</a></li>
 <li><a href="qbo-users-permissions-security-korean.html">직원·회계사 초대와 권한 설정</a></li>
 <li><a href="qbo-bank-feeds-match-add-rules-korean.html">QBO 은행 연결 완전 정리: Match·Add·Rule</a></li>
-<li><a href="qbo-estimates-to-invoices-korean.html">견적서(Estimate)에서 인보이스까지</a></li>
+<li><a href="qbo-estimates-to-invoices-korean.html"><span class="nw">견적서(Estimate)에서</span> 인보이스까지</a></li>
 <li><a href="undeposited-funds-cleanup-korean.html">Undeposited Funds 정리하기</a></li>
 <li><a href="duplicate-transactions-reconciliation-difference-korean.html">중복 거래와 Reconcile 차이 찾기</a></li>
 </ul>
@@ -260,4 +261,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

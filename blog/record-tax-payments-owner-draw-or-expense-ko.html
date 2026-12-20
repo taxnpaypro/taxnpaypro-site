@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -70,30 +71,30 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <main>
 <p class="meta">2026-11-16 · 회계</p>
 <h1 class="t">세금 납부, QuickBooks 어디에 기록할까? 대표 인출·부채·비용 구분법</h1>
-<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>연말에 장부를 열어 "Taxes"나 "Taxes &amp; Licenses" 계정을 보면, 성격이 전혀 다른 납부가 한곳에 섞여 있는 경우가 많습니다. 사장님 개인의 분기별 1040-ES, 직원 급여세 예치, 판매세, 재산세 고지서, IRS 가산세까지 모두 비용 하나로 들어가 있는 식입니다. 이렇게 되면 손익계산서가 실제보다 나빠 보이고, 급여세·판매세 부채 잔액은 끝까지 0이 되지 않으며, 연말 정리에 며칠이 걸립니다.</p>
+<div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>연말에 장부를 열어 "Taxes"나 "Taxes &amp; Licenses" 계정을 보면, 성격이 전혀 다른 납부가 한곳에 섞여 있는 경우가 많습니다. 사장님 개인의 분기별 <span class="nw">1040-ES</span>, 직원 급여세 예치, 판매세, 재산세 고지서, IRS 가산세까지 모두 비용 하나로 들어가 있는 식입니다. 이렇게 되면 손익계산서가 실제보다 나빠 보이고, 급여세·판매세 부채 잔액은 끝까지 0이 되지 않으며, 연말 정리에 며칠이 걸립니다.</p>
 <p>이 글에서는 QuickBooks Desktop, QuickBooks Online, 또는 엑셀만으로도 직접 할 수 있는 방법으로, 세금 납부 한 건 한 건을 어디에 어떻게 기록하는지 정리했습니다. 개인 2026년 마지막 예정세는 2027년 1월에 내야 하고, 바로 뒤에 급여 연말 서류가 이어집니다. 세무사에게 장부를 넘기기 전에 잘못 들어간 납부를 찾아 두면 훨씬 수월합니다.</p>
 
 <h2>핵심: 행선지는 세 곳뿐입니다</h2>
 <ul>
-<li><b>자본(대표 인출·배당)</b>: 회사 돈으로 낸 사장님 본인의 소득세.</li>
-<li><b>부채 정리</b>: 급여세와 판매세. 비용(또는 고객에게 받은 돈)은 이미 장부에 들어가 있기 때문입니다.</li>
-<li><b>비용</b>: 사업체가 직접 내야 하는 세금. 재산세, 면허·허가비, 주 법인세, 그리고 가산세(별도 계정).</li>
+<li><b><span class="nw">자본(대표</span> 인출·배당)</b>: 회사 돈으로 낸 사장님 본인의 소득세.</li>
+<li><b>부채 정리</b>: 급여세와 판매세. <span class="nw">비용(또는</span> 고객에게 받은 <span class="nw">돈)은</span> 이미 장부에 들어가 있기 때문입니다.</li>
+<li><b>비용</b>: 사업체가 직접 내야 하는 세금. 재산세, 면허·허가비, 주 법인세, 그리고 <span class="nw">가산세(별도</span> 계정).</li>
 </ul>
 <figure><img width="1200" height="649" src="img/2026-11-16_Record-Tax-Payments-Owner-Draw-or-Expense/Fig01_Decision_Flow_KR.png" alt="세금 납부가 대표 인출인지 부채 납부인지 사업 비용인지 정하는 네 가지 질문 흐름도"><figcaption>그림 1. 네 가지 질문으로 세금 납부의 행선지를 정합니다.</figcaption></figure>
 
 <h2>1단계: 납부마다 네 가지를 물어보세요</h2>
 <ol>
-<li><b>누구의 세금인가?</b> 사장님의 1040, 1040-ES, 개인 주 소득세는 회사 계좌로 냈더라도 개인 세금입니다. 사업 비용이 아닙니다.</li>
+<li><b>누구의 세금인가?</b> 사장님의 1040, <span class="nw">1040-ES</span>, 개인 주 소득세는 회사 계좌로 냈더라도 개인 세금입니다. 사업 비용이 아닙니다.</li>
 <li><b>이미 받았거나 떼어 둔 돈인가?</b> 판매세는 손님에게 받은 돈이고, 급여 원천징수는 직원 급여에서 뗀 돈입니다. 납부하면 부채가 줄어들 뿐입니다. 고용주 부담분 급여세도 급여를 처리할 때 이미 비용으로 잡혔으므로, 예치할 때 또 비용으로 넣으면 두 번 잡힙니다.</li>
-<li><b>사업 형태는?</b> 개인사업자는 Owner's Draw(대표 인출), 파트너십은 해당 파트너의 분배금, S 법인은 Shareholder Distributions(주주 배당)로 기록합니다. S 법인은 배당이 지분 비율대로 나가도록 맞춰 두는 것이 좋습니다. C 법인은 원칙적으로 사장님 개인 세금을 내 주면 안 됩니다. 냈다면 주주 대여금(Loan to Shareholder)으로 두고, 갚을지 급여로 처리할지 세무사와 상의하세요.</li>
-<li><b>누구 돈으로 냈나?</b> 사업 세금을 사장님 개인 카드로 냈다면, 비용은 기록하되 은행 대신 대표 출자금(법인은 대표 차입금)으로 처리합니다. 개인 세금을 개인 돈으로 냈다면 장부에 넣지 않습니다.</li>
+<li><b>사업 형태는?</b> 개인사업자는 Owner's Draw(대표 인출), 파트너십은 해당 파트너의 분배금, S 법인은 Shareholder Distributions(주주 <span class="nw">배당)로</span> 기록합니다. S 법인은 배당이 지분 비율대로 나가도록 맞춰 두는 것이 좋습니다. C 법인은 원칙적으로 사장님 개인 세금을 내 주면 안 됩니다. 냈다면 주주 <span class="nw">대여금(Loan</span> to <span class="nw">Shareholder)으로</span> 두고, 갚을지 급여로 처리할지 세무사와 상의하세요.</li>
+<li><b>누구 돈으로 냈나?</b> 사업 세금을 사장님 개인 카드로 냈다면, 비용은 기록하되 은행 대신 대표 <span class="nw">출자금(법인은</span> 대표 <span class="nw">차입금)으로</span> 처리합니다. 개인 세금을 개인 돈으로 냈다면 장부에 넣지 않습니다.</li>
 </ol>
 
-<h2>2단계: 한 장짜리 지도 만들기(예시)</h2>
+<h2>2단계: 한 장짜리 지도 <span class="nw">만들기(예시)</span></h2>
 <p>S 법인 예시입니다. 금액은 모두 예시입니다.</p>
 <table>
-<tr class="hd"><th>납부(예시)</th><th class="r">금액</th><th>기록할 계정</th><th>손익계산서?</th></tr>
-<tr><td>사장님 1040-ES(2개 분기)</td><td class="r">$9,000</td><td>Shareholder Distributions(자본)</td><td>아니요</td></tr>
+<tr class="hd"><th><span class="nw">납부(예시)</span></th><th class="r">금액</th><th>기록할 계정</th><th>손익계산서?</th></tr>
+<tr><td>사장님 <span class="nw">1040-ES</span>(2개 분기)</td><td class="r">$9,000</td><td>Shareholder Distributions(자본)</td><td>아니요</td></tr>
 <tr><td>사장님 주 예정세</td><td class="r">$1,200</td><td>Shareholder Distributions(자본)</td><td>아니요</td></tr>
 <tr><td>941 급여세 예치</td><td class="r">$7,720</td><td>Payroll Liabilities(부채)</td><td>아니요</td></tr>
 <tr><td>분기 판매세</td><td class="r">$2,315</td><td>Sales Tax Payable(부채)</td><td>아니요</td></tr>
@@ -107,10 +108,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>QuickBooks Online(처음 쓰시는 분도 그대로 따라 하세요)</h3>
 <p>새 화면은 <b>All apps</b>에서 시작하고, 이전 화면은 왼쪽 메뉴에 같은 항목이 있습니다. 아래 경로는 Intuit 도움말 기준입니다.</p>
 <ul>
-<li><b>사장님 개인 세금:</b> 먼저 Chart of accounts에서 Equity 계정(Owner's Draw 또는 Shareholder Distributions)을 만듭니다. 그다음 <b>+ New &gt; Expense</b>에서 Payee는 IRS(또는 주), 결제 계좌는 사업 계좌, Category는 그 자본 계정, 메모에 "2026 Q4 1040-ES"처럼 적습니다.</li>
-<li><b>급여세 예치(QuickBooks Online Payroll):</b> <b>Payroll &gt; Payroll taxes &gt; Payments</b>로 갑니다. 목록에 있으면 화살표에서 <b>Mark as paid</b>, 없으면 <b>Record tax payments (prior tax history)</b> &gt; <b>Add Payment</b>에서 세금 종류·기간·날짜·금액을 넣고 <b>Submit payment</b>.</li>
+<li><b>사장님 개인 세금:</b> 먼저 Chart of accounts에서 Equity <span class="nw">계정(Owner's</span> Draw 또는 Shareholder D<span class="nw">istributions)을</span> 만듭니다. 그다음 <b>+ New &gt; Expense</b>에서 Payee는 IRS(또는 주), 결제 계좌는 사업 계좌, Category는 그 자본 계정, 메모에 "2026 Q4 <span class="nw">1040-ES</span>"처럼 적습니다.</li>
+<li><b>급여세 <span class="nw">예치(QuickBooks</span> Online Payroll):</b> <b>Payroll &gt; Payroll taxes &gt; Payments</b>로 갑니다. 목록에 있으면 화살표에서 <b>Mark as paid</b>, 없으면 <b>Record tax payments (prior tax history)</b> &gt; <b>Add Payment</b>에서 세금 종류·기간·날짜·금액을 넣고 <b>Submit payment</b>.</li>
 <li><b>판매세:</b> <b>Sales Tax &gt; Overview</b>에서 신고 건을 찾아 <b>Review sales tax</b> → <b>Record payment</b>.</li>
-<li><b>사업 세금을 개인 돈으로 낸 경우:</b> <b>+ New &gt; Journal entry</b>로 비용 차변, 대표 출자금(또는 Loan from Owner) 대변.</li>
+<li><b>사업 세금을 개인 돈으로 낸 경우:</b> <b>+ New &gt; Journal entry</b>로 비용 차변, 대표 <span class="nw">출자금(또는</span> Loan from Owner) 대변.</li>
 </ul>
 <h3>QuickBooks Desktop</h3>
 <ul>
@@ -122,20 +123,20 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <p><b>은행 피드 팁:</b> 은행 내역의 기관 이름 하나에 여러 세금이 섞입니다. 세금 납부에는 자동 은행 규칙을 만들지 말고 지도를 보며 한 건씩 분류하세요.</p>
 
 <h2>4단계: 이미 잘못 들어간 납부 찾아 고치기</h2>
-<p>세금 관련 비용 계정마다 <b>Transaction Detail by Account</b>(또는 QuickReport)를 실행하고, 납부처가 IRS나 주인 건을 찾습니다. 엑셀이나 구글 시트에 날짜, 납부처, 세금 종류, 금액, 행선지 열을 만들어 옮긴 뒤, 행선지별 합계를 냅니다.</p>
-<p class="code">=SUMIFS($D:$D,$E:$E,"Owner draw")<br>=SUMIFS($D:$D,$E:$E,"Liability")<br>=SUMIFS($D:$D,$E:$E,"Expense")</p>
-<p>행선지 열은 작은 규칙표(H열 세금 종류, I열 행선지)를 만들어 <span class="mono">=IFERROR(VLOOKUP(C2,$H$2:$I$20,2,FALSE),"CHECK")</span>로 채우면 됩니다. CHECK가 뜨는 줄만 따로 보세요.</p>
+<p>세금 관련 비용 계정마다 <b>Transaction Detail by Account</b>(또는 <span class="nw">QuickReport)를</span> 실행하고, 납부처가 IRS나 주인 건을 찾습니다. 엑셀이나 구글 시트에 날짜, 납부처, 세금 종류, 금액, 행선지 열을 만들어 옮긴 뒤, 행선지별 합계를 냅니다.</p>
+<p class="code"><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Owner draw")</span><br><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Liability")</span><br><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Expense")</span></p>
+<p>행선지 열은 작은 <span class="nw">규칙표(H열</span> 세금 종류, I열 <span class="nw">행선지)를</span> 만들어 <span class="mono"><span class="nb">=IFERROR(VLOOKUP(C2,</span><wbr><span class="nb">$H$2:$I$20,</span><wbr><span class="nb">2,</span><wbr><span class="nb">FALSE),</span><wbr><span class="nb">"CHECK")</span></span>로 채우면 됩니다. CHECK가 뜨는 줄만 따로 보세요.</p>
 <table>
-<tr class="hd"><th>계정(예시)</th><th class="r">내 목록</th><th class="r">QuickBooks 금액</th><th class="r">차이</th></tr>
+<tr class="hd"><th><span class="nw">계정(예시)</span></th><th class="r">내 목록</th><th class="r">QuickBooks 금액</th><th class="r">차이</th></tr>
 <tr><td>Shareholder Distributions</td><td class="r">$10,200</td><td class="r">$0</td><td class="r b">-$10,200</td></tr>
 <tr><td>Taxes &amp; Licenses</td><td class="r">$665</td><td class="r">$10,865</td><td class="r b">+$10,200</td></tr>
 <tr><td>Payroll Liabilities(급여세 납부 전체, 환급 $60 차감)</td><td class="r">$9,060</td><td class="r">$9,060</td><td class="r">OK</td></tr>
 </table>
 <p>이 예시는 사장님 예정세 $10,200을 Taxes &amp; Licenses로 넣은 경우입니다. 분개 하나로 고칩니다: Shareholder Distributions 차변 $10,200, Taxes &amp; Licenses 대변 $10,200. 이미 마감했거나 신고를 마친 연도라면 고치기 전에 세무사와 먼저 상의하세요.</p>
-<figure><img width="1200" height="538" src="img/2026-11-16_Record-Tax-Payments-Owner-Draw-or-Expense/Fig02_Before_After_KR.png" alt="수정 전후 예시: 대표 예정세를 주주 배당으로 옮기자 Taxes and Licenses가 10,865달러에서 665달러로 줄어듦"><figcaption>그림 2. 수정 전후 손익계산서 예시(예시 금액).</figcaption></figure>
+<figure><img width="1200" height="538" src="img/2026-11-16_Record-Tax-Payments-Owner-Draw-or-Expense/Fig02_Before_After_KR.png" alt="수정 전후 예시: 대표 예정세를 주주 배당으로 옮기자 Taxes and Licenses가 10,865달러에서 665달러로 줄어듦"><figcaption>그림 2. 수정 전후 손익계산서 <span class="nw">예시(예시</span> 금액).</figcaption></figure>
 
 <h2>5단계: 환급은 거꾸로, 같은 계정으로</h2>
-<p>환급금은 납부할 때 쓴 계정으로 되돌립니다. 기관이 이자를 붙여 줬다면 입금을 두 줄로 나눠, 세금 부분은 원래 계정, 이자 부분은 Interest Income으로 넣습니다. Online은 <b>+ New &gt; Bank deposit</b>, Desktop은 <b>Banking &gt; Make Deposits</b>(급여세는 Deposit Refund Liabilities)를 씁니다.</p>
+<p>환급금은 납부할 때 쓴 계정으로 되돌립니다. 기관이 이자를 붙여 줬다면 입금을 두 줄로 나눠, 세금 부분은 원래 계정, 이자 부분은 Interest Income으로 넣습니다. Online은 <b>+ New &gt; Bank deposit</b>, Desktop은 <b>Banking &gt; Make Deposits</b>(급여세는 Deposit Refund <span class="nw">Liabilities)를</span> 씁니다.</p>
 <figure><img width="1200" height="575" src="img/2026-11-16_Record-Tax-Payments-Owner-Draw-or-Expense/Fig03_Timeline_KR.png" alt="2026년 12월부터 2027년 9월까지 예정세, 급여 서류, 신고서 주요 연방 기한 타임라인"><figcaption>그림 3. 달력 연도 기준 주요 연방 기한. 날짜는 IRS.gov에서 꼭 확인하세요.</figcaption></figure>
 <p>납부는 돈이 계좌에서 나간 날짜로 기록합니다. 2026년 4분기 예정세를 2027년 1월에 냈다면 2027년 1월 거래이고, 메모에 "2026 Q4"라고 적어 둡니다.</p>
 
@@ -157,25 +158,25 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <h3>주 PTET 납부는 어디에 넣나요?</h3>
 <p>세무사가 찾기 쉽도록 별도 비용 계정에 넣으세요. PTET는 신고 방법이 특별하므로 처리 방법은 세무사와 확인하세요.</p>
 <h3>사업 면허비를 사장님 개인 카드로 냈어요.</h3>
-<p>분개로 면허비 비용을 기록하고, 사업 계좌가 아니라 대표 출자금(법인은 대표 차입금)으로 대변 처리합니다.</p>
+<p>분개로 면허비 비용을 기록하고, 사업 계좌가 아니라 대표 <span class="nw">출자금(법인은</span> 대표 <span class="nw">차입금)으로</span> 대변 처리합니다.</p>
 
 <h2>점검표</h2>
 <ul>
-<li>올해 세금 납부를 빠짐없이 모았다(은행·카드, IRS·주 온라인 계정).</li>
+<li>올해 세금 납부를 빠짐없이 <span class="nw">모았다(은행·카드,</span> IRS·주 온라인 계정).</li>
 <li>비용 계정에 사장님 소득세가 없다.</li>
 <li>마지막 예치 후 Payroll Liabilities와 Sales Tax Payable이 거의 0이다.</li>
 <li>가산세는 별도 계정에 있다.</li>
 <li>환급금은 원래 계정으로, 이자는 Interest Income으로 넣었다.</li>
 <li>내 목록 합계가 QuickBooks 계정 합계와 맞다.</li>
 </ul>
-<p>위 과정을 그대로 해 주는 <b>세금 납부 기록 지도 2026(Tax Payment Recording Map 2026)</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 있습니다(엑셀 + PDF 가이드).</p>
+<p>위 과정을 그대로 해 주는 <b>세금 납부 기록 지도 2026(Tax Payment Recording Map 2026)</b>은 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 <p class="fine"><i>이 글은 교육용 정보이며 세무·법률 자문이 아닙니다. 주와 상황에 따라 규정이 다르니 처리 방법은 담당 세무사와 확인하세요. QuickBooks는 Intuit Inc.의 등록 상표이며, BIZLEX는 Intuit 추천 파트너로 소개 수수료를 받을 수 있으며, 이 글은 Intuit의 승인을 받은 것이 아닙니다. QuickBooks is a registered trademark of Intuit Inc.</i></p>
 <h3>출처</h3>
 <ul>
 <li>Intuit: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/prior-payroll/recording-prior-tax-payments/L5ohwtjAk_US_en_US">Record tax payments made outside of QuickBooks Online Payroll</a></li>
 <li>Intuit: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/pay-sales-taxes/file-sales-tax-return-record-tax-payment-online/L7ZeSlAr1_US_en_US">File your sales tax return and record sales tax payments in QuickBooks Online</a></li>
 <li>Intuit: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/payroll-setup/record-payroll-liability-refund-check/L44T8jLTp_US_en_US">Handle a payroll tax refund from an agency in QuickBooks Desktop Payroll</a></li>
-<li>IRS: <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf">2026 Form 1040-ES</a>, <a href="https://www.irs.gov/pub/irs-pdf/p509.pdf">Publication 509 (2026)</a></li>
+<li>IRS: <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf">2026 Form <span class="nw">1040-ES</span></a>, <a href="https://www.irs.gov/pub/irs-pdf/p509.pdf">Publication 509 (2026)</a></li>
 <li>Intuit 커뮤니티: <a href="https://quickbooks.intuit.com/learn-support/en-us/taxes/s-corp-tax-payments/00/1312673">S corp tax payments</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/banking/owner-s-draw-corporation-for-personal-income-tax/00/1527073">Owner's draw for personal income tax</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-do-treat-an-irs-tax-payment-in-quickbooks-for-an-llc-since/00/1601539">IRS tax payment for an LLC</a></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/tax-payment-recording-map-2026/Tax_Payment_Recording_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Tax_Payment_Recording_Guide_2026_EN_KR.pdf · 472 KB</small></li><li><a href="/downloads/tax-payment-recording-map-2026/Tax_Payment_Recording_Map_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Tax_Payment_Recording_Map_2026_EN_KR.xlsx · 57 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요. QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p></section></div>
@@ -183,4 +184,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

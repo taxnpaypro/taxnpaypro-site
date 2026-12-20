@@ -21,12 +21,12 @@
 :root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .meta{font-size:14px;color:var(--muted);margin:0 0 10px}
 h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
 main img{max-width:100%;height:auto}
-main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
 .post{font-size:17px;line-height:1.75;color:var(--ink)}
 .post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
 .post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
@@ -46,8 +46,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
 .post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
 .post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
-.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
 .conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
@@ -101,7 +102,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <tr><td>On-time benefit</td><td>0.25% collection allowance on sales tax</td><td>No discount mentioned on the CDTFA pages we checked (check with the state)</td><td>0.5% timely filing discount; extra 1.25% for prepaying</td></tr>
 <tr><td>No sales in a period</td><td>A return is required each period even with no taxable sales</td><td>A return is required by the due date even with no sales (no $0 payment needed)</td><td>Not stated on the pages we checked (check with the state)</td></tr>
 <tr><td>Late</td><td>Graduated penalty of 2% to 10%; interest 0.75% per month</td><td>Check with the state</td><td>$50 per late report; 5% if 1–30 days late, 10% after 30 days; interest starts 61 days after the due date</td></tr>
-<tr><td>Resale certificate</td><td>Check the Department's forms</td><td>CDTFA-230 (General Resale Certificate)</td><td>Form 01-339</td></tr>
+<tr><td>Resale certificate</td><td>Check the Department's forms</td><td><span class="nw">CDTFA-230</span> (General Resale Certificate)</td><td>Form <span class="nw">01-339</span></td></tr>
 <tr><td>Online filing</td><td>My Nevada Tax</td><td>CDTFA online services</td><td>Webfile (free electronic filing)</td></tr>
 </tbody></table>
 <p><b>Nevada sellers, take note</b> &nbsp; In a January 23, 2026 release, the Nevada Department of Taxation announced that sales and use tax returns are now due on the 20th of the month after the period instead of the last day (AB 594). Filing at month-end out of habit now means filing late. The Department's home page also says electronic submission of tax documents and payments will be required starting December 7, 2026, so if you have been filing on paper, set up your My Nevada Tax account now.</p>
@@ -124,14 +125,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <table><thead><tr><th>Setting</th><th>Sample values</th><th>Document to check</th></tr></thead><tbody>
 <tr><td>Agency</td><td>Nevada Department of Taxation</td><td>Permit registration confirmation</td></tr>
 <tr><td>Filing frequency</td><td>Monthly (assuming taxable sales over $10,000 a month)</td><td>Department notice / My Nevada Tax account</td></tr>
-<tr><td>Start date</td><td>2026-01-01</td><td>Permit effective date</td></tr>
+<tr><td>Start date</td><td><span class="nw">2026-01-01</span></td><td>Permit effective date</td></tr>
 <tr><td>Reporting method</td><td>Accrual</td><td>State reporting basis and your accountant's guidance</td></tr>
 <tr><td>Additional agency</td><td>California CDTFA (quarterly), assuming the remote-seller threshold was passed</td><td>CDTFA registration confirmation</td></tr>
 </tbody></table>
 <h3>Step 3. Assign sales tax categories to products and services</h3>
 <p>Automated sales tax looks at the customer's exempt status, where you sell or ship, and each product's <b>sales tax category</b>. Open each item in Products and services and assign a category. Taxability of services in particular varies by state, so check state guidance for anything unclear. If your item list lives in a spreadsheet, see <a href="qbo-import-customers-vendors-products.html">importing customers, vendors and products</a>.</p>
 <h3>Step 4. Mark tax-exempt customers</h3>
-<p>Wholesale customers buying for resale and exempt organizations should be marked exempt on the customer record. In the manual sales tax screens, that's the <b>This customer is tax exempt</b> checkbox under Edit → Additional info; labels can differ by plan and screen version. The QBO checkbox is not the exemption itself: collect and keep a resale certificate such as California's CDTFA-230 or Texas Form 01-339. Exempt sales without a certificate can become a problem in an audit.</p>
+<p>Wholesale customers buying for resale and exempt organizations should be marked exempt on the customer record. In the manual sales tax screens, that's the <b>This customer is tax exempt</b> checkbox under Edit → Additional info; labels can differ by plan and screen version. The QBO checkbox is not the exemption itself: collect and keep a resale certificate such as California's <span class="nw">CDTFA-230</span> or Texas Form <span class="nw">01-339</span>. Exempt sales without a certificate can become a problem in an audit.</p>
 <h3>Step 5. Check tax on each sale</h3>
 <ol>
 <li>On an invoice or sales receipt, confirm the <b>Location of sale</b>.</li>
@@ -200,7 +201,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li>☐ The agencies in QBO match the states where you hold a permit</li>
 <li>☐ Each agency's frequency, start date and cash/accrual method match the state's notice</li>
 <li>☐ Every product and service has a sales tax category</li>
-<li>☐ You keep a resale certificate for every exempt customer (CA: CDTFA-230; TX: 01-339)</li>
+<li>☐ You keep a resale certificate for every exempt customer (CA: <span class="nw">CDTFA-230</span>; TX: <span class="nw">01-339</span>)</li>
 <li>☐ Sales are recorded as invoices or sales receipts, not only as bank deposits</li>
 <li>☐ You reviewed taxable and non-taxable sales on the liability report before filing</li>
 <li>☐ Discounts and penalties were adjusted to Other Income or expense accounts</li>
@@ -247,11 +248,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <li><a href="https://cdtfa.ca.gov/taxes-and-fees/know-your-rate.htm">CDTFA: Know Your Sales and Use Tax Rate</a></li>
 <li><a href="https://cdtfa.ca.gov/industry/local-and-district-retailer-taxes/getting-started.htm">CDTFA: Local and District Tax Guide for Retailers</a></li>
 <li><a href="https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-returns-filing-dates.htm">CDTFA: Filing Dates for Sales and Use Tax Returns</a></li>
-<li><a href="https://cdtfa.ca.gov/formspubs/cdtfa367sut.pdf">CDTFA-367-SUT: Quarterly Prepayment Due Dates</a></li>
+<li><a href="https://cdtfa.ca.gov/formspubs/cdtfa367sut.pdf"><span class="nw">CDTFA-367-SUT</span>: Quarterly Prepayment Due Dates</a></li>
 <li><a href="https://comptroller.texas.gov/taxes/sales/">Texas Comptroller: Sales and Use Tax</a></li>
 <li><a href="https://comptroller.texas.gov/taxes/sales/faq/report-pay.php">Texas Comptroller: Sales Tax FAQ – Reporting and Paying</a></li>
 <li><a href="https://comptroller.texas.gov/taxes/file-pay/due-dates.php">Texas Comptroller: Due Dates for Taxes, Fees and Information Reports</a></li>
-<li><a href="https://comptroller.texas.gov/taxes/publications/94-105.php">Texas Comptroller: Local Sales and Use Tax Collection (94-105)</a></li>
+<li><a href="https://comptroller.texas.gov/taxes/publications/94-105.php">Texas Comptroller: Local Sales and Use Tax Collection (<span class="nw">94-105</span>)</a></li>
 <li><a href="https://comptroller.texas.gov/taxes/sales/remote-sellers-marketplace-faq.php">Texas Comptroller: Remote Sellers and Marketplace FAQ</a></li>
 <li><a href="https://comptroller.texas.gov/taxes/sales/faq/local.php">Texas Comptroller: Local Sales and Use Tax FAQ</a></li>
 </ul>
@@ -260,4 +261,4 @@ main table{display:block;max-width:100%;overflow-x:auto} main pre,main p{max-wid
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a></p>
 </main>
-<!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
