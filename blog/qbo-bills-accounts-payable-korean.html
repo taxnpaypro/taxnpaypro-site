@@ -172,7 +172,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>은행 피드에 출금 두 건이 내려오면 각각 Bill Payment에 Match합니다.</li>
 </ol>
 <figure><img src="img/2026-11-16_QBO_Bills_Accounts_Payable/Fig03_AP_Before_After_KR.png" alt="같은 2,400달러 청구서를 Bill 입력 후 Expense로 또 기록했을 때와 Pay bills로 처리했을 때의 비용, A/P 잔액, 은행 잔액, aging 보고서, 은행 피드 결과 비교 표" width="1200" height="454" /><figcaption>그림 4. 잘못된 방법과 올바른 방법 비교 (예시 값)</figcaption></figure>
-<h2>9. 자주 하는 실수</h2>
+<h2>9. 외상매입금이 실제 갚을 돈과 달라지는 이유</h2>
 <ul>
 <li><b>Bill을 Expense나 Check로 다시 갚기</b>: 비용이 두 번 잡히고 Bill은 계속 미지급으로 남습니다. 이미 그렇게 했다면 중복 거래를 찾아 정리해야 합니다. <a href="duplicate-transactions-reconciliation-difference-korean.html">중복 거래와 Reconcile 차이 찾기</a>가 도움이 됩니다.</li>
 <li><b>은행 피드에서 Add 누르기</b>: 이미 Pay bills로 기록한 출금을 Add로 새로 만들면 같은 결과가 생깁니다. 금액과 거래처가 같은 Bill Payment가 있으면 Match를 고릅니다.</li>
@@ -192,17 +192,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>보통은 명세서에 적힌 개별 <span class="nw">청구서(Invoice)를</span> Bill로 입력하고, 명세서는 A/P 잔액이 맞는지 대조하는 데 씁니다. 명세서 합계를 한 건으로 입력하면 이미 입력한 청구서와 겹칠 수 있습니다.</p>
 <h3>Q5. 1099를 받아야 하는 거래처는 어떻게 관리하나요?</h3>
 <p>거래처 정보에 1099 대상 여부를 표시해 두면 연말에 지급 합계를 모으기 쉽습니다. 1099 기준 금액과 주별 신고는 연말 정리를 다룰 16편에서 공식 자료를 확인해 정리할 예정입니다.</p>
-<h2>11. 셀프 체크리스트</h2>
-<ul>
-<li>☐ 외상으로 받는 거래처는 Bill로, 바로 낸 비용은 Expense나 Check로 기록하고 있다</li>
-<li>☐ 모든 Bill에 Terms, Due date, Bill no.가 들어 있다</li>
-<li>☐ 이미 입력한 Bill은 Pay bills로만 지급 처리한다</li>
-<li>☐ 은행 피드의 지급 출금은 Add가 아니라 Match로 처리한다</li>
-<li>☐ 반품·할인은 원래 비용 계정으로 Vendor credit을 입력했다</li>
-<li>☐ 매달 같은 Bill은 반복 <span class="nw">템플릿(Scheduled</span> 또는 <span class="nw">Reminder)으로</span> 만들어 두었다</li>
-<li>☐ 월말에 Accounts payable aging summary와 Balance Sheet의 A/P 잔액이 맞는지 확인한다</li>
-<li>☐ 91일 이상 지난 Bill이 실제로 남은 빚인지, 이미 낸 것인지 확인했다</li>
-</ul>
+
 <h2>함께 보면 좋은 글</h2>
 <ul>
 <li><a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드: 처음 시작할 때 꼭 알아야 할 10가지</a></li>

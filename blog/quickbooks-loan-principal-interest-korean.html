@@ -99,7 +99,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-11-09_Loan_Payment_Split/Fig03_Tie_Out_Decision_KR.png" alt="연말 대출 잔액 대사 결정 트리: 두 차이가 같으면 분리 오류, 잔액만 다르면 누락이나 중복, 이자만 다르면 수수료나 일할 이자" width="1200" height="502" /><figcaption>그림 3. 차이가 나면 어디를 볼지 정하는 결정 트리.</figcaption></figure>
 <h2>6. 특수한 경우</h2>
 <ul><li><b>이자만 내는 <span class="nw">기간(Interest-o</span>nly)</b>: 그 기간의 상환금은 전액 이자입니다. 원금 줄은 0이고, 원금 상환이 시작되는 달부터 두 줄로 나눕니다.</li><li><b>풍선 <span class="nw">상환(Balloon</span> payment)</b>: 마지막에 큰 금액을 한 번에 갚는 대출은 마지막 상환금 대부분이 원금입니다. 대출기관이 알려 준 잔액으로 원금 줄을 채웁니다.</li><li><b>에스크로·보험료가 포함된 상환금</b>: 부동산 담보 대출처럼 세금·보험료 적립금이 섞인 경우 세 번째 줄로 따로 기록합니다. 원금 줄에 넣으면 대출 잔액이 실제보다 빨리 줄어듭니다.</li><li><b>추가 원금 상환</b>: 정해진 상환액보다 더 낸 금액은 모두 원금입니다. 이후 회차의 이자가 줄어드므로 스케줄을 다시 계산합니다.</li><li><b><span class="nw">신용한도(LOC)</span></b>: 인출과 상환이 반복되므로 고정 스케줄 대신 매달 명세서의 이자와 잔액을 기준으로 기록합니다.</li></ul>
-<h2>7. 자주 하는 실수</h2>
+<h2>7. 대출 잔액이 은행과 달라지는 이유</h2>
 <ul><li>상환금 전액을 비용으로 처리</li><li>대출금 입금을 매출로 처리</li><li>수수료·에스크로·보험료를 원금 줄에 포함</li><li>은행 피드 출금을 매칭하지 않고 한 번 더 추가</li><li>일할 이자 대출인데 계산한 이자를 그대로 사용</li><li>이미 신고한 연도에 확인 없이 조정 분개 입력</li></ul>
 <h2>8. 자주 묻는 질문</h2>
 <h3>Q. 대출금을 받았을 때는 어떻게 기록하나요?</h3>
@@ -110,8 +110,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>연말에 대출기관의 원금 잔액과 장부 잔액을 비교해 차이만큼 조정 분개를 넣는 방법이 가장 간단합니다. 이미 신고한 연도라면 세무 담당자와 먼저 확인하세요.</p>
 <h3>Q. 이자 비용은 모두 공제되나요?</h3>
 <p>이 글은 장부 기록 방법을 다룹니다. 공제 여부와 한도는 대출 용도와 사업 상황에 따라 다르므로 세무 담당자와 확인하세요. 차량 대출 이자는 <a href="car-loan-interest-deduction-2026-korean.html">차량 대출 이자 공제 글</a>도 참고하세요.</p>
-<h2>9. 체크리스트</h2>
-<ul><li>☐ 대출 부채 계정을 올바른 유형으로 만들었다</li><li>☐ 대출금 입금을 부채 계정으로 기록했다</li><li>☐ 매달 상환금을 원금 줄 + 이자 줄로 기록했다</li><li>☐ 은행 피드 출금을 매칭했다 (이중 기록 없음)</li><li>☐ 12/31 잔액과 연간 이자를 대출기관과 맞췄다</li><li>☐ 필요한 조정 분개를 연도 마감 전에 넣었다</li></ul>
+
 <h2>관련 글</h2>
 <ul><li><a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a></li><li><a href="bulk-reclass-journal-entry-korean.html">거래 일괄 재분류 분개</a></li><li><a href="duplicate-transactions-reconciliation-difference-korean.html">중복 거래와 Reconcile 차이 찾기</a></li></ul>
 <p>위 과정을 그대로 해 주는 <b>사업 대출 원금·이자 분리 + 연말 잔액 맞추기 키트</b>는 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
