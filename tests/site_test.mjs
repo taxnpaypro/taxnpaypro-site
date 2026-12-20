@@ -13,6 +13,7 @@ const sm=readFileSync(R+'/sitemap.xml','utf8'); const locs=[...sm.matchAll(/<loc
 const bad=locs.filter(p=>{const f=R+p; return !(p==='/'||existsSync(f)||existsSync(f+'.html')||existsSync(f+'index.html'))});
 t(`sitemap: all ${locs.length} URLs exist`, !bad.length, bad.join(' '));
 t('sitemap has paycheck + 5 state pages + terms', ['/paycheck','/payroll/nv','/payroll/ga','/terms.html'].every(u=>locs.includes(u)));
-for (const f of ['paycheck.html','payroll-cost.html','terms.html','privacy.html','payroll/ca.html','index.html']) t(`analytics token correct in ${f}`, readFileSync(R+'/'+f,'utf8').includes('711a0a4eb51c474fb4648cdc53ddda69'));
-t('old analytics token gone everywhere', !execSync(`cd ${R} && grep -rl 9671384662 --include=*.html --include=*.json . || true`).toString().trim());
+for (const f of ['paycheck.html','payroll-cost.html','terms.html','privacy.html','payroll/ca.html','index.html']) t(`analytics token correct in ${f}`, readFileSync(R+'/'+f,'utf8').includes('9671384662e04a52b70330808aeedc3e'));
+// 9671384662… is the taxnpaypro.com site in the taxnpaypro@gmail.com Cloudflare account (where both sites live). 711a0a4e… is an unused old site in another account; it must not come back.
+t('wrong analytics token (711a0a4e…) gone everywhere', !execSync(`cd ${R} && grep -rl 711a0a4eb51c --include=*.html --include=*.json . || true`).toString().trim());
 const fails=res.filter(x=>!x.ok); console.log(`site: ${res.length} tests, ${fails.length} failed`); for(const f of fails) console.log(' FAIL',f.n,f.i);
