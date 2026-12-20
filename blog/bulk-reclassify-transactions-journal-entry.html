@@ -125,7 +125,7 @@ ENDTRNS</p>
 <h2>Step 6: Verify</h2>
 <p>Run the Profit &amp; Loss (or the account list) for the same dates. Each FROM account should be lower by the total of its rows, and each TO account higher by the same amount.</p>
 <figure><img src="img/2026-11-05_Bulk_Reclass_JE_Builder/Fig03_Before_After_EN.png" alt="Before and after account balances: Uncategorized Expense and Uncategorized Income go to zero, Office Supplies, Meals, Equipment and Sales increase" width="1200" height="649" /><figcaption>Figure 3. Example values only. Total debits and credits are both 2,559.13.</figcaption></figure>
-<h2>Common mistakes</h2>
+<h2>What goes wrong with a bulk reclass entry</h2>
 <ul><li><b>Getting the sign backward on income.</b> Moving money out of an income account is a debit to that account, not a credit.</li><li><b>Using only the sub-account name</b> in the CSV. Use <span class="mono">Parent:Sub</span>.</li><li><b>Dating the entry in a closed or filed period.</b> Date it in the open period unless your accountant says otherwise.</li><li><b>Reclassing bank or credit card accounts with a journal entry</b> to fix a wrong bank. That changes your reconciled balances. Fix the transaction instead.</li><li><b>One giant entry with no backup.</b> Keep the Moves sheet with the entry so anyone can see what was moved and why.</li><li><b>Reclassing A/R or A/P without a name.</b> The open balance lands on no customer or vendor.</li></ul>
 <h2>FAQ</h2>
 <h3>Does a reclass entry change my taxes?</h3>
@@ -136,8 +136,7 @@ ENDTRNS</p>
 <p>Imported journal entries in Online can be deleted one by one. IIF imports in Desktop have no undo, which is why you back up first.</p>
 <h3>Why not just edit the transactions?</h3>
 <p>If there are only a few, do that. A journal entry leaves the original transaction in the old account, so transaction reports show both the original and the reclass.</p>
-<h2>Checklist</h2>
-<ul><li class="nl">☐ Method chosen: edit, reclassify tool, or journal entry</li><li class="nl">☐ Chart of accounts exported with the normal side for each account</li><li class="nl">☐ Moves list built; every row marked OK</li><li class="nl">☐ Debits = credits for the file and for each entry</li><li class="nl">☐ Account numbers off, new accounts added, backup made (Desktop)</li><li class="nl">☐ Imported, one entry opened and checked</li><li class="nl">☐ FROM and TO account totals verified; Moves sheet saved with the entry</li></ul>
+
 <h2>Prefer a ready-made builder?</h2>
 <p>You can download the ready-made <b>Bulk Reclass Journal Entry Builder</b> for free in the <a href="#kit">Free kit download</a> box below: the Excel workbook plus a PDF guide, no sign-up needed.</p>
 <p class="fine">This article is educational only and is not tax, legal or accounting advice; which account is right depends on your facts, and no particular outcome is guaranteed. Example values are made up. Menu names can change. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>

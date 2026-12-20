@@ -125,7 +125,7 @@ ENDTRNS</p>
 <h2>6단계: 확인</h2>
 <p>같은 기간으로 <span class="nw">손익계산서(또는</span> 계정 <span class="nw">목록)를</span> 다시 뽑습니다. FROM 계정은 해당 줄 합계만큼 줄고, TO 계정은 같은 금액만큼 늘어야 합니다.</p>
 <figure><img src="img/2026-11-05_Bulk_Reclass_JE_Builder/Fig03_Before_After_KR.png" alt="정리 전후 계정 잔액: Uncategorized Expense와 Uncategorized Income은 0, Office Supplies, Meals, Equipment, Sales는 증가" width="1200" height="649" /><figcaption>그림 3. 예시 값입니다. 차변·대변 합계는 모두 2,559.13입니다.</figcaption></figure>
-<h2>자주 하는 실수</h2>
+<h2>일괄 재분류 분개가 틀어지는 경우</h2>
 <ul><li><b>수익 계정의 부호를 거꾸로.</b> 수익 계정에서 금액을 빼는 것은 그 계정의 차변입니다.</li><li><b>CSV에 하위 계정 이름만 씀.</b> <span class="mono">상위:하위</span>로 쓰세요.</li><li><b>마감됐거나 신고가 끝난 기간 날짜로 분개.</b> 회계사가 따로 말하지 않으면 열린 기간 날짜를 씁니다.</li><li><b>은행·카드 계정을 분개로 재분류.</b> 대사 끝난 잔액이 바뀝니다. 은행이 잘못됐다면 원래 거래를 고치세요.</li><li><b>근거 없는 거대한 분개 한 건.</b> Moves 시트를 분개와 함께 보관해 무엇을 왜 옮겼는지 누구나 볼 수 있게 하세요.</li><li><b>이름 없이 A/R·A/P 재분류.</b> 미결 잔액이 어느 손님·거래처에도 붙지 않습니다.</li></ul>
 <h2>자주 묻는 질문</h2>
 <h3>재분류 분개로 세금이 바뀌나요?</h3>
@@ -136,8 +136,7 @@ ENDTRNS</p>
 <p>Online에서 가져온 분개는 하나씩 삭제할 수 있습니다. Desktop의 IIF 가져오기는 되돌리기가 없어서 먼저 백업하는 것입니다.</p>
 <h3>그냥 거래를 고치면 안 되나요?</h3>
 <p>몇 건뿐이면 그렇게 하세요. 분개는 원래 거래를 옛 계정에 그대로 두기 때문에, 거래 보고서에 원래 거래와 재분류가 둘 다 보입니다.</p>
-<h2>체크리스트</h2>
-<ul><li class="nl">☐ 방법 선택: 거래 수정, 재분류 도구, 분개</li><li class="nl">☐ 계정과목표를 정상 방향과 함께 내보내기</li><li class="nl">☐ Moves 목록 작성, 모든 줄 OK</li><li class="nl">☐ 파일 전체와 분개별 차변 = 대변</li><li class="nl">☐ 계정 번호 끄기, 새 계정 추가, <span class="nw">백업(Desktop)</span></li><li class="nl">☐ 가져온 뒤 분개 한 건 열어 확인</li><li class="nl">☐ FROM·TO 계정 합계 확인, Moves 시트를 분개와 함께 보관</li></ul>
+
 <h2>바로 쓰는 엑셀이 필요하다면</h2>
 <p>위 과정을 그대로 해 주는 <b>일괄 계정 재분류 분개 <span class="nw">생성기(Bulk</span> Reclass Journal Entry Builder)</b><span class="nw">은(는)</span> 아래 <a href="#kit">무료 키트 다운로드</a>에서 가입 없이 무료로 받으실 수 <span class="nw">있습니다(엑셀</span> + PDF 가이드).</p>
 <p class="fine">이 글은 교육용 자료이며 세무·법률·회계 자문이 아닙니다. 어떤 계정이 맞는지는 사실관계에 따라 다르며 특정 결과를 보장하지 않습니다. 예시 값은 가상입니다. 메뉴 이름은 바뀔 수 있습니다. QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>

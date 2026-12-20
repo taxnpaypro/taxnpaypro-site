@@ -199,7 +199,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <figure><img src="img/2026-11-15_QBO_Invoices_Payments_Credits/Fig03_Balance_Before_After_KR.png" alt="인보이스 1045의 잔액이 2,280달러에서 부분 결제, 크레딧 적용, 초과 입금을 거쳐 0달러가 되고 고객 크레딧 50달러가 남는 과정을 보여 주는 표" width="1200" height="524" /><figcaption>그림 4. 예시 인보이스의 잔액 변화 (예시 값 / Sample values)</figcaption></figure>
 <p>검산: $2,280 − $1,000 − $80 − $1,200 = $0, 그리고 $1,250 − $1,200 = $50 크레딧입니다. 고객 잔액 리포트에서 이 고객의 잔액이 −$50으로 보이면 크레딧이 남아 있다는 뜻입니다.</p>
-<h2>10. 자주 하는 실수</h2>
+<h2>10. 인보이스를 미결로 남기거나 초과 입금시키는 입력</h2>
 <ul>
 <li><b>입금을 은행 피드에서 매출로 Add</b>: 인보이스 매출과 중복되고 인보이스는 미수로 남습니다. 열린 인보이스와 Match하거나 Receive payment로 기록하십시오.</li>
 <li><b>부분 결제 후 인보이스 금액을 수정</b>: 매출이 줄고 미수 기록이 사라집니다. PAYMENT 칸에 받은 금액만 넣으십시오.</li>
@@ -219,18 +219,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>돈이 실제로 고객에게 나가면서 반품·취소된 품목이 있다면 Refund receipt, 돈은 나가지 않고 받을 금액만 줄여 주면 Credit memo입니다. 반품 없이 이미 결제된 인보이스를 환불하면 Credit memo와 Expense를 함께 <span class="nw">씁니다(그림</span> 3).</p>
 <h3>Q5. 지난달 인보이스에 크레딧을 적용해도 되나요?</h3>
 <p>가능하지만 적용 날짜에 따라 이미 확인한 기간의 숫자가 바뀔 수 있습니다. 이미 마감했거나 세금 신고에 쓴 기간이라면 회계사와 먼저 상의하십시오.</p>
-<h2>12. 셀프 체크리스트</h2>
-<ul>
-<li>☐ Sales form content에서 Discount 칸을 켰다</li>
-<li>☐ Advanced 탭의 Automatically apply credits 설정을 확인했다</li>
-<li>☐ 모든 입금을 Receive payment 또는 열린 인보이스와 Match해서 기록했다</li>
-<li>☐ 부분 결제는 PAYMENT 칸에 받은 금액만 넣었다</li>
-<li>☐ 품목 환불은 Refund receipt 한 번만 기록했다</li>
-<li>☐ 외부 결제 업체 환불을 실제로 처리했다</li>
-<li>☐ A/R Aging 리포트에서 오래된 미수와 마이너스 잔액을 확인했다</li>
-<li>☐ Bad debt 처리 전 회계사와 상의했다</li>
-</ul>
-<h2>13. 함께 읽으면 좋은 글</h2>
+
+<h2>12. 함께 읽으면 좋은 글</h2>
 <ul>
 <li><a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드: 처음 시작할 때 꼭 알아야 할 10가지</a></li>
 <li><a href="qbo-opening-balances-chart-of-accounts-setup-korean.html">QBO 처음 시작하기: 기초 잔액과 Chart of Accounts 세팅</a></li>
