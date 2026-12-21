@@ -67,14 +67,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-class-location-tracking-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-class-location-tracking.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-class-location-tracking-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-class-location-tracking.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-12-14 · QuickBooks Online</p>
 <h1 class="t">두 매장 손익이 한 줄로 섞여 있다면: QBO Class·Location으로 매장별·서비스별 손익 보는 법 (Plus)</h1>
 <div class="post"><p>가상의 세탁소 ‘선라이즈 <span class="nw">세탁(Sunrise</span> Laundry, 예시 업체)’은 매장 두 곳을 운영합니다. 11월 <span class="nw">손익계산서(Profit</span> and <span class="nw">Loss)의</span> 순이익은 $16,700(예시 <span class="nw">값)으로</span> 나쁘지 않지만, 사장님이 정말 알고 싶은 것은 “2호점이 제 몫을 하고 있는가”와 “<span class="nw">수선(Alteration</span><span class="nw">s)을</span> 계속할 가치가 있는가”입니다. 계정과목만으로는 이 질문에 답할 수 없습니다. 같은 ‘임차료’ 계정 안에 두 매장의 임차료가 섞여 있기 때문입니다.</p>
 <p>QuickBooks Online(QBO) Plus 이상에서는 거래에 Location과 Class라는 두 가지 꼬리표를 붙여, 계정과목표를 늘리지 않고도 매장별·서비스별 손익을 따로 볼 수 있습니다. 이 글은 선라이즈 세탁의 11월 장부를 예로 들어 두 축을 어떻게 나눌지, 설정과 입력은 어떻게 하는지, 공통비는 어떻게 나누는지, 그리고 결과 리포트를 어떻게 검증하는지까지 순서대로 정리합니다. 기본 개념은 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>를 참고하십시오.</p>
 <p><i>이 글은 일반적인 교육용 정보이며 세무·법률·재무 자문이 아닙니다. 본인 상황은 CPA·EA 등 자격을 갖춘 전문가와 확인하십시오.</i></p>
-<p><b>이런 분께 맞습니다</b> &nbsp;QBO Plus 또는 Advanced를 쓰면서 매장·지점·사업부가 둘 이상인 사장님이나 장부 담당자. 메뉴 경로와 요금제 정보는 <span class="nw">2026-12-14</span>에 Intuit 도움말에서 확인한 기준이며, 화면 구성은 자주 바뀌므로 보이지 않으면 검색창에 메뉴 이름을 입력해 찾으십시오.</p>
 
 <h2>매장은 Location, 서비스는 Class: 두 축을 먼저 나누는 이유</h2>
 <p>Class와 Location은 둘 다 ‘거래에 붙이는 꼬리표’이지만 붙는 단위가 다릅니다. Intuit의 Class 도움말에 따르면 Class는 설정에서 ‘거래 전체에 <span class="nw">하나(One</span> to entire transaction)’ 또는 ‘행마다 <span class="nw">하나(One</span> to each row in transaction)’ 중 하나를 고를 수 있습니다. Location 도움말은 거래에 Location을 지정하고 한 Location의 입금을 모아 한 번에 <span class="nw">예치(deposit)할</span> 수 있다고 설명하며, 이 글의 예시에서는 거래당 Location 하나를 씁니다. 이 차이가 설계를 좌우합니다. 인보이스 한 장 안에 드라이클리닝과 수선이 함께 들어가는 세탁소라면 서비스 구분은 행 단위로 붙일 수 있는 Class가 맞고, 한 거래가 두 매장에 걸치는 일이 드문 매장 구분은 Location이 자연스럽습니다.</p>
@@ -185,6 +184,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9671384662e04a52b70330808aeedc3e"}'></script><!--/cfwa--></body></html>

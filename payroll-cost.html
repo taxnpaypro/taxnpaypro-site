@@ -118,7 +118,7 @@ body,body *{font-variant-numeric:tabular-nums}
 <body class="en">
 <header class="gh"><div class="gh-in">
   <a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
-  <nav class="gh-nav" aria-label="Main"><a href="/blog/"><span class="e">Blog</span><span class="k">블로그</span></a><a href="/#tools"><span class="e">Tools</span><span class="k">도구</span></a><a href="/#about"><span class="e">About</span><span class="k">소개</span></a></nav>
+  <nav class="gh-nav" aria-label="Main"><a href="/blog/"><span class="e">Blog</span><span class="k">블로그</span></a><a href="/#tools"><span class="e">Tools</span><span class="k">도구</span></a><a href="/about.html"><span class="e">About</span><span class="k">소개</span></a></nav>
   <div class="gh-lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div>
 </div></header>
 <div class="headrule"><div class="wrap head">
@@ -252,7 +252,7 @@ body,body *{font-variant-numeric:tabular-nums}
   <small style="flex-basis:100%;color:var(--muted);font-size:12.5px"><span class="e">Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</span><span class="k">제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</span></small>
 </aside></div></section>
 
-<footer><div class="wrap"><span class="e">For planning estimates only; not tax or legal advice. Verify rates with each state agency before filing.</span><span class="k">계획용 추정치이며 세무·법률 자문이 아닙니다. 신고 전에 각 주 기관의 요율을 확인하세요.</span> © BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a></div></footer>
+<footer><div class="wrap"><span class="e">For planning estimates only; not tax or legal advice. Verify rates with each state agency before filing.</span><span class="k">계획용 추정치이며 세무·법률 자문이 아닙니다. 신고 전에 각 주 기관의 요율을 확인하세요.</span> © BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/editorial-policy.html" style="color:inherit">Editorial policy</a> · <a href="/contact.html" style="color:inherit">Contact</a></div></footer>
 <script>
 {
 let LANG='en';
@@ -373,7 +373,7 @@ function calc(){
   for(const li of document.querySelectorAll('.notes li[data-st]'))li.hidden=li.dataset.st!==st;
   const SRC={NV:[['NV DETR','https://detr.nv.gov/Page/UI_Information_for_Employers'],['NV Taxation (MBT)','https://tax.nv.gov/tax-types/modified-business-tax'],['NV Labor Commissioner','https://labor.nv.gov/']],CA:[['CA EDD','https://edd.ca.gov/en/Payroll_Taxes/Rates_And_Withholding']],TX:[['TWC','https://www.twc.texas.gov/programs/unemployment-tax/tax-rates']],WA:[['WA ESD','https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates'],['WA Paid Leave','https://paidleave.wa.gov/estimate-your-paid-leave-payments/']],GA:[['GA DOL','https://dol.georgia.gov/']]};
   const sl=[['SSA','https://www.ssa.gov/news/en/cola/factsheets/2026.html'],...SRC[st],['US DOL FUTA','https://oui.doleta.gov/unemploy/futa_credit.asp']];
-  $('srcs').innerHTML=T('Sources','출처')+': '+sl.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' · ')+'. '+T('Checked November 2026.','2026년 11월 확인.');
+  $('srcs').innerHTML=T('Sources','출처')+': '+sl.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' · ')+'. '+T('Checked December 17, 2026.','2026년 12월 17일 확인.');
   $('suihint').textContent=T(`${L(s.note)}. 2026 ${st} range ${s.lo}–${s.hi}%, wage base ${f0(s.base)} per employee. If you have a rate notice, use that rate.`,`${L(s.note)}. 2026년 ${st} 요율 범위 ${s.lo}~${s.hi}%, 과세 상한 직원 1명당 연 ${f0(s.base)}. 고지서 요율이 있으면 그 값으로 바꾸세요.`);
   extras(o,m);
   try{localStorage.setItem(KEY,JSON.stringify({st,per,ptype,...Object.fromEntries(['wage','hours','days','weeks','emps','sui','wc','health','salary','budget'].map(k=>[k,$(k).value])),ft:$('fourten').checked}))}catch(e){}

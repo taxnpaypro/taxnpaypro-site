@@ -67,14 +67,15 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-sales-tax-nevada-california-texas-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-sales-tax-nevada-california-texas.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-sales-tax-nevada-california-texas-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-sales-tax-nevada-california-texas.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-21 · QuickBooks Online</p>
 <h1 class="t">받은 판매세가 매출로 잡히고 있다면: QBO 판매세 설정과 신고 준비, 네바다·캘리포니아·텍사스 비교</h1>
 <div class="post"><p>손님에게 받은 <span class="nw">판매세(Sales</span> <span class="nw">tax)는</span> 사업체의 돈이 아닙니다. 주 정부를 대신해 잠시 맡아 두었다가 정해진 날까지 넘겨야 하는 돈입니다. 그런데 QuickBooks Online(<span class="nw">QBO)에서</span> 판매세를 제대로 세팅하지 않으면 세금이 매출에 섞여 들어가거나, 주 정부에 낸 납부액이 "비용"으로 한 번 더 잡히거나, 신고서 숫자와 장부 숫자가 맞지 않는 일이 자주 생깁니다.</p>
 <p>이 글은 QBO의 판매세 기능을 처음부터 세팅하고, <span class="nw">매달(또는</span> 분기마다) 신고 전에 숫자를 확인한 뒤, 주 정부 사이트에서 신고·납부한 내용을 QBO에 기록하는 과정을 단계별로 정리합니다. 한인 사업체가 많은 <b>네바다·캘리포니아·텍사스</b>의 세율, 신고 주기, 기한, 할인 제도를 각 주 공식 안내를 기준으로 나란히 비교했습니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 내용을 자세히 풀어 쓴 글입니다.</p>
 <p><i>이 글은 교육용 일반 정보이며 세무·법률·재무 자문이 아닙니다.</i></p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 인보이스에 세금이 붙긴 하는데 QBO에서 어디로 쌓이는지 모르는 분&nbsp; ☐ 주 정부에 낸 판매세를 은행 연결 화면에서 "Taxes" 비용으로 분류해 온 분&nbsp; ☐ 신고서의 과세 매출과 QBO 매출이 맞지 않는 분&nbsp; ☐ 네바다 매장에서 캘리포니아·텍사스 고객에게도 배송하기 시작한 분&nbsp; ☐ 네바다 신고 기한이 바뀌었다는 이야기를 들었는데 정확히 모르는 분</p>
+
+<p>이 글은 판매세를 처음부터 맞게 설정하는 방법입니다. 이미 장부의 판매세 미지급금이 신고서와 맞지 않는다면 연말에 맞추는 방법은 <a href="sales-tax-payable-reconciliation-korean.html">판매세 미지급금이 신고서와 안 맞을 때</a>에 있습니다.</p>
 
 <h2>1. 먼저 원리: 판매세는 "매출"이 아니라 "맡아 둔 <span class="nw">돈(부채)</span>"입니다</h2>
 <p>$100짜리 물건을 팔면서 세금 $8.38을 함께 받았다면, 사업체의 매출은 $100이고 $8.38은 주 정부에 넘길 부채입니다. QBO의 판매세 기능을 켜면 세금 부분은 자동으로 <b>Sales tax payable</b>(판매세 미지급금) 성격의 부채 계정에 쌓이고, 매출 계정에는 세전 금액만 들어갑니다. 이후 주 정부에 납부하면 이 부채가 줄어듭니다. 이 흐름 어디에도 "비용"은 등장하지 않습니다.</p>
@@ -248,6 +249,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9671384662e04a52b70330808aeedc3e"}'></script><!--/cfwa--></body></html>
