@@ -205,6 +205,29 @@ def formula_breaks(body):
     return body
 
 
+def english_home(src):
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(src, 'html.parser')
+    root = soup.find('html'); root['lang'] = 'en'; root['data-page-lang'] = 'en'
+    soup.title.string = 'Free Paycheck and Payroll Cost Calculators, QuickBooks and Tax Guides · BIZLEX'
+    soup.find('meta', attrs={'name': 'description'})['content'] = ('Free take-home pay and employer payroll cost calculators (NV, CA, TX, WA, GA; 2026 and 2027 tables), '
+        'a Nevada sales tax calculator and a bank CSV to QBO converter, plus practical accounting, tax, payroll and QuickBooks guides in English and Korean. No sign-up; everything runs in your browser.')
+    soup.find('link', rel='canonical')['href'] = 'https://taxnpaypro.com/en/'
+    for prop, val in (('og:url', 'https://taxnpaypro.com/en/'), ('og:title', 'Free Paycheck Calculators and QuickBooks and Tax Guides · BIZLEX'), ('og:locale', 'en_US')):
+        m = soup.find('meta', property=prop)
+        if m: m['content'] = val
+    for el in soup.select('[data-en]'):
+        el['data-ko'] = el.decode_contents()
+        el.clear()
+        el.append(BeautifulSoup(el['data-en'], 'html.parser'))
+    for img in soup.select('img[data-en-src]'):
+        img['src'] = img['data-en-src']
+        if img.get('data-en-alt'): img['alt'] = img['data-en-alt']
+    lk, le = soup.find(id='lk'), soup.find(id='le')
+    if lk and le: lk['aria-pressed'] = 'false'; le['aria-pressed'] = 'true'
+    return str(soup)
+
+
 def site_header(lang, ko_href, en_href, current='blog'):
     """The one header shared by every page (styles in /css/site.css): logo · Blog · Tools · About · language."""
     b, t, a = NAV[lang]
@@ -213,7 +236,7 @@ def site_header(lang, ko_href, en_href, current='blog'):
         ko_href, ' aria-current="true"' if lang == 'ko' else '', en_href, ' aria-current="true"' if lang == 'en' else '')
     return ('<header class="gh"><div class="gh-in">'
             '<a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>'
-            '<nav class="gh-nav" aria-label="Main"><a href="/blog/"%s>%s</a><a href="/#tools">%s</a><a href="/about.html">%s</a></nav>'
+            '<nav class="gh-nav" aria-label="Main"><a href="/blog/"%s>%s</a><a href="/tools.html">%s</a><a href="/about.html">%s</a></nav>'
             '<div class="gh-lang" role="group" aria-label="Language">%s</div></div></header>') % (cur('blog'), b, t, a, lk)
 
 REF_URL = 'https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc'
@@ -326,7 +349,7 @@ def main():
     :focus-visible{outline:3px solid #14202E;outline-offset:2px}
     </style></head><body>
     <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
-    <nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page" data-ko="블로그" data-en="Blog">블로그</a><a href="/#tools" data-ko="도구" data-en="Tools">도구</a><a href="/about.html" data-ko="소개" data-en="About">소개</a></nav>
+    <nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page" data-ko="블로그" data-en="Blog">블로그</a><a href="/tools.html" data-ko="도구" data-en="Tools">도구</a><a href="/about.html" data-ko="소개" data-en="About">소개</a></nav>
     <div class="gh-lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
     <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
@@ -352,10 +375,15 @@ def main():
     # latest posts as plain HTML links so crawlers see them without running the script (the script redraws this list)
     assert home.count('__HOME_POSTS__') == 1
     hp = ''.join('<a class="post" href="%s" target="_top"><span class="pd">%s</span><div><h3>%s</h3><p>%s</p></div><span class="pc">%s</span></a>' % (
-        html.escape(p['url']['ko']), p['date'], html.escape(p['title']['ko']), html.escape(p['excerpt']['ko']), html.escape(CATN[p['category']]['ko'])) for p in posts[:8])
+        html.escape(p['url']['ko']), p['date'], html.escape(p['title']['ko']), html.escape(p['excerpt']['ko']), html.escape(CATN[p['category']]['ko'])) for p in posts[:6])
     open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(home.replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp))
+    # English home at /en/: same page with the English text already in place (data-en), so search engines index it
+    hp_en = ''.join('<a class="post" href="%s" target="_top"><span class="pd">%s</span><div><h3>%s</h3><p>%s</p></div><span class="pc">%s</span></a>' % (
+        html.escape(p['url']['en']), p['date'], html.escape(p['title']['en']), html.escape(p['excerpt']['en']), html.escape(CATN[p['category']]['en'])) for p in posts[:6])
+    os.makedirs(os.path.join(R, 'en'), exist_ok=True)
+    open(os.path.join(R, 'en', 'index.html'), 'w', encoding='utf-8').write(english_home(home.replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp_en)))
     # sitemap.xml + robots.txt for Google Search Console
-    urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17'), ('https://%s/about.html' % DOMAIN, '2026-12-20'), ('https://%s/contact.html' % DOMAIN, '2026-12-20'), ('https://%s/editorial-policy.html' % DOMAIN, '2026-12-20')]
+    urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/en/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17'), ('https://%s/about.html' % DOMAIN, '2026-12-20'), ('https://%s/contact.html' % DOMAIN, '2026-12-20'), ('https://%s/editorial-policy.html' % DOMAIN, '2026-12-20'), ('https://%s/tools.html' % DOMAIN, '2026-12-20')]
     for p in posts:
         for lang in ('ko', 'en'): urls.append((p['url'][lang], p['date']))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
@@ -366,7 +394,7 @@ def main():
     tok = (base.get('cfAnalyticsToken') or '').strip()
     if tok and not re.fullmatch(r'[0-9a-f]{32}', tok): print('ERRORS:\n - cfAnalyticsToken must be 32 hex characters'); sys.exit(1)
     snip = ("<!--cfwa--><script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"%s\"}'></script><!--/cfwa-->" % tok) if tok else ''
-    pages = [os.path.join(R, 'index.html'), os.path.join(R, 'csv-to-qbo.html'), os.path.join(R, 'nv-sales-tax.html'), os.path.join(R, 'payroll-cost.html'), os.path.join(R, 'paycheck.html'), os.path.join(R, 'privacy.html'), os.path.join(R, 'terms.html'), os.path.join(R, 'about.html'), os.path.join(R, 'contact.html'), os.path.join(R, 'editorial-policy.html')] + glob.glob(os.path.join(R, 'payroll', '*.html')) + glob.glob(os.path.join(R, 'paycheck', '*.html')) + glob.glob(os.path.join(B, '*.html'))
+    pages = [os.path.join(R, 'index.html'), os.path.join(R, 'csv-to-qbo.html'), os.path.join(R, 'nv-sales-tax.html'), os.path.join(R, 'payroll-cost.html'), os.path.join(R, 'paycheck.html'), os.path.join(R, 'privacy.html'), os.path.join(R, 'terms.html'), os.path.join(R, 'about.html'), os.path.join(R, 'contact.html'), os.path.join(R, 'editorial-policy.html'), os.path.join(R, 'tools.html'), os.path.join(R, 'en', 'index.html')] + glob.glob(os.path.join(R, 'payroll', '*.html')) + glob.glob(os.path.join(R, 'paycheck', '*.html')) + glob.glob(os.path.join(B, '*.html'))
     for f in pages:
         s = open(f, encoding='utf-8').read()
         s = re.sub(r'<!--cfwa-->.*?<!--/cfwa-->', '', s, flags=re.S)
