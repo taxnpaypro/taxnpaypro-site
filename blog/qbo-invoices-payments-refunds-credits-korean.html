@@ -67,13 +67,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-invoices-payments-refunds-credits-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-invoices-payments-refunds-credits.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-invoices-payments-refunds-credits-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-invoices-payments-refunds-credits.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-15 · QuickBooks Online</p>
 <h1 class="t">인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법</h1>
 <div class="post"><p>인보이스를 보내는 것까지는 어렵지 않습니다. 문제는 그다음입니다. 고객이 절반만 보내 오고, 일부 품목을 깎아 달라고 하고, 이미 받은 돈 일부를 돌려줘야 하고, 어떤 고객은 금액보다 더 많이 보내기도 합니다. 이때마다 "입금"으로 그냥 기록하거나 인보이스 금액을 직접 고쳐 버리면, <span class="nw">외상매출금(Accounts</span> Receivable, A/R) 잔액과 은행 잔액이 서로 맞지 않게 되고 월말 Reconcile에서 원인을 찾느라 시간이 걸립니다.</p>
 <p>이 글은 QuickBooks Online(<span class="nw">QBO)에서</span> <b>Invoice → Receive payment</b>의 기본 흐름을 정리한 뒤, 부분 결제, 할인, <span class="nw">크레딧(Credit</span> memo·Delayed credit), <span class="nw">환불(Refund</span> receipt), 초과 입금, 받지 못할 <span class="nw">돈(Bad</span> <span class="nw">debt)을</span> 각각 어떤 거래로 기록해야 하는지 단계별로 설명합니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 "판매 흐름"과 바로 앞 글 <a href="qbo-estimates-to-invoices-korean.html"><span class="nw">견적서(Estimate)에서</span> 인보이스까지</a>의 다음 단계에 해당합니다.</p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 고객이 인보이스 금액을 나눠서 보내는 분&nbsp; ☐ 할인을 줄 때 인보이스 금액을 손으로 고쳐 온 분&nbsp; ☐ 환불을 그냥 "지출"로 기록해 매출이 부풀려진 것 같은 분&nbsp; ☐ 고객 잔액이 <span class="nw">마이너스(−)로</span> 나와 이유를 모르는 분&nbsp; ☐ 몇 달째 안 들어오는 인보이스를 어떻게 정리할지 고민인 분</p>
+<p>고객이 수표 한 장으로 인보이스 여러 장을 한꺼번에 갚았는데 금액이 어느 인보이스와도 맞지 않는다면, QuickBooks Online·Desktop 모두의 단계별 방법은 <a href="apply-one-customer-payment-to-multiple-invoices-ko.html">입금 한 건을 여러 인보이스에 적용하기</a>에 있습니다.</p>
+
 <h2>1. 기본 흐름: 인보이스는 "받을 돈", 입금 기록은 "받은 돈"</h2>
 <p>Intuit 도움말에 따르면 인보이스를 기록하면 고객이 갚아야 할 금액이 생기고, 아직 받지 못한 인보이스는 대차대조표의 <span class="nw">외상매출금(A/R)에</span> 쌓입니다. 고객이 돈을 보내면 <b>Receive payment</b>로 해당 인보이스에 입금을 연결해야 A/R이 줄어듭니다. 인보이스를 만들어 놓고 입금은 은행 피드에서 "매출"로 따로 추가하면, 매출이 두 번 잡히고 인보이스는 계속 미수로 남습니다.</p>
 <figure><img src="img/2026-11-15_QBO_Invoices_Payments_Credits/Fig01_Invoice_Payment_Flow_KR.png" alt="인보이스 작성, 발송, Receive payment, 은행 거래 확인으로 이어지는 흐름과 할인·크레딧·환불·못 받는 돈 네 가지 예외 상황을 정리한 흐름도" width="1200" height="500" /><figcaption>그림 1. 인보이스에서 입금까지의 기본 흐름과 예외 상황 (이해를 돕기 위한 그림, 실제 화면 아님)</figcaption></figure>
@@ -249,6 +250,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

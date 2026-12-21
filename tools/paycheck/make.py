@@ -42,7 +42,7 @@ tbody td .hint{display:block;margin:2px 0 0}
 '''
 body = open(os.path.join(H, 'body.html'), encoding='utf-8').read()
 script = open(os.path.join(H, 'script.js'), encoding='utf-8').read()
-footer = '<footer><div class="wrap"><span class="e">Estimates for planning; not tax or legal advice. Payroll software applies the official tables per pay period.</span><span class="k">계획용 추정치이며 세무·법률 자문이 아닙니다. 실제 급여 프로그램은 공식 표를 급여 주기별로 적용합니다.</span> © BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a></div></footer>'
+footer = '<footer><div class="wrap"><span class="e">Estimates for planning; not tax or legal advice. Payroll software applies the official tables per pay period.</span><span class="k">계획용 추정치이며 세무·법률 자문이 아닙니다. 실제 급여 프로그램은 공식 표를 급여 주기별로 적용합니다.</span> © BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/editorial-policy.html" style="color:inherit">Editorial policy</a> · <a href="/contact.html" style="color:inherit">Contact</a></div></footer>'
 page = head + extra_css + '</style>\n</head>\n' + header + '\n' + body + '\n' + footer + '\n<script src="/js/paytax.js"></script>\n<script>\n' + script + '</script>\n</body>\n</html>\n'
 open(R + '/paycheck.html', 'w', encoding='utf-8').write(page)
 import os

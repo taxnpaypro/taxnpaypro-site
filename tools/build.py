@@ -106,7 +106,7 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main th,main td{{over
 <div class="post">{body}</div>
 <aside class="conv"><b>{convh}</b><span>{convt}</span><a href="/csv-to-qbo">{convb}</a></aside>
 {refbox}
-<p class="back"><a href="/blog/">{backtxt}</a> <a class="pv" href="/privacy.html">{privtxt}</a><a class="pv" href="/terms.html">{termstxt}</a></p>
+<p class="back"><a href="/blog/">{backtxt}</a> <a class="pv" href="/privacy.html">{privtxt}</a><a class="pv" href="/terms.html">{termstxt}</a><a class="pv" href="/editorial-policy.html">{edtxt}</a><a class="pv" href="/contact.html">{contxt}</a></p>
 </main>
 </body></html>
 '''
@@ -214,7 +214,7 @@ def site_header(lang, ko_href, en_href, current='blog'):
         ko_href, ' aria-current="true"' if lang == 'ko' else '', en_href, ' aria-current="true"' if lang == 'en' else '')
     return ('<header class="gh"><div class="gh-in">'
             '<a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>'
-            '<nav class="gh-nav" aria-label="Main"><a href="/blog/"%s>%s</a><a href="/#tools">%s</a><a href="/#about">%s</a></nav>'
+            '<nav class="gh-nav" aria-label="Main"><a href="/blog/"%s>%s</a><a href="/#tools">%s</a><a href="/about.html">%s</a></nav>'
             '<div class="gh-lang" role="group" aria-label="Language">%s</div></div></header>') % (cur('blog'), b, t, a, lk)
 
 REF_URL = 'https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc'
@@ -275,7 +275,7 @@ def main():
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
                                convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'], cat=CAT[m['category']][0 if lang == 'ko' else 1],
-                               backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy', termstxt='이용약관·면책' if lang == 'ko' else 'Terms')
+                               backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy', termstxt='이용약관·면책' if lang == 'ko' else 'Terms', edtxt='편집·검증 정책' if lang == 'ko' else 'Editorial policy', contxt='문의' if lang == 'ko' else 'Contact')
             open(os.path.join(B, m['slug'][lang] + '.html'), 'w', encoding='utf-8').write(page)
         imgdir = os.path.join(B, 'img', folder); os.makedirs(imgdir, exist_ok=True)
         for f in os.listdir(d):
@@ -327,12 +327,12 @@ def main():
     :focus-visible{outline:3px solid #14202E;outline-offset:2px}
     </style></head><body>
     <header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a>
-    <nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page" data-ko="블로그" data-en="Blog">블로그</a><a href="/#tools" data-ko="도구" data-en="Tools">도구</a><a href="/#about" data-ko="소개" data-en="About">소개</a></nav>
+    <nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page" data-ko="블로그" data-en="Blog">블로그</a><a href="/#tools" data-ko="도구" data-en="Tools">도구</a><a href="/about.html" data-ko="소개" data-en="About">소개</a></nav>
     <div class="gh-lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
     <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
-    <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a> · <a href="/terms.html" style="color:inherit">이용약관·면책 · Terms</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
+    <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a> · <a href="/terms.html" style="color:inherit">이용약관·면책 · Terms</a> · <a href="/editorial-policy.html" style="color:inherit">편집 정책 · Editorial policy</a> · <a href="/contact.html" style="color:inherit">문의 · Contact</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
     </main>
     <script>
     (function(){
@@ -356,7 +356,7 @@ def main():
         html.escape(p['url']['ko']), p['date'], html.escape(p['title']['ko']), html.escape(p['excerpt']['ko']), html.escape(CATN[p['category']]['ko'])) for p in posts[:8])
     open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(home.replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp))
     # sitemap.xml + robots.txt for Google Search Console
-    urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17')]
+    urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17'), ('https://%s/about.html' % DOMAIN, '2026-12-20'), ('https://%s/contact.html' % DOMAIN, '2026-12-20'), ('https://%s/editorial-policy.html' % DOMAIN, '2026-12-20')]
     for p in posts:
         for lang in ('ko', 'en'): urls.append((p['url'][lang], p['date']))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
@@ -367,7 +367,7 @@ def main():
     tok = (base.get('cfAnalyticsToken') or '').strip()
     if tok and not re.fullmatch(r'[0-9a-f]{32}', tok): print('ERRORS:\n - cfAnalyticsToken must be 32 hex characters'); sys.exit(1)
     snip = ("<!--cfwa--><script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"%s\"}'></script><!--/cfwa-->" % tok) if tok else ''
-    pages = [os.path.join(R, 'index.html'), os.path.join(R, 'csv-to-qbo.html'), os.path.join(R, 'nv-sales-tax.html'), os.path.join(R, 'payroll-cost.html'), os.path.join(R, 'paycheck.html'), os.path.join(R, 'privacy.html'), os.path.join(R, 'terms.html')] + glob.glob(os.path.join(R, 'payroll', '*.html')) + glob.glob(os.path.join(R, 'paycheck', '*.html')) + glob.glob(os.path.join(B, '*.html'))
+    pages = [os.path.join(R, 'index.html'), os.path.join(R, 'csv-to-qbo.html'), os.path.join(R, 'nv-sales-tax.html'), os.path.join(R, 'payroll-cost.html'), os.path.join(R, 'paycheck.html'), os.path.join(R, 'privacy.html'), os.path.join(R, 'terms.html'), os.path.join(R, 'about.html'), os.path.join(R, 'contact.html'), os.path.join(R, 'editorial-policy.html')] + glob.glob(os.path.join(R, 'payroll', '*.html')) + glob.glob(os.path.join(R, 'paycheck', '*.html')) + glob.glob(os.path.join(B, '*.html'))
     for f in pages:
         s = open(f, encoding='utf-8').read()
         s = re.sub(r'<!--cfwa-->.*?<!--/cfwa-->', '', s, flags=re.S)

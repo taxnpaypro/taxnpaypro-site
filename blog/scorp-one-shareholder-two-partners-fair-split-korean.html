@@ -67,13 +67,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="scorp-one-shareholder-two-partners-fair-split-korean.html" lang="ko" aria-current="true">한국어</a><a href="scorp-one-shareholder-two-partners-fair-split.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="scorp-one-shareholder-two-partners-fair-split-korean.html" lang="ko" aria-current="true">한국어</a><a href="scorp-one-shareholder-two-partners-fair-split.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-11 · 세무</p>
 <h1 class="t"><span class="nw">S-corp</span> 서류상 주주는 1명, 같이 일하는 사람은 2명: 이익을 공평하게 나누는 계산법 (무료 엑셀)</h1>
 <div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>두 사람이 함께 시작한 사업인데, 여러 사정으로 LLC(<span class="nw">S-corp</span> 선택) 서류에는 한 사람만 <span class="nw">주주(멤버)로</span> 올라가 있는 경우가 있습니다. 두 사람 모두 <span class="nw">급여(paycheck)를</span> 받지만, 연말에 회사 이익이 담긴 <b>Schedule <span class="nw">K-1</span>은 서류상 주주 한 사람에게만</b> 나옵니다. 그러면 "이익은 반반 나누기로 했는데, 실제로는 누가 얼마를 가져간 것인가?"라는 질문에 아무도 정확히 답하지 못합니다.</p>
 <p>이 글은 이 상황을 숫자로 정리합니다. 지금 구조에서 두 사람 몫이 어떻게 갈리는지, 합의한 비율과 얼마나 차이 나는지, 그리고 서류를 당장 바꿀 수 없을 때 <b><span class="nw">급여(W-2)</span> 구조로 차이를 메우려면 얼마가 필요한지</b>를 엑셀 계산기로 바로 볼 수 있게 했습니다. 계산기는 <a href="#kit">무료 키트 다운로드</a>에서 받을 수 있습니다.</p>
-<p><b>이런 분께 필요합니다:</b> S-corp으로 세금 신고하는 LLC·법인에서 서류상 주주는 한 명인데 두 사람이 실제로 함께 일하고 이익을 나누기로 한 경우 / 두 사람 모두 급여를 받는데 <span class="nw">K-1</span>은 한 사람만 받는 경우 / 공평한 분배 기준을 숫자로 정리해 두고 싶은 경우.</p>
 <p class="note"><b>먼저 알아 둘 점:</b> 이 글은 "서류에 없는 사람에게 이익을 몰래 나눠 주는 방법"이 아닙니다. 세법상 주주가 아닌 사람은 급여를 받는 직원으로 보상받는 것이 기본이며, 실제로는 소유자인데 서류에만 없다면 그 자체가 정리해야 할 문제일 수 있습니다. 아래 2번을 꼭 먼저 읽어 주세요.</p>
 <h2>1. 지금 구조에서는 왜 불공평해 보이나</h2>
 <p>IRS Form <span class="nw">1120-S</span> 작성 안내는 S-corp의 소득·손실 항목을 <b>주주가 그해 날마다 보유한 주식 수에 따라</b> 배분하고, 그해 주주였던 사람에게 Schedule <span class="nw">K-1</span>을 주도록 합니다(<a href="https://www.irs.gov/instructions/i1120s">Instructions for Form <span class="nw">1120-S</span> (2025)</a>). 서류상 주주가 A 한 명이면 회사 <span class="nw">이익(K-1)은</span> 전부 A에게 배분됩니다. B는 급여만 받습니다.</p>
@@ -111,7 +110,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>A가 B에게 개인 돈으로 차액을 주면 안 되나요?</h3>
 <p>개인 간 송금은 <span class="nw">성격(증여,</span> 대여, 지분 대가 <span class="nw">등)에</span> 따라 세무 결과가 완전히 달라지고 기록도 남지 않습니다. 회사를 통해 급여로 처리하는 것이 추적과 신고가 명확합니다. 다른 방식을 고려한다면 먼저 전문가와 상의하세요.</p>
 <h3>장부에는 어떻게 기록하나요?</h3>
-<p>B의 보너스는 급여 <span class="nw">서비스(payroll)를</span> 통해 지급하고 급여 비용으로 기록합니다. 외부 급여 서비스를 쓴다면 <a href="quickbooks-outside-payroll-clearing-korean.html">외부 급여 기록 가이드</a>를 참고하세요. 보너스 실수령액을 맞추는 방법은 <a href="bonus-gross-up-2026-korean.html">보너스 그로스업 가이드</a>에 있습니다.</p>
+<p>B의 보너스는 급여 <span class="nw">서비스(payroll)를</span> 통해 지급하고 급여 비용으로 기록합니다. 외부 급여 서비스를 쓴다면 <a href="quickbooks-outside-payroll-clearing-korean.html">외부 급여 기록 가이드</a> 글을 참고하세요. 보너스 실수령액을 맞추는 방법은 <a href="bonus-gross-up-2026-korean.html">보너스 그로스업 가이드</a>에 있습니다.</p>
 
 <h2>관련 글</h2>
 <ul><li><a href="quickbooks-outside-payroll-clearing-korean.html">외부 급여 서비스 기록: Payroll Clearing 계정 쓰는 법</a></li><li><a href="bonus-gross-up-2026-korean.html">보너스 그로스업 계산 (2026)</a></li></ul>
@@ -121,6 +120,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

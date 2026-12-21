@@ -67,14 +67,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-payroll-recording-nv-ca-tx-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-payroll-recording-nv-ca-tx.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-payroll-recording-nv-ca-tx-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-payroll-recording-nv-ca-tx.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-22 · QuickBooks Online</p>
 <h1 class="t">급여 출금을 &#x27;급여 비용&#x27; 한 줄로 넣고 있다면: QBO 직원 급여 기록법 (QBO Payroll·외부 급여 서비스, 네바다·캘리포니아·텍사스 비교)</h1>
 <div class="post"><p>직원 급여는 은행에서 돈이 나가는 순간만 보면 단순해 보입니다. 그런데 급여 한 번에는 직원에게 실제로 들어간 실수령액, 직원 급여에서 떼어 둔 세금, 회사가 따로 부담하는 세금이 함께 들어 있습니다. 은행 출금만 보고 "급여 비용"으로 분류하면 총급여보다 비용이 적게 잡히고, 나중에 세금 출금이 "Taxes" 비용으로 또 잡히면서 장부와 분기 급여 신고서가 맞지 않게 됩니다.</p>
 <p>이 글은 QuickBooks Online(<span class="nw">QBO)에서</span> 급여를 기록하는 두 가지 경우, 즉 <b>QBO Payroll로 급여를 돌리는 경우</b>와 <b>외부 급여 <span class="nw">서비스(급여</span> <span class="nw">대행사)를</span> 쓰는 경우</b>를 나눠 단계별로 정리합니다. <b>네바다·캘리포니아·텍사스</b>에서 급여에 붙는 <span class="nw">주(州)</span> 세금이 어떻게 다른지도 각 주 공식 안내를 기준으로 비교했습니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 급여 부분을 자세히 풀어 쓴 글입니다.</p>
 <p><i>이 글은 교육용 일반 정보이며 세무·법률·재무 자문이 아닙니다.</i></p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 급여 대행사 출금을 은행 연결 화면에서 "Payroll expenses"로 한 줄씩 분류해 온 분&nbsp; ☐ QBO Payroll을 쓰는데 급여 비용이 어느 계정에 쌓이는지 확인해 본 적 없는 분&nbsp; ☐ 손익계산서의 급여 비용과 분기 급여 <span class="nw">신고서(Form</span> 941 <span class="nw">등)의</span> 금액이 맞지 않는 분&nbsp; ☐ 네바다·캘리포니아·텍사스 중 두 곳 이상에 직원이 있거나 확장을 준비 중인 분</p>
 
 <h2>1. 먼저 원리: 급여 한 번은 세 덩어리로 나뉩니다</h2>
 <p><span class="nw">총급여(Gross</span> <span class="nw">pay)가</span> $3,000인 직원이 있다고 해 봅시다. 회사 입장에서 이 급여는 다음 세 덩어리로 나뉩니다.</p>
@@ -149,7 +148,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>급여 대행사가 실수령액과 세금을 묶어서 한꺼번에 출금하거나, 출금일이 급여일과 다르다면 은행 계정 대신 <b>Payroll clearing(정산용 임시 계정)</b>을 거치는 방법이 대조에 편합니다. 자세한 방법은 <a href="quickbooks-outside-payroll-clearing-korean.html">외부 급여 서비스 Payroll Clearing 계정 정리</a> 글에 정리되어 있습니다.</p>
 <figure><img src="img/2026-11-22_QBO_Payroll_NV_CA_TX/Fig02_Recording_Method_Decision_KR.png" alt="QBO Payroll 사용 여부와 외부 서비스의 세금 대납 여부에 따라 급여 기록 방법을 고르는 결정 트리" width="1200" height="630" /><figcaption>그림 3. 우리 회사는 급여를 어떻게 기록해야 할까? (결정 트리)</figcaption></figure>
 <h3><span class="nw">5-3</span>. 은행 연결 화면에서 마무리</h3>
-<p>Journal entry를 먼저 입력해 두면, 나중에 은행 연결 <span class="nw">화면(Banking)에</span> 올라온 급여·세금 출금은 새로 비용으로 Add하지 말고 이미 입력한 거래와 <b>Match</b>합니다. 세금 출금을 "Taxes" 비용으로 Add하면 비용이 두 번 잡힙니다. Match와 Add의 차이는 시리즈 5편 <a href="qbo-bank-feeds-match-add-rules-korean.html">QBO 은행 연결 완전 정리</a>를 참고하세요.</p>
+<p>Journal entry를 먼저 입력해 두면, 나중에 은행 연결 <span class="nw">화면(Banking)에</span> 올라온 급여·세금 출금은 새로 비용으로 Add하지 말고 이미 입력한 거래와 <b>Match</b>합니다. 세금 출금을 "Taxes" 비용으로 Add하면 비용이 두 번 잡힙니다. Match와 Add의 차이는 시리즈 5편 <a href="qbo-bank-feeds-match-add-rules-korean.html">QBO 은행 연결 완전 정리</a> 글을 참고하세요.</p>
 
 <h2>6. 계산 예시: 같은 $3,000 급여, 주마다 분개가 어떻게 달라질까</h2>
 <p>가상의 회사 "Sunny Bowl LLC"(가상 <span class="nw">회사)가</span> 직원 1명에게 연초 첫 급여로 총급여 $3,000을 지급했다고 가정합니다. <b>예시 값 / Sample values</b>이며, 연방 소득세 $210과 캘리포니아 주 소득세 $60은 설명을 위한 임의의 <span class="nw">금액입니다(실제</span> 금액은 <span class="nw">W-4</span>·DE 4와 원천징수 표에 따라 다릅니다). 주 실업보험은 각 주의 신규 고용주 요율을 썼고, 연초라 FUTA·주 실업보험 과세 상한에 아직 닿지 않았고, FUTA는 주 실업세 공제 5.4%를 전부 <span class="nw">받는다고(0.6%)</span> 가정했습니다. 캘리포니아처럼 credit reduction state 지정 여부가 문제 될 수 있는 주는 연말 전에 해당 연도 지정 여부를 확인하세요.</p>
@@ -240,6 +239,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

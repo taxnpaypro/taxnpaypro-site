@@ -67,13 +67,14 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="quickbooks-outside-payroll-clearing-korean.html" lang="ko" aria-current="true">한국어</a><a href="outside-payroll-quickbooks-payroll-clearing.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="quickbooks-outside-payroll-clearing-korean.html" lang="ko" aria-current="true">한국어</a><a href="outside-payroll-quickbooks-payroll-clearing.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-07 · QuickBooks Desktop</p>
 <h1 class="t">외부 급여 서비스를 쓰는데 QuickBooks에 급여가 두 번 잡힐 때: Payroll Clearing 계정으로 정리하는 법</h1>
 <div class="post"><p class="kittop"><a href="#kit">↓ 이 글의 무료 Excel·PDF 키트 받기</a></p><p>Gusto, ADP, Paychex 같은 외부 급여 서비스를 쓰고 장부는 QuickBooks로 하신다면, 급여일마다 은행에 출금이 서너 건 찍힙니다. 실수령액, 세금, 경우에 따라 401(<span class="nw">k)와</span> 수수료까지요. 그런데 급여대장에는 총급여, 원천징수 세금, 회사 부담 세금, 공제가 나옵니다. 이 둘을 맞추다 보면 급여가 두 번 잡히거나, 장부의 급여가 신고된 금액과 맞지 않게 됩니다.</p>
 <p>QuickBooks 커뮤니티에 계속 올라오는 질문인데, 답은 대개 "은행 거래를 제외하세요" 아니면 "회계사에게 물어보세요"에서 끝납니다. 이 글에서는 Desktop이든 Online이든 직접 따라 할 수 있는 방법을 처음부터 끝까지 정리했습니다. 필요한 것은 계정 하나와, 급여 1회마다 분개 1건입니다.</p>
-<p><b>이런 분께:</b> 급여는 외부 <span class="nw">서비스(또는</span> <span class="nw">PEO)가</span> 처리하고, QuickBooks Desktop·Online 장부는 직접 기록하는 사장님과 북키퍼.</p>
+<p>이 글은 외부 급여업체의 출금을 맞추는 방법입니다. 급여 계정 구조와 네바다·캘리포니아·텍사스의 연방·주 급여세 차이는 <a href="qbo-payroll-recording-nv-ca-tx-korean.html">QBO 급여 기록 (NV·CA·TX)</a>에서 다룹니다.</p>
+
 <h2>왜 급여가 두 번 잡히나</h2>
 <p>같은 급여를 두 곳에서 기록하려고 하기 때문입니다. <span class="nw">급여대장(또는</span> 서비스가 주는 분개 <span class="nw">보고서)은</span> 전체 그림입니다. 총급여와 회사 부담 세금은 비용이고, 원천징수한 금액은 남을 위해 잠시 보관하는 돈입니다. 반면 은행 피드는 빠져나간 현금만 봅니다.</p>
 <p>급여대장을 분개로 넣고, <b>동시에</b> 은행 피드의 출금을 Wages나 Payroll Taxes로 추가하면 비용이 두 번 잡힙니다. 반대로 은행 출금만 넣으면 장부의 급여는 총급여가 아니라 실수령액이 되고, 세금은 한 덩어리로 섞입니다. 어느 쪽도 서비스가 낸 급여세 신고와 맞지 않습니다.</p>
@@ -128,6 +129,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

@@ -67,13 +67,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-estimates-to-invoices-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-estimates-to-invoices.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-estimates-to-invoices-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-estimates-to-invoices.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-14 · QuickBooks Online</p>
 <h1 class="t"><span class="nw">견적서(Estimate)에서</span> 인보이스까지: 승인·착수금·단계별 청구로 수주 흐름 관리하는 법</h1>
 <div class="post"><p>견적서는 엑셀이나 한글 파일로 따로 만들고, 일이 끝나면 QuickBooks Online(<span class="nw">QBO)에서</span> 인보이스를 처음부터 다시 입력하는 경우가 많습니다. 이렇게 하면 같은 품목과 금액을 두 번 입력하게 되고, 착수금을 얼마 받았는지, 단계별로 얼마를 청구했고 얼마가 남았는지를 따로 메모해 두어야 합니다. 공사·인테리어·케이터링·간판·IT 프로젝트처럼 "견적 → 승인 → 작업 → 청구" 순서로 일하는 업종에서는 이 메모 하나가 빠지면 덜 받거나 두 번 청구하는 일이 생깁니다.</p>
 <p>이 글은 QBO의 <b>Estimate</b>(<span class="nw">견적서)를</span> 만들어 보내고, 고객 승인 상태를 관리하고, <b>Deposit request</b>(착수금 <span class="nw">요청)와</span> <b>Progress Invoicing</b>(단계별 부분 <span class="nw">청구)을</span> 거쳐 인보이스로 바꾸는 전체 흐름을 순서대로 정리합니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 "판매 흐름"을 실제 작업 단계까지 자세히 다룹니다.</p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 견적서를 QBO 밖에서 만들고 인보이스를 다시 입력하는 분&nbsp; ☐ 착수금을 받는데 장부에 어떻게 잡히는지 헷갈리는 분&nbsp; ☐ 큰 공사를 30%·40%·30%처럼 나눠 청구하는 분&nbsp; ☐ 어떤 견적이 승인됐고 어떤 견적이 아직 대기 중인지 한눈에 보고 싶은 분</p>
 <h2>1. 견적서는 장부에 어떤 영향을 줄까</h2>
 <p>가장 먼저 알아 둘 점은 <b>Estimate는 장부에 아무것도 기록하지 않는 <span class="nw">거래(non-postin</span>g)</b>라는 것입니다. Intuit 도움말도 견적서는 인보이스로 바뀌기 전까지 장부에 영향을 주지 않는다고 설명합니다. 그래서 견적서를 100장 만들어도 손익계산서의 매출이나 대차대조표의 <span class="nw">외상매출금(Accounts</span> <span class="nw">Receivable)은</span> 그대로입니다. 매출과 외상매출금은 견적서가 <b>Invoice</b>로 바뀌는 순간부터 잡힙니다.</p>
 <figure><img src="img/2026-11-14_QBO_Estimates_To_Invoices/Fig01_Estimate_Flow_KR.png" alt="견적서 작성, 발송, 고객 응답, 인보이스 변환, 입금 기록으로 이어지는 흐름도. 앞의 세 단계는 장부 영향이 없고 인보이스 변환부터 매출과 외상매출금이 잡힌다는 표시" width="1200" height="400" /><figcaption>그림 1. 견적서에서 입금까지의 흐름 (이해를 돕기 위한 그림, 실제 화면 아님)</figcaption></figure>
@@ -231,6 +230,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

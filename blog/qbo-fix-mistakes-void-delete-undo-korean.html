@@ -67,13 +67,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-fix-mistakes-void-delete-undo-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-fix-mistakes-void-delete-undo.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-fix-mistakes-void-delete-undo-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-fix-mistakes-void-delete-undo.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-19 · QuickBooks Online</p>
 <h1 class="t">잘못 입력한 거래, 지워도 될까? QBO에서 Void·Delete·Undo로 안전하게 고치고 Audit log로 확인하는 법</h1>
 <div class="post"><p>장부를 쓰다 보면 실수는 반드시 생깁니다. 같은 Bill을 두 번 입력하거나, 우편으로 보낸 수표가 분실되거나, 은행 피드에서 카드 매출 정산금을 엉뚱한 계정으로 분류하는 일은 흔합니다. 문제는 실수 자체보다 <b>고치는 방법</b>입니다. 급한 마음에 거래를 지워 버리면 이미 Reconcile을 마친 잔액이 어긋나고, 회계사에게 넘긴 지난달 숫자가 바뀌며, 나중에 "이 수표 번호는 왜 비어 있는가"라는 질문에 답하기 어려워집니다.</p>
 <p>이 글은 QuickBooks Online(<span class="nw">QBO)에서</span> 잘못된 거래를 고치는 다섯 가지 도구, 즉 <b>Edit(수정), Void(무효 처리), Delete(삭제), Undo(되돌리기), <span class="nw">역분개(Reversing</span> journal entry)</b>를 언제 어떻게 쓰는지 정리합니다. 그리고 누가 언제 무엇을 바꿨는지 확인하는 <b>Audit log</b>와, 지난 기간을 보호하는 <b>Close the books</b> 설정까지 다룹니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 내용을 자세히 풀어 쓴 글입니다.</p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 중복 입력된 거래를 지워도 되는지 망설여지는 분&nbsp; ☐ 분실·취소된 수표를 어떻게 처리해야 할지 모르는 분&nbsp; ☐ 은행 피드에서 잘못 분류한 거래를 되돌리고 싶은 분&nbsp; ☐ Reconcile 끝난 달의 숫자가 갑자기 바뀌어 당황한 적이 있는 분&nbsp; ☐ 직원이나 외부 담당자가 장부를 함께 쓰는데, 누가 무엇을 고쳤는지 확인하고 싶은 분</p>
 <h2>1. 다섯 가지 도구, 한 표로 비교</h2>
 <p>Intuit 도움말에 따르면 <b>Void</b>한 거래는 장부에 기록은 남지만 합계에는 영향을 주지 않으며, 금액이 0이 되고 "void"로 표시됩니다. 반면 <b>Delete</b>한 거래는 Audit log를 제외한 모든 곳에서 사라집니다. 같은 "없애기"처럼 보여도 결과는 크게 다릅니다.</p>
 <table><thead><tr><th>도구</th><th>무엇을 하나 · 기록</th><th>이럴 때 씁니다</th><th>주의할 점</th></tr></thead><tbody>
@@ -221,6 +220,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

@@ -67,13 +67,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-receipts-mobile-app-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-receipts-mobile-app.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-receipts-mobile-app-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-receipts-mobile-app.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-17 · QuickBooks Online</p>
 <h1 class="t">영수증 상자를 없애는 법: QBO 모바일 앱으로 영수증 찍어 거래에 바로 연결하기</h1>
 <div class="post"><p>월말이나 연말에 영수증 상자를 열어 보면 글씨가 바랜 감열지, 어느 거래인지 기억나지 않는 카드 전표, 현금으로 낸 작은 영수증이 뒤섞여 있습니다. 은행 거래는 QuickBooks Online(<span class="nw">QBO)에</span> 자동으로 들어오지만, 그 거래를 뒷받침하는 영수증은 따로 놀고 있는 경우가 많습니다. 나중에 "이 $184는 무엇을 산 것인가"라는 질문을 받으면 상자를 다시 뒤져야 합니다.</p>
 <p>이 글은 QBO의 <b>Receipts</b> 기능으로 영수증을 받는 즉시 휴대폰으로 찍고, 컴퓨터나 이메일로 올리고, 이미 들어와 있는 은행·카드 거래에 <b>Match</b>로 연결하거나 새 지출로 기록하는 방법을 단계별로 정리합니다. 이미 입력한 거래에 파일을 붙이는 <b>Attachments</b> 기능과, IRS가 말하는 전자 보관 기준·보관 기간도 함께 다룹니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 영수증 관리를 자세히 풀어 쓴 글이며, <a href="qbo-bank-feeds-match-add-rules-korean.html">은행 연결과 Match·Add·Rule</a> 글과 함께 보면 이해가 빠릅니다.</p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 영수증을 상자나 봉투에 모아 두었다가 한꺼번에 정리하는 분&nbsp; ☐ 은행 거래는 분류했지만 영수증과 연결해 둔 적이 없는 분&nbsp; ☐ 현금이나 개인 카드로 낸 사업 비용이 장부에서 자주 빠지는 분&nbsp; ☐ 직원이나 매니저가 받은 영수증을 사장님에게 모아 주는 방식이 번거로운 분&nbsp; ☐ 종이 영수증을 버려도 되는지 궁금한 분</p>
 <h2>1. 왜 영수증을 "거래"에 연결해야 하나</h2>
 <p>IRS는 사업 장부의 근거 <span class="nw">서류(supporting</span> <span class="nw">documents)로</span> 판매 전표, 지불한 청구서, 인보이스, 영수증, 입금표, 취소된 수표 등을 예로 듭니다. 특히 매입과 비용에 대해서는 근거 서류가 <b><span class="nw">누구에게(payee)</span>, <span class="nw">얼마를(amount)</span>, 지급했다는 <span class="nw">증빙(proof</span> of payment), <span class="nw">언제(date)</span>, 무엇을 <span class="nw">위해(descriptio</span>n)</b>를 보여 주어야 하며, 한 장으로 부족하면 여러 서류를 함께 써야 할 수 있다고 안내합니다. 은행 명세서는 "언제·누구에게·얼마"를 보여 주지만 "무엇을 샀는지"는 잘 드러나지 않습니다. 영수증 이미지를 해당 거래에 붙여 두면 이 다섯 가지가 한 화면에 모입니다.</p>
 <table><thead><tr><th>IRS가 말하는 확인 요소</th><th>주로 보여 주는 자료</th><th>QBO에서 확인되는 위치</th></tr></thead><tbody>
@@ -215,6 +214,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>

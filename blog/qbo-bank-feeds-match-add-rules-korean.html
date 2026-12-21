@@ -67,13 +67,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/#about">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-bank-feeds-match-add-rules-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-bank-feeds-match-add-rules.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-bank-feeds-match-add-rules-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-bank-feeds-match-add-rules.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-13 · QuickBooks Online</p>
 <h1 class="t">QBO 은행 연결 완전 정리: 쌓여 가는 은행 거래, Match·Add·Rule로 분류 자동화하는 법</h1>
 <div class="post"><p>QuickBooks Online(<span class="nw">QBO)에</span> 은행 계좌를 연결해 두면 거래가 매일 자동으로 들어옵니다. 그런데 몇 주만 손을 놓아도 확인하지 않은 거래가 수백 줄 쌓이고, 급한 마음에 전부 "Ask My Accountant"나 엉뚱한 계정으로 넣어 버리기 쉽습니다. 이미 입력해 둔 인보이스 입금을 새 수입으로 또 넣어 매출이 두 배로 잡히는 일도 흔합니다.</p>
 <p>이 글은 은행 연결에서 시작해 거래 한 줄 한 줄을 <b>Match</b>(기존 기록과 연결), <b>Categorize·Post</b>(새 거래로 추가), <b>Exclude</b>(제외) 중 무엇으로 처리할지 고르는 기준, 그리고 반복 거래를 <b>Rule</b>(은행 <span class="nw">규칙)로</span> 자동 분류하는 방법까지 순서대로 정리합니다. 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>에서 짧게 소개한 "은행 연결" 부분을 실제 작업 단계까지 자세히 다룹니다.</p>
-<p><b>이런 분께 필요합니다</b> &nbsp; ☐ 은행 거래 화면에 확인 안 한 거래가 수십~수백 개 쌓여 있는 분&nbsp; ☐ Match와 Add(<span class="nw">Categorize)의</span> 차이가 헷갈리는 분&nbsp; ☐ 매달 같은 거래처 지출을 매번 손으로 분류하고 있는 분&nbsp; ☐ 은행 연결 후 매출·비용이 이중으로 잡힌 것 같은 분</p>
 <h2>1. 먼저 전체 흐름을 이해합니다</h2>
 <p>은행에서 내려받은 거래는 처음에 <b>Pending</b> 탭에 모입니다. 여기 있는 동안은 <span class="nw">장부(손익계산서·대차대조표</span>)에 아직 아무 영향이 없습니다. 사용자가 각 거래를 Match, Categorize 후 Post, 또는 Exclude로 처리해야 비로소 <b>Posted</b> <span class="nw">탭(장부</span> 반영) 또는 <b>Excluded</b> <span class="nw">탭(장부</span> <span class="nw">미반영)으로</span> 옮겨 갑니다.</p>
 <figure><img src="img/2026-11-13_QBO_Bank_Feeds_Rules/Fig01_Bank_Feed_Flow_KR.png" alt="은행 계좌에서 내려받은 거래가 Pending 탭을 거쳐 Match, Categorize·Post, Exclude 중 하나로 처리된 뒤 Posted 또는 Excluded 탭으로 가는 흐름도" width="1200" height="564" /><figcaption>그림 1. 은행 거래가 장부에 들어오는 흐름 (이해를 돕기 위한 그림, 실제 화면 아님)</figcaption></figure>
@@ -137,6 +136,6 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
-<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a></p>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
 <!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "711a0a4eb51c474fb4648cdc53ddda69"}'></script><!--/cfwa--></body></html>
