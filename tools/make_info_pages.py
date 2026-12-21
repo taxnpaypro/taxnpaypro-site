@@ -154,6 +154,43 @@ PAGES = {
 <p>Articles and tools on this site are general information. For decisions about your own situation, consult a qualified professional. See the <a href="/terms.html">terms and disclaimer</a>.</p>
 <p class="meta">Last updated {UPDATED[1]} · BIZLEX, INC.</p>
 '''),
+'tools': dict(
+ title=('무료 도구', 'Free Tools'),
+ desc='Free paycheck and payroll cost calculators for NV, CA, TX, WA and GA, a Nevada sales tax calculator and a bank CSV to QuickBooks Desktop converter. No sign-up; runs in your browser. 무료 계산기·변환기 모음.',
+ ko='''
+<p>모두 무료이고 회원가입이 필요 없습니다. 입력한 숫자와 파일은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+<h2><a href="/paycheck">급여 실수령액 계산기</a></h2>
+<p>직원 입장에서 급여와 W-4 내용을 넣으면 연방 소득세, Social Security, Medicare, 주 원천징수를 뺀 실수령액이 나옵니다. 세전 역산, 보너스, 식당 팁, 퇴사 정산도 계산합니다.</p>
+<p>주별: <a href="/paycheck/nv">NV</a> · <a href="/paycheck/ca">CA</a> · <a href="/paycheck/tx">TX</a> · <a href="/paycheck/wa">WA</a> · <a href="/paycheck/ga">GA</a></p>
+<p class="meta">기준: IRS Publication 15-T(2026·2027년), 각 주 원천징수 표 · 2026년 12월 17일 확인</p>
+<h2><a href="/payroll-cost">직원 인건비 계산기</a></h2>
+<p>사장님 입장에서 시급이나 연봉을 넣으면 직원 한 명에게 실제로 드는 비용(고용주 급여세, 주 실업보험, 주별 고용주 세금, 오버타임)이 2주·월·분기·연간으로 나옵니다. 예산으로 시급 역산, W-2와 1099 비교도 됩니다.</p>
+<p>주별 급여 안내: <a href="/payroll/nv">NV</a> · <a href="/payroll/ca">CA</a> · <a href="/payroll/tx">TX</a> · <a href="/payroll/wa">WA</a> · <a href="/payroll/ga">GA</a></p>
+<p class="meta">기준: SSA·IRS 급여세, 각 주 실업보험·고용주 세금 자료 · 2026년 12월 17일 확인</p>
+<h2><a href="/nv-sales-tax">네바다 판매세 계산기 (POS 전용)</a></h2>
+<p>POS의 일별 현금·카드 매출을 붙여넣고 은행 입금과 대조하면, 네바다 Sales and Use Tax 신고서에 넣을 금액과 QuickBooks 분개가 나옵니다. 17개 카운티 세율이 들어 있습니다.</p>
+<p class="meta">기준: 네바다 세무국 Components of Sales Tax · 2026년 12월 20일 확인</p>
+<h2><a href="/csv-to-qbo">은행 CSV → QuickBooks Desktop 변환기</a></h2>
+<p>은행 CSV·QFX 파일을 QuickBooks Desktop에서 가져올 수 있는 .qbo(Web Connect)나 .iif 파일로 바꿉니다. 주요 은행 8곳의 형식을 자동으로 인식하고, 가져오기 전에 명세서 잔액과 맞는지 보여 줍니다.</p>
+<p class="meta">계산기 결과는 추정치이며 세무 자문이 아닙니다. 기준 자료와 갱신 방식은 <a href="/editorial-policy.html">편집·검증 정책</a>에 있습니다.</p>
+''',
+ en='''
+<p>All free, no sign-up. The numbers and files you enter are processed in your browser and never sent to a server.</p>
+<h2><a href="/paycheck">Paycheck calculator</a></h2>
+<p>For employees: enter pay and W-4 details to see take-home pay after federal income tax, Social Security, Medicare and state withholding. Also handles net-to-gross, bonuses, restaurant tips and final paychecks.</p>
+<p>By state: <a href="/paycheck/nv">NV</a> · <a href="/paycheck/ca">CA</a> · <a href="/paycheck/tx">TX</a> · <a href="/paycheck/wa">WA</a> · <a href="/paycheck/ga">GA</a></p>
+<p class="meta">Based on IRS Publication 15-T (2026 and 2027) and each state's withholding tables · checked December 17, 2026</p>
+<h2><a href="/payroll-cost">Employer payroll cost calculator</a></h2>
+<p>For owners: enter an hourly wage or salary to see what one employee really costs, including employer payroll taxes, state unemployment, state employer taxes and overtime, per paycheck, month, quarter and year. Also works backward from a budget and compares W-2 with 1099.</p>
+<p>State payroll guides: <a href="/payroll/nv">NV</a> · <a href="/payroll/ca">CA</a> · <a href="/payroll/tx">TX</a> · <a href="/payroll/wa">WA</a> · <a href="/payroll/ga">GA</a></p>
+<p class="meta">Based on SSA and IRS payroll tax rules and state unemployment and employer tax sources · checked December 17, 2026</p>
+<h2><a href="/nv-sales-tax">Nevada sales tax calculator (POS)</a></h2>
+<p>Paste daily cash and card sales from your POS, match them to bank deposits, and get the amounts for the Nevada Sales and Use Tax return plus the QuickBooks journal entry. All 17 county rates are built in.</p>
+<p class="meta">Based on the Nevada Department of Taxation's Components of Sales Tax sheet · checked December 20, 2026</p>
+<h2><a href="/csv-to-qbo">Bank CSV to QuickBooks Desktop converter</a></h2>
+<p>Turns bank CSV or QFX files into .qbo (Web Connect) or .iif files that QuickBooks Desktop can import. Recognizes the layouts of 8 major banks and checks the statement balance before you import.</p>
+<p class="meta">Calculator results are estimates, not tax advice. See our <a href="/editorial-policy.html">editorial policy</a> for sources and updates.</p>
+'''),
 }
 
 
@@ -168,6 +205,8 @@ def page(slug):
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(d['desc']), head)
     head = head.replace('https://taxnpaypro.com/terms.html', url)
     head = re.sub(r'content="이용약관·면책[^"]*"', 'content="%s"' % html.escape(title), head)
+    if slug == 'tools':
+        head = head.replace('</head>', '<meta property="og:image" content="https://taxnpaypro.com/img/og/tools.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n</head>', 1)
     body = ('<main>\n<section id="ko">\n<h1>%s</h1>\n%s</section>\n<section id="en" lang="en" class="sep">\n'
             '<h2 style="font-weight:800;font-size:clamp(26px,4vw,34px);border:0;margin:0 0 6px;padding:0">%s</h2>\n%s</section>\n'
             % (d['title'][0], d['ko'], d['title'][1], d['en']))
