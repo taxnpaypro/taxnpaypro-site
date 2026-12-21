@@ -206,6 +206,22 @@ def formula_breaks(body):
     # keep dates, form numbers (1120-S, W-2, INV-1082) and Korean ")+particle" on one line, outside formulas
     parts = re.split(r'(<code\b.*?</code>|<(?:p|div|span) class="(?:code|mono)".*?</(?:p|div|span)>|<[^>]+>)', body, flags=re.S)
     body = ''.join(x if (not x or x.startswith('<')) else NW_RE.sub(lambda m: '<span class="nw">%s</span>' % m.group(0), x) for x in parts)
+    # table cells: keep a one-syllable Korean word with its neighbour (할 일, 안 쓴) and
+    # a spaced hyphen (Misprinted - voided) never starts a line
+    CELL_RE = re.compile(r'(?<!\S)[\uac00-\ud7a3] [\uac00-\ud7a3]{1,4}(?![\uac00-\ud7a3])'
+                         r'|(?<!\S)[\uac00-\ud7a3]{1,4} [\uac00-\ud7a3](?!\S)')
+    def cell(m):
+        parts = re.split(r'(<[^>]+>)', m.group(2))
+        depth = 0
+        for k, seg in enumerate(parts):
+            if seg.startswith('<'):
+                if re.match(r'<(code|span class="(nw|nb)")', seg): depth += 1
+                elif seg in ('</code>', '</span>') and depth: depth -= 1
+            elif not depth:
+                seg = re.sub(r'(?<=[A-Za-z]) - (?=[A-Za-z])', '&nbsp;- ', seg)  # never start a line with "- voided"
+                parts[k] = CELL_RE.sub(lambda x: '<span class="nw">%s</span>' % x.group(0), seg)
+        return m.group(1) + ''.join(parts) + m.group(3)
+    body = re.sub(r'(<t[hd]\b[^>]*>)(.*?)(</t[hd]>)', cell, body, flags=re.S)
     return body
 
 

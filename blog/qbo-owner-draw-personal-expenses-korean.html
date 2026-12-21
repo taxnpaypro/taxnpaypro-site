@@ -85,12 +85,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>2. 사업 형태별로 쓰는 계정이 다릅니다</h2>
 <p>사장님이 돈을 가져가는 방식은 사업 형태에 따라 다릅니다. Intuit의 "What is equity?" 도움말과 IRS의 "Paying yourself" 페이지를 바탕으로 정리하면 아래와 같습니다. LLC는 세금상 어떤 형태로 분류되는지에 따라 달라지므로, 본인 LLC가 어느 쪽에 해당하는지는 회계사와 확인하십시오.</p>
 <table>
-<thead><tr><th>사업 형태</th><th>사장님이 돈을 가져가는 방식</th><th>QBO에서 흔히 쓰는 계정</th><th>주의할 점</th></tr></thead>
+<thead><tr><th>사업 형태</th><th>사장님이 돈을 가져가는 방식</th><th>QBO에서 흔히 쓰는 계정</th><th><span class="nw">주의할 점</span></th></tr></thead>
 <tbody>
 <tr><td><span class="nw">개인사업자(Sole</span> proprietor)</td><td>Owner's draw</td><td>Owner's draw, Owner investments (Equity)</td><td>Intuit 도움말은 개인사업자 본인을 Payroll 급여로 지급하지 말고 Owner's draw로 처리하라고 안내합니다.</td></tr>
-<tr><td><span class="nw">파트너십(Partnershi</span>p)</td><td><span class="nw">분배(Distributi</span>on), Guaranteed payment</td><td>Partner distributions, Partner contributions (Equity)</td><td>IRS는 파트너가 직원이 아니며, 분배나 guaranteed payment에 대해 <span class="nw">W-2</span>를 받지 않고 Schedule <span class="nw">K-1</span>로 보고된다고 설명합니다.</td></tr>
-<tr><td>S corporation</td><td>임원 <span class="nw">급여(W-2)</span> + 분배</td><td>급여는 Payroll 비용, 분배는 Distributions 계정</td><td>IRS는 주주 겸 직원에게 분배 전에 합리적인 <span class="nw">급여(reasonable</span> <span class="nw">compensation)를</span> 지급해야 한다고 안내합니다.</td></tr>
-<tr><td>C corporation</td><td>임원 <span class="nw">급여(W-2)</span>, <span class="nw">배당(Dividend)</span></td><td>급여는 Payroll 비용, 배당은 Dividends/Retained earnings</td><td>임원은 일반적으로 직원이며, 회사가 임원에게 빌려준 돈은 정식 대출 조건을 갖추지 않으면 다른 성격으로 볼 수 있다고 IRS는 설명합니다.</td></tr>
+<tr><td><span class="nw">파트너십(Partnershi</span>p)</td><td><span class="nw">분배(Distributi</span>on), Guaranteed payment</td><td>Partner distributions, Partner contributions (Equity)</td><td>IRS는 파트너가 직원이 아니며, 분배나 guaranteed payment에 대해 <span class="nw">W-2</span><span class="nw">를 받지</span> 않고 Schedule <span class="nw">K-1</span>로 보고된다고 설명합니다.</td></tr>
+<tr><td>S corporation</td><td>임원 <span class="nw">급여(W-2)</span> + 분배</td><td>급여는 Payroll 비용, 분배는 Distributions 계정</td><td>IRS는 <span class="nw">주주 겸</span> 직원에게 분배 전에 합리적인 <span class="nw">급여(reasonable</span> <span class="nw">compensation)를</span> 지급해야 한다고 안내합니다.</td></tr>
+<tr><td>C corporation</td><td>임원 <span class="nw">급여(W-2)</span>, <span class="nw">배당(Dividend)</span></td><td>급여는 Payroll 비용, 배당은 Dividends/Retained earnings</td><td>임원은 일반적으로 직원이며, 회사가 임원에게 빌려준 돈은 정식 대출 조건을 갖추지 않으면 다른 <span class="nw">성격으로 볼</span> <span class="nw">수 있다고</span> IRS는 설명합니다.</td></tr>
 </tbody>
 </table>
 <p>S corporation이나 C corporation이라면 사장님 본인의 급여를 외부 급여 서비스로 처리하는 경우가 많습니다. 이 경우 기록 방법은 <a href="quickbooks-outside-payroll-clearing-korean.html">외부 Payroll을 QBO에 기록하는 Payroll clearing 방법</a> 글을 참고하십시오. 이 글의 나머지 부분은 개인사업자와 파트너십처럼 Owner's draw를 쓰는 경우를 중심으로 설명합니다.</p>
@@ -133,8 +133,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tbody>
 <tr><td>사업 카드로 마트 개인 장보기</td><td>Supplies 비용으로 분류 / Exclude</td><td>Owner's draw로 분류해 추가</td></tr>
 <tr><td>사업 계좌에서 개인 신용카드 대금 납부</td><td>Credit card 비용으로 분류</td><td>Owner's draw로 분류</td></tr>
-<tr><td>사업 계좌에서 사장님 개인 계좌로 이체</td><td>Wages 또는 Transfer(사업 계좌 간 <span class="nw">이체처럼)로</span> 분류</td><td>Owner's draw로 분류 (개인사업자 기준)</td></tr>
-<tr><td>은행 피드에 같은 거래가 두 번 들어옴</td><td>둘 다 Owner's draw로 추가</td><td>하나만 기록하고 중복은 Exclude</td></tr>
+<tr><td>사업 계좌에서 사장님 개인 계좌로 이체</td><td>Wages 또는 Transfer(사업 <span class="nw">계좌 간</span> <span class="nw">이체처럼)로</span> 분류</td><td>Owner's draw로 분류 (개인사업자 기준)</td></tr>
+<tr><td>은행 피드에 같은 <span class="nw">거래가 두</span> <span class="nw">번 들어옴</span></td><td><span class="nw">둘 다</span> Owner's draw로 추가</td><td>하나만 기록하고 중복은 Exclude</td></tr>
 </tbody>
 </table>
 <p>Exclude는 은행 피드에 잘못 두 번 들어온 거래처럼 <b>실제로 일어나지 않은 거래</b>에 쓰는 기능입니다. 중복 거래 찾는 법은 <a href="duplicate-transactions-reconciliation-difference-korean.html">중복 거래와 Reconcile 차이 찾기</a> 글을, 이미 잘못 분류한 거래를 고치는 법은 <a href="qbo-fix-mistakes-void-delete-undo-korean.html">잘못 입력한 거래 고치기</a> 글을 참고하십시오.</p>
@@ -164,8 +164,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tbody>
 <tr><td>사업 계좌 → 사장님 개인 계좌 이체 (생활비)</td><td>$4,000</td><td>Wages 비용</td><td>Owner's draw</td></tr>
 <tr><td>사업 카드로 마트 개인 장보기</td><td>$260</td><td>Supplies 비용</td><td>Owner's draw</td></tr>
-<tr><td>사장님 개인 카드로 산 네일 재료</td><td>$385</td><td>기록 없음</td><td>Expense: Supplies $385 / Owner investments −$385</td></tr>
-<tr><td>다음 달 사업 계좌에서 재료비 돌려받기</td><td>$385</td><td>-</td><td>Owner investments로 분류 (비용 아님)</td></tr>
+<tr><td>사장님 개인 <span class="nw">카드로 산</span> 네일 재료</td><td>$385</td><td>기록 없음</td><td>Expense: Supplies $385 / Owner investments −$385</td></tr>
+<tr><td><span class="nw">다음 달</span> 사업 계좌에서 재료비 돌려받기</td><td>$385</td><td>-</td><td>Owner investments로 분류 (비용 아님)</td></tr>
 </tbody>
 </table>
 <p>이 달 매출은 $18,500, 다른 영업비용은 $11,200이었습니다. 처음 기록에서는 총비용이 $11,200 + $4,000 + $260 = $15,460이 되어 순이익이 $3,040으로 보였습니다. 바르게 고치면 총비용은 $11,200 + $385 = $11,585, 순이익은 $6,915입니다. 사장님이 가져간 $4,260은 P&amp;L이 아니라 대차대조표의 Owner's draw에 남고, 재료비 $385는 돌려받은 뒤 Owner investments 계정이 0으로 상계됩니다.</p>

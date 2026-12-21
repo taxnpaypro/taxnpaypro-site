@@ -100,10 +100,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr class="hd"><th>열</th><th>들어갈 내용</th><th>수식 (2행)</th></tr>
 <tr><td>A 월</td><td>1월, 2월 …</td><td>직접 입력</td></tr>
 <tr><td>B 인보이스 총액</td><td>보험사 인보이스</td><td>직접 입력</td></tr>
-<tr><td>C 직원 부담분</td><td>그 인보이스의 직원 몫</td><td>직접 입력</td></tr>
+<tr><td>C 직원 부담분</td><td>그 인보이스의 <span class="nw">직원 몫</span></td><td>직접 입력</td></tr>
 <tr><td>D 급여 공제액</td><td>그달 급여에서 공제한 금액</td><td>직접 입력</td></tr>
-<tr><td>E 납부액</td><td>그 인보이스에 낸 금액</td><td>직접 입력</td></tr>
-<tr><td>F 납부한 직원 부담분</td><td>납부액 중 직원 몫</td><td><code><span class="nb">=IF(B2=0,</span><wbr><span class="nb">0,</span><wbr><span class="nb">ROUND(C2*E2/B2,</span><wbr><span class="nb">2))</span></code></td></tr>
+<tr><td>E 납부액</td><td>그 인보이스에 <span class="nw">낸 금액</span></td><td>직접 입력</td></tr>
+<tr><td>F 납부한 직원 부담분</td><td><span class="nw">납부액 중</span> <span class="nw">직원 몫</span></td><td><code><span class="nb">=IF(B2=0,</span><wbr><span class="nb">0,</span><wbr><span class="nb">ROUND(C2*E2/B2,</span><wbr><span class="nb">2))</span></code></td></tr>
 <tr><td>G 맞는 잔액</td><td>누적 부채 잔액</td><td><code><span class="nb">=N(G1)+D2-F2</span></code> (아래로 복사)</td></tr></table>
 <p class="fine">표 1. 월별 대사표. 2행의 <code>N(G1)</code>은 제목 칸을 0으로 처리합니다. 1월 1일의 맞는 잔액을 알면 그 값을 더하세요.</p>
 <p>G열의 마지막 값이 기준일의 <b>맞는 잔액</b>이고, QuickBooks 잔액에서 이 값을 뺀 것이 <b>고칠 금액</b>입니다. 직원 4명, 2026년 1월 9일부터 격주 급여, 월 인보이스 $4,500 중 직원 부담분 $1,220인 회사의 예시입니다.</p>

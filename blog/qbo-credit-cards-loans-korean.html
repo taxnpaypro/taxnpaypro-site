@@ -95,7 +95,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <table><thead><tr><th>부채 종류</th><th>Account type</th><th>Detail type</th><th>계정 이름 예시</th></tr></thead><tbody>
 <tr><td>사업용 신용카드</td><td>Credit Card</td><td>Credit Card</td><td>Biz Card ‑ 1234 (예시)</td></tr>
 <tr><td>Line of Credit (한도 대출)</td><td>Other Current Liabilities</td><td>Line of Credit</td><td>LOC ‑ 거래 은행 (예시)</td></tr>
-<tr><td>회계연도 안에 다 갚는 대출</td><td>Other Current Liabilities</td><td>Loan Payable</td><td>단기 운영자금 대출 (예시)</td></tr>
+<tr><td>회계연도 <span class="nw">안에 다</span> 갚는 대출</td><td>Other Current Liabilities</td><td>Loan Payable</td><td>단기 운영자금 대출 (예시)</td></tr>
 <tr><td>1년 넘게 갚는 대출 (장비·차량 등)</td><td>Long Term Liabilities</td><td>Notes Payable</td><td>Equipment Loan (예시)</td></tr>
 <tr><td>대출 이자</td><td>Expenses</td><td>Interest Paid</td><td>Interest Expense (예시)</td></tr>
 </tbody></table>
@@ -128,10 +128,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>4. 카드 대금 납부 기록하기: 세 가지 방법</h2>
 <p>카드 대금 납부는 은행 계정에서 카드 계정으로 돈이 옮겨 가는 거래입니다. Intuit 도움말은 상황에 따라 세 가지 방법을 안내하며, 어느 방법이든 <b>비용 계정은 쓰지 않는다</b>는 점이 같습니다. Intuit은 납부를 기록하기 전에 카드 계정을 먼저 Reconcile해 두라고 권합니다.</p>
-<table><thead><tr><th>방법</th><th>메뉴</th><th>이럴 때 씁니다</th><th>주의</th></tr></thead><tbody>
-<tr><td>A. Pay down credit card</td><td>+ Create → Other 아래 Pay down credit card</td><td>은행 연결 없이 직접 입력할 때</td><td>수표로 냈다면 "I made a payment with a check"를 선택하고 수표 번호 입력</td></tr>
-<tr><td>B. Check</td><td>+ Create → Vendors 아래 Check</td><td>수표로 카드 대금을 보냈을 때</td><td>이미 발행한 수표면 Print later 해제</td></tr>
-<tr><td>C. Bank transactions에서 Credit Card Payment</td><td>All apps → Accounting → Bank transactions</td><td>은행 계정과 카드 계정이 <b>둘 다</b> 연결되어 있을 때</td><td>은행 쪽 출금과 카드 쪽 입금이 각각 들어오므로 한 쌍으로 묶어야 함</td></tr>
+<table><thead><tr><th>방법</th><th>메뉴</th><th><span class="nw">이럴 때</span> 씁니다</th><th>주의</th></tr></thead><tbody>
+<tr><td>A. Pay down credit card</td><td>+ Create → Other 아래 Pay down credit card</td><td>은행 연결 없이 직접 <span class="nw">입력할 때</span></td><td>수표로 냈다면 "I made a payment with a check"를 선택하고 수표 번호 입력</td></tr>
+<tr><td>B. Check</td><td>+ Create → Vendors 아래 Check</td><td>수표로 카드 대금을 <span class="nw">보냈을 때</span></td><td>이미 발행한 수표면 Print later 해제</td></tr>
+<tr><td>C. Bank transactions에서 Credit Card Payment</td><td>All apps → Accounting → Bank transactions</td><td>은행 계정과 카드 계정이 <b><span class="nw">둘 다</span></b> 연결되어 <span class="nw">있을 때</span></td><td><span class="nw">은행 쪽</span> 출금과 <span class="nw">카드 쪽</span> 입금이 각각 들어오므로 <span class="nw">한 쌍으로</span> <span class="nw">묶어야 함</span></td></tr>
 </tbody></table>
 <h3><span class="nw">4-1</span>. 방법 C 자세히: 두 계정이 모두 연결된 경우</h3>
 <p>은행과 카드가 모두 연결되어 있으면 같은 납부가 두 번 보입니다. 은행 계정에는 출금으로, 카드 계정에는 <span class="nw">납부(입금)로</span> 들어옵니다. 하나는 비용으로, 하나는 수입으로 넣으면 장부가 크게 틀어지므로 다음 순서로 처리합니다.</p>
@@ -179,7 +179,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>가상의 업체 "그린밸리 세탁소"를 예로 들어 보겠습니다. 모든 숫자는 설명을 위한 예시 값입니다.</p>
 <p><b>카드:</b> 11월에 사업용 카드로 세제·옷걸이 $1,450, 비닐 커버 $900을 <span class="nw">결제했고(합계</span> $2,350), 비닐 커버 일부를 반품해 $120을 환불받았습니다. 명세서 잔액은 $2,230이고, 12월 10일 은행 계좌에서 $2,230을 납부했습니다. 바른 기록은 사용 두 <span class="nw">건(Expense,</span> 카드 계정), 환불 한 <span class="nw">건(Credit</span> card credit), 납부 한 <span class="nw">건(Credit</span> Card <span class="nw">Payment)입니다</span>. 11월 비용은 $2,230, 12월 10일 이후 카드 잔액은 $0입니다. 납부를 비용으로 넣으면 그림 3처럼 비용이 $4,460으로 부풀려집니다.</p>
 <p><b>대출:</b> 10월에 프레스 장비 구입을 위해 $30,000을 연 8%, 36개월 균등 상환 조건으로 빌렸고, 대출 기관이 장비 판매처에 바로 지급했습니다. 그래서 Journal entry로 장비 계정 $30,000(Debit), Equipment Loan 계정 $30,000(<span class="nw">Credit)을</span> 기록했습니다. 월 상환액은 $940.09입니다. 아래는 대출 기관 스케줄에 나온 처음 세 달 숫자라고 가정한 예시입니다.</p>
-<table><thead><tr><th>회차 (예시 값 / Sample values)</th><th>상환액</th><th>이자 → Interest Paid</th><th>원금 → Equipment Loan</th><th>상환 후 대출 잔액</th></tr></thead><tbody>
+<table><thead><tr><th>회차 (예시 값 / Sample values)</th><th>상환액</th><th>이자 → Interest Paid</th><th>원금 → Equipment Loan</th><th><span class="nw">상환 후</span> 대출 잔액</th></tr></thead><tbody>
 <tr><td>1회차</td><td>$940.09</td><td>$200.00</td><td>$740.09</td><td>$29,259.91</td></tr>
 <tr><td>2회차</td><td>$940.09</td><td>$195.07</td><td>$745.02</td><td>$28,514.89</td></tr>
 <tr><td>3회차</td><td>$940.09</td><td>$190.10</td><td>$749.99</td><td>$27,764.90</td></tr>
