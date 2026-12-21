@@ -17,6 +17,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(R, 'tools'))
 import clean_blog
 import restyle
+import og_image
 DOMAIN = 'taxnpaypro.com'
 B = os.path.join(R, 'blog')
 
@@ -120,6 +121,8 @@ def seo_head(lang, title, desc, url, img, date, updated, cat):
          '<meta property="og:url" content="%s">' % e(url), '<meta property="article:published_time" content="%s">' % date,
          '<meta name="twitter:card" content="%s">' % ('summary_large_image' if img else 'summary')]
     if img: t.append('<meta property="og:image" content="%s">' % e(img))
+    if '/img/og/' in img:
+        t.append('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">' % e(title))
     org = {'@type': 'Organization', 'name': 'BIZLEX, INC.', 'url': 'https://%s/' % DOMAIN}
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title[:110], 'description': desc, 'inLanguage': lang,
            'datePublished': date, 'dateModified': updated, 'author': org, 'publisher': org, 'mainEntityOfPage': url, 'articleSection': cat}
@@ -217,12 +220,23 @@ def site_header(lang, ko_href, en_href, current='blog'):
             '<nav class="gh-nav" aria-label="Main"><a href="/blog/"%s>%s</a><a href="/#tools">%s</a><a href="/about.html">%s</a></nav>'
             '<div class="gh-lang" role="group" aria-label="Language">%s</div></div></header>') % (cur('blog'), b, t, a, lk)
 
+OG_PAGES = [  # (img/og/<name>.png, title on the card, small label)
+    ('home', '회계·세무·급여·QuickBooks 한·영 실무 블로그와 무료 계산기', ''),
+    ('blog', 'BIZLEX 블로그\nAccounting, Tax, Payroll and QuickBooks', ''),
+    ('paycheck', '급여 실수령액 계산기\nPaycheck Calculator', '무료 도구 · Free tool'),
+    ('payroll-cost', '직원 인건비 계산기\nEmployer Payroll Cost Calculator', '무료 도구 · Free tool'),
+    ('nv-sales-tax', '네바다 판매세 계산기\nNevada Sales Tax Calculator', '무료 도구 · Free tool'),
+    ('csv-to-qbo', '은행 CSV → QBO 변환기\nBank CSV to QBO Converter', '무료 도구 · Free tool')]
 REF_URL = 'https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc'
 CAT = {'accounting': ('회계', 'Accounting'), 'tax': ('세무', 'Tax'), 'payroll': ('급여', 'Payroll'), 'quickbooks': ('QuickBooks Desktop', 'QuickBooks Desktop'), 'qbo': ('QuickBooks Online', 'QuickBooks Online')}
 
 def main():
     base = json.load(open(os.path.join(R, 'data', 'site_base.json'), encoding='utf-8'))
     posts, errors = [], []
+    og_keep = set()
+    # share thumbnails for the site pages (their <meta property="og:image"> tags are in each page's HTML)
+    for name, title, label in OG_PAGES:
+        og_image.ensure(name, title, label); og_keep.add(name)
     shutil.rmtree(B, ignore_errors=True); os.makedirs(B)
     for d in sorted(glob.glob(os.path.join(R, 'src', '*'))):
         folder = os.path.basename(d)
@@ -254,8 +268,11 @@ def main():
             body = re.sub(r'<h1\b[^>]*>.*?</h1>\s*', '', body, flags=re.S)
             seotitle = (m.get('seoTitle') or {}).get(lang) or title
             url = 'https://%s/blog/%s.html' % (DOMAIN, m['slug'][lang])
+            # share thumbnail: generated title card (img/og/<slug>.png); the first figure only if no card could be made
+            og = og_image.ensure(m['slug'][lang], title, CAT[m['category']][0 if lang == 'ko' else 1], lang)
+            og_keep.add(m['slug'][lang])
             fig = re.search(r'src="(img/[^"]+\.png)"', body)
-            img = 'https://%s/blog/%s' % (DOMAIN, fig.group(1)) if fig else ''
+            img = ('https://%s%s' % (DOMAIN, og)) if og else ('https://%s/blog/%s' % (DOMAIN, fig.group(1)) if fig else '')
             seohead = seo_head(lang, title, m['excerpt'][lang], url, img, m['date'], m.get('updated', m['date']), CAT[m['category']][0 if lang == 'ko' else 1])
             o = 'en' if lang == 'ko' else 'ko'
             ktop, kbox = kit_boxes(m, lang, folder, errors, qb='QuickBooks' in body)
@@ -283,6 +300,7 @@ def main():
         posts.append({'date': m['date'], 'category': m['category'], 'title': m['title'], 'excerpt': m['excerpt'],
                       'url': {k: 'https://%s/blog/%s.html' % (DOMAIN, v) for k, v in m['slug'].items()},
                       'previewUrl': {k: 'blog/%s.html' % v for k, v in m['slug'].items()}, 'freeKit': bool(m.get('downloads'))})
+    if og_image.HAVE_PIL: og_image.prune(og_keep)
     if errors:
         print('ERRORS:'); [print(' -', e) for e in errors]; sys.exit(1)
     posts.sort(key=lambda p: p['date'], reverse=True)
@@ -301,7 +319,8 @@ def main():
     <title>BIZLEX Blog · Accounting, Tax, Payroll, QuickBooks</title>
     <meta name="description" content="회계·세무·급여·QuickBooks(Desktop·Online)를 한국어와 영어로 쉽게 설명하는 BIZLEX 블로그. Accounting, tax, payroll and QuickBooks Desktop and Online articles in Korean and English.">
     <link rel="canonical" href="https://taxnpaypro.com/blog/">
-    <meta property="og:type" content="website"><meta property="og:site_name" content="BIZLEX"><meta property="og:url" content="https://taxnpaypro.com/blog/"><meta property="og:title" content="BIZLEX 블로그 · Blog"><meta property="og:description" content="회계·세무·급여·QuickBooks를 한국어와 영어로 쉽게 설명하는 BIZLEX 블로그. Accounting, tax, payroll and QuickBooks articles in Korean and English."><meta name="twitter:card" content="summary">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="BIZLEX"><meta property="og:url" content="https://taxnpaypro.com/blog/"><meta property="og:title" content="BIZLEX 블로그 · Blog"><meta property="og:description" content="회계·세무·급여·QuickBooks를 한국어와 영어로 쉽게 설명하는 BIZLEX 블로그. Accounting, tax, payroll and QuickBooks articles in Korean and English."><meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://taxnpaypro.com/img/og/blog.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BIZLEX 블로그 · Blog">
     <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="/css/site.css">
     <style>
     :root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;background:#F5F6F4;color:#14202E}
