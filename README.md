@@ -48,3 +48,8 @@ category는 accounting(회계) · tax(세무) · payroll(급여) · quickbooks(Q
 - `css/site.css` : 모든 페이지가 같이 쓰는 머리글(로고 · 블로그 · 도구 · 소개 · 언어)과 글꼴 설정. 모서리 둥글기는 8px(상자·버튼)와 999px(칩) 두 가지만 씁니다.
 - `fonts/pretendard/` : Pretendard 글꼴(SIL Open Font License 1.1)을 사이트에서 직접 제공합니다. 숫자는 고정폭 숫자(tabular-nums)로 보입니다.
 - 블로그 글·목록·홈의 머리글은 `tools/build.py`가 만들고, 계산기·변환기·개인정보·404 페이지는 각 HTML 파일에 같은 머리글이 들어 있습니다.
+
+## 공유 썸네일 (2026-12)
+- 글·홈·블로그 목록·계산기를 카카오톡·문자·SNS로 보낼 때 뜨는 그림(og:image, 1200×630)은 `tools/og_image.py`가 만듭니다. 남색 바탕에 BIZ | LEX 로고, 제목, 금색 줄입니다.
+- `python3 tools/build.py`를 실행하면 `img/og/<글 주소>.png`가 없거나 제목이 바뀐 것만 새로 그리고, 쓰지 않는 그림은 지웁니다. 글꼴은 `tools/fonts/`의 Pretendard(SIL Open Font License 1.1)입니다.
+- 홈·계산기 카드의 문구는 `tools/build.py`의 `OG_PAGES`에서 고칩니다. Pillow가 없는 환경에서는 기존 그림을 그대로 쓰고, 새 글은 글의 첫 그림을 씁니다.

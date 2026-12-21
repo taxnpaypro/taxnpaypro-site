@@ -205,6 +205,8 @@ def page(slug):
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % html.escape(d['desc']), head)
     head = head.replace('https://taxnpaypro.com/terms.html', url)
     head = re.sub(r'content="이용약관·면책[^"]*"', 'content="%s"' % html.escape(title), head)
+    if slug == 'tools':
+        head = head.replace('</head>', '<meta property="og:image" content="https://taxnpaypro.com/img/og/tools.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n</head>', 1)
     body = ('<main>\n<section id="ko">\n<h1>%s</h1>\n%s</section>\n<section id="en" lang="en" class="sep">\n'
             '<h2 style="font-weight:800;font-size:clamp(26px,4vw,34px);border:0;margin:0 0 6px;padding:0">%s</h2>\n%s</section>\n'
             % (d['title'][0], d['ko'], d['title'][1], d['en']))
