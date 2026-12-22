@@ -85,7 +85,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-11-13_TBill_Money_Market_Recording/Fig01_TBill_Flow_KR.png" alt="T-Bill 한 장의 흐름: 매입 분개, 원가로 보유, 이자 $180이 포함된 만기 분개" width="1200" height="464"><figcaption>그림 1. 매입부터 만기까지 T-Bill 한 장 (예시 숫자)</figcaption></figure>
 
 <h2>1단계: 계정을 한 번만 만들어 두기</h2>
-<table><thead><tr><th>계정 (예시 이름)</th><th>유형</th><th>용도</th></tr></thead><tbody><tr><td>Brokerage Cash</td><td>Bank</td><td>증권사 현금·스윕 잔액</td></tr><tr><td>T-Bills at Cost</td><td>Other Current Asset</td><td>보유 중 T-Bill (매입 원가)</td></tr><tr><td>Interest Income - US Treasury</td><td>Other Income</td><td>만기 때 할인 금액 (이자)</td></tr><tr><td>Dividend Income - MMF</td><td>Other Income</td><td>머니마켓 펀드 분배금</td></tr></tbody></table>
+<table><thead><tr><th>계정 (예시 이름)</th><th>유형</th><th>용도</th></tr></thead><tbody><tr><td>Brokerage Cash</td><td>Bank</td><td>증권사 현금·스윕 잔액</td></tr><tr><td>T-Bills at Cost</td><td>Other Current Asset</td><td><span class="nw">보유 중</span> T-Bill (매입 원가)</td></tr><tr><td>Interest Income&nbsp;- US Treasury</td><td>Other Income</td><td><span class="nw">만기 때</span> 할인 금액 (이자)</td></tr><tr><td>Dividend Income&nbsp;- MMF</td><td>Other Income</td><td>머니마켓 펀드 분배금</td></tr></tbody></table>
 <h3>QuickBooks Online</h3>
 <ol>
 <li><b>All apps</b> → <b>Accounting</b> → <b>Chart of accounts</b> → <b>New account</b>로 들어갑니다. (화면에 All apps가 없으면 Accounting 또는 Settings 메뉴에서 Chart of accounts를 여세요.)</li>
@@ -96,7 +96,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>2단계: 매입과 만기 기록하기</h2>
 <p>예시: 액면 $25,000인 13주 T-Bill을 $24,770에 샀습니다.</p>
-<table><thead><tr><th>날짜</th><th>계정</th><th>차변</th><th>대변</th></tr></thead><tbody><tr><td>매입일</td><td>T-Bills at Cost</td><td class="r">$24,770.00</td><td class="r"></td></tr><tr><td>매입일</td><td>Brokerage Cash</td><td class="r"></td><td class="r">$24,770.00</td></tr><tr><td>만기일</td><td>Brokerage Cash</td><td class="r">$25,000.00</td><td class="r"></td></tr><tr><td>만기일</td><td>T-Bills at Cost</td><td class="r"></td><td class="r">$24,770.00</td></tr><tr><td>만기일</td><td>Interest Income - US Treasury</td><td class="r"></td><td class="r">$230.00</td></tr></tbody></table>
+<table><thead><tr><th>날짜</th><th>계정</th><th>차변</th><th>대변</th></tr></thead><tbody><tr><td>매입일</td><td>T-Bills at Cost</td><td class="r">$24,770.00</td><td class="r"></td></tr><tr><td>매입일</td><td>Brokerage Cash</td><td class="r"></td><td class="r">$24,770.00</td></tr><tr><td>만기일</td><td>Brokerage Cash</td><td class="r">$25,000.00</td><td class="r"></td></tr><tr><td>만기일</td><td>T-Bills at Cost</td><td class="r"></td><td class="r">$24,770.00</td></tr><tr><td>만기일</td><td>Interest Income&nbsp;- US Treasury</td><td class="r"></td><td class="r">$230.00</td></tr></tbody></table>
 <p><i>숫자는 예시입니다.</i></p>
 <ul>
 <li><b>Online:</b> <b>+ Create</b> → <b>Journal entry</b>. 줄마다 계정을 고르고 Debits 또는 Credits에 금액을 넣은 뒤 <b>Save and close</b>. 차변 합계와 대변 합계가 같아야 저장됩니다.</li>

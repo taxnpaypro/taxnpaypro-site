@@ -116,13 +116,13 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>1–4분기 신고 세액</td><td class="r">$37,834.50</td></tr>
 <tr><td>차감: 1–3분기 신고서 할인액</td><td class="r">($130.23)</td></tr>
 <tr><td>차감: 2026년에 낸 1–3분기 세금</td><td class="r">($25,915.02)</td></tr>
-<tr><td><b>신고서 기준 아직 낼 <span class="nw">세금(4분기,</span> 2027년 1월 납부)</b></td><td class="r"><b>$11,789.25</b></td></tr>
-<tr><td><b>항목 반영 전 차이</b></td><td class="r"><b>$8,652.98</b></td></tr>
+<tr><td><b>신고서 기준 <span class="nw">아직 낼</span> <span class="nw">세금(4분기,</span> 2027년 1월 납부)</b></td><td class="r"><b>$11,789.25</b></td></tr>
+<tr><td><b>항목 <span class="nw">반영 전</span> 차이</b></td><td class="r"><b>$8,652.98</b></td></tr>
 <tr><td>3분기 납부를 비용으로 <span class="nw">기록(장부가</span> 큼)</td><td class="r">$8,586.35</td></tr>
-<tr><td>기한 내 신고 할인액이 미지급금에 <span class="nw">남음(장부가</span> 큼)</td><td class="r">$130.23</td></tr>
+<tr><td><span class="nw">기한 내</span> 신고 할인액이 미지급금에 <span class="nw">남음(장부가</span> 큼)</td><td class="r">$130.23</td></tr>
 <tr><td>5월 환불 세금을 매출 환입으로 <span class="nw">처리(장부가</span> 큼)</td><td class="r">$99.00</td></tr>
 <tr><td>12월 세금 포함 팝업 <span class="nw">매출(장부가</span> 작음)</td><td class="r">($165.00)</td></tr>
-<tr class="b"><td>설명 안 된 차이</td><td class="r">$2.40</td></tr>
+<tr class="b"><td><span class="nw">설명 안</span> <span class="nw">된 차이</span></td><td class="r">$2.40</td></tr>
 </table>
 <figure><img width="1200" height="622" src="img/2026-11-27_Sales_Tax_Reconciliation/Fig02_Payable_Bridge_KR.png" alt="막대 그림: 장부 미지급금 $20,442.23이 네 가지 차이 항목과 반올림 $2.40을 거쳐 4분기 미납 세금 $11,789.25로 이어진다"><figcaption>그림 2. 정리 전과 후: 같은 미지급금을 '낼 세금'과 '남아 있는 이유'로 나눈 모습 (예시 값)</figcaption></figure>
 <p>스프레드시트에서 부호가 헷갈리지 않게 하려면 항목마다 "장부가 큼" 또는 "장부가 작음"을 적고 수식으로 부호를 붙입니다. B2가 금액, C2가 구분이면 <code><span class="nb">=IF(C2="장부가 큼",</span><wbr><span class="nb">B2,</span><wbr><span class="nb">-B2)</span></code>입니다. 이 열의 합계를 '항목 반영 전 차이'에서 빼면 됩니다.</p>
