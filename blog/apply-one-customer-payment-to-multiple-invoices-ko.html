@@ -68,7 +68,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="apply-one-customer-payment-to-multiple-invoices-ko.html" lang="ko" aria-current="true">한국어</a><a href="apply-one-customer-payment-to-multiple-invoices.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/tools.html">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="apply-one-customer-payment-to-multiple-invoices-ko.html" lang="ko" aria-current="true">한국어</a><a href="apply-one-customer-payment-to-multiple-invoices.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-24 · QuickBooks Desktop</p>
 <h1 class="t">입금 한 번에 인보이스 여러 장: QuickBooks에서 일괄 입금을 정확히 배분하는 방법</h1>
@@ -91,9 +91,9 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>2단계 – 배분 방법 고르기</h2>
 <figure><img src="img/2026-11-24_Lump_Sum_Payment_Invoices/Fig01_Method_Decision_KR.png" alt="결정 흐름도: 고객 목록이 있으면 목록대로, 없으면 금액이 인보이스 조합과 같은지 확인, 조합 1개면 적용, 여러 개면 고객 확인, 없으면 오래된 순 또는 고객 확인" width="1200" height="593"><figcaption>그림 2. 어떤 방법을 쓸지 고르는 흐름.</figcaption></figure>
 <table><tr><th>상황</th><th>방법</th><th>적용 방법</th></tr>
-<tr><td>고객이 인보이스 목록을 보냄</td><td>고객 <span class="nw">명세(Remittance)</span></td><td>목록의 금액대로, 각 인보이스 미결 잔액 한도 안에서 배분. 남는 금액은 고객 크레딧.</td></tr>
-<tr><td>목록은 없지만 인보이스 몇 장의 합계처럼 보임</td><td>맞는 조합 찾기</td><td>입금액과 정확히 같은 인보이스 묶음을 <span class="nw">찾기(3-2단계)</span>.</td></tr>
-<tr><td>목록도 없고 맞는 조합도 없음</td><td>오래된 순 또는 고객 확인</td><td>만기일 순으로 배분, 마지막 인보이스는 일부 입금. 먼저 고객에게 묻는 곳도 많습니다.</td></tr>
+<tr><td>고객이 인보이스 목록을 보냄</td><td>고객 <span class="nw">명세(Remittance)</span></td><td>목록의 금액대로, <span class="nw">각 인보이스</span> 미결 잔액 한도 안에서 배분. 남는 금액은 고객 크레딧.</td></tr>
+<tr><td>목록은 없지만 <span class="nw">인보이스 몇</span> 장의 합계처럼 보임</td><td>맞는 조합 찾기</td><td>입금액과 정확히 같은 인보이스 묶음을 <span class="nw">찾기(3-2단계)</span>.</td></tr>
+<tr><td>목록도 없고 맞는 조합도 없음</td><td><span class="nw">오래된 순</span> 또는 고객 확인</td><td>만기일 순으로 배분, 마지막 인보이스는 일부 입금. 먼저 고객에게 묻는 곳도 많습니다.</td></tr>
 </table>
 <p class="fine">표 1. 배분 방법 고르기.</p>
 
@@ -117,7 +117,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="fine">표 2. 예시 미결 <span class="nw">인보이스(가상</span> 값, 10장, 합계 11,507.35).</p>
 <table><tr><th>입금</th><th>방법</th><th>결과</th></tr>
 <tr><td>수표 4,552.00, 메모 없음</td><td>맞는 조합 찾기</td><td>1,023개 중 1개 일치: <span class="nw">INV-1041</span>, 1052, 1066, 1075 완납</td></tr>
-<tr><td>ACH 5,000.00, 내역 없음</td><td>오래된 순</td><td>1041·1047·1052·1058 완납, <span class="nw">INV-1063</span>에 307.85 (잔액 1,170.35)</td></tr>
+<tr><td>ACH 5,000.00, 내역 없음</td><td><span class="nw">오래된 순</span></td><td>1041·1047·1052·1058 완납, <span class="nw">INV-1063</span>에 307.85 (잔액 1,170.35)</td></tr>
 <tr><td>송금 4,900.00, 목록 합계 4,854.35</td><td>고객 명세</td><td>목록 금액대로 배분, 45.65는 고객 크레딧, <span class="nw">INV-1078</span>은 25.00 부족</td></tr>
 </table>
 <p class="fine">표 3. 같은 고객의 입금 3건과 방법별 <span class="nw">결과(예시</span> 값).</p>

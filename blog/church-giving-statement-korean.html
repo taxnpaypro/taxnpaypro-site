@@ -68,7 +68,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="church-giving-statement-korean.html" lang="ko" aria-current="true">한국어</a><a href="church-year-end-giving-statements.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/tools.html">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="church-giving-statement-korean.html" lang="ko" aria-current="true">한국어</a><a href="church-year-end-giving-statements.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-07 · 세무</p>
 <h1 class="t">교회·비영리 연말 기부금 영수증, IRS 요건과 엑셀로 직접 만드는 법</h1>
@@ -112,7 +112,7 @@ I  공제 가능액: =MAX(0, <span class="nw">E2-F2</span>)</pre>
 입금 일치:      =SUM(Gifts!E:E) - [회계 프로그램의 연간 헌금 수입 합계]
 연도 밖 날짜:   =COUNTIFS(Gifts!A:A, &quot;&lt;<span class="nw">1/1/2026</span>&quot;) + COUNTIFS(Gifts!A:A, &quot;&gt;<span class="nw">12/31/2026</span>&quot;)</pre>
 <p>가장 중요한 것은 입금 일치입니다. 헌금 기록 합계가 회계 프로그램에 기록된 그해 헌금 수입과 다르면, 영수증을 보내기 전에 차이를 먼저 찾아야 합니다.</p>
-<div><table><thead><tr><th>교인</th><th>헌금</th><th>합계</th><th>가장 큰 1회</th><th>$250 확인서</th></tr></thead><tbody><tr><td>1001 (예시)</td><td>매주 수표 52건 + 온라인 1건</td><td>$5,500</td><td>$300</td><td>필수 ($300 건)</td></tr><tr><td>1002 (예시)</td><td>매월 현금 12건 + 만찬</td><td>$1,350</td><td>$150</td><td>권장, 만찬은 고지 필요</td></tr><tr><td>1003 (예시)</td><td>옷 기부</td><td>설명만</td><td>해당 없음</td><td>물품 설명, 금액 없음</td></tr></tbody></table></div><p class="fine">표 3. 예시 교인 세 분의 Donors 탭 결과.</p>
+<div><table><thead><tr><th>교인</th><th>헌금</th><th>합계</th><th><span class="nw">가장 큰</span> 1회</th><th>$250 확인서</th></tr></thead><tbody><tr><td>1001 (예시)</td><td>매주 수표 52건 + 온라인 1건</td><td>$5,500</td><td>$300</td><td>필수 ($300 건)</td></tr><tr><td>1002 (예시)</td><td>매월 현금 12건 + 만찬</td><td>$1,350</td><td>$150</td><td>권장, 만찬은 고지 필요</td></tr><tr><td>1003 (예시)</td><td><span class="nw">옷 기부</span></td><td>설명만</td><td>해당 없음</td><td>물품 설명, 금액 없음</td></tr></tbody></table></div><p class="fine">표 3. 예시 교인 세 분의 Donors 탭 결과.</p>
 <h2>언제 보내나: 간단한 일정</h2>
 <figure><img src="img/2026-11-03_Church_Giving_Statements/Fig03_Statement_Timeline_KR.png" alt="2026년 12월 31일부터 2027년 4월 15일까지 영수증 준비와 발송 일정" width="1200" height="473" /><figcaption>그림 3. 단계별로 끝낼 시기.</figcaption></figure>
 <h2>기부 영수증을 쓸모없게 만드는 실수</h2>

@@ -68,7 +68,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-multicurrency-korea-transfers-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-multicurrency-korea-transfers.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/tools.html">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-multicurrency-korea-transfers-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-multicurrency-korea-transfers.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-23 · QuickBooks Online</p>
 <h1 class="t">한국 거래처 대금, 달러 금액만 적고 있다면: QBO 다중 <span class="nw">통화(Multicurre</span>ncy) 설정과 환율 차이 기록법</h1>
@@ -81,10 +81,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <thead><tr><th>상황 (예시)</th><th>다중 통화 필요성</th><th>일반적인 기록 방식</th></tr></thead>
 <tbody>
 <tr><td>한국 거래처가 달러 청구서를 보내고, 미국 계좌에서 달러로 송금</td><td>보통 필요하지 않음</td><td>달러 Bill 또는 Expense로 기록</td></tr>
-<tr><td>한국 거래처가 원화 청구서를 보내고, 나중에 <span class="nw">송금(외상)</span></td><td>검토할 만함</td><td>원화 거래처 + 원화 Bill → 지급 시 환율 입력</td></tr>
+<tr><td>한국 거래처가 원화 청구서를 보내고, 나중에 <span class="nw">송금(외상)</span></td><td>검토할 만함</td><td>원화 거래처 + 원화 Bill → <span class="nw">지급 시</span> 환율 입력</td></tr>
 <tr><td>원화 예금 계좌나 원화 카드 계정을 사업용으로 보유</td><td>필요한 경우가 많음</td><td>원화 은행 계정을 따로 만들어 기록</td></tr>
 <tr><td>한국 고객에게 원화로 인보이스 발행</td><td>검토할 만함</td><td>원화 고객 + 원화 Invoice</td></tr>
-<tr><td>한 번뿐인 소액 송금, 청구서도 달러</td><td>보통 필요하지 않음</td><td>은행 출금액 그대로 기록, 수수료는 별도</td></tr>
+<tr><td><span class="nw">한 번뿐인</span> 소액 송금, 청구서도 달러</td><td>보통 필요하지 않음</td><td>은행 출금액 그대로 기록, 수수료는 별도</td></tr>
 </tbody>
 </table>
 <figure><img src="img/2026-11-23_QBO_Multicurrency_Korea/Fig01_Multicurrency_Decision_KR.png" alt="원화 청구서 여부, 외상 여부, 원화 계좌 보유 여부에 따라 다중 통화를 켤지 판단하는 결정 트리" width="1200" height="513" /><figcaption>그림 1. 다중 통화를 켤지 판단하는 순서</figcaption></figure>
@@ -102,7 +102,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>3. 원화 거래처와 계정 만들기</h2>
 <p>다중 통화에서는 거래처·고객과 은행·카드 계정마다 통화를 하나씩 지정합니다. Intuit 안내에 따르면 거래가 한 번이라도 기록된 계정은 통화를 바꿀 수 없고, 거래처의 통화를 바꾸려면 기존 거래처를 비활성화하고 새 통화로 새 거래처를 만들어야 합니다. <span class="nw">매출(Income)과</span> <span class="nw">비용(Expense)</span> 계정은 항상 기준 <span class="nw">통화(달러)로</span> 집계됩니다.</p>
 <table>
-<thead><tr><th>항목</th><th>예시 값 / Sample values</th><th>포인트</th></tr></thead>
+<thead><tr><th>항목</th><th><span class="nw">예시 값</span> / Sample values</th><th>포인트</th></tr></thead>
 <tbody>
 <tr><td>원화 거래처</td><td>Seoul Pack Supply (KRW) – 가상 회사</td><td>이름 뒤에 통화를 붙이면 구분이 쉬움</td></tr>
 <tr><td>같은 회사의 달러 거래처</td><td>Seoul Pack Supply (USD)</td><td>통화가 다르면 별도 거래처로 관리</td></tr>
@@ -147,11 +147,11 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <table>
 <thead><tr><th>확인 항목</th><th>내용 (공식 안내 기준)</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td>세금 신고 통화</td><td>미국 세금 신고서 금액은 미국 달러로 표시해야 함</td><td>IRS</td></tr>
+<tr><td>세금 신고 통화</td><td>미국 세금 신고서 금액은 미국 달러로 <span class="nw">표시해야 함</span></td><td>IRS</td></tr>
 <tr><td>IRS 공식 환율</td><td>IRS는 공식 환율이 없으며, 일관되게 쓰는 공시 환율을 일반적으로 인정</td><td>IRS</td></tr>
 <tr><td>적용 환율 원칙</td><td>일반적으로 받거나, 지급하거나, 발생한 시점의 <span class="nw">환율(spot</span> rate)</td><td>IRS</td></tr>
-<tr><td>FBAR (FinCEN Form 114)</td><td><span class="nw">미국인(U.S.</span> person: 시민권자·거주자와 법인·파트너십·LLC·신탁·유산 <span class="nw">등)이</span> 금융 이익을 갖거나 서명 권한이 있는 해외 금융계좌의 합계가 연중 한 번이라도 $10,000를 넘은 경우</td><td>IRS</td></tr>
-<tr><td>FBAR 기한</td><td>다음 해 4월 15일, 별도 신청 없이 10월 15일까지 자동 연장. 세금 신고서와 별도로 BSA E-Filing으로 전자 제출</td><td>IRS</td></tr>
+<tr><td>FBAR (FinCEN Form 114)</td><td><span class="nw">미국인(U.S.</span> person: 시민권자·거주자와 법인·파트너십·LLC·신탁·유산 <span class="nw">등)이</span> 금융 이익을 갖거나 서명 권한이 있는 해외 금융계좌의 합계가 <span class="nw">연중 한</span> 번이라도 $10,000를 넘은 경우</td><td>IRS</td></tr>
+<tr><td>FBAR 기한</td><td><span class="nw">다음 해</span> 4월 15일, 별도 신청 없이 10월 15일까지 자동 연장. 세금 신고서와 별도로 BSA E-Filing으로 전자 제출</td><td>IRS</td></tr>
 </tbody>
 </table>
 <p><b>한국 쪽 의무도 확인하세요</b> &nbsp; 한국 거주자이거나 한국 계좌·한국 송금이 얽혀 있다면 미국과 별개로 한국에서도 신고 의무가 생길 수 있습니다. 한국 쪽 기준과 금액은 이 글에서 다루지 않으며, 한국 세무사와 확인하시기 바랍니다.</p>

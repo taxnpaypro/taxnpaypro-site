@@ -68,7 +68,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-custom-reports-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-custom-reports.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/tools.html">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-custom-reports-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-custom-reports.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-12-07 · QuickBooks Online</p>
 <h1 class="t">QBO 리포트 맞춤 설정: 월별 손익을 만들어 저장하고 매달 1일 자동 이메일로 받는 법</h1>
@@ -84,7 +84,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td>월별 손익 – 발생주의</td><td>Profit and Loss</td><td>월별 열, % of income, 이메일용 기간 "Last month"</td><td>사장님, 북키퍼</td></tr>
 <tr><td>월별 손익 – 현금주의</td><td>Profit and Loss</td><td>같은 구성, 회계 방식 Cash</td><td>사장님 (자금 계획)</td></tr>
 <tr><td>지난달 거래 목록</td><td>Transaction List by Date</td><td>기간 "Last month", 필요하면 Filter</td><td>북키퍼 (검토용)</td></tr>
-<tr><td>그룹 "월말 패키지"</td><td>Custom reports 탭</td><td>위 세 리포트를 담고 매월 이메일 일정 설정</td><td>두 사람 모두 (이메일)</td></tr>
+<tr><td>그룹 "월말 패키지"</td><td>Custom reports 탭</td><td><span class="nw">위 세</span> 리포트를 담고 매월 이메일 일정 설정</td><td><span class="nw">두 사람</span> 모두 (이메일)</td></tr>
 </tbody>
 </table>
 <figure><img src="img/2026-12-07_QBO_Custom_Reports/Fig01_Report_Workflow_KR.png" alt="흐름도: 기본 리포트 열기, 맞춤 설정, 이름 붙여 저장, 그룹에 추가, 그룹 이메일 일정 설정, 첫 이메일 확인" width="1200" height="412" /><figcaption>그림 1. 기본 리포트에서 자동 이메일까지 다섯 단계.</figcaption></figure>
@@ -126,7 +126,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tbody>
 <tr><td>2026년 10월 1일 – 보험료 납부</td><td>선급보험료 (Other current asset)</td><td>$7,200</td><td></td></tr>
 <tr><td></td><td>보통예금 (Checking)</td><td></td><td>$7,200</td></tr>
-<tr><td>매월 말 – 한 달분 사용</td><td>보험료 비용</td><td>$600</td><td></td></tr>
+<tr><td><span class="nw">매월 말</span> – <span class="nw">한 달분</span> 사용</td><td>보험료 비용</td><td>$600</td><td></td></tr>
 <tr><td></td><td>선급보험료</td><td></td><td>$600</td></tr>
 </tbody>
 </table>
@@ -167,10 +167,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tbody>
 <tr><td>그룹 이름</td><td>월말 패키지</td><td>발생주의 손익, 현금주의 손익, 지난달 거래 목록을 담음</td></tr>
 <tr><td>반복 주기</td><td>Monthly, 1개월마다</td><td>마감한 달마다 이메일 1통</td></tr>
-<tr><td>다음 발송일 (Next Date)</td><td>2027년 1월 1일</td><td>Intuit는 한 달 전체를 담으려면 다음 달 1일을 권함</td></tr>
+<tr><td>다음 발송일 (Next Date)</td><td>2027년 1월 1일</td><td>Intuit는 <span class="nw">한 달</span> 전체를 담으려면 <span class="nw">다음 달</span> 1일을 권함</td></tr>
 <tr><td>받는 사람</td><td>사장님, 외부 북키퍼</td><td>전체 재무 숫자를 봐야 하는 사람만</td></tr>
 <tr><td>첨부</td><td>"Attach the report as an Excel file" 체크</td><td>북키퍼가 엑셀로 작업</td></tr>
-<tr><td>각 리포트의 저장 기간</td><td>Last month</td><td>1월 1일 이메일에 12월이 담기도록</td></tr>
+<tr><td><span class="nw">각 리포트의</span> 저장 기간</td><td>Last month</td><td>1월 1일 이메일에 12월이 담기도록</td></tr>
 </tbody>
 </table>
 <p>Intuit의 일정 설정 도움말에 있는 두 가지 규칙이 위 선택을 좌우합니다. 월간 일정에서는 29일, 30일, 31일을 고를 수 없고, 분기마다 보내려면 Monthly에 간격 3<span class="nw">개월(every</span> 3 <span class="nw">months)로</span> 설정합니다. 세 번째 규칙은 "Save a customized report" 도움말에 있습니다. 그룹 안의 모든 리포트가 그룹 일정에 따라 발송되므로, 보내지 않을 리포트는 그룹에서 빼야 합니다 (Custom reports → Action → Change group → Remove from group → Done). 그룹에서 빼는 기능도 Simple Start에서는 지원되지 않는다고 Intuit는 안내합니다.</p>

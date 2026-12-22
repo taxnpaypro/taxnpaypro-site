@@ -68,7 +68,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
 </style></head><body>
-<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/#tools">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="cash-flow-statement-not-matching-bank-ko.html" lang="ko" aria-current="true">한국어</a><a href="cash-flow-statement-not-matching-bank.html" lang="en">English</a></div></div></header>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/tools.html">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="cash-flow-statement-not-matching-bank-ko.html" lang="ko" aria-current="true">한국어</a><a href="cash-flow-statement-not-matching-bank.html" lang="en">English</a></div></div></header>
 <main>
 <p class="meta">2026-11-15 · 회계</p>
 <h1 class="t">현금흐름표 기말 현금이 은행 잔액과 안 맞을 때: 원인 찾기와 직접 맞추는 법</h1>
@@ -95,6 +95,19 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="608" src="img/2026-11-15_Cash-Flow-Statement-Not-Matching-Bank/Fig03_Find_The_Cause_KR.png" alt='현금흐름표 차이 원인을 찾는 네 가지 질문의 의사결정도' width='1200'><figcaption>그림 3. 질문을 순서대로 확인하세요.</figcaption></figure>
 <h3>QuickBooks 안에서 구분 바로잡기</h3>
 <p><b>Desktop:</b> Edit &gt; Preferences &gt; Reports &amp; Graphs &gt; Company Preferences 탭, Statement of Cash Flows 아래 <b>Classify</b> 버튼에서 대차대조표 계정마다 Operating·Investing·Financing을 <span class="nw">지정합니다(관리자만</span> 가능). <b>Online:</b> QuickBooks 커뮤니티에서 인튜이트 진행자가 Online에는 이 보고서의 재분류 기능이 없다고 답했습니다. 구분은 계정 유형을 따르므로, 장기 대출이 Other Current Liability로 되어 있다면 회계사와 계정 유형을 검토하거나 직접 만든 현금흐름표를 제출하세요.</p>
+<h2>미입금 자금을 현금에서 빼면 차이가 이렇게 생깁니다</h2>
+<p>위와 같은 예시 장부로, 미입금 <span class="nw">자금(Undeposite</span>d <span class="nw">Funds)을</span> 현금에 넣은 경우와 일반 유동자산으로 본 경우를 나란히 만들어 보면 다음과 <span class="nw">같습니다(예시</span> 숫자).</p>
+<table><thead><tr><th>항목 (예시)</th><th>미입금 자금을 현금에 포함</th><th>미입금 자금을 자산으로 처리</th></tr></thead><tbody>
+<tr><td>기초 현금</td><td>29,650</td><td>28,400</td></tr>
+<tr><td>영업활동 현금</td><td>34,280</td><td>32,050</td></tr>
+<tr><td>투자활동 현금</td><td>(8,500)</td><td>(8,500)</td></tr>
+<tr><td>재무활동 현금</td><td>(16,000)</td><td>(16,000)</td></tr>
+<tr><td>현금 순증감</td><td>9,780</td><td>7,550</td></tr>
+<tr><td>보고서의 기말 현금</td><td>39,430</td><td>35,950</td></tr>
+<tr><td>대차대조표 현금 계정 합계 (미입금 자금 포함)</td><td>39,430</td><td>39,430</td></tr>
+<tr><td><b>기말 차이</b></td><td><b>0</b></td><td><b>3,480</b></td></tr>
+</tbody></table>
+<p>두 번째 방식에서는 미입금 자금이 $2,230 늘어난 것을 미수금이 늘어난 것처럼 보기 때문에 영업활동 현금이 $2,230 줄어듭니다. 보고서 안의 합계는 여전히 맞지만, 현금은 그날의 미입금 자금 잔액만큼 정확히 모자랍니다. 기초에서는 $1,250, 기말에서는 $3,480입니다. 차이가 미입금 자금 잔액과 같다면 원인을 찾은 것이고, 해결은 어느 방식을 쓸지 정해 두 날짜에 똑같이 적용하는 것입니다.</p>
 <h2>그래도 현금이 안 맞는 이유</h2>
 <ul><li>기초 대차대조표를 기간 첫날로 뽑는 것 (전날이어야 함).</li><li>기초나 기말 잔액이 0인 계정을 빠뜨리는 것 (새 대출, 닫은 계좌).</li><li>부호 실수: 부채를 음수로, 감가상각누계액을 양수로 입력.</li><li>발생주의 현금흐름표를 현금주의 대차대조표·손익계산서와 비교.</li><li>클래스·지점 필터를 건 채 실행 (대차대조표 계정에는 클래스가 없는 경우가 많음).</li><li>미입금 자금을 빼먹어서 기말 현금이 정확히 그 금액만큼 모자라 보이는 경우.</li></ul>
 <h2>자주 묻는 질문</h2>
