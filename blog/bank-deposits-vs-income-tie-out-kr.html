@@ -108,6 +108,16 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="515" src="img/2026-11-12_Bank_Deposits_vs_Income/Fig03_Gap_Decision_Tree_KR.png" alt="결정 트리: 차이가 플러스일 때와 마이너스일 때의 원인"><figcaption>그림 3. 차이의 부호에 따라 먼저 볼 곳</figcaption></figure>
 <h2>흔한 원인 한눈에 보기</h2>
 <table><thead><tr><th>원인</th><th>차이</th><th>해결</th></tr></thead><tbody><tr><td>입금을 매출로 + 인보이스 결제도 기록</td><td>많음</td><td>입금을 결제에 Match</td></tr><tr><td>내 계좌 간 이체를 매출로</td><td>많음</td><td><span class="nw">이체(Transfer)로</span> 기록</td></tr><tr><td>대출금·사장님 돈을 매출로</td><td>많음</td><td>대출 계정 또는 자본 계정으로</td></tr><tr><td>은행 피드 입금 중복</td><td>많음</td><td>중복분 Exclude 또는 삭제</td></tr><tr><td>수수료 뺀 정산, 수수료 미기록</td><td>적음</td><td>입금에 수수료 줄 추가</td></tr><tr><td>매출 입력 누락</td><td>적음</td><td>매출 입력 후 입금에 Match</td></tr></tbody></table>
+<h2>매출이 아닌 입금 $22,850은 어느 계정으로 가나</h2>
+<p>위 대조표의 "매출 아닌 입금" $22,850을 네 건으로 나눠 <span class="nw">보면(예시</span> 숫자), 각각 갈 곳이 정해져 있습니다. 차변은 모두 돈이 들어온 사업 당좌 계좌이고, 대변이 매출 대신 어디로 가는지가 핵심입니다.</p>
+<table><thead><tr><th>입금 (예시)</th><th>금액</th><th>차변</th><th>대변</th><th>QuickBooks에서</th></tr></thead><tbody>
+<tr><td>내 저축 계좌에서 옮긴 돈</td><td>$9,000</td><td>사업 당좌</td><td>사업 저축 (자산)</td><td><span class="nw">이체(Transfer)로</span> 기록. Desktop은 Banking &gt; Transfer Funds, Online은 + New(또는 + Create) &gt; Transfer</td></tr>
+<tr><td>크레딧라인에서 인출</td><td>$10,000</td><td>사업 당좌</td><td>Line of Credit (부채)</td><td>입금 화면에서 From Account를 부채 계정으로</td></tr>
+<tr><td>사장님 개인 돈</td><td>$3,000</td><td>사업 당좌</td><td>사장님 출자 (자본)</td><td>입금 화면에서 자본 계정 선택</td></tr>
+<tr><td>거래처 환불</td><td>$850</td><td>사업 당좌</td><td>원래 비용 계정 (예: 소모품비)</td><td>입금 화면에서 원래 비용 계정 선택</td></tr>
+<tr><td><b>합계</b></td><td><b>$22,850</b></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p>이 네 줄이 매출 계정으로 들어가 있었다면 손익계산서 매출이 $22,850 부풀어 있던 셈입니다. 바로잡으면 매출은 줄고 대신 자산·부채·자본·비용 계정이 맞게 움직입니다. 크레딧라인을 갚을 때도 같은 원리로, 원금은 부채를 줄이고 이자만 비용이 됩니다. <span class="nw">법인(S</span> Corp·C <span class="nw">Corp)이라면</span> 사장님 돈이 자본 출자인지 회사에 빌려준 돈인지에 따라 계정이 달라지므로, 어느 쪽인지는 세무 담당자와 정하세요.</p>
 <h2>진짜 차이를 가리는 지름길</h2>
 <ul><li>은행 명세서가 아니라 QuickBooks 입금 보고서에서 출발하기. 장부가 틀리면 보고서도 틀립니다.</li>
 <li>두 번째 사업 계좌를 빼먹어 계좌 간 이체가 전부 매출처럼 보이게 하기.</li>
@@ -128,7 +138,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-transactions/match-transactions-quickbooks-online/L0MF3Fn6y_US_en_US">Intuit: Match transactions in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/banking/fix-mismatched-miscategorized-bank-transactions/L1yowJr3i_US_en_US">Intuit: Fix downloaded bank transactions</a></li>
 <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">IRS: What kind of records should I keep</a></li>
-<li><a href="https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000">IRS: Form <span class="nw">1099-K</span> 기준 FAQ (One, Big, Beautiful Bill)</a></li></ul>
+<li><a href="https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000">IRS: Form <span class="nw">1099-K</span> 기준 FAQ (One, Big, Beautiful Bill)</a></li><li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/banking/transfer-funds-accounts/L9E8Kvsoy_US_en_US">Intuit: Transfer funds between accounts (QuickBooks Online)</a></li>
+</ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/deposit-income-tie-out/Deposit_Income_TieOut_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Deposit_Income_TieOut_2026_EN_KR.xlsx · 54 KB</small></li><li><a href="/downloads/deposit-income-tie-out/Deposit_Income_TieOut_2026_Guide_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Deposit_Income_TieOut_2026_Guide_EN_KR.pdf · 487 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요. QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p></section></div>
 <aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
