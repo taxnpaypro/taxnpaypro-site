@@ -23,5 +23,13 @@
       "Lot_Expiry_Tracker_2026_EN_KR.xlsx",
       "Lot_Expiry_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "QuickBooks 로트 번호·유통기한 관리 (FEFO)",
+    "en": "Track Lot Numbers and Expiration Dates in QuickBooks"
+  },
+  "keyword": {
+    "ko": "로트 번호 유통기한 관리",
+    "en": "lot numbers expiration dates quickbooks"
   }
 }

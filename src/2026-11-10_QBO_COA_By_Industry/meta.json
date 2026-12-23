@@ -15,7 +15,11 @@
   },
   "series_no": 2,
   "seoTitle": {
-    "en": "QuickBooks Online Chart of Accounts by Industry",
-    "ko": "QBO 업종별 Chart of Accounts 예시"
+    "ko": "QBO 업종별 Chart of Accounts 예시",
+    "en": "QuickBooks Online Chart of Accounts by Industry"
+  },
+  "keyword": {
+    "ko": "QBO 업종별 Chart of Accounts",
+    "en": "quickbooks online chart of accounts by industry"
   }
 }

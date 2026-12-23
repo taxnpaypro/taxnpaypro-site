@@ -15,7 +15,21 @@
   },
   "downloads": {
     "kit": "multi-company-combined-financials",
-    "en": ["Multi_Company_Combined_Financials_2026_EN.xlsx", "Combined_Financials_Guide_Checklist_2026_EN.pdf"],
-    "ko": ["Multi_Company_Combined_Financials_2026_EN_KR.xlsx", "Combined_Financials_Guide_Checklist_2026_EN_KR.pdf"]
+    "en": [
+      "Multi_Company_Combined_Financials_2026_EN.xlsx",
+      "Combined_Financials_Guide_Checklist_2026_EN.pdf"
+    ],
+    "ko": [
+      "Multi_Company_Combined_Financials_2026_EN_KR.xlsx",
+      "Combined_Financials_Guide_Checklist_2026_EN_KR.pdf"
+    ]
+  },
+  "seoTitle": {
+    "ko": "QuickBooks 여러 회사 재무제표 합치기",
+    "en": "Combine Multiple Companies' Financials in QuickBooks"
+  },
+  "keyword": {
+    "ko": "QuickBooks 여러 회사 재무제표 합치기",
+    "en": "combine multiple companies quickbooks"
   }
 }

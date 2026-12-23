@@ -25,6 +25,11 @@
     ]
   },
   "seoTitle": {
+    "ko": "잘못 분류된 거래, 재분류 분개로 정리",
     "en": "Bulk Reclassify Transactions with One Journal Entry"
+  },
+  "keyword": {
+    "ko": "재분류 분개",
+    "en": "bulk reclassify journal entry"
   }
 }

@@ -15,7 +15,11 @@
   },
   "series_no": 5,
   "seoTitle": {
-    "en": "QBO Bank Feeds: Match, Add and Bank Rules",
-    "ko": "QBO 은행 연결: Match·Add·Rule 정리"
+    "ko": "QBO 은행 연결: Match·Add·Rule 정리",
+    "en": "QBO Bank Feeds: Match, Add and Bank Rules"
+  },
+  "keyword": {
+    "ko": "QBO 은행 연결 Rule",
+    "en": "qbo bank feeds rules"
   }
 }
