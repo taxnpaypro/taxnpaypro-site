@@ -10,8 +10,8 @@
     "en": "Dozens of Transactions in the Wrong Account? How to Reclassify Them in Bulk with One Checked Journal Entry"
   },
   "excerpt": {
-    "ko": "Uncategorized Expense·잘못된 계정의 거래를 엑셀 목록 하나로 점검하고, CSV(Online)·IIF(Desktop) 분개로 한 번에 옮기는 방법.",
-    "en": "Move dozens of miscoded transactions with one checked reclass journal entry: debit/credit rule, Excel formulas, CSV for Online and IIF for Desktop."
+    "ko": "재분류 분개 한 번으로 정리: Uncategorized·잘못된 계정 거래를 엑셀 목록으로 점검하고 CSV(Online)·IIF(Desktop)로 옮기는 법.",
+    "en": "Bulk reclassify transactions with one checked journal entry: debit/credit rule, Excel formulas, CSV for Online and IIF for Desktop."
   },
   "downloads": {
     "kit": "bulk-reclass-je-builder",
