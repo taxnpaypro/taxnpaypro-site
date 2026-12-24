@@ -82,6 +82,7 @@ a{color:var(--accent)}
 .step h3{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600;margin:0 0 14px}
 .step h3 .n{font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:500}
 .hint{color:var(--muted);font-size:13px;margin:10px 0 0}
+.hint.swipe{display:none;margin:0 0 8px}@media(max-width:760px){.hint.swipe{display:block}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);min-width:0}
 input[type=text],input[type=date],select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
@@ -312,6 +313,7 @@ footer p{margin:4px 0;max-width:90ch}
 
         <section class="step" aria-labelledby="s5">
           <h3 id="s5"><span class="n">5</span><span data-i18n="s5">거래 미리보기</span></h3>
+          <p class="hint swipe" data-i18n="swipe">← 표를 옆으로 밀어서 보세요 →</p>
           <div class="tablewrap">
             <table>
               <thead><tr><th data-i18n="thLine">줄</th><th data-i18n="thDate">날짜</th><th data-i18n="thName">QuickBooks 표시 이름 (32자)</th><th data-i18n="thChk">수표#</th><th class="amt" data-i18n="thAmt">금액</th><th data-i18n="thType">유형</th><th data-i18n="thStatus">상태</th></tr></thead>
@@ -462,7 +464,7 @@ ko: {
   s4:"명세서 기간과 잔액", pStart:"명세서 시작일", pEnd:"명세서 종료일",
   beginBank:"기초 잔액", endBank:"기말 잔액", beginCC:"기초 카드 잔액 (갚을 금액)", endCC:"기말 카드 잔액 (갚을 금액)",
   s4hint:"파일에 잔액 정보가 있으면 자동으로 채웁니다. 은행 명세서(PDF)의 숫자와 같은지 확인하세요. 기간 밖의 거래는 빠집니다.",
-  s5:"거래 미리보기", thLine:"줄", thDate:"날짜", thName:"QuickBooks 표시 이름 (32자)", thChk:"수표#", thAmt:"금액", thType:"유형", thStatus:"상태",
+  s5:"거래 미리보기", swipe:"← 표를 옆으로 밀어서 보세요 →", thLine:"줄", thDate:"날짜", thName:"QuickBooks 표시 이름 (32자)", thChk:"수표#", thAmt:"금액", thType:"유형", thStatus:"상태",
   stIn:"포함", stOut:"기간 밖", stDup:"같은 거래 {n}번째",
   s6:"파일 저장", fname:"파일 이름", dlBtn:"{EXT} 파일 저장", copyBtn:"내용 복사",
   dlNote:"저장 버튼이 작동하지 않는 화면에서는 '내용 복사' 후 메모장에 붙여 넣고 {ext} 확장자로 저장하세요.",
@@ -580,7 +582,7 @@ en: {
   s4:"Statement period & balances", pStart:"Statement start", pEnd:"Statement end",
   beginBank:"Beginning balance", endBank:"Ending balance", beginCC:"Beginning card balance (owed)", endCC:"Ending card balance (owed)",
   s4hint:"Filled in automatically when the file includes balances. Compare them with your PDF statement. Transactions outside the period are left out.",
-  s5:"Preview", thLine:"Row", thDate:"Date", thName:"QuickBooks name (32 chars)", thChk:"Check #", thAmt:"Amount", thType:"Type", thStatus:"Status",
+  s5:"Preview", swipe:"← Swipe the table sideways →", thLine:"Row", thDate:"Date", thName:"QuickBooks name (32 chars)", thChk:"Check #", thAmt:"Amount", thType:"Type", thStatus:"Status",
   stIn:"Included", stOut:"Outside period", stDup:"Repeat #{n}",
   s6:"Save the file", fname:"File name", dlBtn:"Save {EXT} file", copyBtn:"Copy contents",
   dlNote:"If saving doesn't work on this screen, copy the contents, paste them into Notepad or TextEdit, and save with a {ext} extension.",

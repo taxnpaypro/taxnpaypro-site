@@ -21,10 +21,11 @@ extra_css = '''
 .seg button{flex:1;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--muted);font:500 15px var(--sans);cursor:pointer}
 .seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .in select{border:0;background:transparent;color:var(--ink);font:500 15px var(--sans);width:100%;padding:10px 2px;outline:0}
+@media(max-width:350px){.in select{font-size:13.5px}}
 details.more{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
 details.more summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
 .st-CA,.st-GA,.salary,.m-gu,.m-bo,.m-fp{display:none}
-body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo,body[data-mode=fp] .m-fp{display:block}body[data-mode=fp] .m-fp .row2{display:grid}body[data-mode=fp] #oth,body[data-mode=fp] .tipblock{display:none}
+body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo,body[data-mode=fp] .m-fp{display:block}body[data-mode=fp] .m-fp .row2{display:grid}body[data-mode=fp] .otblock,body[data-mode=fp] .tipblock,body[data-mode=bo] .tipblock{display:none}
 body[data-st=CA] .m-fp .nonca{display:none}body:not([data-sep=quit]) .fpquit{display:none!important}
 .due{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:6px;font-size:14px}
 details.tiphelp{margin-top:8px}details.tiphelp summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:36px;display:flex;align-items:center}

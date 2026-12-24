@@ -38,9 +38,11 @@ main{padding:clamp(20px,3vw,36px) 0}
 .states button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 label{display:block;font-weight:500;font-size:14px;margin:16px 0 6px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+/* side-by-side fields: boxes line up at the bottom even when one label wraps to two lines */
+.row2>div{display:flex;flex-direction:column}.row2>div>.in,.row2>div>.seg{margin-top:auto}
 .in{display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);padding:0 12px;min-height:46px}
 .in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.in span{color:var(--muted);white-space:nowrap;font-size:14px}
+.in span{color:var(--muted);white-space:nowrap;font-size:14px;flex:none}
 .in{position:relative}
 .in input{border:0;background:transparent;color:var(--ink);font:500 16px var(--mono);width:100%;padding:10px 6px;text-align:right;outline:0}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5}
@@ -99,6 +101,7 @@ h2{font:800 22px/1.3 var(--display);margin:6px 0 6px}
 .reset{border:1px solid var(--rule);background:transparent;color:var(--muted);border-radius:8px;min-height:44px;padding:0 14px;font:14px var(--sans);cursor:pointer;margin-top:20px;width:100%}.reset:hover{color:var(--ink);border-color:var(--ink)}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
 @media(max-width:600px){.wide{font-size:14px}.wide td,.wide th{padding:9px 10px}td.n{font-size:14px}.scroll table td:first-child .hint{display:block;margin:2px 0 0;font-size:11px}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:nth-child(3){border-left:0}.q:nth-child(n+3){border-top:1px solid var(--rule)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:350px){.in{padding:0 8px}.scroll table:not(.wide) td,.scroll table:not(.wide) th{padding:9px 7px}}
 body.en .k{display:none!important}body.ko .e{display:none!important}
 footer{border-top:1px solid var(--rule);padding:20px 0 36px;font-size:13px;color:var(--muted)}
 .seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-height:44px;margin-bottom:4px}
@@ -118,10 +121,11 @@ body,body *{font-variant-numeric:tabular-nums}
 .seg button{flex:1;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--muted);font:500 15px var(--sans);cursor:pointer}
 .seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 .in select{border:0;background:transparent;color:var(--ink);font:500 15px var(--sans);width:100%;padding:10px 2px;outline:0}
+@media(max-width:350px){.in select{font-size:13.5px}}
 details.more{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
 details.more summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
 .st-CA,.st-GA,.salary,.m-gu,.m-bo,.m-fp{display:none}
-body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo,body[data-mode=fp] .m-fp{display:block}body[data-mode=fp] .m-fp .row2{display:grid}body[data-mode=fp] #oth,body[data-mode=fp] .tipblock{display:none}
+body[data-mode=gu] .m-gu,body[data-mode=bo] .m-bo,body[data-mode=fp] .m-fp{display:block}body[data-mode=fp] .m-fp .row2{display:grid}body[data-mode=fp] .otblock,body[data-mode=fp] .tipblock,body[data-mode=bo] .tipblock{display:none}
 body[data-st=CA] .m-fp .nonca{display:none}body:not([data-sep=quit]) .fpquit{display:none!important}
 .due{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:6px;font-size:14px}
 details.tiphelp{margin-top:8px}details.tiphelp summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:36px;display:flex;align-items:center}
@@ -194,8 +198,11 @@ tbody td .hint{display:block;margin:2px 0 0}
         <div><label for="rate"><span class="e">Hourly rate</span><span class="k">시급</span></label><div class="in"><span>$</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.25"></div></div>
         <div><label for="hrs"><span class="e">Regular hours per week</span><span class="k">주당 정규 근무시간</span></label><div class="in"><input id="hrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
       </div>
+      <div class="otblock">
       <label for="oth"><span class="e">Overtime hours per week (paid at 1.5x)</span><span class="k">주당 초과근무 시간 (1.5배)</span></label>
       <div class="in"><input id="oth" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div>
+      </div>
+      <div class="tipblock">
       <label for="tips"><span class="e">Reported tips per paycheck</span><span class="k">매 급여 신고 팁</span></label>
       <div class="in"><span>$</span><input id="tips" type="number" inputmode="decimal" min="0" step="10"></div>
       <details class="tiphelp"><summary><span class="e">Estimate tips from sales</span><span class="k">매출로 팁 추정하기</span></summary>
@@ -208,6 +215,7 @@ tbody td .hint{display:block;margin:2px 0 0}
         <button type="button" class="reset" id="tipapply"></button>
       </details>
       <p class="hint"><span class="e">Tips you already received and reported. They are taxed through the paycheck but are not part of the check. The 2025–2028 federal tip deduction does not stop withholding; you can lower it with Form W-4 Step 4(b).</span><span class="k">이미 받아서 신고한 팁입니다. 급여에서 세금은 떼지만 수표 금액에는 들어가지 않습니다. 2025~2028년 연방 팁 공제가 있어도 원천징수는 그대로이며, W-4 4(b)단계로 줄일 수 있습니다.</span></p>
+      </div>
     </div>
     <div class="salary payin">
       <label for="sal"><span class="e">Annual salary</span><span class="k">연봉</span></label>
