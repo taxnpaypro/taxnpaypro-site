@@ -34,7 +34,7 @@
     ],
     "en": [
       "When deposits and sales don't match, start with the deposit memos. The most common cause is money the owner moved in from a personal account that got booked as sales. Move it to owner contributions.",
-      "Card sales from December 31 land in January. Take that gap out first, and match delivery-app deposits to the payout statement period, not the deposit date."
+      "Card sales from December 31 land in January. Back that timing gap out first, and match delivery-app deposits to the payout statement period, not the deposit date."
     ]
   }
 }

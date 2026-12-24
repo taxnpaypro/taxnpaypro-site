@@ -7,12 +7,12 @@
   "ko": ["Balance_Sheet_Out_of_Balance_Finder_2026_EN_KR.xlsx", "Balance_Sheet_Out_of_Balance_Guide_2026_EN_KR.pdf"]},
   "fieldNote": {
     "ko": [
-      "손대기 전에 백업부터 만듭니다. 원인은 대개 예전에 고치거나 지운 거래라서 Audit Trail부터 봅니다.",
-      "이미 신고한 연도면 지난 기간은 건드리지 않고 올해에서 조정합니다."
+      "손대기 전에 백업부터 만듭니다. 원인은 대개 예전에 고치거나 지운 거래라서 Audit Trail(Online은 Audit Log)부터 봅니다.",
+      "이미 신고한 연도면 지난 기간은 건드리지 않고 올해에서 조정합니다. 금액이 크면 수정 신고가 필요할 수 있습니다."
     ],
     "en": [
-      "Make a backup before you touch anything. The cause is usually an old transaction someone edited or deleted, so start with the Audit Trail.",
-      "If the year has already been filed, leave prior periods alone and make the adjustment in the current year."
+      "Make a backup before you touch anything. The cause is usually an old transaction someone edited or deleted, so start with the Audit Trail (the Audit Log in QuickBooks Online).",
+      "If the year has already been filed, leave prior periods alone and make the adjustment in the current year. If the amount is large, you may need to amend the return."
     ]
   }
 }
