@@ -13,5 +13,24 @@
     "ko": "사장님이 가져간 돈은 Owner's draw로, 개인 카드로 낸 사업 비용은 Owner investments로 기록하는 법과 돌려받는 처리까지 정리합니다.",
     "en": "Record owner's draws, personal buys on business cards, and costs paid personally in QBO without distorting your P&L."
   },
-  "series_no": 12
+  "series_no": 12,
+  "fieldNote": {
+    "ko": [
+      "월말에 대표자 개인 카드 명세서를 훑어보면 빠진 사업 비용이 나옵니다. 반대로 사업 계좌에서 나간 개인 지출은 그때그때 Draw로 옮깁니다.",
+      "S Corp는 Draw로 처리하지 않습니다. 대표자에게 적정 급여를 먼저 주고, 나머지를 분배로 기록합니다."
+    ],
+    "en": [
+      "Skim the owner's personal card statement at month end and you'll find business expenses that never made it into the books. The other way around, move personal spending from the business account to Draw as it happens.",
+      "An S corp doesn't use Draw. Pay the owner a reasonable salary first, then record the rest as distributions."
+    ],
+    "src": [
+      {
+        "t": {
+          "ko": "IRS: S Corporation Compensation",
+          "en": "IRS: S Corporation Compensation"
+        },
+        "u": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+      }
+    ]
+  }
 }

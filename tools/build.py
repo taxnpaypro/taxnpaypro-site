@@ -96,6 +96,8 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main th,main td{{over
 .ref{{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
 .ref b{{color:#1F3A5F}} .ref span{{color:var(--muted);flex:1 1 260px}} .ref a{{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
 .ref small{{flex-basis:100%;font-size:12.5px;color:var(--muted)}}
+.memo{{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}}
+.memo b{{display:block;color:#1F3A5F;margin-bottom:6px}} .memo p{{margin:0 0 8px}} .memo small{{display:block;font-size:12.5px;color:var(--muted)}} .memo small a{{color:inherit}}
 .back{{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}}
 .back a{{color:#1F3A5F;font-weight:700;text-decoration:none}} .back a.pv{{float:right;font-weight:400;font-size:14px;color:#5A6573}} .back a.pv+a.pv{{margin-right:14px}}
 :focus-visible{{outline:3px solid #14202E;outline-offset:2px}}
@@ -148,6 +150,15 @@ def file_label(name, lang):
     if 'sample' in n: return '예시 데이터가 채워진 Excel' if ko else 'Excel workbook with sample data'
     if 'blank' in n: return '빈 Excel 양식' if ko else 'Blank Excel workbook'
     return 'Excel 계산 도구 (.xlsx)' if ko else 'Excel workbook (.xlsx)'
+
+def field_note(m, lang):
+    """optional "fieldNote":{"ko":[paragraphs],"en":[paragraphs],"src":[{"t":{"ko","en"},"u":url}]} = short practitioner note, shown as a gray box before Sources"""
+    fnote = m.get('fieldNote')
+    if not fnote: return ''
+    ko = lang == 'ko'
+    paras = ''.join('<p>%s</p>' % html.escape(x) for x in fnote[lang])
+    srcs = ', '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(x['u'], quote=True), html.escape(x['t'][lang])) for x in fnote.get('src', []))
+    return '<aside class="memo"><b>%s</b>%s%s</aside>' % ('현장 메모' if ko else 'Field note', paras, ('<small>%s %s</small>' % ('근거:' if ko else 'Source:', srcs)) if srcs else '')
 
 def kit_boxes(m, lang, folder, errors, qb=False):
     """meta.json "downloads": {"kit": "<folder under /downloads>", "ko": [files], "en": [files]}
@@ -317,6 +328,11 @@ def main():
             seohead = seo_head(lang, title, m['excerpt'][lang], url, img, m['date'], m.get('updated', m['date']), CAT[m['category']][0 if lang == 'ko' else 1])
             o = 'en' if lang == 'ko' else 'ko'
             ktop, kbox = kit_boxes(m, lang, folder, errors, qb='QuickBooks' in body)
+            memo = field_note(m, lang)
+            if memo:
+                # field note goes before the Sources heading, after the article text
+                src_h = [x.start() for x in re.finditer(r'<h2\b[^>]*>\s*(Sources|출처)\s*</h2>', body)]
+                body = body[:src_h[-1]] + memo + body[src_h[-1]:] if src_h else body + memo
             if kbox:
                 # put the download box before the Sources heading so readers see it before the reference list
                 src_h = [x.start() for x in re.finditer(r'<h2\b[^>]*>\s*(Sources|출처)\s*</h2>', body)]

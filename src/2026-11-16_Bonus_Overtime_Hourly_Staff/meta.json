@@ -23,5 +23,22 @@
       "Bonus_Overtime_Calculator_2026_EN_KR.xlsx",
       "Bonus_Overtime_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "fieldNote": {
+    "ko": [
+      "개근이나 실적처럼 조건을 미리 알린 보너스는 초과수당 계산에 들어갑니다. 보너스 이름을 무엇으로 붙여도 마찬가지입니다. 시급 직원이 많은 식당에서 자주 빠집니다."
+    ],
+    "en": [
+      "A bonus with conditions announced in advance, like attendance or production, goes into the overtime calculation, whatever you call it. Restaurants with many hourly staff miss this one most."
+    ],
+    "src": [
+      {
+        "t": {
+          "ko": "29 CFR 778.211",
+          "en": "29 CFR 778.211"
+        },
+        "u": "https://www.law.cornell.edu/cfr/text/29/778.211"
+      }
+    ]
   }
 }

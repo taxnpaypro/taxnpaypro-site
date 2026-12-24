@@ -13,5 +13,26 @@
     "ko": "QBO 판매세를 세팅하고 신고 전 숫자를 확인해 납부까지 기록하는 법, 네바다·캘리포니아·텍사스 세율·기한 비교를 정리합니다.",
     "en": "Set up QBO sales tax, check numbers before filing, record payments, and compare NV, CA and TX rates and due dates."
   },
-  "series_no": 13
+  "series_no": 13,
+  "fieldNote": {
+    "ko": [
+      "신고 전에 Sales Tax Payable 잔액을 봅니다. 매달 POS 세금 합계와 장부의 판매세 증가분이 맞으면 신고서 숫자는 그대로 써도 됩니다.",
+      "세율이 바뀌면 POS와 QBO를 같이 고칩니다. 한쪽만 고치면 매달 몇 센트씩 남습니다.",
+      "네바다는 기한 안에 신고하면 판매세의 0.25%를 공제받습니다(Collection Allowance). 이 차액은 기타 수입으로 정리합니다."
+    ],
+    "en": [
+      "Before filing, check the Sales Tax Payable balance. If each month's POS tax total matches the increase in sales tax on the books, you can use the return figures as they are.",
+      "When a rate changes, update the POS and QBO together. Change only one and a few cents are left over every month.",
+      "Nevada lets you keep 0.25% of the sales tax when you file on time (the collection allowance). Book that difference as other income."
+    ],
+    "src": [
+      {
+        "t": {
+          "ko": "NRS 372.370",
+          "en": "NRS 372.370"
+        },
+        "u": "https://www.leg.state.nv.us/NRS/NRS-372.html#NRS372Sec370"
+      }
+    ]
+  }
 }
