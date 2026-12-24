@@ -13,5 +13,13 @@
     "ko": "QBO에서 Bill 입력, Pay bills 일괄·부분 지급, Vendor credit, 반복 Bill, A/P aging 보고서까지 외상 매입 관리 흐름을 단계별로 정리합니다.",
     "en": "Enter bills, pay several at once, apply vendor credits, set up recurring bills and read A/P aging in QuickBooks Online."
   },
-  "series_no": 8
+  "series_no": 8,
+  "seoTitle": {
+    "ko": "QBO Bill·외상 매입(A/P) 관리법",
+    "en": "QuickBooks Online Bills and Accounts Payable, Step by Step"
+  },
+  "keyword": {
+    "ko": "QBO Bill 외상 매입",
+    "en": "quickbooks online bills accounts payable"
+  }
 }

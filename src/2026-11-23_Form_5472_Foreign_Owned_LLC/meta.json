@@ -12,5 +12,13 @@
   "excerpt": {
     "ko": "매출이 없어도 신고 대상일 수 있는 Form 5472와 가결산 1120의 작성 항목, 기한·연장, 제출 방법, 벌금을 정리합니다.",
     "en": "A foreign-owned single-member LLC may owe Form 5472 even with no income: what to file, when, where, and the penalty."
+  },
+  "seoTitle": {
+    "ko": "외국인 소유 LLC Form 5472·가결산 1120",
+    "en": "Form 5472 and Pro Forma 1120 for a Foreign-Owned LLC"
+  },
+  "keyword": {
+    "ko": "Form 5472 외국인 소유 LLC",
+    "en": "form 5472 foreign-owned llc"
   }
 }

@@ -10,7 +10,7 @@
     "en": "QuickBooks Net Income Doesn't Match Your S-Corp Return? Build Schedules M-1, M-2 and L From Your Trial Balance"
   },
   "excerpt": {
-    "ko": "퀵북스 순이익과 1120-S 소득이 다를 때, 시산표 두 개로 Schedule M-1, M-2(AAA), L을 맞추는 방법을 예시로 설명합니다.",
+    "ko": "S코퍼레이션 Schedule M-1·M-2(AAA)·L을 시산표 두 개로 맞추는 법. 퀵북스 순이익과 1120-S 소득이 다를 때 예시로 설명.",
     "en": "QuickBooks net income doesn't match your 1120-S? Build Schedules M-1, M-2 (AAA) and L from two trial balances."
   },
   "downloads": {
@@ -23,5 +23,13 @@
       "S_Corp_Book_to_Tax_Bridge_2026_EN_KR.xlsx",
       "S_Corp_Book_to_Tax_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "S코퍼레이션 Schedule M-1·M-2 맞추는 법",
+    "en": "S Corp Schedule M-1 and M-2 From a QuickBooks Trial Balance"
+  },
+  "keyword": {
+    "ko": "S코퍼레이션 Schedule M-1",
+    "en": "s corp schedule m-1 m-2 quickbooks"
   }
 }

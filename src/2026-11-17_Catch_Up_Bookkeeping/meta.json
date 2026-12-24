@@ -15,8 +15,22 @@
   },
   "downloads": {
     "kit": "catch-up-bookkeeping-planner-2026",
-    "en": ["Catch_Up_Bookkeeping_Planner_2026_EN.xlsx", "Catch_Up_Bookkeeping_Guide_2026_EN.pdf"],
-    "ko": ["Catch_Up_Bookkeeping_Planner_2026_EN_KR.xlsx", "Catch_Up_Bookkeeping_Guide_2026_EN_KR.pdf"]
+    "en": [
+      "Catch_Up_Bookkeeping_Planner_2026_EN.xlsx",
+      "Catch_Up_Bookkeeping_Guide_2026_EN.pdf"
+    ],
+    "ko": [
+      "Catch_Up_Bookkeeping_Planner_2026_EN_KR.xlsx",
+      "Catch_Up_Bookkeeping_Guide_2026_EN_KR.pdf"
+    ]
+  },
+  "seoTitle": {
+    "ko": "밀린 장부 따라잡기: 세금 마감 전 순서",
+    "en": "Catch-Up Bookkeeping Before Tax Season: Step-by-Step Plan"
+  },
+  "keyword": {
+    "ko": "밀린 장부",
+    "en": "catch-up bookkeeping"
   },
   "fieldNote": {
     "ko": [

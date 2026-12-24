@@ -10,7 +10,7 @@
     "en": "Why Your Cash Flow Statement Doesn't Match the Bank (and How to Make It Tie)"
   },
   "excerpt": {
-    "ko": "QuickBooks 현금흐름표 기말 현금이 은행과 다를 때, 대차대조표 2개로 다시 만들어 차이 원인을 찾는 법.",
+    "ko": "현금흐름표 기말 현금이 은행 잔액과 다를 때, 대차대조표 2개로 다시 만들어 차이 원인을 찾는 법 (QuickBooks).",
     "en": "Why the QuickBooks cash flow statement doesn't tie to the bank, and how to rebuild it from two Balance Sheets."
   },
   "downloads": {
@@ -23,6 +23,14 @@
       "Cash_Flow_Statement_TieOut_Kit_2026_EN_KR.xlsx",
       "Cash_Flow_TieOut_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "현금흐름표가 은행 잔액과 안 맞을 때",
+    "en": "Cash Flow Statement Doesn't Match the Bank? Tie It Out"
+  },
+  "keyword": {
+    "ko": "현금흐름표 은행 잔액",
+    "en": "cash flow statement bank"
   },
   "fieldNote": {
     "ko": [

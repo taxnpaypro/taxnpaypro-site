@@ -25,7 +25,12 @@
     ]
   },
   "seoTitle": {
+    "ko": "은행 입금과 매출이 안 맞을 때: 연말 대조",
     "en": "P&L Income vs Bank Deposits: Year-End Tie-Out"
+  },
+  "keyword": {
+    "ko": "입금 매출 대조",
+    "en": "bank deposits vs income tie-out"
   },
   "fieldNote": {
     "ko": [

@@ -15,7 +15,21 @@
   },
   "downloads": {
     "kit": "sales-tax-reconciliation",
-    "en": ["Sales_Tax_Reconciliation_2026_EN.xlsx", "Sales_Tax_Reconciliation_Guide_2026_EN.pdf"],
-    "ko": ["Sales_Tax_Reconciliation_2026_EN_KR.xlsx", "Sales_Tax_Reconciliation_Guide_2026_EN_KR.pdf"]
+    "en": [
+      "Sales_Tax_Reconciliation_2026_EN.xlsx",
+      "Sales_Tax_Reconciliation_Guide_2026_EN.pdf"
+    ],
+    "ko": [
+      "Sales_Tax_Reconciliation_2026_EN_KR.xlsx",
+      "Sales_Tax_Reconciliation_Guide_2026_EN_KR.pdf"
+    ]
+  },
+  "seoTitle": {
+    "ko": "판매세 미지급금 연말 대사 4단계",
+    "en": "Sales Tax Payable Reconciliation for 2026 Year-End"
+  },
+  "keyword": {
+    "ko": "판매세 미지급금 대사",
+    "en": "sales tax payable reconciliation"
   }
 }
