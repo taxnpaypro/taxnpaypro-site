@@ -31,5 +31,15 @@
   "keyword": {
     "ko": "밀린 장부",
     "en": "catch-up bookkeeping"
+  },
+  "fieldNote": {
+    "ko": [
+      "시간이 제일 많이 드는 건 입력이 아니라 대표자 확인입니다. 모르는 거래는 모아서 한 번에 묻습니다.",
+      "은행 명세서는 전부 받아 놓고 시작합니다. 중간에 빠진 달이 나오면 작업이 멈춥니다."
+    ],
+    "en": [
+      "The slow part isn't data entry, it's waiting on the owner's answers. Batch your questions and ask them all at once.",
+      "Get every bank statement before you start. One missing month in the middle stops the work."
+    ]
   }
 }

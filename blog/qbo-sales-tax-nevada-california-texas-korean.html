@@ -64,6 +64,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -214,7 +216,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p><i>이 글은 일반적인 교육용 정보이며 세무·법률·재무 자문이 아닙니다. 판매세 과세 여부, 등록 의무, 신고 주기는 사업 형태와 판매 방식에 따라 달라지므로 개별 판단은 자격을 갖춘 전문가 또는 각 주 세무 기관과 상의하십시오. QuickBooks Online의 화면, 메뉴 이름, 요금제별 기능과 가격, 각 주의 세율과 기한은 수시로 바뀌므로 실제 작업 전에 현재 화면과 Intuit 및 각 주 정부의 공식 안내를 확인하십시오. 예시의 업체와 금액은 모두 가상입니다.</i></p>
 <p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
 
-<h2>출처</h2>
+<aside class="memo"><b>현장 메모</b><p>신고 전에 Sales Tax Payable 잔액을 봅니다. 매달 POS 세금 합계와 장부의 판매세 증가분이 맞으면 신고서 숫자를 믿고 써도 됩니다. 과세·면세 구분만 한 번 더 봅니다.</p><p>세율이 바뀌면 POS와 QBO를 같이 고칩니다. 한쪽만 고치면 매달 차이가 남습니다.</p><p>네바다는 기한 안에 신고·납부하면 판매세의 0.25%를 공제받습니다(Collection Allowance). 이 차액은 기타 수입으로 정리합니다.</p><small>근거: <a href="https://www.leg.state.nv.us/NRS/NRS-372.html#NRS372Sec370" target="_blank" rel="noopener">NRS 372.370</a></small></aside><h2>출처</h2>
 <ul>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/sales-taxes/set-use-automated-sales-tax-quickbooks-online/L4Lx8eL7V_US_en_US">Intuit QuickBooks 도움말: Set up and use automated sales tax in QuickBooks Online</a></li>
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/sales-taxes/set-collect-sales-tax-quickbooks-online/L1Nu6wYj7_US_en_US">Intuit QuickBooks 도움말: Set up where you collect sales tax</a></li>
