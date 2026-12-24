@@ -7,7 +7,7 @@ Each post lives in src/<YYYY-MM-DD>_<Slug>/ with:
   meta.json  {"date","category" (accounting|tax|payroll|quickbooks|qbo),
               "slug":{"ko","en"}, "title":{"ko","en"}, "excerpt":{"ko","en"}}
              optional "seoTitle":{"ko","en"} = shorter <title> for search results (the H1 keeps "title"),
-             optional "updated": "YYYY-MM-DD" = dateModified in the Article JSON-LD
+             optional "updated": "YYYY-MM-DD" = dateModified in the Article JSON-LD, the "Updated" date on the page and lastmod in the sitemap
              optional "keyword":{"ko","en"} = the post's main search keyword (not shown; checked by tools/check_keywords.py)
 Run:  python3 tools/build.py
       writes blog/<slug>.html, blog/img/, blog/index.html (blog list),
@@ -349,13 +349,13 @@ def main():
             page = PAGE.format(commonhead=COMMON_HEAD, header=site_header(lang, sl['ko'], sl['en']), refbox=refbox, lang=lang, title=html.escape(title), title_h1=NW_RE.sub(lambda x: '<span class="nw">%s</span>' % x.group(0), html.escape(title)), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o], olang=o,
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
-                               convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'], cat=CAT[m['category']][0 if lang == 'ko' else 1],
+                               convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'] + ((' · 수정 ' if lang == 'ko' else ' · Updated ') + m['updated'] if m.get('updated') else ''), cat=CAT[m['category']][0 if lang == 'ko' else 1],
                                backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy', termstxt='이용약관·면책' if lang == 'ko' else 'Terms', edtxt='편집·검증 정책' if lang == 'ko' else 'Editorial policy', contxt='문의' if lang == 'ko' else 'Contact')
             open(os.path.join(B, m['slug'][lang] + '.html'), 'w', encoding='utf-8').write(page)
         imgdir = os.path.join(B, 'img', folder); os.makedirs(imgdir, exist_ok=True)
         for f in os.listdir(d):
             if f.endswith('.png'): shutil.copy(os.path.join(d, f), os.path.join(imgdir, f))
-        posts.append({'date': m['date'], 'category': m['category'], 'title': m['title'], 'excerpt': m['excerpt'],
+        posts.append({'date': m['date'], **({'updated': m['updated']} if m.get('updated') else {}), 'category': m['category'], 'title': m['title'], 'excerpt': m['excerpt'],
                       'url': {k: 'https://%s/blog/%s.html' % (DOMAIN, v) for k, v in m['slug'].items()},
                       'previewUrl': {k: 'blog/%s.html' % v for k, v in m['slug'].items()}, 'freeKit': bool(m.get('downloads'))})
     if og_image.HAVE_PIL: og_image.prune(og_keep)
@@ -440,7 +440,7 @@ def main():
     # sitemap.xml + robots.txt for Google Search Console
     urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/en/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17'), ('https://%s/about.html' % DOMAIN, '2026-12-20'), ('https://%s/contact.html' % DOMAIN, '2026-12-20'), ('https://%s/editorial-policy.html' % DOMAIN, '2026-12-20'), ('https://%s/tools.html' % DOMAIN, '2026-12-20')]
     for p in posts:
-        for lang in ('ko', 'en'): urls.append((p['url'][lang], p['date']))
+        for lang in ('ko', 'en'): urls.append((p['url'][lang], p.get('updated', p['date'])))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (html.escape(u), d) for u, d in urls) + '</urlset>\n'
     open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

@@ -10,8 +10,8 @@
     "en": "One Shareholder on Paper, Two People Doing the Work: How to Split S Corporation Profit Fairly (Free Excel)"
   },
   "excerpt": {
-    "ko": "K-1은 서류상 주주만 받는 S-corp에서 두 사람 몫의 차이와 급여로 메우는 금액을 엑셀로 계산합니다.",
-    "en": "When only one partner gets the K-1, measure the gap and the W-2 bonus that closes it, with a free Excel calculator."
+    "ko": "S-corp 이익 나누기: K-1은 서류상 주주만 받을 때 두 사람 몫의 차이와 급여로 메우는 금액을 엑셀로 계산합니다.",
+    "en": "S corp profit split when only one partner gets the K-1: measure the gap and the W-2 bonus that closes it, with a free Excel calculator."
   },
   "downloads": {
     "kit": "scorp-fair-split-calculator",

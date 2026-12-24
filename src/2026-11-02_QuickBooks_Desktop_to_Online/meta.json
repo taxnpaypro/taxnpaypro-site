@@ -1,5 +1,6 @@
 {
   "date": "2026-11-02",
+  "updated": "2026-12-23",
   "category": "qbo",
   "slug": {
     "ko": "quickbooks-desktop-to-online-korean",
@@ -11,7 +12,7 @@
   },
   "excerpt": {
     "ko": "QuickBooks Desktop에서 Online 전환: 지원 종료 일정, 비용 비교, 넘어가는 것과 안 넘어가는 것, 전환 전후 확인 사항.",
-    "en": "Desktop end-of-support dates, cost comparison, what carries over and what doesn't, and what to check before and after the move."
+    "en": "QuickBooks Desktop to Online: end-of-support dates, cost comparison, what carries over and what doesn't, and checks before and after."
   },
   "seoTitle": {
     "ko": "QuickBooks Desktop에서 Online 전환 가이드",
