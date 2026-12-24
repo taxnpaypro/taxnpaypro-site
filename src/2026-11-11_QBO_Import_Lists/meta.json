@@ -15,6 +15,11 @@
   },
   "series_no": 3,
   "seoTitle": {
+    "ko": "QBO 고객·거래처 엑셀로 가져오기",
     "en": "Import Customers & Vendors into QBO from Excel"
+  },
+  "keyword": {
+    "ko": "QBO 고객 거래처 가져오기",
+    "en": "import customers vendors qbo excel"
   }
 }

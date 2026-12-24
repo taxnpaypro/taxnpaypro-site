@@ -27,6 +27,11 @@
     ]
   },
   "seoTitle": {
+    "ko": "은행 거래 중복·대사 차이 찾는 법",
     "en": "Find Duplicate Transactions & Recon Differences"
+  },
+  "keyword": {
+    "ko": "은행 대사 차이",
+    "en": "duplicate transactions"
   }
 }

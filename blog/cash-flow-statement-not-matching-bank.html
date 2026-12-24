@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Why Your Cash Flow Statement Doesn&#x27;t Match the Bank (and How to Make It Tie) · BIZLEX</title>
+<title>Cash Flow Statement Doesn&#x27;t Match the Bank? Tie It Out · BIZLEX</title>
 <meta name="description" content="Why the QuickBooks cash flow statement doesn&#x27;t tie to the bank, and how to rebuild it from two Balance Sheets.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -95,6 +95,19 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="654" src="img/2026-11-15_Cash-Flow-Statement-Not-Matching-Bank/Fig03_Find_The_Cause_EN.png" alt='Decision tree with four questions for finding the cause of a cash flow difference' width='1200'><figcaption>Figure 3. Work through the questions in order.</figcaption></figure>
 <h3>Fixing classification inside QuickBooks</h3>
 <p><b>Desktop:</b> Edit &gt; Preferences &gt; Reports &amp; Graphs &gt; Company Preferences. Under Statement of Cash Flows, the <b>Classify</b> button lets you assign each balance sheet account to Operating, Investing or Financing (admin only). <b>Online:</b> an Intuit moderator confirmed in the QuickBooks Community that reclassifying accounts on this report isn't available in Online; the section follows the account type. If a long-term loan was set up as an Other Current Liability, review the account type with your accountant, or present your own rebuilt statement.</p>
+<h2>What the gap looks like when Undeposited Funds is left out of cash</h2>
+<p>Using the same example books, here is the statement built two ways: once with Undeposited Funds counted as cash, and once with it treated as an ordinary current asset (example values).</p>
+<table><thead><tr><th>Line (EXAMPLE)</th><th>Undeposited Funds counted as cash</th><th>Undeposited Funds treated as an asset</th></tr></thead><tbody>
+<tr><td>Cash at beginning</td><td>29,650</td><td>28,400</td></tr>
+<tr><td>Net cash from operating</td><td>34,280</td><td>32,050</td></tr>
+<tr><td>Net cash from investing</td><td>(8,500)</td><td>(8,500)</td></tr>
+<tr><td>Net cash from financing</td><td>(16,000)</td><td>(16,000)</td></tr>
+<tr><td>Net change in cash</td><td>9,780</td><td>7,550</td></tr>
+<tr><td>Cash at end on the statement</td><td>39,430</td><td>35,950</td></tr>
+<tr><td>Cash accounts on the Balance Sheet, including Undeposited Funds</td><td>39,430</td><td>39,430</td></tr>
+<tr><td><b>Gap at the end</b></td><td><b>0</b></td><td><b>3,480</b></td></tr>
+</tbody></table>
+<p>In the second version the $2,230 increase in Undeposited Funds is treated like an increase in a receivable, so operating cash drops by $2,230. The statement still adds up internally, but its cash is short by exactly the Undeposited Funds balance on each date: $1,250 at the beginning and $3,480 at the end. When your gap equals an Undeposited Funds balance, you have found the cause; the fix is to decide which treatment you use and apply it to both dates.</p>
 <h2>Why the cash line still will not tie</h2>
 <ul><li>Using a beginning Balance Sheet dated the first day of the period instead of the day before.</li><li>Leaving out accounts with a zero beginning or ending balance (a new loan, a closed account).</li><li>Flipping signs: entering liabilities as negatives or accumulated depreciation as a positive number.</li><li>Comparing an accrual-basis cash flow with a cash-basis Balance Sheet or P&amp;L.</li><li>Running the report with a class or location filter: balance sheet lines often have no class.</li><li>Forgetting Undeposited Funds, so cash at end looks short by exactly that balance.</li></ul>
 <h2>FAQ</h2>

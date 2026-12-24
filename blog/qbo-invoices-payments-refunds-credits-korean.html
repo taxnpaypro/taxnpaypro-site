@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법 · BIZLEX</title>
+<title>QBO 부분 결제·할인·환불·크레딧 처리법 · BIZLEX</title>
 <meta name="description" content="QBO에서 부분 결제, 할인, Credit memo, 환불, 초과 입금, 대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -83,12 +83,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <table><thead><tr><th>상황</th><th>사용하는 거래</th><th>장부 효과 (요약)</th></tr></thead><tbody>
 <tr><td>고객에게 청구</td><td><b>Invoice</b></td><td>매출 ↑, A/R ↑</td></tr>
 <tr><td>고객이 전액 또는 일부를 보냄</td><td><b>Receive payment</b></td><td>A/R ↓, 입금 계정 ↑</td></tr>
-<tr><td>인보이스 금액 자체를 깎아 줌</td><td>인보이스의 <b>Discount</b> 칸</td><td>청구 금액 ↓ (처음부터 할인 반영)</td></tr>
-<tr><td>이미 보낸 인보이스의 잔액을 줄여 줌</td><td><b>Credit memo</b></td><td>A/R ↓, 원래 인보이스는 그대로 남음</td></tr>
-<tr><td>다음 청구 때 빼 주기로 약속</td><td><b>Delayed credit</b></td><td>다음 인보이스에 적용될 때까지 매출 영향 없음</td></tr>
+<tr><td>인보이스 금액 자체를 <span class="nw">깎아 줌</span></td><td>인보이스의 <b>Discount</b> 칸</td><td>청구 금액 ↓ (처음부터 할인 반영)</td></tr>
+<tr><td>이미 보낸 인보이스의 잔액을 <span class="nw">줄여 줌</span></td><td><b>Credit memo</b></td><td>A/R ↓, 원래 인보이스는 그대로 남음</td></tr>
+<tr><td>다음 <span class="nw">청구 때</span> <span class="nw">빼 주기로</span> 약속</td><td><b>Delayed credit</b></td><td>다음 인보이스에 적용될 때까지 매출 영향 없음</td></tr>
 <tr><td>반품·취소된 품목의 돈을 돌려줌</td><td><b>Refund receipt</b></td><td>선택한 은행 계정에서 환불 기록</td></tr>
 <tr><td>이미 결제된 인보이스를 환불 (반품 없음)</td><td><b>Credit memo + Expense</b> → Receive payment로 연결</td><td>A/R과 은행 잔액이 함께 맞춰짐</td></tr>
-<tr><td>끝내 받지 못할 돈</td><td><b>Bad debt</b> 처리 (Credit memo 방식)</td><td>손익계산서에 Bad debts 비용</td></tr>
+<tr><td>끝내 받지 <span class="nw">못할 돈</span></td><td><b>Bad debt</b> 처리 (Credit memo 방식)</td><td>손익계산서에 Bad debts 비용</td></tr>
 </tbody></table>
 <p class="note"><b>팁</b> &nbsp; 위 표의 "장부 효과"는 Intuit 도움말 설명을 요약한 것입니다. 세금 신고에서 어떻게 다뤄지는지는 장부 <span class="nw">방식(현금주의·발생주의)과</span> 상황에 따라 다르므로 회계사와 확인하십시오.</p>
 <h2>2. 인보이스 만들기: 나중에 덜 고치려면</h2>
@@ -112,10 +112,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>Intuit 안내에 따르면 인보이스 작성 중에 할인 칸을 끄면 계정 설정에서도 함께 꺼집니다.</p>
 <h3>할인 방식 비교</h3>
-<table><thead><tr><th>방식</th><th>입력 방법</th><th>이럴 때 적합</th><th>주의할 점</th></tr></thead><tbody>
-<tr><td>정률 할인 (%)</td><td>Discount 칸에서 % 선택 후 비율 입력</td><td>"전체 5% 할인" 같은 일괄 할인</td><td>판매세 계산 순서를 확인</td></tr>
-<tr><td>정액 할인 ($)</td><td>Discount 칸에서 $ 선택 후 금액 입력</td><td>"이번 건 $100 할인"</td><td>—</td></tr>
-<tr><td>할인 품목 (음수 줄)</td><td>할인용 상품·서비스를 만들고 단가를 음수로 입력</td><td>특정 프로모션 이름을 남기고 싶을 때</td><td>Intuit 안내상 이 방식은 정액만 가능하며 % 입력은 안 됨</td></tr>
+<table><thead><tr><th>방식</th><th>입력 방법</th><th><span class="nw">이럴 때</span> 적합</th><th><span class="nw">주의할 점</span></th></tr></thead><tbody>
+<tr><td>정률 할인 (%)</td><td>Discount 칸에서 % <span class="nw">선택 후</span> 비율 입력</td><td>"전체 5% 할인" 같은 일괄 할인</td><td>판매세 계산 순서를 확인</td></tr>
+<tr><td>정액 할인 ($)</td><td>Discount 칸에서 $ <span class="nw">선택 후</span> 금액 입력</td><td>"이번 건 $100 할인"</td><td>—</td></tr>
+<tr><td>할인 품목 (음수 줄)</td><td>할인용 상품·서비스를 만들고 단가를 음수로 입력</td><td>특정 프로모션 이름을 남기고 <span class="nw">싶을 때</span></td><td>Intuit <span class="nw">안내상 이</span> 방식은 정액만 가능하며 % <span class="nw">입력은 안</span> 됨</td></tr>
 </tbody></table>
 <p>판매세가 있는 업종은 할인을 세금 계산 전에 적용할지 확인해야 합니다. Intuit 안내에 따르면 할인 칸 옆의 양쪽 화살표 아이콘으로 세금 칸과 할인 칸의 순서를 바꿀 수 있고, 이렇게 하면 할인이 판매세 계산 전에 적용됩니다. 어떤 순서가 맞는지는 <span class="nw">주(州)와</span> 할인 성격에 따라 다를 수 있으므로 해당 주의 판매세 안내를 <span class="nw">확인하십시오(판매세는</span> 시리즈 13편에서 따로 다룹니다).</p>
 <h2>4. 입금 기록과 부분 결제</h2>
@@ -135,10 +135,10 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>5. 크레딧: Credit memo와 Delayed credit의 차이</h2>
 <p>고객에게 돈을 돌려주지는 않지만 받을 금액을 줄여 줘야 할 때 크레딧을 씁니다. Intuit 도움말은 두 가지를 다음과 같이 구분합니다.</p>
 <table><thead><tr><th>구분</th><th>Credit memo</th><th>Delayed credit</th></tr></thead><tbody>
-<tr><td>쓰는 때</td><td>지금 고객 잔액을 바로 줄일 때</td><td>나중 청구에서 빼 주기로 할 때</td></tr>
+<tr><td><span class="nw">쓰는 때</span></td><td>지금 고객 잔액을 바로 <span class="nw">줄일 때</span></td><td>나중 <span class="nw">청구에서 빼</span> <span class="nw">주기로 할</span> 때</td></tr>
 <tr><td>현재 잔액</td><td>바로 줄어듦</td><td>그대로 유지</td></tr>
-<tr><td>적용 방법</td><td>인보이스에 전부 또는 일부 적용, Receive payment에서도 적용 가능</td><td>다음 인보이스 작성 시 줄 항목으로 추가</td></tr>
-<tr><td>매출 리포트</td><td>적용하지 않아도 매출 리포트에 반영</td><td>인보이스에 적용되기 전까지 반영 안 됨</td></tr>
+<tr><td>적용 방법</td><td>인보이스에 전부 또는 일부 적용, Receive payment에서도 적용 가능</td><td>다음 인보이스 <span class="nw">작성 시</span> <span class="nw">줄 항목으로</span> 추가</td></tr>
+<tr><td>매출 리포트</td><td>적용하지 않아도 매출 리포트에 반영</td><td>인보이스에 적용되기 전까지 <span class="nw">반영 안</span> 됨</td></tr>
 </tbody></table>
 <h3>만드는 법</h3>
 <ol>

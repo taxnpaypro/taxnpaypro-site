@@ -13,5 +13,13 @@
     "ko": "매장은 Location, 서비스는 Class로 나누고 공통비를 배분해 QBO Plus에서 매장별·서비스별 손익을 보는 법을 정리합니다.",
     "en": "Track stores as Locations and services as Classes in QBO Plus, allocate shared costs, and check the store-level P&L."
   },
-  "series_no": 19
+  "series_no": 19,
+  "seoTitle": {
+    "ko": "QBO Class·Location 매장별 손익 보기",
+    "en": "QuickBooks Online Classes and Locations for Store Profit"
+  },
+  "keyword": {
+    "ko": "QBO Class Location",
+    "en": "quickbooks online classes locations"
+  }
 }

@@ -8,6 +8,7 @@ Each post lives in src/<YYYY-MM-DD>_<Slug>/ with:
               "slug":{"ko","en"}, "title":{"ko","en"}, "excerpt":{"ko","en"}}
              optional "seoTitle":{"ko","en"} = shorter <title> for search results (the H1 keeps "title"),
              optional "updated": "YYYY-MM-DD" = dateModified in the Article JSON-LD
+             optional "keyword":{"ko","en"} = the post's main search keyword (not shown; checked by tools/check_keywords.py)
 Run:  python3 tools/build.py
       writes blog/<slug>.html, blog/img/, blog/index.html (blog list),
       index.html (homepage, from data/home_template.html) and site.json
@@ -206,6 +207,22 @@ def formula_breaks(body):
     # keep dates, form numbers (1120-S, W-2, INV-1082) and Korean ")+particle" on one line, outside formulas
     parts = re.split(r'(<code\b.*?</code>|<(?:p|div|span) class="(?:code|mono)".*?</(?:p|div|span)>|<[^>]+>)', body, flags=re.S)
     body = ''.join(x if (not x or x.startswith('<')) else NW_RE.sub(lambda m: '<span class="nw">%s</span>' % m.group(0), x) for x in parts)
+    # table cells: keep a one-syllable Korean word with its neighbour (할 일, 안 쓴) and
+    # a spaced hyphen (Misprinted - voided) never starts a line
+    CELL_RE = re.compile(r'(?<!\S)[\uac00-\ud7a3] [\uac00-\ud7a3]{1,4}(?![\uac00-\ud7a3])'
+                         r'|(?<!\S)[\uac00-\ud7a3]{1,4} [\uac00-\ud7a3](?!\S)')
+    def cell(m):
+        parts = re.split(r'(<[^>]+>)', m.group(2))
+        depth = 0
+        for k, seg in enumerate(parts):
+            if seg.startswith('<'):
+                if re.match(r'<(code|span class="(nw|nb)")', seg): depth += 1
+                elif seg in ('</code>', '</span>') and depth: depth -= 1
+            elif not depth:
+                seg = re.sub(r'(?<=[A-Za-z]) - (?=[A-Za-z])', '&nbsp;- ', seg)  # never start a line with "- voided"
+                parts[k] = CELL_RE.sub(lambda x: '<span class="nw">%s</span>' % x.group(0), seg)
+        return m.group(1) + ''.join(parts) + m.group(3)
+    body = re.sub(r'(<t[hd]\b[^>]*>)(.*?)(</t[hd]>)', cell, body, flags=re.S)
     return body
 
 
@@ -352,7 +369,7 @@ def main():
     body{word-break:keep-all;overflow-wrap:break-word}
     .wrap{max-width:980px;margin:0 auto}
     .wrap{padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
-    h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
+    h1,h2.h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
     .sub{color:#556170;margin:0 0 14px}
     .intro{color:#14202E;margin:0 0 12px;line-height:1.7;max-width:760px}
     .start{margin:0 0 28px;line-height:2;font-size:15px}.start b{margin-right:6px}.start a{color:#8A6512;text-decoration:underline;text-underline-offset:3px}
@@ -375,7 +392,7 @@ def main():
     <div class="gh-lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
     <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
-    <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
+    <section id="en" hidden><h2 class="h1">BIZLEX Blog</h2><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a> · <a href="/terms.html" style="color:inherit">이용약관·면책 · Terms</a> · <a href="/editorial-policy.html" style="color:inherit">편집 정책 · Editorial policy</a> · <a href="/contact.html" style="color:inherit">문의 · Contact</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
     </main>
     <script>
