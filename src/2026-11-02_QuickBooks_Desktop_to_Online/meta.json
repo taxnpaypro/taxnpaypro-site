@@ -1,5 +1,6 @@
 {
   "date": "2026-11-02",
+  "updated": "2026-12-23",
   "category": "qbo",
   "slug": {
     "ko": "quickbooks-desktop-to-online-korean",
@@ -11,7 +12,7 @@
   },
   "excerpt": {
     "ko": "QuickBooks Desktop에서 Online 전환: 지원 종료 일정, 비용 비교, 넘어가는 것과 안 넘어가는 것, 전환 전후 확인 사항.",
-    "en": "Desktop end-of-support dates, cost comparison, what carries over and what doesn't, and what to check before and after the move."
+    "en": "QuickBooks Desktop to Online: end-of-support dates, cost comparison, what carries over and what doesn't, and checks before and after."
   },
   "seoTitle": {
     "ko": "QuickBooks Desktop에서 Online 전환 가이드",
@@ -20,5 +21,24 @@
   "keyword": {
     "ko": "QuickBooks Desktop Online 전환",
     "en": "quickbooks desktop to online"
+  },
+  "fieldNote": {
+    "ko": [
+      "전환은 분기나 연도가 끝난 다음 날로 잡습니다. 중간에 넘기면 두 프로그램 숫자를 이어 붙여야 합니다.",
+      "지난 대사 보고서는 Online으로 넘어가지 않습니다. 전환 전에 PDF로 받아 두고, Desktop 파일은 지우지 않습니다."
+    ],
+    "en": [
+      "Convert on the day after a quarter or year ends. Switch midway and you'll have to stitch numbers from two programs together.",
+      "Past reconciliation reports don't come over to Online. Save them as PDFs before you convert, and don't delete the Desktop file."
+    ],
+    "src": [
+      {
+        "t": {
+          "ko": "Intuit: Desktop에서 Online으로 옮길 때",
+          "en": "Intuit: What to expect when you switch"
+        },
+        "u": "https://quickbooks.intuit.com/learn-support/en-us/help-article/import-export-data-files/expect-switch-quickbooks-desktop-quickbooks-online/L0dEyNosU_US_en_US"
+      }
+    ]
   }
 }

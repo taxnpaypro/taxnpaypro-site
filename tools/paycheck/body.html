@@ -48,8 +48,11 @@
         <div><label for="rate"><span class="e">Hourly rate</span><span class="k">시급</span></label><div class="in"><span>$</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.25"></div></div>
         <div><label for="hrs"><span class="e">Regular hours per week</span><span class="k">주당 정규 근무시간</span></label><div class="in"><input id="hrs" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div></div>
       </div>
+      <div class="otblock">
       <label for="oth"><span class="e">Overtime hours per week (paid at 1.5x)</span><span class="k">주당 초과근무 시간 (1.5배)</span></label>
       <div class="in"><input id="oth" type="number" inputmode="decimal" min="0" step="1"><span><span class="e">hrs</span><span class="k">시간</span></span></div>
+      </div>
+      <div class="tipblock">
       <label for="tips"><span class="e">Reported tips per paycheck</span><span class="k">매 급여 신고 팁</span></label>
       <div class="in"><span>$</span><input id="tips" type="number" inputmode="decimal" min="0" step="10"></div>
       <details class="tiphelp"><summary><span class="e">Estimate tips from sales</span><span class="k">매출로 팁 추정하기</span></summary>
@@ -62,6 +65,7 @@
         <button type="button" class="reset" id="tipapply"></button>
       </details>
       <p class="hint"><span class="e">Tips you already received and reported. They are taxed through the paycheck but are not part of the check. The 2025–2028 federal tip deduction does not stop withholding; you can lower it with Form W-4 Step 4(b).</span><span class="k">이미 받아서 신고한 팁입니다. 급여에서 세금은 떼지만 수표 금액에는 들어가지 않습니다. 2025~2028년 연방 팁 공제가 있어도 원천징수는 그대로이며, W-4 4(b)단계로 줄일 수 있습니다.</span></p>
+      </div>
     </div>
     <div class="salary payin">
       <label for="sal"><span class="e">Annual salary</span><span class="k">연봉</span></label>

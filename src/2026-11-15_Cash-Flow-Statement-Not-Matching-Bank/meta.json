@@ -1,5 +1,6 @@
 {
   "date": "2026-11-15",
+  "updated": "2026-12-23",
   "category": "accounting",
   "slug": {
     "ko": "cash-flow-statement-not-matching-bank-ko",
@@ -31,5 +32,13 @@
   "keyword": {
     "ko": "현금흐름표 은행 잔액",
     "en": "cash flow statement bank"
+  },
+  "fieldNote": {
+    "ko": [
+      "차이 금액을 먼저 적어 둡니다. 장부에서 같은 금액의 잔액이나 거래를 찾으면 원인이 바로 나오는 경우가 많습니다. 대개 미입금 자금(Undeposited Funds)에 남은 입금이고, 은행 대사를 끝낸 뒤 찾는 게 빠릅니다."
+    ],
+    "en": [
+      "Write down the difference first. Searching the books for a balance or transaction of the same amount usually turns up the cause. Most often it's a deposit still sitting in Undeposited Funds, and it's faster to look after the bank reconciliation is done."
+    ]
   }
 }

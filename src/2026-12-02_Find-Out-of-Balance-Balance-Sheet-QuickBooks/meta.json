@@ -1,5 +1,6 @@
 {
   "date": "2026-12-02",
+  "updated": "2026-12-23",
   "category": "quickbooks",
   "slug": {
     "ko": "quickbooks-daechadaejopyo-bulilchi-chatgi",
@@ -31,5 +32,15 @@
   "keyword": {
     "ko": "QuickBooks 대차대조표",
     "en": "balance sheet out of balance quickbooks"
+  },
+  "fieldNote": {
+    "ko": [
+      "손대기 전에 백업부터 만듭니다. 원인은 대개 예전에 고치거나 지운 거래라서 Audit Trail(Online은 Audit Log)부터 봅니다.",
+      "이미 신고한 연도면 지난 기간은 건드리지 않고 올해에서 조정합니다. 세금에 영향이 있으면 수정 신고가 필요할 수 있습니다."
+    ],
+    "en": [
+      "Make a backup before you touch anything. The cause is usually an old transaction someone edited or deleted, so start with the Audit Trail (the Audit Log in QuickBooks Online).",
+      "If the year has already been filed, leave prior periods alone and make the adjustment in the current year. If it changes the tax you reported, you may need to amend the return."
+    ]
   }
 }
