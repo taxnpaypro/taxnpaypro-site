@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "QuickBooks OBE 정리: 대차대조표에 남은 Opening Balance Equity 원인을 찾고 고친 뒤 정리 분개로 0으로 만드는 법 (Desktop·Online).",
-    "en": "Why Opening Balance Equity still has a balance, how to fix wrong lines, and the journal entry to close it to equity. Desktop and Online steps."
+    "en": "Opening Balance Equity cleanup in QuickBooks: why a balance remains, how to fix wrong lines, and the journal entry that closes it."
   },
   "downloads": {
     "kit": "opening-balance-equity-cleanup",
