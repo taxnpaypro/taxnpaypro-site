@@ -10,7 +10,7 @@
     "en": "Where to Record Tax Payments in QuickBooks: Owner Draw, Liability or Expense?"
   },
   "excerpt": {
-    "ko": "대표 1040-ES, 941 급여세, 판매세, PTET, 가산세를 QuickBooks 어디에 기록할지 대표 인출·부채·비용으로 구분합니다.",
+    "ko": "QuickBooks 세금 납부 기록: 대표 1040-ES, 941 급여세, 판매세, PTET, 가산세를 대표 인출·부채·비용으로 구분합니다.",
     "en": "Owner 1040-ES, 941 deposits, sales tax, PTET and penalties: where each tax payment goes in QuickBooks."
   },
   "downloads": {
@@ -23,5 +23,13 @@
       "Tax_Payment_Recording_Guide_2026_EN_KR.pdf",
       "Tax_Payment_Recording_Map_2026_EN_KR.xlsx"
     ]
+  },
+  "seoTitle": {
+    "ko": "QuickBooks 세금 납부 기록: 인출·부채·비용",
+    "en": "Record Tax Payments in QuickBooks: Draw or Expense?"
+  },
+  "keyword": {
+    "ko": "QuickBooks 세금 납부 기록",
+    "en": "record tax payments quickbooks"
   }
 }

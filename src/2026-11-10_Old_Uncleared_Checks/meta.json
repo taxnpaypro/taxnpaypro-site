@@ -25,6 +25,11 @@
     ]
   },
   "seoTitle": {
+    "ko": "은행 대사 오래된 미결제 수표 정리",
     "en": "Clear Old Uncleared Checks in a Reconciliation"
+  },
+  "keyword": {
+    "ko": "미결제 수표 정리",
+    "en": "old uncleared checks reconciliation"
   }
 }

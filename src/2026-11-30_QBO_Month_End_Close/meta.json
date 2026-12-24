@@ -13,5 +13,13 @@
     "ko": "은행 피드·Undeposited Funds 정리, Reconcile 차이 추적, 리포트 확인, Close the books까지 QBO 월말 마감을 순서대로 정리합니다.",
     "en": "A repeatable QBO month-end order: clear feeds, reconcile to $0.00, review reports, then lock the period."
   },
-  "series_no": 17
+  "series_no": 17,
+  "seoTitle": {
+    "ko": "QBO 월말 마감 30분 루틴",
+    "en": "QuickBooks Online Month-End Close: 30-Minute Routine"
+  },
+  "keyword": {
+    "ko": "QBO 월말 마감",
+    "en": "quickbooks online month-end close"
+  }
 }

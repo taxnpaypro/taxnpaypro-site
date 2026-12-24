@@ -13,5 +13,13 @@
     "ko": "원화 청구서와 한국 송금을 QBO 다중 통화로 기록하는 법, 환차손익과 월말 재평가, FBAR 확인 사항을 정리합니다.",
     "en": "How to record KRW bills and Korea wires with QBO Multicurrency, exchange gains and losses, revaluation, and FBAR basics."
   },
-  "series_no": 15
+  "series_no": 15,
+  "seoTitle": {
+    "ko": "QBO 다중 통화 설정과 원화 환율 차이",
+    "en": "QuickBooks Online Multicurrency for Korean Won Vendors"
+  },
+  "keyword": {
+    "ko": "QBO 다중 통화",
+    "en": "quickbooks online multicurrency"
+  }
 }
