@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "영수증·은행 명세서·급여·I-9 서류의 3·4·6·7년 보관 규칙과 기간 시작일, 폐기 날짜를 엑셀로 계산하는 법.",
-    "en": "The 3, 4, 6 and 7-year rules for receipts, payroll and I-9 records, when the clock starts, and the exact shred date."
+    "en": "How long to keep tax records: the 3, 4, 6 and 7-year rules for receipts, payroll and I-9 files, when the clock starts, and the shred date."
   },
   "downloads": {
     "kit": "business-record-retention-planner",
@@ -26,10 +26,10 @@
   },
   "seoTitle": {
     "ko": "사업 세금·급여 서류 보관 기간 (2026)",
-    "en": "How Long to Keep Business Tax and Payroll Records (2026)"
+    "en": "How Long to Keep Tax Records for a Business (2026)"
   },
   "keyword": {
     "ko": "사업 서류 보관 기간",
-    "en": "how long to keep business records"
+    "en": "how long to keep tax records"
   }
 }
