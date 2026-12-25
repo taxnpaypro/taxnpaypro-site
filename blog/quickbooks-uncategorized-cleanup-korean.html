@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -102,7 +103,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>Uncategorized Income에서 온 입금은 열린 인보이스에 같은 금액이 있는지도 꼭 찾아보세요. 열린 인보이스와 금액이 같다면 새 매출이 아니라 고객의 대금 결제입니다.</p>
 
 <table>
-<tr><th>거래처 (예시)</th><th class="r">금액</th><th>출처 계정</th><th>제안 계정</th><th>경고</th></tr>
+<tr><th class="mf">거래처 (예시)</th><th class="r">금액</th><th class="mw">출처 계정</th><th>제안 계정</th><th class="mw">경고</th></tr>
 <tr><td>SHELL OIL 57443</td><td class="r">$64.18</td><td>Uncategorized Expense</td><td>차량 - 주유</td><td>—</td></tr>
 <tr><td>ADOBE CREATIVE CLD</td><td class="r">$59.99</td><td>Uncategorized Expense</td><td>소프트웨어</td><td>중복 가능</td></tr>
 <tr><td>ZELLE FROM CUSTOMER</td><td class="r">$975.00</td><td>Uncategorized Income</td><td>ASK OWNER</td><td>열린 인보이스 확인</td></tr>
@@ -116,7 +117,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="756" src="img/2026-11-11_Uncategorized_Cleanup/Fig03_Deposit_Decision_Tree_KR.png" alt="Uncategorized Income 입금 판단 순서도: 인보이스 수금, 계좌 간 이체, 대출, 사장님 돈, 매출, 거래처 환불"><figcaption>위에서부터 차례로 물어보고 "예"가 나오는 곳에서 멈추세요.</figcaption></figure>
 
 <table>
-<tr><th>이런 거래</th><th>보통 정체</th><th>보통 가는 계정</th></tr>
+<tr><th class="ms">이런 거래</th><th class="ms">보통 정체</th><th class="ms">보통 가는 계정</th></tr>
 <tr><td>당좌 계좌에서 카드 대금 납부</td><td>카드 잔액 결제</td><td>카드 계좌로 이체 (비용 아님)</td></tr>
 <tr><td>사업 카드로 개인 물건 구매</td><td>사장님 개인 지출</td><td>Owner Draw(인출)·배당 또는 주주 계정</td></tr>
 <tr><td>대출 상환</td><td>원금 + 이자</td><td>대출 부채와 이자 비용으로 나누기</td></tr>

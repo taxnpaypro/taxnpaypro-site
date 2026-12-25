@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -99,7 +100,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>3. Formation fees and yearly state costs</h2>
 <p>The figures below come from each state's official pages (checked <span class="nw">2026-11-24</span>). Registered agent service fees, local licenses and adviser fees are not included.</p>
 <table>
-<thead><tr><th>State</th><th>Formation filing fee</th><th>Yearly filing / cost</th><th>Yearly due date</th></tr></thead>
+<thead><tr><th>State</th><th class="mw">Formation filing fee</th><th class="mw">Yearly filing / cost</th><th class="mw">Yearly due date</th></tr></thead>
 <tbody>
 <tr><td class="nw">Nevada</td><td>Articles $75 + initial list of managers or members $150 + state business license $200</td><td>Annual list $150 + business license $200 (late fee for the list $75)</td><td>By the last day of the anniversary month</td></tr>
 <tr><td class="nw">Wyoming</td><td>$100</td><td>Annual report license tax: $60 or 0.0002 of Wyoming assets, whichever is greater</td><td>1st day of the anniversary month (dissolution risk if unpaid within 60 days)</td></tr>
@@ -116,7 +117,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>4. State tax structure compared</h2>
 <p>Separate from how the LLC is taxed federally, each state has its own income or revenue-based taxes. A nonresident can still have state filing duties on income sourced to that state. For example, California FTB Publication 1100 explains that California taxes nonresidents on California-source income, and the Delaware Division of Revenue gives examples of nonresidents with Delaware-source income filing a nonresident return (PIT-NON).</p>
 <table>
-<thead><tr><th>State</th><th>State personal income tax</th><th>State corporate income tax (if taxed as a corporation)</th><th>Gross-receipts / commerce / margin-type tax</th></tr></thead>
+<thead><tr><th>State</th><th class="mw">State personal income tax</th><th class="mw">State corporate income tax (if taxed as a corporation)</th><th class="mw">Gross-receipts / commerce / margin-type tax</th></tr></thead>
 <tbody>
 <tr><td class="nw">Nevada</td><td>No individual income tax (Department of Taxation)</td><td>Not separately described on the Department's page — check directly</td><td>Commerce Tax: Nevada gross revenue over $4,000,000 per fiscal year (no filing requirement at or below)</td></tr>
 <tr><td class="nw">Wyoming</td><td>None (Wyoming Business Council)</td><td>None (same source)</td><td>None described there</td></tr>
@@ -133,7 +134,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>5. Registered agents and what public filings show</h2>
 <p>All seven states require a registered agent with an in-state address. What appears on public filings differs; the table below is based on what each state's formation or annual filing forms ask for.</p>
 <table>
-<thead><tr><th>State</th><th>Registered agent</th><th>Manager / member details on formation or annual filings</th></tr></thead>
+<thead><tr><th>State</th><th class="ms">Registered agent</th><th class="ms">Manager / member details on formation or annual filings</th></tr></thead>
 <tbody>
 <tr><td class="nw">Nevada</td><td>Required, with a street address for service (NRS 86.231)</td><td>Annual list shows names, titles and addresses of managers (or managing members) (NRS 86.263)</td></tr>
 <tr><td class="nw">Wyoming</td><td>Required, with a physical Wyoming address</td><td>Articles form has no member or manager name field (organizer signs; addresses and contact listed)</td></tr>
@@ -179,7 +180,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>8. Worked example: invented company "Hanbit Craft LLC"</h2>
 <p>An owner living in Seoul plans a single-member LLC selling handmade goods online. In year 1 there is no US presence; in year 2 the owner plans to lease a small warehouse in California and hire one employee. The <b>sample values</b> below compare state government fees only; registered agent fees, adviser fees, the California LLC fee and federal tax are excluded.</p>
 <table>
-<thead><tr><th>Item (sample values)</th><th>Option A: Wyoming LLC, later registered in California</th><th>Option B: California LLC from the start</th></tr></thead>
+<thead><tr><th class="ms">Item (sample values)</th><th class="ms">Option A: Wyoming LLC, later registered in California</th><th class="ms">Option B: California LLC from the start</th></tr></thead>
 <tbody>
 <tr><td>Year 1 (no US presence)</td><td>Wyoming formation $100</td><td>Formation $70 + Statement of Information $20 + annual tax $800 = $890</td></tr>
 <tr><td>Year 2 (California warehouse and employee)</td><td>Wyoming license tax $60 + California foreign LLC registration $70 + Statement of Information $20 + annual tax $800 = $950</td><td>Annual tax $800</td></tr>

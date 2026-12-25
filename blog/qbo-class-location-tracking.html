@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -80,7 +81,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Stores as Locations, services as Classes: why you decide the split first</h2>
 <p>Classes and Locations are both tags, but they attach at different levels. Intuit's class help says you choose in settings whether a class applies to the entire transaction or to each row in the transaction. Intuit's location help describes choosing a location for a transaction and grouping one location's payments for deposit; in this example we use one location per transaction. That difference drives the design. A laundry whose invoice can include both dry cleaning and alterations needs the service split at the row level, which classes can do. A store split, where one transaction rarely spans two stores, fits locations naturally.</p>
-<table><thead><tr><th>Item</th><th>Class</th><th>Location</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">Item</th><th class="ms">Class</th><th class="ms">Location</th></tr></thead><tbody>
 <tr><td>Attaches to</td><td>Entire transaction or each row, chosen in settings</td><td>The transaction (used as one per transaction in this example)</td></tr>
 <tr><td>Hierarchy</td><td>Sub-classes allowed, up to five levels</td><td>Not described in Intuit's location help (list items can be added or made inactive)</td></tr>
 <tr><td>Balance Sheet</td><td>Can't filter by class; class columns aren't accurate per Intuit</td><td>Can choose Locations under "Display columns by"</td></tr>
@@ -115,7 +116,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Where the tags go on each kind of transaction</h2>
 <p>Once the settings are on, entry habits decide the result. Here is how Sunrise Laundry tags the transaction types it entered in November.</p>
-<table><thead><tr><th>Transaction</th><th>Location</th><th>Class</th><th>What to check</th></tr></thead><tbody>
+<table><thead><tr><th class="mw">Transaction</th><th class="mw">Location</th><th class="mw">Class</th><th class="mw">What to check</th></tr></thead><tbody>
 <tr><td>Invoices and sales receipts</td><td>Pick the store at the top</td><td>Pick the service in each row's Class column</td><td>No row left without a class</td></tr>
 <tr><td>Rent and supplies expenses or bills</td><td>The store</td><td>Decide in advance whether store-wide costs stay blank</td><td>Enter a bill that mixes both stores' goods separately by store</td></tr>
 <tr><td>Bank feed (For review), added as new</td><td>Set before adding</td><td>Set before adding</td><td>Matched items keep the class of the existing transaction</td></tr>
@@ -128,7 +129,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Splitting $1,800 of shared costs 60/40 between two stores</h2>
 <p>November's shared costs are $1,200 of business insurance and $600 of bookkeeping and software, $1,800 in total (sample values). Leaving that in Shared makes each store look better but blurs the link to company profit. Allocating aggressively, on the other hand, lets the allocation basis drive the result. So the basis is a management decision made first. Sunrise Laundry chose a fixed 60:40 split, close to its floor-space ratio (revenue share and headcount are also common bases; agree on the basis with your accountant).</p>
 <p>If locations attach at the transaction level, one journal entry may not be able to spread amounts across three locations. In that case, use an allocation clearing account (for example "Allocation Clearing", a sample balance sheet account that returns to zero each month) and enter three journal entries, one per location. If your screen lets you pick a location on each journal line, one entry will do.</p>
-<table><thead><tr><th>Entry (Location)</th><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<table><thead><tr><th class="mw">Entry (Location)</th><th class="mw">Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
 <tr><td><span class="nw">JE-1</span> (Shared)</td><td>Allocation Clearing</td><td>$1,800</td><td></td></tr>
 <tr><td><span class="nw">JE-1</span> (Shared)</td><td>Insurance</td><td></td><td>$1,200</td></tr>
 <tr><td><span class="nw">JE-1</span> (Shared)</td><td>Software &amp; Bookkeeping</td><td></td><td>$600</td></tr>
@@ -144,7 +145,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Reading November's store P&amp;L: check that "Not specified" is zero first</h2>
 <p>Reports live under Reports → Standard reports. The class reports listed in Intuit's "Run reports by class" article are <b>Profit and Loss by Class</b> (Business overview), <b>Sales by Class Summary</b> and <b>Sales by Class Detail</b> (Sales and customers) and <b>Purchases by Class Detail</b> (Expenses and vendors). To see stores (locations), open Profit and Loss and choose Locations in the column option at the top of the report (for example, Display columns by). Intuit's help states this option for the Balance Sheet; the option's name on the Profit and Loss may differ between the classic and enhanced report views, so check your current screen. Once it looks right, select <b>Save customization</b> so you don't rebuild it every month. Saving and scheduled emails are covered in <a href="qbo-custom-reports.html">Customizing QBO Reports</a>.</p>
-<table><thead><tr><th>November (sample values)</th><th>Store 1</th><th>Store 2</th><th>Shared</th><th>Not specified</th><th>Total</th></tr></thead><tbody>
+<table><thead><tr><th class="mf">November (sample values)</th><th>Store 1</th><th>Store 2</th><th>Shared</th><th>Not specified</th><th>Total</th></tr></thead><tbody>
 <tr><td>Revenue</td><td>$27,200</td><td>$21,000</td><td>$0</td><td>$0</td><td>$48,200</td></tr>
 <tr><td>Rent</td><td>$4,500</td><td>$3,800</td><td>$0</td><td>$0</td><td>$8,300</td></tr>
 <tr><td>Payroll (after allocation)</td><td>$9,800</td><td>$8,200</td><td>$0</td><td>$0</td><td>$18,000</td></tr>

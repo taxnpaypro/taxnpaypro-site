@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -101,7 +102,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>마감 연도 여부: <span class="mono"><span class="nb">=IF(YEAR(A5)&lt;=$B$2,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li>
 <li>휴면 기간 경과: <span class="mono"><span class="nb">=IF(EDATE(A5,</span><wbr><span class="nb">12*$B$3)&lt;=$B$1,</span><wbr><span class="nb">"Yes",</span><wbr><span class="nb">"No")</span></span></li></ul>
 <p>엑셀과 구글 시트에서 똑같이 작동합니다.</p>
-<table><tr><th>날짜</th><th>항목</th><th>금액</th><th>경과일</th><th>오래됨</th><th>마감 연도</th><th>휴면 경과*</th></tr><tr><td><span class="nw">11/20/2026</span></td><td>수표 #2210</td><td class="r">186.40</td><td class="r">41</td><td>No</td><td>No</td><td>No</td></tr><tr><td><span class="nw">04/02/2026</span></td><td>수표 #2101</td><td class="r">950.00</td><td class="r">273</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><span class="nw">08/15/2025</span></td><td>수표 #1987</td><td class="r">640.00</td><td class="r">503</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><span class="nw">06/30/2023</span></td><td>수표 #1650</td><td class="r">1,200.00</td><td class="r">1280</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><span class="nw">10/30/2026</span></td><td>입금</td><td class="r">1,500.00</td><td class="r">62</td><td>Yes</td><td>No</td><td>해당 없음</td></tr></table>
+<table><tr><th>날짜</th><th>항목</th><th class="r">금액</th><th class="r">경과일</th><th>오래됨</th><th>마감 연도</th><th>휴면 경과*</th></tr><tr><td><span class="nw">11/20/2026</span></td><td>수표 #2210</td><td class="r">186.40</td><td class="r">41</td><td>No</td><td>No</td><td>No</td></tr><tr><td><span class="nw">04/02/2026</span></td><td>수표 #2101</td><td class="r">950.00</td><td class="r">273</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><span class="nw">08/15/2025</span></td><td>수표 #1987</td><td class="r">640.00</td><td class="r">503</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><span class="nw">06/30/2023</span></td><td>수표 #1650</td><td class="r">1,200.00</td><td class="r">1280</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><span class="nw">10/30/2026</span></td><td>입금</td><td class="r">1,500.00</td><td class="r">62</td><td>Yes</td><td>No</td><td>해당 없음</td></tr></table>
 <p class="fine">표 1. 모두 예시 값입니다. 기준일 <span class="nw">2026-12-31</span>, 마지막 마감 연도 2025, *휴면 3년은 예시일 뿐입니다.</p>
 <h2>3단계: 항목별로 처리 방법 정하기</h2>
 <p>아래 순서대로 판단합니다. 원칙은 하나입니다. <b>옛 수표를 지우지 말고, 이미 신고한 연도의 수표는 Void 하지 않는다.</b> 그 연도에서 Void 하면 그해 <span class="nw">비용(그리고</span> 1099나 급여 <span class="nw">서식)이</span> 바뀝니다. 대신 지금 열려 있는 기간의 날짜로 분개해서 고칩니다.</p>
@@ -114,7 +115,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>짧은 편지면 충분합니다. 수표 번호·날짜·금액, 답장 <span class="nw">기한(보통</span> 30일), 그리고 답이 없으면 주정부에 미청구 재산으로 신고해야 할 수 있다는 문장을 넣습니다. 미국 거래처에게 보내므로 편지는 영어로 씁니다. 사본과 발송일을 꼭 보관하세요. 많은 주가 신고 전에 이 <span class="nw">안내(Due</span> <span class="nw">diligence)의</span> 증빙을 요구합니다. 수취인이 새 수표를 원하면 재발행하되, 5단계처럼 처리해 비용이 두 번 잡히지 않게 합니다.</p>
 <h2>5단계: 정리 분개 입력</h2>
 <p>먼저 계정을 하나 만듭니다. 유형 <b>Other Current Liability</b>, 이름 <b>Uncashed Checks Payable</b>(미지급 수표). Desktop은 <b>Lists &gt; Chart of Accounts &gt; Account &gt; New</b>, Online은 <b>Chart of accounts &gt; New</b>입니다. 그다음 정리 기준일 날짜로 분개 하나를 입력합니다 (Desktop: <b>Company &gt; Make General Journal Entries</b>, Online: <b>+ New &gt; Journal entry</b>).</p>
-<table><tr><th>계정</th><th>차변</th><th>대변</th><th>적요</th></tr><tr><td>Checking (은행)</td><td class="r">1,998.90</td><td class="r"></td><td>미결제 수표 #1987, #1650, #2005</td></tr><tr><td>Uncashed Checks Payable</td><td class="r"></td><td class="r">1,998.90</td><td>수취인 또는 <span class="nw">주정부에 줄</span> 돈</td></tr></table>
+<table><tr><th class="mw">계정</th><th class="r">차변</th><th class="r">대변</th><th class="mw">적요</th></tr><tr><td>Checking (은행)</td><td class="r">1,998.90</td><td class="r"></td><td>미결제 수표 #1987, #1650, #2005</td></tr><tr><td>Uncashed Checks Payable</td><td class="r"></td><td class="r">1,998.90</td><td>수취인 또는 <span class="nw">주정부에 줄</span> 돈</td></tr></table>
 <p class="fine">표 2. 예시 분개: $640.00 + $1,200.00 + $158.90 = $1,998.90</p>
 <p>나중에 수표를 재발행하거나 주정부에 납부할 때는 원래 비용 계정이 아니라 <b>Uncashed Checks Payable</b> 계정으로 지정합니다.</p>
 <h2>6단계: 양쪽을 함께 대사</h2>

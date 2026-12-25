@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -105,7 +106,7 @@ Bank!F: =C2<wbr>-E2                                 차액 (<wbr><span class="nb
 <p>가장 많이 건너뛰는 단계입니다. 은행 레지스터에서 결제일 전후의 입금을 보세요. 맞는 은행 입금이 이미 레지스터에 있다면 <b>어느 계정으로 기록됐는지</b> 확인합니다. 매출 <span class="nw">계정(Sales,</span> Services, Uncategorized <span class="nw">Income)으로</span> 바로 들어갔다면 같은 돈이 손님 결제로 한 번, 새 매출로 또 한 번, 두 번 장부에 있는 것입니다.</p>
 <p>예시에서는 10/06 모바일 입금 2,000.00이 은행 피드에서 Sales로 추가됐고, Choi Bakery의 결제 2,000.00은 여전히 Undeposited Funds에 있습니다. 매출이 2,000.00 부풀려져 있습니다.</p>
 <h2>5단계: 줄마다 처리 계획 세우기</h2>
-<table><thead><tr><th>손님</th><th>금액</th><th>확인 결과</th><th>처리</th></tr></thead><tbody><tr><td>Han Florist + Kim Dental</td><td class="nw">1,795.50</td><td>11/21 카드 정산, 미기록</td><td><span class="nw">두 결제를</span> 묶어 입금 1건 기록</td></tr><tr><td>Yoon Cafe</td><td class="nw">600.00</td><td>12/19 은행 입금, 미기록</td><td>입금 기록</td></tr><tr><td>Choi Bakery</td><td class="nw">2,000.00</td><td>10/06 은행 거래를 Sales로 추가함</td><td>추가한 거래 Undo <span class="nw">후 이</span> 결제의 입금과 매칭</td></tr><tr><td>Lee Market</td><td class="nw">235.25</td><td>은행 입금 없음 (현금)</td><td>현금 사용처를 사장님이 확인</td></tr><tr><td>Park Auto</td><td class="nw">1,200.00</td><td>2025년 입금이 Sales로 기록, 2025 신고 완료</td><td>회계사 확인, 2025년에 기록 금지</td></tr></tbody></table>
+<table><thead><tr><th class="mw">손님</th><th>금액</th><th class="mw">확인 결과</th><th class="mw">처리</th></tr></thead><tbody><tr><td>Han Florist + Kim Dental</td><td class="nw">1,795.50</td><td>11/21 카드 정산, 미기록</td><td><span class="nw">두 결제를</span> 묶어 입금 1건 기록</td></tr><tr><td>Yoon Cafe</td><td class="nw">600.00</td><td>12/19 은행 입금, 미기록</td><td>입금 기록</td></tr><tr><td>Choi Bakery</td><td class="nw">2,000.00</td><td>10/06 은행 거래를 Sales로 추가함</td><td>추가한 거래 Undo <span class="nw">후 이</span> 결제의 입금과 매칭</td></tr><tr><td>Lee Market</td><td class="nw">235.25</td><td>은행 입금 없음 (현금)</td><td>현금 사용처를 사장님이 확인</td></tr><tr><td>Park Auto</td><td class="nw">1,200.00</td><td>2025년 입금이 Sales로 기록, 2025 신고 완료</td><td>회계사 확인, 2025년에 기록 금지</td></tr></tbody></table>
 <p class="fine">표 2. 예시 계획. 지금 고치는 것은 위 세 줄뿐이고, 나머지는 답을 받은 뒤 처리합니다.</p>
 <figure><img src="img/2026-11-05_Undeposited_Funds_Cleanup/Fig03_Decision_Tree_KR.png" alt="남은 결제 판단표: 맞는 은행 입금이 있는지, 그 입금이 이미 매출로 기록됐는지, 아직 Undo가 되는지, 마감·신고된 연도인지" width="1200" height="852" /><figcaption>그림 3. 결제 한 건씩 판단합니다.</figcaption></figure>
 <h2>6단계: 장부 고치기</h2>

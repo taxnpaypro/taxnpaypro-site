@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -82,7 +83,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Step 1: Find the rule for each kind of record</h2>
 <p>Start by sorting your boxes and folders into the record types below. The periods come from the IRS, the US Department of Labor, USCIS and FinCEN (checked November 2026).</p>
 <table>
-<tr><th>Record</th><th>Keep for</th><th>Clock starts</th></tr>
+<tr><th class="ms">Record</th><th class="ms">Keep for</th><th class="ms">Clock starts</th></tr>
 <tr><td>Income and expense records (receipts, invoices, bank and card statements)</td><td><b>3 years</b></td><td>Date filed, or the due date if you filed early</td></tr>
 <tr><td>Records for a refund claim or amended return</td><td><b>3 years after filing or 2 years after paying, whichever is later</b></td><td>Original return / tax paid</td></tr>
 <tr><td>Asset records (purchase, improvements, depreciation)</td><td><b>While you own it, then 3 years</b></td><td>Return for the year you sell</td></tr>
@@ -121,7 +122,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>The same functions work in Google Sheets. Format column E as a date. Here is what the inventory looks like with a clean-out date of December 31, 2026.</p>
 <table>
-<tr><th>Folder (example values)</th><th>Rule</th><th>Keep until</th><th>Status on <span class="nw">12/31/2026</span></th></tr>
+<tr><th class="mw">Folder (example values)</th><th class="mw">Rule</th><th>Keep until</th><th class="mw">Status on <span class="nw">12/31/2026</span></th></tr>
 <tr><td>2021 receipts, filed <span class="nw">3/2/2022</span></td><td>3 yrs from due date <span class="nw">4/18/2022</span></td><td><b><span class="nw">4/18/2025</span></b></td><td>OK to review</td></tr>
 <tr><td>2023 bank statements, filed on extension <span class="nw">10/10/2024</span></td><td>3 yrs from filing</td><td><b><span class="nw">10/10/2027</span></b></td><td>KEEP</td></tr>
 <tr><td>2022 payroll (941, <span class="nw">W-2</span>), paid on time</td><td>4 yrs from <span class="nw">1/31/2023</span></td><td><b><span class="nw">1/31/2027</span></b></td><td>KEEP</td></tr>

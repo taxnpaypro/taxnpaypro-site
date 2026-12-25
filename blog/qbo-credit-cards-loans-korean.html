@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -81,7 +82,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>1. 먼저 원리: 카드와 대출은 "빚" 계정입니다</h2>
 <p>신용카드 잔액과 대출 잔액은 모두 갚아야 할 돈, 즉 부채입니다. 그래서 QBO에서는 은행 계정처럼 <span class="nw">대차대조표(Balance</span> <span class="nw">Sheet)에</span> 나타나는 별도의 계정으로 관리합니다. 비용은 <b>돈을 쓴 내용</b>(식자재, 소모품, 이자 <span class="nw">등)에</span> 따라 잡히고, 카드 대금 납부나 대출 원금 상환은 <b>은행에서 부채로 돈이 옮겨 가는 거래</b>일 뿐입니다. 아래 표는 거래마다 장부의 어느 숫자가 움직이는지 정리한 것입니다.</p>
-<table><thead><tr><th>거래</th><th>은행 잔액</th><th>카드·대출 <span class="nw">잔액(부채)</span></th><th><span class="nw">비용(손익)</span></th></tr></thead><tbody>
+<table><thead><tr><th class="mw">거래</th><th>은행 잔액</th><th class="mw">카드·대출 <span class="nw">잔액(부채)</span></th><th class="mw"><span class="nw">비용(손익)</span></th></tr></thead><tbody>
 <tr><td>카드로 소모품 구입</td><td>변동 없음</td><td>증가</td><td>증가 (소모품비 등)</td></tr>
 <tr><td>카드 구매 환불</td><td>변동 없음</td><td>감소</td><td>감소 (원래 비용 계정)</td></tr>
 <tr><td>카드 대금 납부</td><td>감소</td><td>감소</td><td><b>변동 없음</b></td></tr>
@@ -94,7 +95,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>2. 어떤 부채 계정을 만들어야 하나</h2>
 <p>Intuit 도움말은 부채의 성격에 따라 계정 <span class="nw">유형(Account</span> <span class="nw">type)과</span> 세부 <span class="nw">유형(Detail</span> <span class="nw">type)을</span> 다르게 고르도록 안내합니다. 계정은 Chart of accounts에서 <b>New</b>를 눌러 만듭니다. 메뉴 위치는 자주 바뀌므로 왼쪽 메뉴의 All apps → Accounting → Chart of accounts, 또는 Settings ⚙ → Chart of accounts에서 찾거나 검색창에 "Chart of accounts"를 입력하십시오.</p>
-<table><thead><tr><th>부채 종류</th><th>Account type</th><th>Detail type</th><th>계정 이름 예시</th></tr></thead><tbody>
+<table><thead><tr><th class="mw">부채 종류</th><th class="mw">Account type</th><th>Detail type</th><th class="mw">계정 이름 예시</th></tr></thead><tbody>
 <tr><td>사업용 신용카드</td><td>Credit Card</td><td>Credit Card</td><td>Biz Card ‑ 1234 (예시)</td></tr>
 <tr><td>Line of Credit (한도 대출)</td><td>Other Current Liabilities</td><td>Line of Credit</td><td>LOC ‑ 거래 은행 (예시)</td></tr>
 <tr><td>회계연도 <span class="nw">안에 다</span> 갚는 대출</td><td>Other Current Liabilities</td><td>Loan Payable</td><td>단기 운영자금 대출 (예시)</td></tr>
@@ -130,7 +131,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>4. 카드 대금 납부 기록하기: 세 가지 방법</h2>
 <p>카드 대금 납부는 은행 계정에서 카드 계정으로 돈이 옮겨 가는 거래입니다. Intuit 도움말은 상황에 따라 세 가지 방법을 안내하며, 어느 방법이든 <b>비용 계정은 쓰지 않는다</b>는 점이 같습니다. Intuit은 납부를 기록하기 전에 카드 계정을 먼저 Reconcile해 두라고 권합니다.</p>
-<table><thead><tr><th>방법</th><th>메뉴</th><th><span class="nw">이럴 때</span> 씁니다</th><th>주의</th></tr></thead><tbody>
+<table><thead><tr><th class="mw">방법</th><th class="mw">메뉴</th><th class="mw"><span class="nw">이럴 때</span> 씁니다</th><th class="mw">주의</th></tr></thead><tbody>
 <tr><td>A. Pay down credit card</td><td>+ Create → Other 아래 Pay down credit card</td><td>은행 연결 없이 직접 <span class="nw">입력할 때</span></td><td>수표로 냈다면 "I made a payment with a check"를 선택하고 수표 번호 입력</td></tr>
 <tr><td>B. Check</td><td>+ Create → Vendors 아래 Check</td><td>수표로 카드 대금을 <span class="nw">보냈을 때</span></td><td>이미 발행한 수표면 Print later 해제</td></tr>
 <tr><td>C. Bank transactions에서 Credit Card Payment</td><td>All apps → Accounting → Bank transactions</td><td>은행 계정과 카드 계정이 <b><span class="nw">둘 다</span></b> 연결되어 <span class="nw">있을 때</span></td><td><span class="nw">은행 쪽</span> 출금과 <span class="nw">카드 쪽</span> 입금이 각각 들어오므로 <span class="nw">한 쌍으로</span> <span class="nw">묶어야 함</span></td></tr>
@@ -181,7 +182,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>가상의 업체 "그린밸리 세탁소"를 예로 들어 보겠습니다. 모든 숫자는 설명을 위한 예시 값입니다.</p>
 <p><b>카드:</b> 11월에 사업용 카드로 세제·옷걸이 $1,450, 비닐 커버 $900을 <span class="nw">결제했고(합계</span> $2,350), 비닐 커버 일부를 반품해 $120을 환불받았습니다. 명세서 잔액은 $2,230이고, 12월 10일 은행 계좌에서 $2,230을 납부했습니다. 바른 기록은 사용 두 <span class="nw">건(Expense,</span> 카드 계정), 환불 한 <span class="nw">건(Credit</span> card credit), 납부 한 <span class="nw">건(Credit</span> Card <span class="nw">Payment)입니다</span>. 11월 비용은 $2,230, 12월 10일 이후 카드 잔액은 $0입니다. 납부를 비용으로 넣으면 그림 3처럼 비용이 $4,460으로 부풀려집니다.</p>
 <p><b>대출:</b> 10월에 프레스 장비 구입을 위해 $30,000을 연 8%, 36개월 균등 상환 조건으로 빌렸고, 대출 기관이 장비 판매처에 바로 지급했습니다. 그래서 Journal entry로 장비 계정 $30,000(Debit), Equipment Loan 계정 $30,000(<span class="nw">Credit)을</span> 기록했습니다. 월 상환액은 $940.09입니다. 아래는 대출 기관 스케줄에 나온 처음 세 달 숫자라고 가정한 예시입니다.</p>
-<table><thead><tr><th>회차 (예시 값 / Sample values)</th><th>상환액</th><th>이자 → Interest Paid</th><th>원금 → Equipment Loan</th><th><span class="nw">상환 후</span> 대출 잔액</th></tr></thead><tbody>
+<table><thead><tr><th class="mf">회차 (예시 값 / Sample values)</th><th>상환액</th><th class="mw">이자 → Interest Paid</th><th class="mw">원금 → Equipment Loan</th><th class="mw"><span class="nw">상환 후</span> 대출 잔액</th></tr></thead><tbody>
 <tr><td>1회차</td><td>$940.09</td><td>$200.00</td><td>$740.09</td><td>$29,259.91</td></tr>
 <tr><td>2회차</td><td>$940.09</td><td>$195.07</td><td>$745.02</td><td>$28,514.89</td></tr>
 <tr><td>3회차</td><td>$940.09</td><td>$190.10</td><td>$749.99</td><td>$27,764.90</td></tr>

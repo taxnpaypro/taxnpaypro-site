@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -80,7 +81,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>The rules in one minute</h2>
 <p>The IRS lists <strong>12.4%</strong> for Social Security and <strong>2.9%</strong> for Medicare, <strong>15.3%</strong> combined. It generally applies to <strong>92.35%</strong> of your net earnings from self-employment, and you usually must pay it when your net earnings are <strong>$400 or more</strong>. The Social Security part stops at a yearly wage base, which counts your <span class="nw">W-2</span> wages and your self-employment earnings together. The Medicare part has no cap.</p>
 <table>
-<tr><th>Item</th><th class="r">2026</th><th class="r">2027</th></tr>
+<tr><th class="ms">Item</th><th class="r">2026</th><th class="r">2027</th></tr>
 <tr><td>Social Security wage base (<span class="nw">W-2</span> + SE combined)</td><td class="r">$184,500</td><td class="r">$192,300</td></tr>
 <tr><td>Social Security part / Medicare part</td><td class="r">12.4% / 2.9%</td><td class="r">12.4% / 2.9%</td></tr>
 <tr><td>Share of net profit that counts</td><td class="r">92.35%</td><td class="r">92.35%</td></tr>
@@ -113,7 +114,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Three worked examples (example values, 2026)</h2>
 <table>
-<tr><th>Example</th><th class="r">Side gig + <span class="nw">W-2</span></th><th class="r">Full-time freelancer</th><th class="r">High earner + <span class="nw">W-2</span></th></tr>
+<tr><th class="mw">Example</th><th class="r">Side gig + <span class="nw">W-2</span></th><th class="r mw">Full-time freelancer</th><th class="r mw">High earner + <span class="nw">W-2</span></th></tr>
 <tr><td>Filing status</td><td class="r">Single</td><td class="r">Married filing jointly</td><td class="r">Single</td></tr>
 <tr><td>Net profit</td><td class="r">$30,000</td><td class="r">$120,000</td><td class="r">$150,000</td></tr>
 <tr><td><span class="nw">W-2</span> wages (Social Security and Medicare)</td><td class="r">$60,000</td><td class="r">none</td><td class="r">$120,000</td></tr>

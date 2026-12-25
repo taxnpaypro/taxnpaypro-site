@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -90,7 +91,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Narrow the date: year, then month, then day</h2>
 <p>In the same Balance Sheet Summary, set <strong>Dates</strong> to <strong>All</strong>, keep the basis that is off, and set <strong>Display columns by</strong> to <strong>Year</strong>. Each column gives you a Total Assets and a Total Liabilities &amp; Equity. Find the first year where they differ, then run the same report for that year with columns by <strong>Month</strong>, then <strong>Week</strong>, then <strong>Day</strong>. Harbor Lane Tile's numbers look like this:</p>
 <table>
-<tr class="hd"><th>Period</th><th class="r">Total Assets</th><th class="r">Total Liabilities &amp; Equity</th><th class="r">Difference</th><th>Status</th></tr>
+<tr class="hd"><th>Period</th><th class="r">Total Assets</th><th class="r mw">Total Liabilities &amp; Equity</th><th class="r">Difference</th><th>Status</th></tr>
 <tr><td>2024</td><td class="r">182,450.00</td><td class="r">182,450.00</td><td class="r">0.00</td><td>OK</td></tr>
 <tr><td>2025</td><td class="r">214,880.35</td><td class="r">214,880.35</td><td class="r">0.00</td><td>OK</td></tr>
 <tr><td>Feb 2026</td><td class="r">219,905.12</td><td class="r">219,905.12</td><td class="r">0.00</td><td>OK</td></tr>
@@ -139,7 +140,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>How to confirm the entry itself balances</h2>
 <p>For a single suspicious transaction, Desktop's Transaction Journal shows every line it posted. Go to <strong>Reports &gt; Accountant &amp; Taxes &gt; Transaction List by Date</strong>, select the transaction, then choose <strong>Reports &gt; Transaction Journal</strong> (Ctrl+Y on Windows). Intuit notes this report is accrual only. A healthy credit memo for a return posts both sides:</p>
 <table>
-<tr class="hd"><th>Account</th><th class="r">Debit</th><th class="r">Credit</th></tr>
+<tr class="hd"><th class="ms">Account</th><th class="r">Debit</th><th class="r">Credit</th></tr>
 <tr><td>Sales Returns and Allowances (or the item's income account)</td><td class="r">1,250.00</td><td class="r"></td></tr>
 <tr><td>Accounts Receivable</td><td class="r"></td><td class="r">1,250.00</td></tr>
 </table>

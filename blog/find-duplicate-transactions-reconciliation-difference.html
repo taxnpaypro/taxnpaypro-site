@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -106,7 +107,7 @@ G: =IF(<wbr><span class="nb">F2</span><wbr><span class="nb">&gt;E2,</span><wbr><
 <p>And one column on the <b>Bank</b> sheet:</p>
 <p class="code"><span class="nb">D: =IF(COUNTIF(Books!$C:$C,</span><wbr><span class="nb"> C2)&lt;COUNTIF($C:$C,</span><wbr><span class="nb"> C2),</span><wbr><span class="nb">&quot;Missing in books&quot;,</span><wbr><span class="nb">&quot;&quot;)</span></p>
 <p>Now read the results:</p>
-<table><thead><tr><th>Flag</th><th>What it usually means</th><th>What to do</th></tr></thead><tbody><tr><td>"Check" + "Extra in books"</td><td>Likely duplicate in your books</td><td>Confirm and remove one copy (Step 6)</td></tr><tr><td>"Not on bank"</td><td>Outstanding check, deposit in transit, or an error</td><td>Look at the date: after the statement end = timing item</td></tr><tr><td>"Missing in books"</td><td>Bank fee, interest, or a transaction never entered</td><td>Add it to the books</td></tr><tr><td>"Check" only</td><td>Two real transactions with the same amount</td><td>Leave it</td></tr></tbody></table>
+<table><thead><tr><th class="ms">Flag</th><th class="ms">What it usually means</th><th class="ms">What to do</th></tr></thead><tbody><tr><td>"Check" + "Extra in books"</td><td>Likely duplicate in your books</td><td>Confirm and remove one copy (Step 6)</td></tr><tr><td>"Not on bank"</td><td>Outstanding check, deposit in transit, or an error</td><td>Look at the date: after the statement end = timing item</td></tr><tr><td>"Missing in books"</td><td>Bank fee, interest, or a transaction never entered</td><td>Add it to the books</td></tr><tr><td>"Check" only</td><td>Two real transactions with the same amount</td><td>Leave it</td></tr></tbody></table>
 <p class="fine">Table 1. How to read the flags. These columns are an organizing aid; you still confirm each line.</p>
 <h2>Step 5: Prove the difference</h2>
 <p>Reconciliation is just this equation:</p>

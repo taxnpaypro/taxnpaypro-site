@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -116,7 +117,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>계산 예시</h2>
 <p>예시 값: 수권 주식 1,000만 <span class="nw">주(액면가</span> $0.00001), 발행 주식 800만 주, Schedule L 총자산 $250,000인 초기 스타트업</p>
 <table>
-<tr><th>단계 (예시 값)</th><th>계산</th><th>결과</th></tr>
+<tr><th class="ms">단계 (예시 값)</th><th class="ms">계산</th><th>결과</th></tr>
 <tr><td>수권 주식 방식</td><td>$250 + 999 &times; $85</td><td>$85,165</td></tr>
 <tr><td>의제 액면가</td><td>$250,000 &divide; 8,000,000</td><td>$0.031250</td></tr>
 <tr><td>의제 액면가 자본</td><td>$0.031250 &times; 10,000,000</td><td>$312,500</td></tr>
@@ -128,7 +129,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>알아 두면 좋은 사례 세 가지</h2>
 <table>
-<tr><th>사례 (예시 값)</th><th>수권 주식 방식</th><th>의제 액면가 방식</th><th>낮은 세금</th></tr>
+<tr><th class="mw">사례 (예시 값)</th><th>수권 주식 방식</th><th>의제 액면가 방식</th><th>낮은 세금</th></tr>
 <tr><td>시리즈 A: 보통주 1,500만 + 우선주 500<span class="nw">만(액면가</span> $0.0001), 발행 1,200만, 자산 $8M</td><td>$170,165</td><td>$5,600</td><td>$5,600</td></tr>
 <tr><td>소규모 가족 법인: 무액면 1,500주, 발행 1,000주, 자산 $600,000</td><td>$175</td><td>$400</td><td>$175</td></tr>
 <tr><td>높은 액면가: 500만 <span class="nw">주(액면가</span> $1.00), 발행 100만 주, 자산 $500,000</td><td>$42,665</td><td>$2,000</td><td>$2,000</td></tr>

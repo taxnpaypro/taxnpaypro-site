@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -92,7 +93,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>2단계 – 배분 방법 고르기</h2>
 <figure><img src="img/2026-11-24_Lump_Sum_Payment_Invoices/Fig01_Method_Decision_KR.png" alt="결정 흐름도: 고객 목록이 있으면 목록대로, 없으면 금액이 인보이스 조합과 같은지 확인, 조합 1개면 적용, 여러 개면 고객 확인, 없으면 오래된 순 또는 고객 확인" width="1200" height="593"><figcaption>그림 2. 어떤 방법을 쓸지 고르는 흐름.</figcaption></figure>
-<table><tr><th>상황</th><th>방법</th><th>적용 방법</th></tr>
+<table><tr><th class="ms">상황</th><th class="ms">방법</th><th class="ms">적용 방법</th></tr>
 <tr><td>고객이 인보이스 목록을 보냄</td><td>고객 <span class="nw">명세(Remittance)</span></td><td>목록의 금액대로, <span class="nw">각 인보이스</span> 미결 잔액 한도 안에서 배분. 남는 금액은 고객 크레딧.</td></tr>
 <tr><td>목록은 없지만 <span class="nw">인보이스 몇</span> 장의 합계처럼 보임</td><td>맞는 조합 찾기</td><td>입금액과 정확히 같은 인보이스 묶음을 <span class="nw">찾기(3-2단계)</span>.</td></tr>
 <tr><td>목록도 없고 맞는 조합도 없음</td><td><span class="nw">오래된 순</span> 또는 고객 확인</td><td>만기일 순으로 배분, 마지막 인보이스는 일부 입금. 먼저 고객에게 묻는 곳도 많습니다.</td></tr>
@@ -112,12 +113,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>마지막 인보이스 다음 열에 조합 합계 <code><span class="nb">=SUMPRODUCT(B4:K4,</span><wbr><span class="nb">$B$1:$K$1)</span></code>을 <span class="nw">넣습니다(K는</span> 마지막 인보이스 열로 바꾸세요).</li>
 <li>합계 열을 입금액으로 필터링하면 남는 행이 합계가 정확히 맞는 조합입니다.</li></ol>
 <p>딱 한 행만 남으면 그 조합일 가능성이 높지만 고객 자료와 한 번 더 비교하세요. 두 행 이상 남으면 금액만으로는 알 수 없으니 어느 인보이스를 낸 것인지 고객에게 확인해야 합니다.</p>
-<table><tr><th>인보이스</th><th>만기일</th><th>미결 잔액</th></tr>
+<table><tr><th class="ms">인보이스</th><th>만기일</th><th>미결 잔액</th></tr>
 <tr><td><span class="nw">INV-1041</span></td><td><span class="nw">2026-09-13</span></td><td class="r">1,250.00</td></tr><tr><td><span class="nw">INV-1047</span></td><td><span class="nw">2026-09-28</span></td><td class="r">386.40</td></tr><tr><td><span class="nw">INV-1052</span></td><td><span class="nw">2026-10-10</span></td><td class="r">2,140.75</td></tr><tr><td><span class="nw">INV-1058</span></td><td><span class="nw">2026-10-24</span></td><td class="r">915.00</td></tr><tr><td><span class="nw">INV-1063</span></td><td><span class="nw">2026-11-02</span></td><td class="r">1,478.20</td></tr><tr><td><span class="nw">INV-1066</span></td><td><span class="nw">2026-11-14</span></td><td class="r">642.35</td></tr>
 <tr><td><span class="nw">INV-1071</span> … <span class="nw">INV-1082</span></td><td>2026년 11–12월</td><td>인보이스 4장 더</td></tr>
 </table>
 <p class="fine">표 2. 예시 미결 <span class="nw">인보이스(가상</span> 값, 10장, 합계 11,507.35).</p>
-<table><tr><th>입금</th><th>방법</th><th>결과</th></tr>
+<table><tr><th class="ms">입금</th><th>방법</th><th class="ms">결과</th></tr>
 <tr><td>수표 4,552.00, 메모 없음</td><td>맞는 조합 찾기</td><td>1,023개 중 1개 일치: <span class="nw">INV-1041</span>, 1052, 1066, 1075 완납</td></tr>
 <tr><td>ACH 5,000.00, 내역 없음</td><td><span class="nw">오래된 순</span></td><td>1041·1047·1052·1058 완납, <span class="nw">INV-1063</span>에 307.85 (잔액 1,170.35)</td></tr>
 <tr><td>송금 4,900.00, 목록 합계 4,854.35</td><td>고객 명세</td><td>목록 금액대로 배분, 45.65는 고객 크레딧, <span class="nw">INV-1078</span>은 25.00 부족</td></tr>

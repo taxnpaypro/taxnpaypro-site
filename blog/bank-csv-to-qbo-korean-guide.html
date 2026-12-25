@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -83,7 +84,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>은행마다 메뉴 이름이나 내려받기 기간이 다른 곳이 있습니다. 아래 <a href="#bank-notes">은행별 안내</a>를 확인하세요.</p>
 <h2>2단계. 은행별 CSV 형식 알아 두기</h2>
 <p>변환기는 아래 형식을 알아보고 열과 부호를 자동으로 맞춥니다. 형식을 알아 두면 잘못 받은 파일을 QuickBooks에 넣기 전에 알아챌 수 있습니다. 은행끼리 가장 크게 다른 것은 <b>부호</b>입니다. 카드 사용액을 플러스로 주는 곳, 입금과 출금을 두 열로 나누는 곳, 열 제목이 아예 없는 곳도 있습니다.</p>
-<div><table><thead><tr><th>은행</th><th>파일</th><th><span class="nw">열 구성</span> (2026년 기준)</th><th><span class="nw">주의할 점</span></th></tr></thead><tbody><tr><td class="nw"><b>American Express</b></td><td class="nw">카드</td><td><code>Date, Description, Amount (plus extended details columns)</code></td><td>카드 사용액이 <span class="nw">플러스(+)</span>, 결제가 <span class="nw">마이너스(-)로</span> 나와 QuickBooks와 반대입니다. 변환기가 부호를 자동으로 뒤집습니다.</td></tr>
+<div><table><thead><tr><th>은행</th><th>파일</th><th class="mw"><span class="nw">열 구성</span> (2026년 기준)</th><th class="mw"><span class="nw">주의할 점</span></th></tr></thead><tbody><tr><td class="nw"><b>American Express</b></td><td class="nw">카드</td><td><code>Date, Description, Amount (plus extended details columns)</code></td><td>카드 사용액이 <span class="nw">플러스(+)</span>, 결제가 <span class="nw">마이너스(-)로</span> 나와 QuickBooks와 반대입니다. 변환기가 부호를 자동으로 뒤집습니다.</td></tr>
 <tr><td class="nw"><b>Bank of America</b></td><td class="nw">입출금 계좌</td><td><code>Date, Description, Amount, Running Bal.</code></td><td>나간 돈은 <span class="nw">마이너스(-)입니다</span>. <span class="nw">열 제목</span> 위에 <span class="nw">요약 줄</span> <span class="nw">몇 개가</span> 먼저 <span class="nw">나올 수</span> 있습니다.</td></tr>
 <tr><td class="nw"></td><td class="nw">신용카드</td><td><code>Posted Date, Reference Number, Payee, Address, Amount</code></td><td>카드 사용액은 <span class="nw">마이너스(-)</span>, <span class="nw">결제(납부)는</span> <span class="nw">플러스(+)입니다</span>.</td></tr>
 <tr><td class="nw"><b>Capital One</b></td><td class="nw">은행 계좌</td><td><code>Account Number, Transaction Description, Transaction Date, Transaction Type, Transaction Amount, Balance</code></td><td>금액이 모두 플러스로 나오고, "Transaction Type"(<span class="nw">Debit/Credit)이</span> 방향을 알려 줍니다. 변환기가 Debit을 마이너스로 바꿉니다.</td></tr>
@@ -95,7 +96,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <tr><td class="nw"><b>U.S. Bank</b></td><td class="nw">모든 계좌</td><td><code>Date, Transaction, Name, Memo, Amount</code></td><td>나간 돈은 <span class="nw">마이너스(-)입니다</span>. "Name"은 QuickBooks의 <span class="nw">거래처(Payee)</span>, "Memo"는 메모로 들어갑니다.</td></tr>
 <tr><td class="nw"><b>Wells Fargo</b></td><td class="nw">모든 계좌</td><td><code>No header row: Date, Amount, *, Check #, Description</code></td><td><span class="nw">파일에 열</span> 제목이 없습니다. 변환기의 은행 목록에서 Wells Fargo를 <span class="nw">고르면 이</span> 형식을 알아봅니다.</td></tr></tbody></table></div>
 <p>변환기가 읽은 뒤의 모습은 아래와 같습니다. <b>예시 값</b>이며 실제 거래가 아닙니다.</p>
-<div><table><thead><tr><th>날짜</th><th>거래처</th><th>금액 (QuickBooks 부호)</th></tr></thead><tbody><tr><td><span class="nw">10/03/2026</span></td><td>COFFEE SHOP #12 (예시)</td><td>-8.75</td></tr><tr><td><span class="nw">10/05/2026</span></td><td>OFFICE SUPPLY STORE (예시)</td><td>-142.30</td></tr><tr><td><span class="nw">10/07/2026</span></td><td>CLIENT DEPOSIT (예시)</td><td>500.00</td></tr></tbody></table></div>
+<div><table><thead><tr><th>날짜</th><th class="ms">거래처</th><th class="ms">금액 (QuickBooks 부호)</th></tr></thead><tbody><tr><td><span class="nw">10/03/2026</span></td><td>COFFEE SHOP #12 (예시)</td><td>-8.75</td></tr><tr><td><span class="nw">10/05/2026</span></td><td>OFFICE SUPPLY STORE (예시)</td><td>-142.30</td></tr><tr><td><span class="nw">10/07/2026</span></td><td>CLIENT DEPOSIT (예시)</td><td>500.00</td></tr></tbody></table></div>
 <h2>3단계. CSV를 .qbo 파일로 바꾸기</h2>
 <ol><li><a href="https://taxnpaypro.com/csv-to-qbo">taxnpaypro.com/csv-to-qbo</a>를 엽니다. 파일은 브라우저 안에서만 읽고 어디에도 올라가지 않습니다.</li><li>CSV 파일을 끌어 넣고 은행 목록에서 <b>내 은행</b>을 <span class="nw">고릅니다(자동</span> 인식에 두어도 됩니다).</li><li>미리보기에서 날짜, 거래처, 특히 금액의 <span class="nw">부호(+/-)를</span> 확인합니다.</li><li>청구서·명세서의 마감 잔액이 있으면 입력합니다. 파일과 비교해서 차이가 있으면 가져오기 전에 알려 줍니다.</li><li>계좌 번호 끝자리를 넣고 <b>.qbo</b> 파일로 저장합니다. QuickBooks 버전이 Web Connect를 더 지원하지 않으면 <b>.iif</b>로 저장합니다.</li></ol>
 <h2>4단계. QuickBooks Desktop으로 가져오기</h2>

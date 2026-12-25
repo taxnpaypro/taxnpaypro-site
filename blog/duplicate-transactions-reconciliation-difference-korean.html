@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -106,7 +107,7 @@ G: =IF(<wbr><span class="nb">F2</span><wbr><span class="nb">&gt;E2,</span><wbr><
 <p><b>Bank</b> 시트에도 한 열을 추가합니다.</p>
 <p class="code"><span class="nb">D: =IF(COUNTIF(Books!$C:$C,</span><wbr><span class="nb"> C2)&lt;COUNTIF($C:$C,</span><wbr><span class="nb"> C2),</span><wbr><span class="nb">&quot;장부 누락&quot;,</span><wbr><span class="nb">&quot;&quot;)</span></p>
 <p>결과는 이렇게 읽습니다.</p>
-<table><thead><tr><th>표시</th><th>대개 <span class="nw">이런 뜻</span></th><th><span class="nw">할 일</span></th></tr></thead><tbody><tr><td>"Check" + "장부 초과"</td><td>장부 중복 가능성 높음</td><td><span class="nw">확인 후</span> <span class="nw">한 건</span> 제거 (6단계)</td></tr><tr><td>"은행에 없음"</td><td>미결제 수표, 미착 입금, 또는 오류</td><td>날짜 확인: 명세서 마감 이후면 시차 항목</td></tr><tr><td>"장부 누락"</td><td>은행 수수료, 이자, <span class="nw">입력 안</span> <span class="nw">된 거래</span></td><td>장부에 추가</td></tr><tr><td>"Check"만</td><td>같은 금액의 실제 <span class="nw">거래 두</span> 건</td><td><span class="nw">그대로 둠</span></td></tr></tbody></table>
+<table><thead><tr><th class="ms">표시</th><th class="ms">대개 <span class="nw">이런 뜻</span></th><th class="ms"><span class="nw">할 일</span></th></tr></thead><tbody><tr><td>"Check" + "장부 초과"</td><td>장부 중복 가능성 높음</td><td><span class="nw">확인 후</span> <span class="nw">한 건</span> 제거 (6단계)</td></tr><tr><td>"은행에 없음"</td><td>미결제 수표, 미착 입금, 또는 오류</td><td>날짜 확인: 명세서 마감 이후면 시차 항목</td></tr><tr><td>"장부 누락"</td><td>은행 수수료, 이자, <span class="nw">입력 안</span> <span class="nw">된 거래</span></td><td>장부에 추가</td></tr><tr><td>"Check"만</td><td>같은 금액의 실제 <span class="nw">거래 두</span> 건</td><td><span class="nw">그대로 둠</span></td></tr></tbody></table>
 <p class="fine">표 1. 표시 읽는 법. 정리를 돕는 열일 뿐이니 한 줄씩 직접 확인하세요.</p>
 <h2>5단계: 차이를 숫자로 증명하기</h2>
 <p>대사는 결국 이 식 하나입니다.</p>

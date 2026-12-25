@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -82,7 +83,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>QuickBooks가 해 주는 것과 못 하는 것</h2>
 <table>
-<tr><th>제품</th><th>로트·유통기한 관리</th><th>흔히 쓰는 우회 방법</th></tr>
+<tr><th class="ms">제품</th><th class="ms">로트·유통기한 관리</th><th class="ms">흔히 쓰는 우회 방법</th></tr>
 <tr><td>Desktop Enterprise + Advanced Inventory</td><td>로트·시리얼 번호 가능, 유통기한은 Platinum·Diamond (2023·2024 버전)</td><td>Inventory Expiration Status <span class="nw">등 기본</span> 보고서</td></tr>
 <tr><td>Desktop Pro·Premier</td><td>없음</td><td>메모·품목 설명에 직접 기록</td></tr>
 <tr><td>QuickBooks Online Plus·Advanced</td><td>품목 줄별 로트·유통기한 <span class="nw">칸 없음</span></td><td>사용자 정의 <span class="nw">필드(송장</span> <span class="nw">전체에 값</span> 하나), <span class="nw">줄 설명</span>, <span class="nw">외부 앱</span></td></tr>
@@ -103,7 +104,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>30은 경고 일수입니다. 신선식품은 7~14일, 건조식품은 60일처럼 품목에 맞게 바꾸세요. 판매 순서가 1인 로트가 그 품목에서 가장 먼저 내보낼 로트입니다.</p>
 <p class="fine b">예시 값 (가상의 자료)</p>
 <table>
-<tr><th>품목 코드</th><th>로트</th><th>유통기한</th><th>입고</th><th>남은 수량</th><th>남은 일수*</th><th>상태</th></tr>
+<tr><th>품목 코드</th><th>로트</th><th>유통기한</th><th>입고</th><th>남은 수량</th><th>남은 일수*</th><th class="mw">상태</th></tr>
 <tr><td><span class="nw">KIM-1KG</span></td><td>KM0901</td><td><span class="nw">2026-11-15</span></td><td>60</td><td>4</td><td>-5</td><td class="bad"><b>EXPIRED (만료)</b></td></tr>
 <tr><td><span class="nw">KIM-1KG</span></td><td>KM1020</td><td><span class="nw">2026-12-05</span></td><td>80</td><td>58</td><td>15</td><td class="hl"><b>SELL FIRST (먼저 판매)</b></td></tr>
 <tr><td><span class="nw">KIM-1KG</span></td><td>KM1110</td><td><span class="nw">2027-01-08</span></td><td>80</td><td>80</td><td>49</td><td class="ok">OK (정상)</td></tr>
@@ -123,7 +124,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>말일 기준 Inventory Valuation Summary(재고 평가 요약) 보고서를 실행합니다. Desktop은 Reports → Inventory 메뉴에 있고, Online은 Reports 화면에서 “Inventory Valuation Summary”를 검색하면 됩니다. 품목마다 QuickBooks 재고 수량과 <code><span class="nb">=SUMIFS(Lots!G:G,</span><wbr><span class="nb">Lots!B:B,</span><wbr><span class="nb">"KIM-1KG")</span></code> 값을 비교합니다.</p>
 <p class="fine b">예시 값 (가상의 자료)</p>
 <table>
-<tr><th>품목 코드</th><th>QuickBooks 수량</th><th>로트 남은 수량</th><th>차이</th><th>예상 원인</th></tr>
+<tr><th>품목 코드</th><th>QuickBooks 수량</th><th>로트 남은 수량</th><th>차이</th><th class="mw">예상 원인</th></tr>
 <tr><td><span class="nw">KIM-1KG</span></td><td>148</td><td>142</td><td>6</td><td>만료 6개를 버렸지만 장부 <span class="nw">조정 안</span> 함</td></tr>
 <tr><td><span class="nw">RMN-5PK</span></td><td>300</td><td>296</td><td>4</td><td>파손 4개 장부 <span class="nw">조정 안</span> 함</td></tr>
 <tr><td><span class="nw">GCJ-500</span></td><td>180</td><td>180</td><td>0</td><td>일치</td></tr>

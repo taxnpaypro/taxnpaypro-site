@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -99,7 +100,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>Monthly rows are too noisy for a quarterly filer, so sum them by quarter and compare to each return. With tax collected in column E and tax reported in column H, the first-quarter tax gap is <code><span class="nb">=SUM(E2:E4)-SUM(H2:H4)</span></code>. Here is the sample store:</p>
 <table>
 <caption>Table 1. Books vs returns by quarter (sample values for a fictional store, example rate 8.25%)</caption>
-<tr class="hd"><th>Quarter</th><th class="r">Taxable sales, books</th><th class="r">Taxable sales, return</th><th class="r">Tax, books</th><th class="r">Tax, return</th><th class="r">Tax gap</th></tr>
+<tr class="hd"><th>Quarter</th><th class="r mw">Taxable sales, books</th><th class="r mw">Taxable sales, return</th><th class="r">Tax, books</th><th class="r">Tax, return</th><th class="r">Tax gap</th></tr>
 <tr><td>Q1</td><td class="r">$103,300.00</td><td class="r">$103,300.00</td><td class="r">$8,522.25</td><td class="r">$8,522.25</td><td class="r">$0.00</td></tr>
 <tr><td>Q2</td><td class="r">$107,701.00</td><td class="r">$107,800.00</td><td class="r">$8,992.50</td><td class="r">$8,893.50</td><td class="r"><b>$99.00</b></td></tr>
 <tr><td>Q3</td><td class="r">$104,600.00</td><td class="r">$104,600.00</td><td class="r">$8,631.90</td><td class="r">$8,629.50</td><td class="r"><b>$2.40</b></td></tr>
@@ -132,7 +133,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>The journal entries, and the judgement behind each one</h3>
 <table>
 <caption>Table 3. Correcting entries for the sample store (sample values)</caption>
-<tr class="hd"><th>Item</th><th>Debit</th><th>Credit</th><th class="r">Amount</th></tr>
+<tr class="hd"><th class="mw">Item</th><th class="mw">Debit</th><th class="mw">Credit</th><th class="r">Amount</th></tr>
 <tr><td>Q3 payment coded to expense</td><td>Sales Tax Payable</td><td>Taxes &amp; Licenses</td><td class="r">$8,586.35</td></tr>
 <tr><td>Discounts kept</td><td>Sales Tax Payable</td><td>Other Income</td><td class="r">$130.23</td></tr>
 <tr><td>Refund tax in Sales Returns</td><td>Sales Tax Payable</td><td>Sales Returns</td><td class="r">$99.00</td></tr>

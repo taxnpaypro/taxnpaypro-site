@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -99,7 +100,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>분기 신고자라면 월별 비교는 들쭉날쭉하므로 분기로 묶어 신고서와 비교합니다. E열이 징수 세액, H열이 신고 세액이면 1분기 세액 차이는 <code><span class="nb">=SUM(E2:E4)-SUM(H2:H4)</span></code>입니다. 예시 가게의 결과는 이렇습니다.</p>
 <table>
 <caption>표 1. 분기별 장부 vs 신고서 (가상 가게의 예시 값, 예시 세율 8.25%)</caption>
-<tr class="hd"><th>분기</th><th class="r">과세 <span class="nw">매출(장부)</span></th><th class="r">과세 <span class="nw">매출(신고서)</span></th><th class="r"><span class="nw">세액(장부)</span></th><th class="r"><span class="nw">세액(신고서)</span></th><th class="r">세액 차이</th></tr>
+<tr class="hd"><th>분기</th><th class="r">과세 <span class="nw">매출(장부)</span></th><th class="r mw">과세 <span class="nw">매출(신고서)</span></th><th class="r"><span class="nw">세액(장부)</span></th><th class="r"><span class="nw">세액(신고서)</span></th><th class="r">세액 차이</th></tr>
 <tr><td>1분기</td><td class="r">$103,300.00</td><td class="r">$103,300.00</td><td class="r">$8,522.25</td><td class="r">$8,522.25</td><td class="r">$0.00</td></tr>
 <tr><td>2분기</td><td class="r">$107,701.00</td><td class="r">$107,800.00</td><td class="r">$8,992.50</td><td class="r">$8,893.50</td><td class="r"><b>$99.00</b></td></tr>
 <tr><td>3분기</td><td class="r">$104,600.00</td><td class="r">$104,600.00</td><td class="r">$8,631.90</td><td class="r">$8,629.50</td><td class="r"><b>$2.40</b></td></tr>
@@ -132,7 +133,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>분개와 각각의 판단 포인트</h3>
 <table>
 <caption>표 3. 예시 가게의 수정 분개 (예시 값)</caption>
-<tr class="hd"><th>항목</th><th>차변</th><th>대변</th><th class="r">금액</th></tr>
+<tr class="hd"><th class="mw">항목</th><th>차변</th><th>대변</th><th class="r">금액</th></tr>
 <tr><td>3분기 납부를 비용으로 기록</td><td>판매세 미지급금</td><td>세금·공과</td><td class="r">$8,586.35</td></tr>
 <tr><td>할인액이 남음</td><td>판매세 미지급금</td><td>기타 수익</td><td class="r">$130.23</td></tr>
 <tr><td>환불 세금이 매출 환입에 들어감</td><td>판매세 미지급금</td><td>매출 환입</td><td class="r">$99.00</td></tr>

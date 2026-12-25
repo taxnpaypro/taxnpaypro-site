@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -139,7 +140,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>거래 하나가 차변=대변인지 확인하는 법</h2>
 <p>의심 거래 하나는 Desktop의 Transaction Journal로 어떤 줄이 기록됐는지 볼 수 있습니다. <strong>Reports &gt; Accountant &amp; Taxes &gt; Transaction List by Date</strong>에서 거래를 선택한 뒤 <strong>Reports &gt; Transaction Journal</strong>(Windows는 <span class="nw">Ctrl+Y)을</span> 엽니다. Intuit는 이 보고서가 발생주의 전용이라고 설명합니다. 정상적인 반품 크레딧 메모는 양쪽이 모두 기록됩니다.</p>
 <table>
-<tr class="hd"><th>계정</th><th class="r">차변</th><th class="r">대변</th></tr>
+<tr class="hd"><th class="ms">계정</th><th class="r">차변</th><th class="r">대변</th></tr>
 <tr><td>Sales Returns and Allowances (또는 품목의 매출 계정)</td><td class="r">1,250.00</td><td class="r"></td></tr>
 <tr><td>Accounts Receivable (매출채권)</td><td class="r"></td><td class="r">1,250.00</td></tr>
 </table>

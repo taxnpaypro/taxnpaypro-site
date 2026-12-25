@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -87,7 +88,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>2. 사업 형태별로 쓰는 계정이 다릅니다</h2>
 <p>사장님이 돈을 가져가는 방식은 사업 형태에 따라 다릅니다. Intuit의 "What is equity?" 도움말과 IRS의 "Paying yourself" 페이지를 바탕으로 정리하면 아래와 같습니다. LLC는 세금상 어떤 형태로 분류되는지에 따라 달라지므로, 본인 LLC가 어느 쪽에 해당하는지는 회계사와 확인하십시오.</p>
 <table>
-<thead><tr><th>사업 형태</th><th>사장님이 돈을 가져가는 방식</th><th>QBO에서 흔히 쓰는 계정</th><th><span class="nw">주의할 점</span></th></tr></thead>
+<thead><tr><th class="mw">사업 형태</th><th class="mw">사장님이 돈을 가져가는 방식</th><th class="mw">QBO에서 흔히 쓰는 계정</th><th class="mw"><span class="nw">주의할 점</span></th></tr></thead>
 <tbody>
 <tr><td><span class="nw">개인사업자(Sole</span> proprietor)</td><td>Owner's draw</td><td>Owner's draw, Owner investments (Equity)</td><td>Intuit 도움말은 개인사업자 본인을 Payroll 급여로 지급하지 말고 Owner's draw로 처리하라고 안내합니다.</td></tr>
 <tr><td><span class="nw">파트너십(Partnershi</span>p)</td><td><span class="nw">분배(Distributi</span>on), Guaranteed payment</td><td>Partner distributions, Partner contributions (Equity)</td><td>IRS는 파트너가 직원이 아니며, 분배나 guaranteed payment에 대해 <span class="nw">W-2</span><span class="nw">를 받지</span> 않고 Schedule <span class="nw">K-1</span>로 보고된다고 설명합니다.</td></tr>
@@ -131,7 +132,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>6. 경우 B: 사업 계좌·카드로 개인 물건을 샀을 때</h2>
 <p>사업 카드로 집 장보기를 하거나 개인 통신비를 사업 계좌에서 낸 경우입니다. 이런 거래를 은행 피드에서 <b>Exclude</b>로 빼 버리고 싶을 수 있지만, Intuit 도움말은 개인 지출은 제외하지 말고 장부에 추가해서 계좌 잔액이 은행 명세서와 맞도록 하라고 권합니다. 이때 쓰는 계정이 Owner's draw입니다. Exclude한 거래는 어떤 계좌 기록이나 리포트에도 나타나지 않으므로, 실제로 돈이 나간 거래를 제외하면 QBO의 계좌 잔액과 은행 잔액이 어긋나 Reconcile이 맞지 않게 됩니다.</p>
 <table>
-<thead><tr><th>상황</th><th>잘못된 처리</th><th>바른 처리</th></tr></thead>
+<thead><tr><th class="ms">상황</th><th class="ms">잘못된 처리</th><th class="ms">바른 처리</th></tr></thead>
 <tbody>
 <tr><td>사업 카드로 마트 개인 장보기</td><td>Supplies 비용으로 분류 / Exclude</td><td>Owner's draw로 분류해 추가</td></tr>
 <tr><td>사업 계좌에서 개인 신용카드 대금 납부</td><td>Credit card 비용으로 분류</td><td>Owner's draw로 분류</td></tr>
@@ -162,7 +163,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>8. 예시: 가상의 1인 네일샵 한 달 정리</h2>
 <p>가상의 개인사업자 네일샵 "Sunny Nail Studio"(실제 업체 <span class="nw">아님)의</span> 한 달 장부를 예로 들어 보겠습니다. 이 달에 정리가 필요한 거래는 세 건입니다.</p>
 <table>
-<thead><tr><th>거래 (예시 값 / Sample values)</th><th>금액</th><th>처음 기록</th><th>바르게 고친 기록</th></tr></thead>
+<thead><tr><th class="mw">거래 (예시 값 / Sample values)</th><th>금액</th><th>처음 기록</th><th class="mw">바르게 고친 기록</th></tr></thead>
 <tbody>
 <tr><td>사업 계좌 → 사장님 개인 계좌 이체 (생활비)</td><td>$4,000</td><td>Wages 비용</td><td>Owner's draw</td></tr>
 <tr><td>사업 카드로 마트 개인 장보기</td><td>$260</td><td>Supplies 비용</td><td>Owner's draw</td></tr>

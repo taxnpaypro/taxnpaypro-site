@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -81,7 +82,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>목표 정하기: 저장 리포트 3개와 매달 오는 이메일 1통</h2>
 <p>설정을 만지기 전에 완성된 모습을 먼저 정합니다. 일단 고치고 나중에 정하면 조금씩 다른 손익 리포트가 다섯 개쯤 쌓이기 쉽습니다. Maru Grill의 목표는 다음과 같습니다.</p>
 <table>
-<thead><tr><th>저장할 리포트 (예시 값)</th><th>시작 리포트</th><th>핵심 설정</th><th>사용자</th></tr></thead>
+<thead><tr><th class="mw">저장할 리포트 (예시 값)</th><th class="mw">시작 리포트</th><th class="mw">핵심 설정</th><th class="mw">사용자</th></tr></thead>
 <tbody>
 <tr><td>월별 손익 – 발생주의</td><td>Profit and Loss</td><td>월별 열, % of income, 이메일용 기간 "Last month"</td><td>사장님, 북키퍼</td></tr>
 <tr><td>월별 손익 – 현금주의</td><td>Profit and Loss</td><td>같은 구성, 회계 방식 Cash</td><td>사장님 (자금 계획)</td></tr>
@@ -108,7 +109,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-12-07_QBO_Custom_Reports/Fig02_Customize_Panel_Map_KR.png" alt="리포트 맞춤 설정 패널의 General, Rows/Columns, Filter, Header/Footer 영역과 각 영역의 역할을 보여 주는 그림" width="1200" height="635" /><figcaption>그림 2. Customize 각 영역이 바꾸는 것 (이해를 돕기 위한 그림이며 실제 QuickBooks 화면이 아닙니다).</figcaption></figure>
 <p>Maru Grill의 2026년 9~11월 리포트는 다음과 같았습니다.</p>
 <table>
-<thead><tr><th>항목 (예시 값)</th><th>2026년 9월</th><th>2026년 10월</th><th>2026년 11월</th><th>합계</th></tr></thead>
+<thead><tr><th class="mf">항목 (예시 값)</th><th>2026년 9월</th><th>2026년 10월</th><th>2026년 11월</th><th>합계</th></tr></thead>
 <tbody>
 <tr><td>매출 (Income)</td><td>$84,200</td><td>$88,950</td><td>$97,600</td><td>$270,750</td></tr>
 <tr><td>매출원가 (COGS)</td><td>$27,780</td><td>$29,350</td><td>$33,180</td><td>$90,310</td></tr>
@@ -124,7 +125,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>저장 전에 10월 순이익이 낮은 이유부터 확인합니다</h3>
 <p>월별로 나누자 합계 한 줄에서는 보이지 않던 점이 드러났습니다. 10월 순이익이 $9,900로 떨어진 이유는 1년치 배상책임보험료 $7,200를 바로 보험료 비용으로 기록했기 때문입니다. 리포트가 틀린 것이 아니라 기록 방식 때문에 그 달이 실제보다 나빠 보이는 것입니다. 12개월짜리 보험을 <span class="nw">선급비용(자산)으로</span> 잡고 보장 기간에 나눠 비용 처리하는 경우, 분개는 일반적으로 다음과 같습니다.</p>
 <table>
-<thead><tr><th>날짜 (예시 값)</th><th>계정</th><th>차변</th><th>대변</th></tr></thead>
+<thead><tr><th class="mw">날짜 (예시 값)</th><th class="mw">계정</th><th>차변</th><th>대변</th></tr></thead>
 <tbody>
 <tr><td>2026년 10월 1일 – 보험료 납부</td><td>선급보험료 (Other current asset)</td><td>$7,200</td><td></td></tr>
 <tr><td></td><td>보통예금 (Checking)</td><td></td><td>$7,200</td></tr>
@@ -148,7 +149,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>4단계: 현금주의 사본과, 두 숫자의 차이가 말해 주는 것</h2>
 <p>저장한 발생주의 리포트를 열고 Customize를 엽니다. classic view에서는 Intuit가 회계 방식을 General 영역에 두고 있으므로 거기서 Cash로 바꿉니다 (그 옵션이 화면에 보이지 않으면 새 리포트 화면에 대한 Intuit의 최신 도움말을 확인하십시오). 이름을 "월별 손익 – 현금주의"로 바꾸고 Save as로 저장해, 첫 리포트를 덮어쓰지 않고 두 번째 리포트를 만듭니다. 그리고 11월을 나란히 비교합니다.</p>
 <table>
-<thead><tr><th>2026년 11월 (예시 값)</th><th>발생주의</th><th>현금주의</th><th>차이 이유</th></tr></thead>
+<thead><tr><th class="mw">2026년 11월 (예시 값)</th><th>발생주의</th><th>현금주의</th><th class="mw">차이 이유</th></tr></thead>
 <tbody>
 <tr><td>매출</td><td>$97,600</td><td>$92,800</td><td>11월 28일자 케이터링 인보이스 $4,800, 11월 30일 현재 미수</td></tr>
 <tr><td>매출원가</td><td>$33,180</td><td>$31,030</td><td>11월 27일 입력, 12월 10일 만기인 식자재 Bill $2,150, 미지급</td></tr>
@@ -165,7 +166,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>그룹 안의 리포트를 연 상태에서:</b> More actions → Schedule report → "Create workflow" 양식 작성 → 워크플로 저장.</li>
 </ul>
 <table>
-<thead><tr><th>항목 (예시 값)</th><th>Maru Grill의 선택</th><th>이유</th></tr></thead>
+<thead><tr><th class="ms">항목 (예시 값)</th><th class="ms">Maru Grill의 선택</th><th class="ms">이유</th></tr></thead>
 <tbody>
 <tr><td>그룹 이름</td><td>월말 패키지</td><td>발생주의 손익, 현금주의 손익, 지난달 거래 목록을 담음</td></tr>
 <tr><td>반복 주기</td><td>Monthly, 1개월마다</td><td>마감한 달마다 이메일 1통</td></tr>

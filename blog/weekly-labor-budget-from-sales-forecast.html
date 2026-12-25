@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -80,7 +81,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Where should a 30% target come from?</h2>
 <p>Use your own history, not a number from a forum. Pull last year’s profit and loss statement and divide wage expense plus payroll tax expense by sales for the same period. Before you divide, check two things in the general ledger: owner draws should not be sitting in a wage account, and credit-card tips that you collect and pay out to staff should not be inflating wage expense (they are the employees’ money passing through, not your labor cost). If an S corporation owner is on payroll, decide once whether that salary belongs in the target and stay consistent.</p>
 <table>
-<tr class="hd"><th>Last year’s P&amp;L line (sample values)</th><th class="r nw">Amount</th></tr>
+<tr class="hd"><th>Last year’s P&amp;L line (sample values)</th><th class="nw r">Amount</th></tr>
 <tr><td>Sales</td><td class="r nw">$1,380,000</td></tr>
 <tr><td>Wages (gross pay, no owner draws, no pass-through tips)</td><td class="r nw">$372,600</td></tr>
 <tr><td>Payroll tax expense (employer share, unemployment)</td><td class="r nw">$41,600</td></tr>
@@ -93,7 +94,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="420" src="img/2026-12-18_Weekly_Labor_Budget/Fig01_Sales_to_Hours_EN.png" alt="Flowchart: $28,000 weekly sales times 30% target equals $8,400 all-in budget, divided by burden factor 1.1165 equals $7,523.51 wage budget, divided by $18.50 average wage equals 406.6 hours (sample values)"><figcaption>Figure 1. The four steps from forecast to hours (sample values).</figcaption></figure>
 <p>You can rebuild this in any spreadsheet. Put the inputs in B1:B4 and type these formulas:</p>
 <table>
-<tr class="hd"><th>Cell</th><th>What it holds</th><th>Formula or value</th><th class="r nw">Sample result</th></tr>
+<tr class="hd"><th>Cell</th><th class="mw">What it holds</th><th>Formula or value</th><th class="nw r">Sample result</th></tr>
 <tr><td>B1</td><td>Weekly sales forecast</td><td>28000</td><td class="r nw">$28,000</td></tr>
 <tr><td>B2</td><td>Target labor %</td><td>30%</td><td class="r nw">30.0%</td></tr>
 <tr><td>B3</td><td>Average hourly wage</td><td>18.50</td><td class="r nw">$18.50</td></tr>
@@ -114,7 +115,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>Gross pay: <code><span class="nb">=C2*MIN(L2,</span><wbr><span class="nb">40)+C2*1.5*MAX(0,</span><wbr><span class="nb">L2-40)</span></code></li>
 </ul>
 <table>
-<tr class="hd"><th>Draft schedule line (sample values)</th><th class="r nw">Hours</th><th class="r nw">Overtime</th><th class="r nw">Gross pay</th></tr>
+<tr class="hd"><th class="mw">Draft schedule line (sample values)</th><th class="r nw">Hours</th><th class="r nw">Overtime</th><th class="nw r mw">Gross pay</th></tr>
 <tr><td>Kitchen lead, $24.00/hr</td><td class="r nw">46.0</td><td class="r nw">6.0</td><td class="r nw">$1,176.00</td></tr>
 <tr><td>Cook B, $19.00/hr</td><td class="r nw">48.0</td><td class="r nw">8.0</td><td class="r nw">$988.00</td></tr>
 <tr><td>Seven other hourly staff ($16.00–$20.00/hr)</td><td class="r nw">252.0</td><td class="r nw">0.0</td><td class="r nw">$4,280.50</td></tr>
@@ -135,7 +136,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Did the plan hold? Tying weekly actuals back to payroll</h2>
 <p>A budget only helps if you compare it with what actually happened. After each payroll, record actual sales and the gross pay from the payroll register for that workweek (pay before deductions). Apply the same burden factor to get total labor.</p>
 <table>
-<tr class="hd"><th>Week starting (sample values)</th><th class="r nw">Sales</th><th class="r nw">Gross pay</th><th class="r nw">Labor %</th><th class="r nw">vs 30% target</th></tr>
+<tr class="hd"><th class="mf">Week starting (sample values)</th><th class="nw r">Sales</th><th class="nw r">Gross pay</th><th class="nw r">Labor %</th><th class="nw r">vs 30% target</th></tr>
 <tr><td><span class="nw">01/04/2027</span></td><td class="r nw">$27,400</td><td class="r nw">$7,950.00</td><td class="r nw">32.4%</td><td class="r nw">+2.4 pts</td></tr>
 <tr><td><span class="nw">01/11/2027</span></td><td class="r nw">$28,900</td><td class="r nw">$8,420.50</td><td class="r nw">32.5%</td><td class="r nw">+2.5 pts</td></tr>
 <tr><td><span class="nw">01/18/2027</span></td><td class="r nw">$26,200</td><td class="r nw">$8,310.00</td><td class="r nw">35.4%</td><td class="r nw">+5.4 pts</td></tr>
@@ -151,7 +152,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>For reference, here is how the draft week’s payroll would post if it were paid as scheduled. Federal income tax withheld is a sample figure; state withholding and unemployment accruals would add their own lines.</p>
 <table>
-<tr class="hd"><th>Account (sample journal entry)</th><th class="r nw">Debit</th><th class="r nw">Credit</th></tr>
+<tr class="hd"><th class="ms">Account (sample journal entry)</th><th class="r nw">Debit</th><th class="r nw">Credit</th></tr>
 <tr><td>Wages expense</td><td class="r nw">$7,594.50</td><td></td></tr>
 <tr><td>Payroll tax expense (employer 7.65%)</td><td class="r nw">$580.98</td><td></td></tr>
 <tr><td>Federal income tax withheld payable (sample)</td><td></td><td class="r nw">$610.00</td></tr>

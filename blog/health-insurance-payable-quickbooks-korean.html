@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -99,7 +100,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>2단계: 월별 대사표 만들기</h2>
 <p>스프레드시트에 한 달에 한 줄씩 적습니다. 1행은 제목, 데이터는 2행부터입니다.</p>
 <table>
-<tr class="hd"><th>열</th><th>들어갈 내용</th><th>수식 (2행)</th></tr>
+<tr class="hd"><th class="ms">열</th><th class="ms">들어갈 내용</th><th class="ms">수식 (2행)</th></tr>
 <tr><td>A 월</td><td>1월, 2월 …</td><td>직접 입력</td></tr>
 <tr><td>B 인보이스 총액</td><td>보험사 인보이스</td><td>직접 입력</td></tr>
 <tr><td>C 직원 부담분</td><td>그 인보이스의 <span class="nw">직원 몫</span></td><td>직접 입력</td></tr>
@@ -110,7 +111,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="fine">표 1. 월별 대사표. 2행의 <code>N(G1)</code>은 제목 칸을 0으로 처리합니다. 1월 1일의 맞는 잔액을 알면 그 값을 더하세요.</p>
 <p>G열의 마지막 값이 기준일의 <b>맞는 잔액</b>이고, QuickBooks 잔액에서 이 값을 뺀 것이 <b>고칠 금액</b>입니다. 직원 4명, 2026년 1월 9일부터 격주 급여, 월 인보이스 $4,500 중 직원 부담분 $1,220인 회사의 예시입니다.</p>
 <table>
-<tr class="hd"><th>월 (예시)</th><th class="r">청구된 직원 부담분</th><th class="r">급여 공제액</th><th class="r">납부한 직원 부담분</th><th class="r">맞는 잔액</th></tr>
+<tr class="hd"><th>월 (예시)</th><th class="r mw">청구된 직원 부담분</th><th class="r">급여 공제액</th><th class="r mw">납부한 직원 부담분</th><th class="r">맞는 잔액</th></tr>
 <tr><td>1월 (급여 2회)</td><td class="r">$1,220.00</td><td class="r">$1,126.16</td><td class="r">$1,220.00</td><td class="r">-$93.84</td></tr>
 <tr><td>4월 (급여 2회)</td><td class="r">$1,220.00</td><td class="r">$1,126.16</td><td class="r">$1,220.00</td><td class="r">-$375.36</td></tr>
 <tr><td>5월 (급여 3회)</td><td class="r">$1,220.00</td><td class="r">$1,689.24</td><td class="r">$1,220.00</td><td class="r">$93.88</td></tr>

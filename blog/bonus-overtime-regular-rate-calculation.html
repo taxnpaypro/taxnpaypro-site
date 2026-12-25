@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -119,7 +120,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="380" src="img/2026-11-16_Bonus_Overtime_Hourly_Staff/Fig04_Four_Steps_EN.png" alt="Four step flowchart: total the bonus, divide by all hours, take half, multiply by overtime hours to get 78.26 dollars"><figcaption>Figure 3. The per-hour method in four steps (Example B values).</figcaption></figure>
 <p><b>Example B (example values):</b> a nail salon policy promises a $1,200 year-end bonus. A tech worked 46 hours a week for 52 weeks: 2,392 hours, including 312 overtime hours.</p>
 <table>
-<tr><th>Cell</th><th>What to type</th><th class="r">Example result</th></tr>
+<tr><th>Cell</th><th class="ms">What to type</th><th class="r">Example result</th></tr>
 <tr><td>B1</td><td>Bonus: 1200</td><td class="r">$1,200.00</td></tr>
 <tr><td>B2</td><td>Total hours in the period: 2392</td><td class="r">2,392</td></tr>
 <tr><td>B3</td><td>Overtime hours in the period: 312</td><td class="r">312</td></tr>
@@ -131,7 +132,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>Per week or per hour? A four-week example with uneven hours</h3>
 <p>29 CFR 778.209(b) describes two ways to spread a bonus you cannot tie to particular weeks: assume an equal amount for each workweek when the facts support that, or, when hours vary so much that equal weekly amounts would not be reasonable, assume an equal amount for each hour worked. Example values: a $200 attendance bonus covers four weeks in which an hourly employee worked 38, 44, 46 and 40 hours (168 hours, 10 of them overtime).</p>
-<table><thead><tr><th>Week (EXAMPLE)</th><th>Hours</th><th>Overtime hours</th><th>Per-week method ($50 a week)</th><th>Per-hour method ($200 ÷ 168 hours)</th></tr></thead><tbody>
+<table><thead><tr><th>Week (EXAMPLE)</th><th>Hours</th><th>Overtime hours</th><th class="mw">Per-week method ($50 a week)</th><th class="mw">Per-hour method ($200 ÷ 168 hours)</th></tr></thead><tbody>
 <tr><td>1</td><td>38</td><td>0</td><td>$0.00</td><td>$0.00</td></tr>
 <tr><td>2</td><td>44</td><td>4</td><td>0.5 × $50 ÷ 44 × 4 = $2.27</td><td>0.5 × $1.1905 × 4 = $2.38</td></tr>
 <tr><td>3</td><td>46</td><td>6</td><td>0.5 × $50 ÷ 46 × 6 = $3.26</td><td>0.5 × $1.1905 × 6 = $3.57</td></tr>
