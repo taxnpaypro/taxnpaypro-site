@@ -349,7 +349,7 @@ def main():
             page = PAGE.format(commonhead=COMMON_HEAD, header=site_header(lang, sl['ko'], sl['en']), refbox=refbox, lang=lang, title=html.escape(title), title_h1=NW_RE.sub(lambda x: '<span class="nw">%s</span>' % x.group(0), html.escape(title)), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o], olang=o,
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
-                               convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'] + ((' · 수정 ' if lang == 'ko' else ' · Updated ') + m['updated'] if m.get('updated') else ''), cat=CAT[m['category']][0 if lang == 'ko' else 1],
+                               convb='CSV → QBO 변환기 열기' if lang == 'ko' else 'Open the CSV to QBO converter', date=m['date'] + ((' · 수정 ' if lang == 'ko' else ' · Updated ') + m['updated'] if m.get('updated') else ''), cat=CAT[m['category']][0 if lang == 'ko' else 1],
                                backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy', termstxt='이용약관·면책' if lang == 'ko' else 'Terms', edtxt='편집·검증 정책' if lang == 'ko' else 'Editorial policy', contxt='문의' if lang == 'ko' else 'Contact')
             open(os.path.join(B, m['slug'][lang] + '.html'), 'w', encoding='utf-8').write(page)
         imgdir = os.path.join(B, 'img', folder); os.makedirs(imgdir, exist_ok=True)
