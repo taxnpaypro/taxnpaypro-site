@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -98,7 +99,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>2단계: 한 장짜리 지도 <span class="nw">만들기(예시)</span></h2>
 <p>S 법인 예시입니다. 금액은 모두 예시입니다.</p>
 <table>
-<tr class="hd"><th><span class="nw">납부(예시)</span></th><th class="r">금액</th><th>기록할 계정</th><th>손익계산서?</th></tr>
+<tr class="hd"><th class="mw"><span class="nw">납부(예시)</span></th><th class="r">금액</th><th class="mw">기록할 계정</th><th>손익계산서?</th></tr>
 <tr><td>사장님 <span class="nw">1040-ES</span>(2개 분기)</td><td class="r">$9,000</td><td>Shareholder Distributions(자본)</td><td>아니요</td></tr>
 <tr><td><span class="nw">사장님 주</span> 예정세</td><td class="r">$1,200</td><td>Shareholder Distributions(자본)</td><td>아니요</td></tr>
 <tr><td>941 급여세 예치</td><td class="r">$7,720</td><td>Payroll Liabilities(부채)</td><td>아니요</td></tr>
@@ -132,7 +133,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p class="code"><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Owner draw")</span><br><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Liability")</span><br><span class="nb">=SUMIFS($D:$D,</span><wbr><span class="nb">$E:$E,</span><wbr><span class="nb">"Expense")</span></p>
 <p>행선지 열은 작은 <span class="nw">규칙표(H열</span> 세금 종류, I열 <span class="nw">행선지)를</span> 만들어 <span class="mono"><span class="nb">=IFERROR(VLOOKUP(C2,</span><wbr><span class="nb">$H$2:$I$20,</span><wbr><span class="nb">2,</span><wbr><span class="nb">FALSE),</span><wbr><span class="nb">"CHECK")</span></span>로 채우면 됩니다. CHECK가 뜨는 줄만 따로 보세요.</p>
 <table>
-<tr class="hd"><th><span class="nw">계정(예시)</span></th><th class="r"><span class="nw">내 목록</span></th><th class="r">QuickBooks 금액</th><th class="r">차이</th></tr>
+<tr class="hd"><th class="mw"><span class="nw">계정(예시)</span></th><th class="r"><span class="nw">내 목록</span></th><th class="r">QuickBooks 금액</th><th class="r">차이</th></tr>
 <tr><td>Shareholder Distributions</td><td class="r">$10,200</td><td class="r">$0</td><td class="r b">-$10,200</td></tr>
 <tr><td>Taxes &amp; Licenses</td><td class="r">$665</td><td class="r">$10,865</td><td class="r b">+$10,200</td></tr>
 <tr><td>Payroll Liabilities(급여세 납부 전체, 환급 $60 차감)</td><td class="r">$9,060</td><td class="r">$9,060</td><td class="r">OK</td></tr>
@@ -177,7 +178,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>Intuit 커뮤니티: <a href="https://quickbooks.intuit.com/learn-support/en-us/taxes/s-corp-tax-payments/00/1312673">S corp tax payments</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/banking/owner-s-draw-corporation-for-personal-income-tax/00/1527073">Owner's draw for personal income tax</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/employees-and-payroll/how-do-treat-an-irs-tax-payment-in-quickbooks-for-an-llc-since/00/1601539">IRS tax payment for an LLC</a></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/tax-payment-recording-map-2026/Tax_Payment_Recording_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Tax_Payment_Recording_Guide_2026_EN_KR.pdf · 472 KB</small></li><li><a href="/downloads/tax-payment-recording-map-2026/Tax_Payment_Recording_Map_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Tax_Payment_Recording_Map_2026_EN_KR.xlsx · 57 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요. QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

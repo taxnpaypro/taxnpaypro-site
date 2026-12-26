@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -116,7 +117,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>A worked example</h2>
 <p>Example values: a seed-stage startup with 10,000,000 authorized shares at $0.00001 par, 8,000,000 shares issued and $250,000 of total assets on Schedule L.</p>
 <table>
-<tr><th>Step (example values)</th><th>Math</th><th>Result</th></tr>
+<tr><th class="ms">Step (example values)</th><th class="ms">Math</th><th>Result</th></tr>
 <tr><td>Authorized Shares method</td><td>$250 + 999 &times; $85</td><td>$85,165</td></tr>
 <tr><td>Assumed par</td><td>$250,000 &divide; 8,000,000</td><td>$0.031250</td></tr>
 <tr><td>Assumed par value capital</td><td>$0.031250 &times; 10,000,000</td><td>$312,500</td></tr>
@@ -128,7 +129,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Three more cases worth knowing</h2>
 <table>
-<tr><th>Case (example values)</th><th>Authorized Shares</th><th>Assumed Par</th><th>Lower tax</th></tr>
+<tr><th class="mw">Case (example values)</th><th class="mw">Authorized Shares</th><th>Assumed Par</th><th>Lower tax</th></tr>
 <tr><td>Series A: 15M common + 5M preferred, $0.0001 par, 12M issued, $8M assets</td><td>$170,165</td><td>$5,600</td><td>$5,600</td></tr>
 <tr><td>Small family corporation: 1,500 no-par shares, 1,000 issued, $600,000 assets</td><td>$175</td><td>$400</td><td>$175</td></tr>
 <tr><td>High par: 5,000,000 shares at $1.00 par, 1,000,000 issued, $500,000 assets</td><td>$42,665</td><td>$2,000</td><td>$2,000</td></tr>
@@ -181,7 +182,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://corp.delaware.gov/exemptcorp/">Delaware Division of Corporations: Exempt Corporations</a></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/delaware-franchise-tax-calculator/Delaware_Franchise_Tax_Calculator_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Delaware_Franchise_Tax_Calculator_2026_EN.xlsx · 25 KB</small></li><li><a href="/downloads/delaware-franchise-tax-calculator/Delaware_Franchise_Tax_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Delaware_Franchise_Tax_Guide_2026_EN.pdf · 87 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

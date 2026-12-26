@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -104,7 +105,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>Step 3: Apply the test or the fraction</h3>
 <p>When the trip is primarily for business but no exception applies, the deductible part of the round-trip travel uses this fraction: business days outside the United States divided by the total days of travel outside the United States. For this fraction, the day you leave and the day you return both count as days outside the United States.</p>
-<table><tr><th>Example trip (example values)</th><th>Days for 1-week test</th><th>Total days</th><th>Personal days</th><th>Rule</th><th>Deductible airfare</th></tr><tr><td>A: 6-day trip, $1,600</td><td>6</td><td>7</td><td>2</td><td>Week or less</td><td>$1,600</td></tr><tr><td>B: 14 days, $1,800</td><td>13</td><td>14</td><td>3 (21.4%)</td><td>Under 25%</td><td>$1,800</td></tr><tr><td>C: 18 days, $1,800</td><td>17</td><td>18</td><td>7 (38.9%)</td><td>Allocate 11/18</td><td>$1,100</td></tr><tr><td>E: 12 days, $1,200</td><td>11</td><td>12</td><td>3 (25.0%)</td><td>Allocate 9/12</td><td>$900</td></tr></table>
+<table><tr><th class="mf">Example trip (example values)</th><th class="mw">Days for 1-week test</th><th>Total days</th><th>Personal days</th><th>Rule</th><th class="mw">Deductible airfare</th></tr><tr><td>A: 6-day trip, $1,600</td><td>6</td><td>7</td><td>2</td><td>Week or less</td><td>$1,600</td></tr><tr><td>B: 14 days, $1,800</td><td>13</td><td>14</td><td>3 (21.4%)</td><td>Under 25%</td><td>$1,800</td></tr><tr><td>C: 18 days, $1,800</td><td>17</td><td>18</td><td>7 (38.9%)</td><td>Allocate 11/18</td><td>$1,100</td></tr><tr><td>E: 12 days, $1,200</td><td>11</td><td>12</td><td>3 (25.0%)</td><td>Allocate 9/12</td><td>$900</td></tr></table>
 <p>Trip C does not pass the week test (17 days) and its personal share is 7 ÷ 18 = 38.9%, so the airfare is allocated: $1,800 × 11 ÷ 18 = $1,100. Trip E is the trap: 3 personal days out of 12 is exactly 25%, and the test is "less than 25%", so it is allocated.</p>
 <figure><img width="1200" height="513" src="img/2026-11-23_Foreign_Business_Trip_Allocation/Fig03_25_Percent_Edge_EN.png" alt="Comparison table: 3 personal days of 12 equals 25 percent and is allocated; 3 of 14 equals 21.4 percent and counts fully"><figcaption>Figure 3. The same three personal days give different results (example values).</figcaption></figure>
 
@@ -118,7 +119,7 @@ Deductible travel          =IF(<span class="nw">B2-B1</span>&lt;=7,B4,IF(B3/(<sp
 <p>Format B1 and B2 as dates. The formulas assume the trip was primarily for business and that exceptions 1 and 4 do not apply. If you added a side trip, Publication 463 shows another approach: subtract the personal share of the <i>direct</i> round-trip fare from what you actually paid. In its example, $1,850 paid, a $1,250 direct fare and 7 of 18 personal days give $1,850 − ($1,250 × 7/18) = about $1,364.</p>
 
 <h3>Step 5: Handle costs at the destination</h3>
-<table><tr><th>Cost (example)</th><th>On a business day</th><th>On a personal day</th></tr><tr><td>Hotel</td><td>Generally a business travel expense</td><td>Generally personal</td></tr><tr><td>Meals</td><td>Generally 50% of the cost</td><td>Personal</td></tr><tr><td>Taxi to a meeting, trade fair fee</td><td>Generally a business travel expense</td><td>Generally personal</td></tr><tr><td>Spouse or family member's ticket</td><td>Generally not deductible</td><td>Not deductible</td></tr></table>
+<table><tr><th class="ms">Cost (example)</th><th class="ms">On a business day</th><th class="ms">On a personal day</th></tr><tr><td>Hotel</td><td>Generally a business travel expense</td><td>Generally personal</td></tr><tr><td>Meals</td><td>Generally 50% of the cost</td><td>Personal</td></tr><tr><td>Taxi to a meeting, trade fair fee</td><td>Generally a business travel expense</td><td>Generally personal</td></tr><tr><td>Spouse or family member's ticket</td><td>Generally not deductible</td><td>Not deductible</td></tr></table>
 
 <h3>Common mistakes</h3>
 <ul>
@@ -151,7 +152,7 @@ Deductible travel          =IF(<span class="nw">B2-B1</span>&lt;=7,B4,IF(B3/(<sp
 <li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025), Travel, Gift, and Car Expenses — Chapter 1, Travel Outside the United States</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) — Chapter 5, Recordkeeping</a> — checked <span class="nw">2026-11-23</span> · 확인일 <span class="nw">2026-11-23</span></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/foreign-trip-allocator-2026/Foreign_Trip_Allocator_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Foreign_Trip_Allocator_2026_EN.xlsx · 26 KB</small></li><li><a href="/downloads/foreign-trip-allocator-2026/Foreign_Trip_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Foreign_Trip_Guide_2026_EN.pdf · 56 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

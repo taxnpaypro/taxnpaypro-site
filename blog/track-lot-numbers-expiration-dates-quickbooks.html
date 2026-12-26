@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -82,7 +83,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>What QuickBooks does and does not do</h2>
 <table>
-<tr><th>Product</th><th>Lot and expiry tracking</th><th>Common workaround</th></tr>
+<tr><th class="ms">Product</th><th class="ms">Lot and expiry tracking</th><th class="ms">Common workaround</th></tr>
 <tr><td>Desktop Enterprise with Advanced Inventory</td><td>Lot or serial numbers; expiration dates on Platinum and Diamond (2023 and 2024 versions)</td><td>Built-in reports such as Inventory Expiration Status</td></tr>
 <tr><td>Desktop Pro and Premier</td><td>None</td><td>Memo or description text</td></tr>
 <tr><td>QuickBooks Online Plus and Advanced</td><td>No per-line lot or expiry column</td><td>Custom fields (one value for the whole transaction), line descriptions, add-on apps</td></tr>
@@ -123,7 +124,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>Run the Inventory Valuation Summary as of the last day of the month. In QuickBooks Desktop it is under Reports → Inventory. In QuickBooks Online, go to Reports and search for “Inventory Valuation Summary”. For each SKU, compare the QuickBooks quantity on hand with <code><span class="nb">=SUMIFS(Lots!G:G,</span><wbr><span class="nb">Lots!B:B,</span><wbr><span class="nb">"KIM-1KG")</span></code>.</p>
 <p class="fine b">Example values (invented)</p>
 <table>
-<tr><th>SKU</th><th>QuickBooks qty</th><th>Lot qty left</th><th>Difference</th><th>Likely reason</th></tr>
+<tr><th>SKU</th><th>QuickBooks qty</th><th>Lot qty left</th><th>Difference</th><th class="mw">Likely reason</th></tr>
 <tr><td><span class="nw">KIM-1KG</span></td><td>148</td><td>142</td><td>6</td><td>6 expired units thrown away, not yet adjusted in QuickBooks</td></tr>
 <tr><td><span class="nw">RMN-5PK</span></td><td>300</td><td>296</td><td>4</td><td>4 damaged units not yet adjusted</td></tr>
 <tr><td><span class="nw">GCJ-500</span></td><td>180</td><td>180</td><td>0</td><td>Matches</td></tr>
@@ -176,7 +177,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods">FDA: FSMA Final Rule on Requirements for Additional Traceability Records for Certain Foods</a></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/lot-expiry-tracker-fefo-2026/Lot_Expiry_Tracker_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Lot_Expiry_Tracker_2026_EN.xlsx · 214 KB</small></li><li><a href="/downloads/lot-expiry-tracker-fefo-2026/Lot_Expiry_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Lot_Expiry_Guide_2026_EN.pdf · 66 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section></div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

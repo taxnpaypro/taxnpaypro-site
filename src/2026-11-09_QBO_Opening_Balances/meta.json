@@ -11,15 +11,15 @@
   },
   "excerpt": {
     "ko": "QBO 기초 잔액 입력: 시작일 정하기, 계정과목 번호 체계, 은행·카드·대출·고정자산 잔액과 OBE 확인까지 예시로 정리.",
-    "en": "QBO opening balances: pick a start date, clean up and number your chart of accounts, and enter balances that tie to statements."
+    "en": "QuickBooks opening balance setup in QBO: pick a start date, clean up and number your chart of accounts, and tie balances to statements."
   },
   "series_no": 1,
   "seoTitle": {
     "ko": "QBO 기초 잔액과 Chart of Accounts 세팅",
-    "en": "QBO Opening Balances & Chart of Accounts Setup"
+    "en": "QuickBooks Opening Balance and Chart of Accounts Setup"
   },
   "keyword": {
     "ko": "QBO 기초 잔액",
-    "en": "qbo opening balances chart of accounts"
+    "en": "quickbooks opening balance"
   }
 }
