@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -80,7 +81,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>가장 먼저 알아 둘 점은 <b>Estimate는 장부에 아무것도 기록하지 않는 <span class="nw">거래(non-postin</span>g)</b>라는 것입니다. Intuit 도움말도 견적서는 인보이스로 바뀌기 전까지 장부에 영향을 주지 않는다고 설명합니다. 그래서 견적서를 100장 만들어도 손익계산서의 매출이나 대차대조표의 <span class="nw">외상매출금(Accounts</span> <span class="nw">Receivable)은</span> 그대로입니다. 매출과 외상매출금은 견적서가 <b>Invoice</b>로 바뀌는 순간부터 잡힙니다.</p>
 <figure><img src="img/2026-11-14_QBO_Estimates_To_Invoices/Fig01_Estimate_Flow_KR.png" alt="견적서 작성, 발송, 고객 응답, 인보이스 변환, 입금 기록으로 이어지는 흐름도. 앞의 세 단계는 장부 영향이 없고 인보이스 변환부터 매출과 외상매출금이 잡힌다는 표시" width="1200" height="400" /><figcaption>그림 1. 견적서에서 입금까지의 흐름 (이해를 돕기 위한 그림, 실제 화면 아님)</figcaption></figure>
 <p>거래 종류마다 장부에 남는 흔적이 다르므로, 아래 표로 한 번 정리해 두면 헷갈리지 않습니다.</p>
-<table><thead><tr><th>거래 종류</th><th>언제 쓰나요</th><th>장부 영향</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">거래 종류</th><th class="ms">언제 쓰나요</th><th class="ms">장부 영향</th></tr></thead><tbody>
 <tr><td><b>Estimate</b> (견적서)</td><td><span class="nw">작업 전</span> 금액을 <span class="nw">제안할 때</span></td><td>없음 (non-posting)</td></tr>
 <tr><td><b>Estimate의 Deposit</b> (착수금)</td><td>승인과 함께 일부 금액을 먼저 <span class="nw">받을 때</span></td><td>인보이스로 바뀌기 전까지 외상매출금이 아닌 <span class="nw">부채(liability)</span> 계정에 기록</td></tr>
 <tr><td><b>Invoice</b> (인보이스)</td><td>나중에 받을 금액을 <span class="nw">청구할 때</span></td><td>매출 + 외상매출금 증가</td></tr>
@@ -101,7 +102,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>보낸 견적서는 <b>All apps → Customer Hub → Estimates</b> <span class="nw">목록(또는</span> <b>Sales &amp; Get Paid → Sales transactions</b>)에서 찾을 수 있습니다. 이 목록에서 고객이 견적서를 열어 봤는지, 승인했는지, 거절했는지도 확인할 수 있습니다. 왼쪽 메뉴 이름은 자주 바뀌므로 찾기 어려우면 검색창에 "Estimates"를 입력하십시오.</p>
 <h2>3. 견적서 상태 관리: Pending, Accepted, Declined, Converted</h2>
 <p>견적서 목록이 깔끔해야 "어느 일을 따냈고, 어느 견적을 다시 연락해야 하는지"가 보입니다. Intuit 도움말에 나오는 상태는 다음과 같습니다.</p>
-<table><thead><tr><th>상태</th><th>뜻</th><th>바뀌는 방법</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">상태</th><th class="ms">뜻</th><th class="ms">바뀌는 방법</th></tr></thead><tbody>
 <tr><td><b>Pending</b></td><td>보냈지만 아직 답이 없음 (기본값)</td><td><span class="nw">새 견적서를</span> 만들면 자동</td></tr>
 <tr><td><b>Accepted</b></td><td>고객이 승인함. 인보이스로 <span class="nw">바꿀 수</span> 있는 상태</td><td>고객이 이메일에서 승인하면 자동, 구두 승인은 직접 변경</td></tr>
 <tr><td><b>Declined</b> (화면에 따라 Rejected)</td><td>고객이 거절함</td><td>고객이 이메일에서 거절하면 자동, 또는 직접 변경</td></tr>
@@ -182,7 +183,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>각 인보이스 입금은 Receive payment로 기록하고, 은행 거래 화면에서는 새로 추가하지 말고 Match로 연결합니다(<a href="qbo-bank-feeds-match-add-rules-korean.html">QBO 은행 연결 완전 정리</a> 참고).</li>
 </ol>
 <p>같은 업체가 작은 일에는 착수금 방식을 쓴다면 흐름은 다음과 같습니다.</p>
-<table><thead><tr><th>단계</th><th>금액</th><th>장부에 <span class="nw">남는 것</span></th></tr></thead><tbody>
+<table><thead><tr><th class="ms">단계</th><th class="ms">금액</th><th class="ms">장부에 <span class="nw">남는 것</span></th></tr></thead><tbody>
 <tr><td>견적 #1052 발송 (욕실 수전 교체, 착수금 25%)</td><td>$2,000 / 착수금 $500</td><td>없음</td></tr>
 <tr><td>고객이 승인하고 착수금 결제</td><td>$500</td><td>부채 계정 $500</td></tr>
 <tr><td>작업 <span class="nw">완료 후</span> 인보이스로 변환</td><td>$2,000</td><td>매출 $2,000, 착수금 $500이 부분 결제로 적용</td></tr>
@@ -231,7 +232,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/new-subscriptions/copy-estimate-purchase-order/L7Z08es7a_US_en_US">Intuit QuickBooks 도움말: Copy an estimate to a purchase order</a></li>
 </ul>
 </div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

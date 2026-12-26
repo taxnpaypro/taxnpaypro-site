@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -119,7 +120,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="352" src="img/2026-11-16_Bonus_Overtime_Hourly_Staff/Fig04_Four_Steps_KR.png" alt="보너스 합계, 총 시간으로 나눔, 절반, 초과시간 곱함의 4단계로 78.26달러를 구하는 순서도"><figcaption>그림 3. 시간당 방법 4단계 (예시 B 값)</figcaption></figure>
 <p><b>예시 B (예시 값):</b> 네일샵 규정에 연말 보너스 $1,200가 약속되어 있습니다. 직원은 1년 52주 동안 주 46시간, 총 2,392시간을 일했고 그중 312시간이 초과근무입니다.</p>
 <table>
-<tr><th>셀</th><th>입력 내용</th><th class="r">예시 결과</th></tr>
+<tr><th>셀</th><th class="ms">입력 내용</th><th class="r">예시 결과</th></tr>
 <tr><td>B1</td><td>보너스: 1200</td><td class="r">$1,200.00</td></tr>
 <tr><td>B2</td><td><span class="nw">기간 총</span> 근무시간: 2392</td><td class="r">2,392</td></tr>
 <tr><td>B3</td><td>기간 초과근무 시간: 312</td><td class="r">312</td></tr>
@@ -131,7 +132,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>주 단위로 나눌까, 시간 단위로 나눌까: 근무시간이 들쭉날쭉한 4주 예시</h3>
 <p>29 CFR 778.209(<span class="nw">b)는</span> 특정 주에 묶을 수 없는 보너스를 나누는 방법 두 가지를 적고 있습니다. 사실관계상 타당하면 매주 같은 금액을 번 것으로 보고, 근무시간 차이가 커서 주마다 같은 금액으로 보기 어려우면 일한 시간마다 같은 금액을 번 것으로 봅니다. 예시 숫자로, 시급 직원이 4주 동안 38, 44, 46, 40<span class="nw">시간(합계</span> 168시간, 그중 초과근무 <span class="nw">10시간)을</span> 일했고 이 기간의 개근 보너스 $200을 받는다고 해 보겠습니다.</p>
-<table><thead><tr><th>주 (예시)</th><th>근무시간</th><th>초과근무 시간</th><th><span class="nw">주 단위</span> 방법 (주당 $50)</th><th>시간 단위 방법 ($200 ÷ 168시간)</th></tr></thead><tbody>
+<table><thead><tr><th>주 (예시)</th><th>근무시간</th><th>초과근무 시간</th><th class="mw"><span class="nw">주 단위</span> 방법 (주당 $50)</th><th class="mw">시간 단위 방법 ($200 ÷ 168시간)</th></tr></thead><tbody>
 <tr><td>1</td><td>38</td><td>0</td><td>$0.00</td><td>$0.00</td></tr>
 <tr><td>2</td><td>44</td><td>4</td><td>0.5 × $50 ÷ 44 × 4 = $2.27</td><td>0.5 × $1.1905 × 4 = $2.38</td></tr>
 <tr><td>3</td><td>46</td><td>6</td><td>0.5 × $50 ÷ 46 × 6 = $3.26</td><td>0.5 × $1.1905 × 6 = $3.57</td></tr>
@@ -183,7 +184,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.law.cornell.edu/cfr/text/29/778.211">29 CFR 778.211, 재량 보너스</a></li>
 </ul>
 <aside class="memo"><b>현장 메모</b><p>개근이나 실적처럼 조건을 미리 알린 보너스는 초과수당 계산에 들어갑니다. 보너스 이름을 무엇으로 붙여도 마찬가지입니다. 시급 직원이 많은 식당에서 자주 빠집니다.</p><p>보너스를 준 기간에 초과근무 주가 있었는지 타임카드부터 봅니다(캘리포니아·네바다는 하루 8시간 초과도 봅니다).</p><small>근거: <a href="https://www.law.cornell.edu/cfr/text/29/778.211" target="_blank" rel="noopener">29 CFR 778.211</a></small></aside><section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/bonus-overtime-calculator-2026/Bonus_Overtime_Calculator_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Bonus_Overtime_Calculator_2026_EN_KR.xlsx · 25 KB</small></li><li><a href="/downloads/bonus-overtime-calculator-2026/Bonus_Overtime_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Bonus_Overtime_Guide_2026_EN_KR.pdf · 400 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

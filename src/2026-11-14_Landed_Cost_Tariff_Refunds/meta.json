@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "수입품의 운임·관세를 QuickBooks 품목 원가에 넣고, 2026년 관세 환급을 매출원가와 재고로 나눠 기록하는 법.",
-    "en": "Put freight, duty and tariffs into item cost in QuickBooks and record a 2026 tariff refund without overstating income."
+    "en": "Landed cost in QuickBooks: put freight, duty and tariffs into item cost, and record a 2026 tariff refund without overstating income."
   },
   "downloads": {
     "kit": "landed-cost-tariff-refund-allocator",

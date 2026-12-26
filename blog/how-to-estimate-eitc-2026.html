@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -81,7 +82,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>The 2026 EITC numbers at a glance</h2>
 <p>The EITC amounts change every year. For tax year 2026 they come from Revenue Procedure <span class="nw">2025-32</span>, section 4.06. Your credit depends on the number of qualifying children and your filing status.</p>
 <table>
-<tr class="hd"><th>Qualifying children</th><th>0</th><th>1</th><th>2</th><th>3 or more</th></tr>
+<tr class="hd"><th class="mf">Qualifying children</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3 or more</th></tr>
 <tr><td>Earned income amount (credit stops growing)</td><td class="c">$8,680</td><td class="c">$13,020</td><td class="c">$18,290</td><td class="c">$18,290</td></tr>
 <tr><td>Maximum credit</td><td class="c">$664</td><td class="c">$4,427</td><td class="c">$7,316</td><td class="c">$8,231</td></tr>
 <tr><td>Phase-out starts, single / HoH / MFS / QSS</td><td class="c">$10,860</td><td class="c">$23,890</td><td class="c">$23,890</td><td class="c">$23,890</td></tr>
@@ -113,7 +114,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Three worked examples (example values)</h2>
 <table>
-<tr class="hd"><th>Example (2026)</th><th>Earned income</th><th>Phase-in credit</th><th>Reduction</th><th>Estimate</th></tr>
+<tr class="hd"><th class="mf">Example (2026)</th><th class="c">Earned income</th><th class="c">Phase-in credit</th><th class="c mw">Reduction</th><th class="c">Estimate</th></tr>
 <tr><td>A. Single parent, 1 child, <span class="nw">W-2</span> job</td><td class="c">$28,000</td><td class="c">$4,427</td><td class="c">15.98% × $4,110 = $657</td><td class="c"><b>$3,770</b></td></tr>
 <tr><td>B. Married filing jointly, 2 children, wages $22,000 + side business $18,000</td><td class="c">$40,000</td><td class="c">$7,316</td><td class="c">21.06% × $8,840 = $1,862</td><td class="c"><b>$5,454</b></td></tr>
 <tr><td>C. Self-employed, no child, age 30</td><td class="c">$12,500</td><td class="c">$664</td><td class="c">7.65% × $1,640 = $125</td><td class="c"><b>$539</b></td></tr>
@@ -164,7 +165,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.irs.gov/taxtopics/tc601">IRS Topic No. 601, Earned Income Credit</a> — 확인일 <span class="nw">2026-11-22</span></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Estimator_2026_2027_EN.xlsx" download>Excel workbook (.xlsx)</a><small>EITC_Estimator_2026_2027_EN.xlsx · 22 KB</small></li><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Guide_2026_2027_EN.pdf" download>Step-by-step guide (PDF)</a><small>EITC_Guide_2026_2027_EN.pdf · 61 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records.</p></section></div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>
