@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "1031 교환 45일·180일 마감일을 직접 계산하고, 연말 매도 시 신고 마감일 때문에 기간이 줄어드는 함정과 과세 부트를 정리합니다.",
-    "en": "Find your 1031 exchange 45-day and 180-day dates, avoid the tax return due-date trap, and estimate taxable boot."
+    "en": "1031 exchange deadlines: find your 45-day and 180-day dates, avoid the tax return due-date trap, and estimate taxable boot."
   },
   "downloads": {
     "kit": "1031-exchange-deadline-calculator-2026",
@@ -23,5 +23,13 @@
       "1031_Exchange_Deadline_Calculator_2026_EN_KR.xlsx",
       "1031_Exchange_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "1031 교환 마감일: 45일·180일 계산",
+    "en": "1031 Exchange Deadlines: 45-Day and 180-Day Dates"
+  },
+  "keyword": {
+    "ko": "1031 교환 마감일",
+    "en": "1031 exchange deadlines"
   }
 }

@@ -1,5 +1,6 @@
 {
   "date": "2026-11-24",
+  "updated": "2026-12-23",
   "category": "qbo",
   "slug": {
     "ko": "qbo-year-end-close-1099-nv-ca-tx-korean",
@@ -13,5 +14,34 @@
     "ko": "QBO 연말 정리 순서, 2026년 지급분 1099-NEC $2,000 기준, 네바다·캘리포니아·텍사스 신고 차이를 정리합니다.",
     "en": "QBO year-end steps, the $2,000 1099-NEC threshold for 2026 payments, and NV, CA and TX filing differences."
   },
-  "series_no": 16
+  "series_no": 16,
+  "seoTitle": {
+    "ko": "QBO 연말 정리와 1099 준비",
+    "en": "QuickBooks Online Year-End Close and 1099 Prep"
+  },
+  "keyword": {
+    "ko": "QBO 연말 1099",
+    "en": "quickbooks online year-end 1099"
+  },
+  "fieldNote": {
+    "ko": [
+      "1099에서 시간이 제일 많이 드는 건 W-9 받는 일입니다. 거래 시작할 때 받아 두면 1월이 편합니다.",
+      "같은 업체가 이름 두세 개로 나뉘어 있으면 합계가 기준 아래로 보입니다. 연말 전에 중복 거래처부터 합칩니다.",
+      "카드나 PayPal 비즈니스 결제로 낸 돈은 1099-NEC 대상에서 빠집니다. 결제업체가 1099-K로 보고합니다. 법인이라도 변호사 비용은 1099 대상입니다."
+    ],
+    "en": [
+      "The slowest part of 1099 prep is collecting W-9s. Get one when you start working with a vendor and January goes easier.",
+      "When one vendor is split across two or three names, each total can look like it's under the threshold. Merge duplicate vendors before year end.",
+      "Payments made by card or through PayPal business payments stay off Form 1099-NEC; the payment processor reports them on Form 1099-K. Attorney fees are reportable even when the firm is a corporation."
+    ],
+    "src": [
+      {
+        "t": {
+          "ko": "IRS 1099-MISC·NEC 작성 안내",
+          "en": "IRS Instructions for Forms 1099-MISC and 1099-NEC"
+        },
+        "u": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"
+      }
+    ]
+  }
 }

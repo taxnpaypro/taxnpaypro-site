@@ -10,8 +10,8 @@
     "en": "2026 Charitable Deduction Rules: Will Your Donations Lower Your Taxes? (Standard vs. Itemized, Step by Step)"
   },
   "excerpt": {
-    "ko": "2026년부터 표준공제에 현금 기부 최대 $1,000(부부 $2,000) 추가, 항목별은 AGI 0.5% 초과분만. 두 합계 비교로 직접 계산합니다.",
-    "en": "New for 2026: up to $1,000 ($2,000 joint) for non-itemizers and a 0.5% AGI floor for itemizers. Compare two totals."
+    "ko": "기부금 공제 2026: 표준공제자는 현금 기부 최대 $1,000(부부 $2,000) 추가, 항목별 공제는 AGI 0.5% 초과분만. 두 합계로 비교합니다.",
+    "en": "Charitable deduction 2026: up to $1,000 ($2,000 joint) for non-itemizers and a 0.5% AGI floor for itemizers. Compare two totals."
   },
   "downloads": {
     "kit": "charitable-donation-planner",
@@ -25,6 +25,11 @@
     ]
   },
   "seoTitle": {
+    "ko": "2026 기부금 공제: 표준공제 vs 항목별 공제",
     "en": "2026 Charitable Deduction: Standard vs Itemized"
+  },
+  "keyword": {
+    "ko": "기부금 공제",
+    "en": "charitable deduction 2026"
   }
 }

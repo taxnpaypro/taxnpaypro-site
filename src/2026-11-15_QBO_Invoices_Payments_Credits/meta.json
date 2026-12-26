@@ -10,8 +10,16 @@
     "en": "Partial Payments, Discounts, Refunds and Credits in QuickBooks Online: Record Every Invoice Change Without Breaking A/R"
   },
   "excerpt": {
-    "ko": "QBO에서 부분 결제, 할인, Credit memo, 환불, 초과 입금, 대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.",
-    "en": "Which QBO transaction to use for partial payments, discounts, credit memos, refunds, overpayments and bad debt."
+    "ko": "QBO 부분 결제·할인·크레딧(Credit memo)·환불·초과 입금·대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.",
+    "en": "QuickBooks Online partial payments, discounts, credit memos, refunds, overpayments and bad debt: which transaction to use for each."
   },
-  "series_no": 7
+  "series_no": 7,
+  "seoTitle": {
+    "ko": "QBO 부분 결제·할인·환불·크레딧 처리법",
+    "en": "QuickBooks Online Partial Payments, Discounts and Credits"
+  },
+  "keyword": {
+    "ko": "QBO 부분 결제 크레딧",
+    "en": "quickbooks online partial payment credit"
+  }
 }

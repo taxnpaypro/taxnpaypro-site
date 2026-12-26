@@ -10,8 +10,8 @@
     "en": "Opened a Business in 2026? How to Deduct Your Start-Up Costs (the $5,000 Rule and the 180-Month Schedule)"
   },
   "excerpt": {
-    "ko": "개업 전 비용 중 창업비용을 가려내고 $5,000/$50,000 규칙과 180개월 상각표, Form 4562 작성 순서를 예시로 정리합니다.",
-    "en": "Which pre-opening costs count, how the $5,000/$50,000 rule works, and how to build the 180-month schedule."
+    "ko": "창업비용 공제: 개업 전 비용에서 창업비용을 가려내고 $5,000/$50,000 규칙, 180개월 상각표, Form 4562 순서를 예시로.",
+    "en": "Start-up cost deduction: which pre-opening costs count, how the $5,000/$50,000 rule works, and how to build the 180-month schedule."
   },
   "downloads": {
     "kit": "startup-cost-deduction-calculator-2026",
@@ -23,5 +23,13 @@
       "Startup_Cost_Deduction_Calculator_2026_EN_KR.xlsx",
       "Startup_Cost_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "2026 창업비용 공제: $5,000·180개월",
+    "en": "Start-Up Cost Deduction 2026: $5,000 Rule and 180 Months"
+  },
+  "keyword": {
+    "ko": "창업비용 공제",
+    "en": "start-up cost deduction"
   }
 }

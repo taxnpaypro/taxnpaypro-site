@@ -10,8 +10,16 @@
     "en": "Made a Mistake in QuickBooks Online? When to Edit, Void, Delete or Undo a Transaction (and How to Check the Audit Log)"
   },
   "excerpt": {
-    "ko": "잘못된 거래를 Edit·Void·Delete·Undo·역분개 중 무엇으로 고칠지, Audit log와 Close the books로 확인·보호하는 법을 정리합니다.",
-    "en": "Edit, void, delete, undo or reverse? How to fix wrong QBO transactions safely and trace every change in the audit log."
+    "ko": "QBO에서 잘못된 거래를 Edit·Void·Delete·Undo·역분개 중 무엇으로 고칠지, Audit log와 Close the books로 보호하는 법.",
+    "en": "Void, delete, undo, edit or reverse? How to fix a wrong QuickBooks Online transaction safely and trace it in the audit log."
   },
-  "series_no": 11
+  "series_no": 11,
+  "seoTitle": {
+    "ko": "QBO 거래 수정: Void·Delete·Undo 구분",
+    "en": "Edit, Void, Delete or Undo in QuickBooks Online"
+  },
+  "keyword": {
+    "ko": "QBO Void Delete Undo",
+    "en": "quickbooks online void delete undo"
+  }
 }

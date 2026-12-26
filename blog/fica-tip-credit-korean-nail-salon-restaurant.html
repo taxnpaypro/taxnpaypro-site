@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -98,7 +101,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>예를 들어 10월에 120시간 일하고 현금 시급 $2.13을 받은 식당 서버가 팁 $2,400을 신고했다면:</p>
 <table>
-<tr><th>단계</th><th>계산</th><th class="r">결과</th></tr>
+<tr><th>단계</th><th class="ms">계산</th><th class="r">결과</th></tr>
 <tr><td>근무시간 &times; $5.15</td><td>120 &times; $5.15</td><td class="r">$618.00</td></tr>
 <tr><td>부족분</td><td>$618.00 &minus; 현금 급여 $255.60</td><td class="r">$362.40</td></tr>
 <tr><td>공제 <span class="nw">대상 팁</span></td><td>$2,400.00 &minus; $362.40</td><td class="r">$2,037.60</td></tr>
@@ -120,7 +123,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img width="1200" height="540" src="img/2026-11-10_FICA_Tip_Credit/Fig02_Before_After_KR.png" alt="비교표: 현금 시급 2.13달러면 공제액 155.88달러, 현금 시급 5.15달러 이상이면 같은 팁 2,400달러로 공제액 183.60달러"><figcaption>그림 2. 같은 시간·같은 팁, 다른 현금 시급 (예시 값)</figcaption></figure>
 <p>직접 만든 시트를 점검할 때 쓰실 수 있는 예시 세 가지입니다.</p>
 <table>
-<tr><th>직원 (예시)</th><th class="r">시간</th><th class="r">현금 급여</th><th class="r">팁</th><th class="r">부족분</th><th class="r">공제액</th></tr>
+<tr><th class="mf">직원 (예시)</th><th class="r">시간</th><th class="r">현금 급여</th><th class="r">팁</th><th class="r">부족분</th><th class="r">공제액</th></tr>
 <tr><td>식당 서버 ($5.15 기준)</td><td class="r">120</td><td class="r">$255.60</td><td class="r">$2,400</td><td class="r">$362.40</td><td class="r"><b>$155.88</b></td></tr>
 <tr><td>커미션 네일 테크 ($7.25 기준)</td><td class="r">160</td><td class="r">$1,800.00</td><td class="r">$900</td><td class="r">$0</td><td class="r"><b>$68.85</b></td></tr>
 <tr><td>미용실 보조 ($7.25 기준)</td><td class="r">100</td><td class="r">$500.00</td><td class="r">$700</td><td class="r">$225.00</td><td class="r"><b>$36.34</b></td></tr>
@@ -188,7 +191,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.irs.gov/pub/irs-dft/p509--dft.pdf">IRS Publication 509 (2027 초안) 세무 달력</a></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/fica-tip-credit-calculator/FICA_Tip_Credit_Calculator_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>FICA_Tip_Credit_Calculator_2026_EN_KR.xlsx · 45 KB</small></li><li><a href="/downloads/fica-tip-credit-calculator/FICA_Tip_Credit_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>FICA_Tip_Credit_Guide_2026_EN_KR.pdf · 403 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

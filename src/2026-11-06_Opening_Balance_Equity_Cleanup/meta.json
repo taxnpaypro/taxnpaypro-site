@@ -10,8 +10,8 @@
     "en": "How to Clean Up Opening Balance Equity in QuickBooks: Find It, Fix It, Close It"
   },
   "excerpt": {
-    "ko": "대차대조표에 남은 OBE 잔액의 원인을 찾고, 잘못된 줄을 고치고, 정리 분개로 0으로 만드는 방법. Desktop·Online 단계별 안내.",
-    "en": "Why Opening Balance Equity still has a balance, how to fix wrong lines, and the journal entry to close it to equity. Desktop and Online steps."
+    "ko": "QuickBooks OBE 정리: 대차대조표에 남은 Opening Balance Equity 원인을 찾고 고친 뒤 정리 분개로 0으로 만드는 법 (Desktop·Online).",
+    "en": "Opening Balance Equity cleanup in QuickBooks: why a balance remains, how to fix wrong lines, and the journal entry that closes it."
   },
   "downloads": {
     "kit": "opening-balance-equity-cleanup",
@@ -25,7 +25,11 @@
     ]
   },
   "seoTitle": {
-    "en": "Clean Up Opening Balance Equity in QuickBooks",
-    "ko": "QuickBooks OBE 잔액 0으로 정리하는 법"
+    "ko": "QuickBooks OBE 잔액 0으로 정리하는 법",
+    "en": "Clean Up Opening Balance Equity in QuickBooks"
+  },
+  "keyword": {
+    "ko": "QuickBooks OBE 정리",
+    "en": "opening balance equity cleanup"
   }
 }

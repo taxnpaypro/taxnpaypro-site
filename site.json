@@ -73,7 +73,7 @@
       },
       "excerpt": {
         "ko": "예상 매출과 목표 인건비 %로 다음 주 최대 근무시간을 구하고 초과근무·요일별 인건비 %를 점검하는 법입니다.",
-        "en": "Turn next week's sales forecast and labor % target into maximum hours, then check overtime and daily labor %."
+        "en": "Turn your labor cost percentage target and next week's sales forecast into maximum hours, then check overtime and daily labor %."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/weekly-labor-budget-from-sales-forecast-ko.html",
@@ -192,6 +192,7 @@
     },
     {
       "date": "2026-12-04",
+      "updated": "2026-12-23",
       "category": "payroll",
       "title": {
         "ko": "식당 팁 8% 규칙과 Form 8027: 2026년분 배분 팁을 서버별로 계산하는 법",
@@ -213,6 +214,7 @@
     },
     {
       "date": "2026-12-02",
+      "updated": "2026-12-23",
       "category": "quickbooks",
       "title": {
         "ko": "QuickBooks 대차대조표가 안 맞을 때: 날짜 → 거래 → 수정 순서로 찾는 법",
@@ -339,6 +341,7 @@
     },
     {
       "date": "2026-11-24",
+      "updated": "2026-12-23",
       "category": "qbo",
       "title": {
         "ko": "1099를 1월 말에 한꺼번에 준비하고 있다면: QBO 연말 정리와 1099 준비, 회계사에게 넘길 리포트 (네바다·캘리포니아·텍사스 비교)",
@@ -493,7 +496,7 @@
       },
       "excerpt": {
         "ko": "급여에서 공제한 건강보험료와 보험사 납부액을 맞춰 QuickBooks 부채 계정을 0으로 정리하는 법입니다.",
-        "en": "Tie payroll health insurance deductions to insurer payments so the QuickBooks liability account zeroes out."
+        "en": "Health insurance payable in QuickBooks: tie payroll deductions to insurer payments so the liability account zeroes out."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/health-insurance-payable-quickbooks-korean.html",
@@ -556,7 +559,7 @@
       },
       "excerpt": {
         "ko": "QuickBooks에 없는 로트 번호·유통기한 칸을 엑셀 FEFO 관리표로 대신하고 월말 수량 대조와 폐기 입력까지 정리합니다.",
-        "en": "QuickBooks has no lot or expiry column. Keep a FEFO lot log in Excel, match quantities monthly and record write-offs."
+        "en": "Track lot numbers and expiration dates outside QuickBooks: a FEFO lot log in Excel, monthly quantity match and write-offs."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-lot-expiry-tracking-korean.html",
@@ -576,8 +579,8 @@
         "en": "Opening a US Business Bank Account as a Non-US Resident: Online Fintech vs Branch Visit, Documents, and Why Applications Get Rejected"
       },
       "excerpt": {
-        "ko": "한국 거주자가 미국 LLC·법인 계좌를 열 때 필요한 서류, 온라인 핀테크와 지점 방문 비교, 자주 거절되는 이유를 정리합니다.",
-        "en": "Documents, EIN, online fintech vs. branch visits, and common rejection reasons for non-US founders opening a US account."
+        "ko": "비거주자가 미국 LLC·법인의 은행 계좌를 열 때 필요한 서류, 온라인 핀테크와 지점 방문 비교, 자주 거절되는 이유.",
+        "en": "Opening a business bank account as a non-US resident: documents, EIN, online fintech vs. branch visit, and common rejection reasons."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/us-business-bank-account-for-nonresidents-korean.html",
@@ -591,14 +594,15 @@
     },
     {
       "date": "2026-11-21",
+      "updated": "2026-12-23",
       "category": "qbo",
       "title": {
         "ko": "받은 판매세가 매출로 잡히고 있다면: QBO 판매세 설정과 신고 준비, 네바다·캘리포니아·텍사스 비교",
         "en": "Is Sales Tax Showing Up as Income in Your Books? QuickBooks Online Sales Tax Setup and Filing Prep for Nevada, California and Texas"
       },
       "excerpt": {
-        "ko": "QBO 판매세를 세팅하고 신고 전 숫자를 확인해 납부까지 기록하는 법, 네바다·캘리포니아·텍사스 세율·기한 비교를 정리합니다.",
-        "en": "Set up QBO sales tax, check numbers before filing, record payments, and compare NV, CA and TX rates and due dates."
+        "ko": "QBO 판매세 설정부터 신고 전 숫자 확인, 납부 기록까지. 네바다·캘리포니아·텍사스 세율과 기한 비교 포함.",
+        "en": "QuickBooks Online sales tax setup: check numbers before filing, record payments, and compare NV, CA and TX rates and due dates."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-sales-tax-nevada-california-texas-korean.html",
@@ -654,14 +658,15 @@
     },
     {
       "date": "2026-11-20",
+      "updated": "2026-12-23",
       "category": "qbo",
       "title": {
         "ko": "사장님이 가져간 돈은 비용일까? QBO에서 Owner's draw와 개인 카드로 낸 사업 비용 바르게 기록하는 법",
         "en": "Is the Money You Take Out a Business Expense? How to Record Owner's Draws and Business Costs Paid Personally in QuickBooks Online"
       },
       "excerpt": {
-        "ko": "사장님이 가져간 돈은 Owner's draw로, 개인 카드로 낸 사업 비용은 Owner investments로 기록하는 법과 돌려받는 처리까지 정리합니다.",
-        "en": "Record owner's draws, personal buys on business cards, and costs paid personally in QBO without distorting your P&L."
+        "ko": "QBO Owner's draw 기록법: 사장님이 가져간 돈과 개인 카드로 낸 사업 비용(Owner investments), 돌려받는 처리까지.",
+        "en": "Owner's draw in QuickBooks Online: record draws, personal buys on business cards and costs you paid personally without distorting the P&L."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-owner-draw-personal-expenses-korean.html",
@@ -681,8 +686,8 @@
         "en": "Opened a Business in 2026? How to Deduct Your Start-Up Costs (the $5,000 Rule and the 180-Month Schedule)"
       },
       "excerpt": {
-        "ko": "개업 전 비용 중 창업비용을 가려내고 $5,000/$50,000 규칙과 180개월 상각표, Form 4562 작성 순서를 예시로 정리합니다.",
-        "en": "Which pre-opening costs count, how the $5,000/$50,000 rule works, and how to build the 180-month schedule."
+        "ko": "창업비용 공제: 개업 전 비용에서 창업비용을 가려내고 $5,000/$50,000 규칙, 180개월 상각표, Form 4562 순서를 예시로.",
+        "en": "Start-up cost deduction: which pre-opening costs count, how the $5,000/$50,000 rule works, and how to build the 180-month schedule."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/startup-cost-deduction-2026-korean.html",
@@ -703,7 +708,7 @@
       },
       "excerpt": {
         "ko": "1031 교환 45일·180일 마감일을 직접 계산하고, 연말 매도 시 신고 마감일 때문에 기간이 줄어드는 함정과 과세 부트를 정리합니다.",
-        "en": "Find your 1031 exchange 45-day and 180-day dates, avoid the tax return due-date trap, and estimate taxable boot."
+        "en": "1031 exchange deadlines: find your 45-day and 180-day dates, avoid the tax return due-date trap, and estimate taxable boot."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/1031-exchange-deadlines-korean-guide.html",
@@ -723,8 +728,8 @@
         "en": "Made a Mistake in QuickBooks Online? When to Edit, Void, Delete or Undo a Transaction (and How to Check the Audit Log)"
       },
       "excerpt": {
-        "ko": "잘못된 거래를 Edit·Void·Delete·Undo·역분개 중 무엇으로 고칠지, Audit log와 Close the books로 확인·보호하는 법을 정리합니다.",
-        "en": "Edit, void, delete, undo or reverse? How to fix wrong QBO transactions safely and trace every change in the audit log."
+        "ko": "QBO에서 잘못된 거래를 Edit·Void·Delete·Undo·역분개 중 무엇으로 고칠지, Audit log와 Close the books로 보호하는 법.",
+        "en": "Void, delete, undo, edit or reverse? How to fix a wrong QuickBooks Online transaction safely and trace it in the audit log."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-fix-mistakes-void-delete-undo-korean.html",
@@ -744,8 +749,8 @@
         "en": "QuickBooks Net Income Doesn't Match Your S-Corp Return? Build Schedules M-1, M-2 and L From Your Trial Balance"
       },
       "excerpt": {
-        "ko": "퀵북스 순이익과 1120-S 소득이 다를 때, 시산표 두 개로 Schedule M-1, M-2(AAA), L을 맞추는 방법을 예시로 설명합니다.",
-        "en": "QuickBooks net income doesn't match your 1120-S? Build Schedules M-1, M-2 (AAA) and L from two trial balances."
+        "ko": "S코퍼레이션 Schedule M-1·M-2(AAA)·L을 시산표 두 개로 맞추는 법. 퀵북스 순이익과 1120-S 소득이 다를 때 예시로 설명.",
+        "en": "S corp Schedule M-1 and M-2 (AAA) from QuickBooks: build them, plus Schedule L, from two trial balances when net income differs from the 1120-S."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/s-corp-schedule-m1-m2-quickbooks-korean.html",
@@ -766,7 +771,7 @@
       },
       "excerpt": {
         "ko": "2026년부터 도박 손실은 90%까지만, 상금 한도 안에서 공제됩니다. 계산 공식과 예시 3가지, W-2G 기본을 정리했습니다.",
-        "en": "From 2026 only 90% of gambling losses are deductible, capped at winnings. Formulas, 3 examples and W-2G basics."
+        "en": "Gambling losses and the 90% rule: from 2026 only 90% is deductible, capped at winnings. Formulas, 3 examples and W-2G basics."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/gambling-losses-90-rule-2026-korean.html",
@@ -786,8 +791,8 @@
         "en": "Is Your Credit Card Payment Counted as an Expense Twice? How to Record Credit Cards and Loans in QuickBooks Online"
       },
       "excerpt": {
-        "ko": "QBO에서 카드 사용·환불·대금 납부와 대출 수령·상환을 부채 계정으로 기록하고, 상환액을 원금과 이자로 나누는 법을 정리합니다.",
-        "en": "Record card purchases, refunds and payments, plus loan proceeds and payments split into principal and interest, in QBO."
+        "ko": "QBO 신용카드·대출 기록: 카드 사용·환불·대금 납부와 대출 수령·상환을 부채 계정으로 넣고 원금과 이자를 나누는 법.",
+        "en": "Record credit card payments in QuickBooks Online, plus purchases and refunds, and split loan payments into principal and interest."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-credit-cards-loans-korean.html",
@@ -807,8 +812,8 @@
         "en": "How to Record a Real Estate Closing Statement in QuickBooks (Purchase or Refinance)"
       },
       "excerpt": {
-        "ko": "부동산 매입·재융자 클로징 정산서를 토지·건물, 대출 비용, 에스크로까지 나눠 균형 맞는 분개 하나로 기록하는 법.",
-        "en": "Turn a closing statement into one balanced entry: land/building split, loan costs, escrow and prorations."
+        "ko": "부동산 매입·재융자 클로징 정산서를 QuickBooks에 기록하는 법: 토지·건물, 대출 비용, 에스크로를 균형 맞는 분개 하나로.",
+        "en": "Record a real estate closing statement in QuickBooks as one balanced entry: land/building split, loan costs, escrow and prorations."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/record-real-estate-closing-statement-quickbooks-kr.html",
@@ -822,6 +827,7 @@
     },
     {
       "date": "2026-11-17",
+      "updated": "2026-12-23",
       "category": "accounting",
       "title": {
         "ko": "장부가 몇 달 밀렸다면? 세금 마감 전에 따라잡는 순서와 시간 계산법",
@@ -829,7 +835,7 @@
       },
       "excerpt": {
         "ko": "밀린 장부의 양을 재고 엑셀 수식으로 완료일을 계산한 뒤, 2027년 마감 전에 10단계 순서로 따라잡는 법.",
-        "en": "Measure the backlog, get a finish date with Excel formulas, and catch up in the right order before 2027 deadlines."
+        "en": "Catch-up bookkeeping plan: measure the backlog, get a finish date with Excel formulas, and work in the right order before 2027 deadlines."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/catch-up-bookkeeping-before-tax-season-korean.html",
@@ -849,8 +855,8 @@
         "en": "How to Combine Financial Statements for Multiple Companies in QuickBooks (Desktop and Online)"
       },
       "excerpt": {
-        "ko": "회사가 여러 개일 때 QuickBooks 보고서를 엑셀로 합치고, 관계사 임대료·대여금을 빼고, 균형을 점검하는 법.",
-        "en": "Combine the P&L and balance sheet of related companies from QuickBooks, remove intercompany items and check it balances."
+        "ko": "QuickBooks 여러 회사 재무제표 합치기: 보고서를 엑셀로 합치고 관계사 임대료·대여금을 빼고 균형을 점검하는 법.",
+        "en": "Combine multiple companies from QuickBooks into one P&L and balance sheet, remove intercompany items and check that it balances."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-combine-multiple-companies-korean.html",
@@ -870,8 +876,8 @@
         "en": "Still Keeping a Shoebox of Receipts? Snap, Upload and Match Receipts to Transactions in QuickBooks Online"
       },
       "excerpt": {
-        "ko": "QBO Receipts로 영수증을 촬영·업로드·이메일 전달하고, 은행 거래에 Match하거나 새 지출로 기록하는 법과 IRS 보관 기준을 정리합니다.",
-        "en": "Snap, upload or email receipts into QBO, match them to bank transactions, and keep records the way the IRS expects."
+        "ko": "QBO 모바일 앱으로 영수증을 촬영·업로드·이메일 전달하고, 은행 거래에 Match하거나 새 지출로 기록하는 법과 IRS 보관 기준.",
+        "en": "QuickBooks Online receipts with the mobile app: snap, upload or email them, match to bank transactions and keep records for the IRS."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-receipts-mobile-app-korean.html",
@@ -885,6 +891,7 @@
     },
     {
       "date": "2026-11-16",
+      "updated": "2026-12-23",
       "category": "payroll",
       "title": {
         "ko": "시급 직원에게 연말 보너스를 줬다면? 추가로 줘야 할 초과근무 수당 직접 계산하는 법",
@@ -913,7 +920,7 @@
       },
       "excerpt": {
         "ko": "QBO에서 Bill 입력, Pay bills 일괄·부분 지급, Vendor credit, 반복 Bill, A/P aging 보고서까지 외상 매입 관리 흐름을 단계별로 정리합니다.",
-        "en": "Enter bills, pay several at once, apply vendor credits, set up recurring bills and read A/P aging in QuickBooks Online."
+        "en": "Bills and accounts payable in QuickBooks Online: enter bills, pay several at once, apply vendor credits and read A/P aging."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-bills-accounts-payable-korean.html",
@@ -933,8 +940,8 @@
         "en": "Where to Record Tax Payments in QuickBooks: Owner Draw, Liability or Expense?"
       },
       "excerpt": {
-        "ko": "대표 1040-ES, 941 급여세, 판매세, PTET, 가산세를 QuickBooks 어디에 기록할지 대표 인출·부채·비용으로 구분합니다.",
-        "en": "Owner 1040-ES, 941 deposits, sales tax, PTET and penalties: where each tax payment goes in QuickBooks."
+        "ko": "QuickBooks 세금 납부 기록: 대표 1040-ES, 941 급여세, 판매세, PTET, 가산세를 대표 인출·부채·비용으로 구분합니다.",
+        "en": "How to record tax payments in QuickBooks: where owner 1040-ES, 941 deposits, sales tax, PTET and penalties each belong."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/record-tax-payments-owner-draw-or-expense-ko.html",
@@ -948,13 +955,14 @@
     },
     {
       "date": "2026-11-15",
+      "updated": "2026-12-23",
       "category": "accounting",
       "title": {
         "ko": "현금흐름표 기말 현금이 은행 잔액과 안 맞을 때: 원인 찾기와 직접 맞추는 법",
         "en": "Why Your Cash Flow Statement Doesn't Match the Bank (and How to Make It Tie)"
       },
       "excerpt": {
-        "ko": "QuickBooks 현금흐름표 기말 현금이 은행과 다를 때, 대차대조표 2개로 다시 만들어 차이 원인을 찾는 법.",
+        "ko": "현금흐름표 기말 현금이 은행 잔액과 다를 때, 대차대조표 2개로 다시 만들어 차이 원인을 찾는 법 (QuickBooks).",
         "en": "Why the QuickBooks cash flow statement doesn't tie to the bank, and how to rebuild it from two Balance Sheets."
       },
       "url": {
@@ -975,8 +983,8 @@
         "en": "2027 Minimum Wage Increase: How to Calculate What It Will Really Cost Your Small Business"
       },
       "excerpt": {
-        "ko": "2027년 1월 최저임금 인상분을 초과근무·급여세·팁 직원·월급제 기준까지 넣어 직원별로 직접 계산하는 5단계.",
-        "en": "A 5-step way to price your 2027 minimum wage raise, including overtime, payroll tax, tipped and salaried staff."
+        "ko": "2027 최저임금 인상으로 늘어나는 인건비를 초과근무·급여세·팁 직원·월급제까지 넣어 직원별로 계산하는 5단계.",
+        "en": "2027 minimum wage payroll cost in 5 steps: price the raise with overtime, payroll tax, tipped and salaried staff included."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/minimum-wage-2027-payroll-cost-korean.html",
@@ -996,8 +1004,8 @@
         "en": "Partial Payments, Discounts, Refunds and Credits in QuickBooks Online: Record Every Invoice Change Without Breaking A/R"
       },
       "excerpt": {
-        "ko": "QBO에서 부분 결제, 할인, Credit memo, 환불, 초과 입금, 대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.",
-        "en": "Which QBO transaction to use for partial payments, discounts, credit memos, refunds, overpayments and bad debt."
+        "ko": "QBO 부분 결제·할인·크레딧(Credit memo)·환불·초과 입금·대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.",
+        "en": "QuickBooks Online partial payments, discounts, credit memos, refunds, overpayments and bad debt: which transaction to use for each."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html",
@@ -1017,8 +1025,8 @@
         "en": "How Long Should a Small Business Keep Tax and Payroll Records? Calculate the Exact Shred Date (2026)"
       },
       "excerpt": {
-        "ko": "영수증·은행 명세서·급여·I-9 서류의 3·4·6·7년 보관 규칙과 기간 시작일, 폐기 날짜를 엑셀로 계산하는 법.",
-        "en": "The 3, 4, 6 and 7-year rules for receipts, payroll and I-9 records, when the clock starts, and the exact shred date."
+        "ko": "사업 서류 보관 기간: 영수증·은행 명세서·급여·I-9 서류의 3·4·6·7년 규칙과 기간 시작일, 폐기 날짜를 엑셀로 계산하는 법.",
+        "en": "How long to keep tax records: the 3, 4, 6 and 7-year rules for receipts, payroll and I-9 files, when the clock starts, and the shred date."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/how-long-to-keep-business-records-korean-2026.html",
@@ -1039,7 +1047,7 @@
       },
       "excerpt": {
         "ko": "수입품의 운임·관세를 QuickBooks 품목 원가에 넣고, 2026년 관세 환급을 매출원가와 재고로 나눠 기록하는 법.",
-        "en": "Put freight, duty and tariffs into item cost in QuickBooks and record a 2026 tariff refund without overstating income."
+        "en": "Landed cost in QuickBooks: put freight, duty and tariffs into item cost, and record a 2026 tariff refund without overstating income."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/kr-landed-cost-tariff-refund-quickbooks.html",
@@ -1060,7 +1068,7 @@
       },
       "excerpt": {
         "ko": "QBO 견적서를 만들어 승인받고, 착수금과 단계별 청구(Progress Invoicing)를 거쳐 인보이스로 바꾸는 흐름을 정리합니다.",
-        "en": "Send QBO estimates, track approvals, take deposits and bill in stages with progress invoicing, linked to one estimate."
+        "en": "Turn a QuickBooks Online estimate into invoices: track approvals, take deposits and bill in stages with progress invoicing."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-estimates-to-invoices-korean.html",
@@ -1080,7 +1088,7 @@
         "en": "QuickBooks Online Bank Feeds Explained: How to Clear a Pile of Bank Transactions with Match, Add and Rules"
       },
       "excerpt": {
-        "ko": "QBO 은행 거래를 Match·Categorize·Exclude 중 무엇으로 처리할지 고르는 기준과, Rule로 반복 거래를 자동 분류하는 방법을 정리합니다.",
+        "ko": "QBO 은행 연결 뒤 거래를 Match·Categorize·Exclude 중 무엇으로 처리할지 고르는 기준과, Rule로 반복 거래를 자동 분류하는 법.",
         "en": "Connect bank feeds in QBO, choose Match, Categorize or Exclude for each line, and automate repeats with bank rules."
       },
       "url": {
@@ -1101,8 +1109,8 @@
         "en": "How to Record Treasury Bills and Money Market Funds in QuickBooks (Without Doubling Your Income)"
       },
       "excerpt": {
-        "ko": "QuickBooks에서 T-Bill을 원가와 이자로 나눠 기록하고, 롤오버·월별 대조·연말 1099-INT 대조까지 하는 방법입니다.",
-        "en": "Record T-bills in QuickBooks: split cost and interest, handle rollovers, tie out monthly and match 1099-INT."
+        "ko": "T-Bill·머니마켓 펀드를 QuickBooks에 기록하는 법: 원가와 이자 나누기, 롤오버, 월별 대조, 연말 1099-INT 대조까지.",
+        "en": "Record T-bills and money market funds in QuickBooks: split cost and interest, handle rollovers, tie out monthly and match 1099-INT."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-t-bill-money-market-recording-korean.html",
@@ -1137,6 +1145,7 @@
     },
     {
       "date": "2026-11-12",
+      "updated": "2026-12-23",
       "category": "accounting",
       "title": {
         "ko": "손익계산서 매출이 은행 입금과 안 맞을 때: 연말에 직접 하는 입금·매출 대조법",
@@ -1185,8 +1194,8 @@
         "en": "Stop Sharing Your QuickBooks Online Password: Set Up Users, Roles, Accountant Access and 2-Step Verification"
       },
       "excerpt": {
-        "ko": "QBO에 직원·회계사를 따로 초대하고 역할을 나눈 뒤, 2단계 인증과 Audit log로 장부를 지키는 방법을 단계별로 정리합니다.",
-        "en": "Invite staff and your accountant to QBO with the right roles, then protect sign-ins with 2-step verification."
+        "ko": "QBO 사용자 권한 설정: 직원·회계사를 따로 초대해 역할을 나누고, 2단계 인증과 Audit log로 장부를 지키는 방법.",
+        "en": "QBO users and roles: invite staff and your accountant with the right access, then protect sign-ins with 2-step verification."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-users-permissions-security-korean.html",
@@ -1206,8 +1215,8 @@
         "en": "How to Import Customers, Vendors and Products into QuickBooks Online from Excel Without Duplicates or Errors"
       },
       "excerpt": {
-        "ko": "고객·거래처·상품 목록을 엑셀로 QBO에 가져올 때 파일 정리, 1,000행 분할, 매핑, 검증까지 단계별로 정리했습니다.",
-        "en": "Clean, split, map and verify: a step-by-step guide to importing customer, vendor and product lists into QBO."
+        "ko": "QBO 고객·거래처·상품 목록을 엑셀로 가져오기: 파일 정리, 1,000행 분할, 매핑, 검증까지 단계별로 정리했습니다.",
+        "en": "Import customers, vendors and products into QBO from Excel: clean the file, split it, map the columns and verify the result."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-import-customers-vendors-products-korean.html",
@@ -1227,8 +1236,8 @@
         "en": "One Shareholder on Paper, Two People Doing the Work: How to Split S Corporation Profit Fairly (Free Excel)"
       },
       "excerpt": {
-        "ko": "K-1은 서류상 주주만 받는 S-corp에서 두 사람 몫의 차이와 급여로 메우는 금액을 엑셀로 계산합니다.",
-        "en": "When only one partner gets the K-1, measure the gap and the W-2 bonus that closes it, with a free Excel calculator."
+        "ko": "S-corp 이익 나누기: K-1은 서류상 주주만 받을 때 두 사람 몫의 차이와 급여로 메우는 금액을 엑셀로 계산합니다.",
+        "en": "S corp profit split when only one partner gets the K-1: measure the gap and the W-2 bonus that closes it, with a free Excel calculator."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/scorp-one-shareholder-two-partners-fair-split-korean.html",
@@ -1248,8 +1257,8 @@
         "en": "Am I a US Tax Resident? How to Count Your Days for the 183-Day Test (2026)"
       },
       "excerpt": {
-        "ko": "한국과 미국을 오가는 분을 위해 31일·183일 조건, 엑셀 수식, Form 8840·8843 예외와 마감일을 정리했습니다.",
-        "en": "Count your US days for the 2026 substantial presence test: 31-day and 183-day rules, exceptions and due dates."
+        "ko": "183일 실질 체류 테스트 일수 세는 법: 31일·183일 조건, 엑셀 수식, Form 8840·8843 예외와 마감일을 정리했습니다.",
+        "en": "Substantial presence test 2026: count your US days with the 31-day and 183-day rules, plus the exceptions and due dates."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/substantial-presence-test-korean.html",
@@ -1269,8 +1278,8 @@
         "en": "How to Clear Uncategorized Income, Expense and \"Ask My Accountant\" Before Year-End"
       },
       "excerpt": {
-        "ko": "Uncategorized 수입·비용·자산과 Ask My Accountant 잔액을 키워드 규칙, 사장님 질문지로 연말 전에 정리하는 법입니다.",
-        "en": "Clear Uncategorized Income, Expense, Asset and Ask My Accountant step by step before year-end, in Desktop or Online."
+        "ko": "QuickBooks 미분류 거래 정리: Uncategorized와 Ask My Accountant 잔액을 키워드 규칙과 사장님 질문지로 연말 전에 비우는 법.",
+        "en": "Clear Uncategorized Income, Expense, Asset and Ask My Accountant in QuickBooks before year-end, step by step for Desktop and Online."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-uncategorized-cleanup-korean.html",
@@ -1312,7 +1321,7 @@
       },
       "excerpt": {
         "ko": "은행 대사에 남은 오래된 미결제 수표를 삭제 없이 현재 기간 분개로 정리하고 미청구 재산 신고까지 챙기는 법입니다.",
-        "en": "Clear old uncleared checks from your bank reconciliation with one current-period entry and handle unclaimed property."
+        "en": "Clear old outstanding checks from your bank reconciliation with one current-period entry, and handle unclaimed property."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/old-uncleared-checks-cleanup-korean.html",
@@ -1332,8 +1341,8 @@
         "en": "QuickBooks Online Chart of Accounts Examples by Industry: Restaurant, Nail Salon, Dry Cleaner and Retail"
       },
       "excerpt": {
-        "ko": "식당·네일샵·세탁소·리테일별 계정 예시와 Schedule C 연결, QBO 입력 단계를 가상의 네일샵 예시로 정리했습니다.",
-        "en": "Sample charts of accounts for restaurants, nail salons, dry cleaners and retail, mapped to Schedule C and set up in QBO."
+        "ko": "QBO 업종별 Chart of Accounts 예시: 식당·네일샵·세탁소·리테일 계정과 Schedule C 연결, 입력 단계를 가상의 네일샵으로 정리.",
+        "en": "QuickBooks Online chart of accounts by industry: samples for restaurants, nail salons, dry cleaners and retail, mapped to Schedule C."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-chart-of-accounts-by-industry-korean.html",
@@ -1354,7 +1363,7 @@
       },
       "excerpt": {
         "ko": "대출 상환금을 원금과 이자로 나눠 QuickBooks에 기록하고, 연말에 대출 잔액을 은행 명세서와 맞추는 방법입니다.",
-        "en": "Split each loan payment into principal and interest in QuickBooks and tie the loan balance to the lender at year-end."
+        "en": "Record a loan payment in QuickBooks the right way: split it into principal and interest, then tie the balance to the lender at year-end."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-loan-principal-interest-korean.html",
@@ -1375,7 +1384,7 @@
       },
       "excerpt": {
         "ko": "목회자 주택수당 중 비과세 한도 계산법, 초과분 신고와 자영업세, 2027년분 지정 방법을 예시로 정리했습니다.",
-        "en": "How much of a minister housing allowance is tax-free, how to report the excess, and how to designate for 2027."
+        "en": "Minister housing allowance 2026: how much is tax-free, how to report the excess, and how to designate the allowance for 2027."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/minister-housing-allowance-korean.html",
@@ -1395,8 +1404,8 @@
         "en": "Starting QuickBooks Online Right: How to Set Up Opening Balances and Your Chart of Accounts"
       },
       "excerpt": {
-        "ko": "시작일 정하기, 계정과목 정리와 번호 체계, 은행·카드·대출·고정자산 기초 잔액 입력과 OBE 확인까지 예시로 정리했습니다.",
-        "en": "Pick a start date, clean up and number your chart of accounts, and enter opening balances that tie to statements."
+        "ko": "QBO 기초 잔액 입력: 시작일 정하기, 계정과목 번호 체계, 은행·카드·대출·고정자산 잔액과 OBE 확인까지 예시로 정리.",
+        "en": "QuickBooks opening balance setup in QBO: pick a start date, clean up and number your chart of accounts, and tie balances to statements."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/qbo-opening-balances-chart-of-accounts-setup-korean.html",
@@ -1416,8 +1425,8 @@
         "en": "Hiring Your Child in Your Family Business (2026): Payroll Tax Rules, Savings Math and Paperwork"
       },
       "excerpt": {
-        "ko": "자녀에게 사업체에서 급여를 줄 때 급여세가 면제되는 조건, 절세액 계산법, 필요한 W-2 서류를 2026년 기준으로 정리했습니다.",
-        "en": "2026 rules for paying your child from your business: payroll tax exemptions, savings math and W-2 paperwork."
+        "ko": "자녀 고용과 급여세: 가족 사업에서 자녀에게 급여를 줄 때 면제되는 조건, 절세액 계산법, 필요한 W-2 서류를 2026년 기준으로 정리.",
+        "en": "Hiring your child in 2026: when wages from your business are exempt from payroll tax, the savings math, and the W-2 paperwork to keep."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/hiring-your-child-payroll-korean.html",
@@ -1438,7 +1447,7 @@
       },
       "excerpt": {
         "ko": "식당·세탁소용 계정과목표를 QuickBooks Online에 세팅하고, 판매세·팁·카드 수수료를 나눠 은행 입금과 맞는 일일 마감을 하는 법.",
-        "en": "Set up a restaurant or dry cleaner chart of accounts in QuickBooks Online and run a daily close that ties to the bank."
+        "en": "Restaurant or dry cleaner setup in QuickBooks Online: a chart of accounts for each and a daily close that ties to the bank."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/restaurant-dry-cleaner-quickbooks-setup-korean.html",
@@ -1459,7 +1468,7 @@
       },
       "excerpt": {
         "ko": "교회·비영리 연말 기부금 영수증에 꼭 들어갈 내용과 $250·$75 기준, 교인 번호 하나로 영수증을 뽑는 엑셀 수식을 정리했습니다.",
-        "en": "What a giving statement must include, the $250 and $75 rules, and spreadsheet formulas to print one per donor."
+        "en": "Church giving statements: what each one must include, the $250 and $75 rules, and spreadsheet formulas to print one per donor."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/church-giving-statement-korean.html",
@@ -1521,8 +1530,8 @@
         "en": "Nanny Tax 2026: Do You Owe It, and How to Work Out the Schedule H and W-2 Numbers Yourself"
       },
       "excerpt": {
-        "ko": "2026년 $3,000·분기 $1,000 기준과 가족 예외로 대상 여부를 확인하고, Schedule H·W-2 숫자와 마감일을 정리합니다.",
-        "en": "The 2026 $3,000 and $1,000 tests, family exceptions, spreadsheet formulas, Schedule H and W-2 numbers and deadlines."
+        "ko": "내니 택스 대상인지 2026년 $3,000·분기 $1,000 기준과 가족 예외로 확인하고, Schedule H·W-2 숫자와 마감일을 정리합니다.",
+        "en": "Nanny tax 2026: the $3,000 and $1,000 tests, family exceptions, spreadsheet formulas, Schedule H and W-2 numbers and deadlines."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/nanny-tax-2026-korean.html",
@@ -1542,8 +1551,8 @@
         "en": "Business Meals and Holiday Party Deductions in 2026: What Is 50%, 100% and 0% Now"
       },
       "excerpt": {
-        "ko": "고객 식사 50%, 직원 연말 파티 100%, 2026년부터 사무실 간식은 0%. 기록 방법과 1년치 예시 계산.",
-        "en": "Client meals 50%, staff holiday parties 100%, and office snacks 0% starting 2026. Records and a worked example."
+        "ko": "업무 식사 경비 공제 2026: 고객 식사 50%, 직원 연말 파티 100%, 사무실 간식은 0%. 기록 방법과 1년치 예시 계산.",
+        "en": "Business meals deduction 2026: client meals 50%, staff holiday parties 100%, office snacks 0%. What to record, plus a worked example."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/business-meals-party-deduction-2026-korean.html",
@@ -1563,8 +1572,8 @@
         "en": "Car Loan Interest Deduction 2026: Who Qualifies and How to Calculate It (Up to $10,000)"
       },
       "excerpt": {
-        "ko": "미국 조립 새 차 대출 이자 연 최대 $10,000, 표준공제자도 가능. 일곱 가지 조건과 5단계 계산, 예시 4가지.",
-        "en": "Up to $10,000 a year for new, US-assembled vehicles, even with the standard deduction. Seven checks, five steps, four examples."
+        "ko": "자동차 대출 이자 공제: 미국에서 조립한 새 차면 연 최대 $10,000, 표준공제자도 가능. 일곱 가지 조건과 5단계 계산, 예시 4가지.",
+        "en": "Car loan interest deduction 2026: up to $10,000 a year for new, US-assembled vehicles, even with the standard deduction. Seven checks."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/car-loan-interest-deduction-2026-korean.html",
@@ -1584,8 +1593,8 @@
         "en": "2026 Charitable Deduction Rules: Will Your Donations Lower Your Taxes? (Standard vs. Itemized, Step by Step)"
       },
       "excerpt": {
-        "ko": "2026년부터 표준공제에 현금 기부 최대 $1,000(부부 $2,000) 추가, 항목별은 AGI 0.5% 초과분만. 두 합계 비교로 직접 계산합니다.",
-        "en": "New for 2026: up to $1,000 ($2,000 joint) for non-itemizers and a 0.5% AGI floor for itemizers. Compare two totals."
+        "ko": "기부금 공제 2026: 표준공제자는 현금 기부 최대 $1,000(부부 $2,000) 추가, 항목별 공제는 AGI 0.5% 초과분만. 두 합계로 비교합니다.",
+        "en": "Charitable deduction 2026: up to $1,000 ($2,000 joint) for non-itemizers and a 0.5% AGI floor for itemizers. Compare two totals."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/charitable-deduction-2026-korean-guide.html",
@@ -1605,8 +1614,8 @@
         "en": "Outside Payroll Showing Up Twice in QuickBooks? Fix It With a Payroll Clearing Account"
       },
       "excerpt": {
-        "ko": "급여대장은 분개 1건으로, 은행 출금은 모두 Payroll Clearing으로. 잔액이 0이면 끝입니다. Desktop·Online 단계별.",
-        "en": "Record the payroll register once, send every withdrawal to Payroll Clearing, and the balance hits zero."
+        "ko": "외부 급여 서비스를 쓸 때 급여대장은 분개 1건, 은행 출금은 모두 Payroll Clearing으로. 잔액이 0이면 끝입니다. Desktop·Online 단계별.",
+        "en": "Outside payroll in QuickBooks: record the register once, send every withdrawal to a Payroll Clearing account, and check that it hits zero."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-outside-payroll-clearing-korean.html",
@@ -1626,8 +1635,8 @@
         "en": "QuickBooks Online Basics for Beginners: 10 Things to Know Before You Start"
       },
       "excerpt": {
-        "ko": "요금제, 첫 설정, 화면 구조, 계정과목, 수입·지출 입력, 은행 연결, Reconcile, 3대 리포트까지 그림과 표로 자세히 정리했습니다.",
-        "en": "Plans, first settings, the home screen, chart of accounts, invoices and bills, bank feeds, reconciling and three key reports, step by step."
+        "ko": "QuickBooks Online 기초: 요금제, 첫 설정, 계정과목, 수입·지출 입력, 은행 연결, Reconcile, 3대 리포트까지 그림과 표로 정리.",
+        "en": "QuickBooks Online basics: plans, first settings, chart of accounts, invoices and bills, bank feeds, reconciling and three key reports."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-online-basics-korean.html",
@@ -1647,8 +1656,8 @@
         "en": "Two IRS Mileage Rates in One Year: How to Log and Calculate Your 2026 Business Mileage"
       },
       "excerpt": {
-        "ko": "2026년 IRS 업무용 마일리지 요율은 6월 30일까지 72.5센트, 7월 1일부터 76센트. 날짜별 요율 적용 수식과 표준 vs 실제 경비 비교.",
-        "en": "The 2026 IRS business rate is 72.5 cents through June 30 and 76 cents from July 1. Log trips, apply the right rate by date, compare actual costs."
+        "ko": "마일리지 운행 기록: 2026년 IRS 업무용 요율은 6월 30일까지 72.5센트, 7월 1일부터 76센트. 날짜별 요율 수식과 실제 경비 비교.",
+        "en": "2026 mileage log: the IRS business rate is 72.5 cents through June 30 and 76 cents from July 1. Apply rates by date and compare actual costs."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/2026-mileage-rate-log-korean.html",
@@ -1669,7 +1678,7 @@
       },
       "excerpt": {
         "ko": "은행 재연결 후 생긴 중복 거래와 맞지 않는 대사 차이를 내보내기 파일 두 개와 엑셀 수식으로 찾는 6단계. QuickBooks Online·Desktop 메뉴 포함.",
-        "en": "Find duplicate bank transactions and explain every reconciliation difference with two exports and Excel formulas. QuickBooks Online and Desktop steps."
+        "en": "Find QuickBooks duplicate transactions and explain every reconciliation difference with two exports and Excel formulas. Online and Desktop steps."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/duplicate-transactions-reconciliation-difference-korean.html",
@@ -1689,8 +1698,8 @@
         "en": "Dozens of Transactions in the Wrong Account? How to Reclassify Them in Bulk with One Checked Journal Entry"
       },
       "excerpt": {
-        "ko": "Uncategorized Expense·잘못된 계정의 거래를 엑셀 목록 하나로 점검하고, CSV(Online)·IIF(Desktop) 분개로 한 번에 옮기는 방법.",
-        "en": "Move dozens of miscoded transactions with one checked reclass journal entry: debit/credit rule, Excel formulas, CSV for Online and IIF for Desktop."
+        "ko": "재분류 분개 한 번으로 정리: Uncategorized·잘못된 계정 거래를 엑셀 목록으로 점검하고 CSV(Online)·IIF(Desktop)로 옮기는 법.",
+        "en": "Bulk reclassify transactions with one checked journal entry: debit/credit rule, Excel formulas, CSV for Online and IIF for Desktop."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/bulk-reclass-journal-entry-korean.html",
@@ -1711,7 +1720,7 @@
       },
       "excerpt": {
         "ko": "Undeposited Funds에 남은 오래된 결제를 경과일로 나누고, 은행 입금과 맞추고, 두 번 잡힌 매출을 찾아 정리하는 7단계.",
-        "en": "Age old payments, match them to bank deposits, catch double-counted income and clear the rest. Excel formulas included."
+        "en": "Undeposited Funds cleanup: age old payments, match them to bank deposits, catch double-counted income and clear the rest."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/undeposited-funds-cleanup-korean.html",
@@ -1725,14 +1734,15 @@
     },
     {
       "date": "2026-11-06",
+      "updated": "2026-12-17",
       "category": "quickbooks",
       "title": {
         "ko": "은행 CSV를 QuickBooks Desktop으로 가져오는 법: Chase·Bank of America·Wells Fargo·Amex 등 8개 은행 (무료 QBO 변환기)",
         "en": "How to Import Bank CSV Files into QuickBooks Desktop: Chase, Bank of America, Wells Fargo, Amex and More (Free CSV to QBO Converter)"
       },
       "excerpt": {
-        "ko": "Chase, Bank of America, Wells Fargo, Capital One, Citi, Amex, Discover, U.S. Bank의 CSV 형식, 무료 QBO 변환, 가져오기와 대사를 한 글에.",
-        "en": "One guide for Chase, Bank of America, Wells Fargo, Capital One, Citi, Amex, Discover and U.S. Bank: CSV layouts, free QBO conversion, import and reconcile."
+        "ko": "은행 CSV를 QuickBooks Desktop으로 가져오기: Chase·Bank of America·Amex 등 8개 은행 형식, 무료 QBO 변환, 대사까지.",
+        "en": "Import bank CSV files into QuickBooks Desktop: layouts for Chase, Bank of America, Wells Fargo, Amex and more, free QBO conversion, reconcile."
       },
       "url": {
         "en": "https://taxnpaypro.com/blog/bank-csv-to-qbo-quickbooks-desktop-guide.html",
@@ -1752,8 +1762,8 @@
         "en": "How to Clean Up Opening Balance Equity in QuickBooks: Find It, Fix It, Close It"
       },
       "excerpt": {
-        "ko": "대차대조표에 남은 OBE 잔액의 원인을 찾고, 잘못된 줄을 고치고, 정리 분개로 0으로 만드는 방법. Desktop·Online 단계별 안내.",
-        "en": "Why Opening Balance Equity still has a balance, how to fix wrong lines, and the journal entry to close it to equity. Desktop and Online steps."
+        "ko": "QuickBooks OBE 정리: 대차대조표에 남은 Opening Balance Equity 원인을 찾고 고친 뒤 정리 분개로 0으로 만드는 법 (Desktop·Online).",
+        "en": "Opening Balance Equity cleanup in QuickBooks: why a balance remains, how to fix wrong lines, and the journal entry that closes it."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-obe-jeongri.html",
@@ -1774,7 +1784,7 @@
       },
       "excerpt": {
         "ko": "연간 보험료·소프트웨어 같은 선급비용을 매달 상각하는 법. 엑셀 수식 4개, 월별 분개 1건, 잔액 대조까지 예시로 설명합니다.",
-        "en": "A simple way to amortize prepaid insurance and software each month: four spreadsheet formulas, one journal entry, and a balance tie-out."
+        "en": "Prepaid expense amortization in QuickBooks: four spreadsheet formulas, one monthly journal entry and a balance tie-out."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-prepaid-sanggak.html",
@@ -1788,14 +1798,15 @@
     },
     {
       "date": "2026-11-02",
+      "updated": "2026-12-23",
       "category": "qbo",
       "title": {
         "ko": "QuickBooks Desktop에서 Online으로: 한인 사장님을 위한 단계별 전환 가이드",
         "en": "Moving from QuickBooks Desktop to Online: A Step-by-Step Guide"
       },
       "excerpt": {
-        "ko": "Desktop 지원 종료 일정, 비용 비교, 넘어가는 것과 안 넘어가는 것, 전환 전 준비와 전환 후 확인까지 한 번에 정리했습니다.",
-        "en": "Desktop end-of-support dates, cost comparison, what carries over and what doesn't, and what to check before and after the move."
+        "ko": "QuickBooks Desktop에서 Online 전환: 지원 종료 일정, 비용 비교, 넘어가는 것과 안 넘어가는 것, 전환 전후 확인 사항.",
+        "en": "QuickBooks Desktop to Online: end-of-support dates, cost comparison, what carries over and what doesn't, and checks before and after."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/quickbooks-desktop-to-online-korean.html",
@@ -1815,8 +1826,8 @@
         "en": "Forming a US LLC as a Korean Nonresident: The Two Filings That Matter More Than Setup"
       },
       "excerpt": {
-        "ko": "설립 주 고르기, SSN 없이 EIN 받기, 매년 내야 하는 Form 5472, 송금 전 해외직접투자 신고까지 단계별로 정리했습니다.",
-        "en": "Choosing a state, getting an EIN without an SSN, the yearly Form 5472, and the Korean overseas investment report to file before you send money."
+        "ko": "비거주자 미국 LLC 설립: 주 고르기, SSN 없이 EIN 받기, 매년 내는 Form 5472, 송금 전 해외직접투자 신고까지 단계별로 정리.",
+        "en": "US LLC for nonresidents: choosing a state, an EIN without an SSN, the yearly Form 5472, and the Korean overseas investment report."
       },
       "url": {
         "ko": "https://taxnpaypro.com/blog/us-llc-korean-nonresident-korean.html",

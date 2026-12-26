@@ -54,6 +54,18 @@ const link = await page.evaluate(() => window.__clip);
 let after = ''; if (link) { await go(link.replace(/^https?:\/\/[^/]+/, '')); after = await page.$eval('#net', e => e.textContent) }
 t('paycheck: shared link reopens the same result', link && before === after, `${before} / ${after} / ${link}`);
 
+// 3b. layout: side-by-side fields line up on a phone, and each tab shows only the fields it uses
+const uneven = () => page.evaluate(() => [...document.querySelectorAll('.row2, .grid')].flatMap(g => { const b = [...g.children].map(c => ({ c: c.getBoundingClientRect(), f: c.querySelector('.in, .seg, input, select')?.getBoundingClientRect() })).filter(x => x.f && x.f.height); return b.slice(1).filter((x, i) => Math.abs(x.c.top - b[i].c.top) < 3 && Math.abs(x.f.bottom - b[i].f.bottom) > 4).map(() => g.textContent.trim().slice(0, 40)) }));
+for (const u of ['/paycheck/ca.html?lang=en', '/paycheck/ca.html?lang=en&mode=fp', '/payroll-cost.html?lang=en&st=NV']) for (const w of [320, 390]) {
+  await go(u, w); await page.evaluate(() => document.querySelectorAll('.grid details').forEach(d => d.open = true)); const bad = await uneven(); t(`fields line up ${u} ${w}px`, !bad.length, bad.join('|'));
+}
+for (const [m, ot, tip] of [['p', true, true], ['gu', false, false], ['bo', true, false], ['fp', false, false]]) {
+  await go('/paycheck.html?lang=en&st=NV', 390); await page.click(`#mode [data-m="${m}"]`);
+  const v = await page.evaluate(() => ['.otblock', '.tipblock'].map(q => document.querySelector(q).getBoundingClientRect().height > 0));
+  t(`paycheck tab ${m}: overtime and tips fields shown only when used`, v[0] === ot && v[1] === tip, v);
+}
+for (const tab of ['set', 'pos', 'rec', 'ret', 'je']) { await go('/nv-sales-tax.html?lang=en', 360); await page.click(`#tabs [data-t="${tab}"]`); t(`nv-sales-tax ${tab}: page does not scroll sideways at 360px`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); }
+
 // 4. payroll-cost: each state, hourly + salary, budget search
 for (const st of ['NV', 'CA', 'TX', 'WA', 'GA']) {
   await go(`/payroll-cost.html?lang=en&st=${st}`);

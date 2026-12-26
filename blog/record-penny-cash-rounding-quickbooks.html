@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Penny Rounding at the Register: How to Record the 5-Cent Difference in QuickBooks Without Changing Sales Tax · BIZLEX</title>
+<title>Penny Rounding: Record Cash Rounding in QuickBooks · BIZLEX</title>
 <meta name="description" content="Keep sales tax on the exact total, round only cash to 5¢, and book the difference in QuickBooks Online or Desktop.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -80,7 +83,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>The U.S. Treasury's <i>Penny Production Cessation FAQs</i> (dated December 23, 2025, and described as non-binding guidance) say the penny remains legal tender and that, when penny change is not available, a business <b>may</b> round the final amount of a <b>cash</b> transaction to the nearest five cents. It recommends rounding only cash payments, rounding only after all duties, fees and taxes are calculated, and keeping card, check and other non-cash payments exact to the cent. It points to symmetrical rounding (endings 1, 2, 6, 7 go down; 3, 4, 8, 9 go up) and asks businesses to round in a fair, consistent and transparent way.</p>
 <p>State revenue departments then addressed the sales tax side. These are the pages we opened; the summaries are ours, so read the page for your state before relying on it.</p>
 <table>
-<tr><th>State (document, date)</th><th>Sales tax point</th><th>Other detail</th></tr>
+<tr><th class="ms">State (document, date)</th><th class="ms">Sales tax point</th><th class="ms">Other detail</th></tr>
 <tr><td>Georgia (Policy Bulletin SUT <span class="nw">2025-02</span>, <span class="nw">12/05/2025</span>)</td><td>Tax is due on the price before any rounding</td><td>Cash transactions only; adjustment should never exceed 4 pennies</td></tr>
 <tr><td>South Carolina (Information Letter #<span class="nw">26-6</span>, <span class="nw">01/22/2026</span>)</td><td>Tax stays the amount calculated before rounding</td><td>Does not endorse a particular rounding method</td></tr>
 <tr><td>North Carolina (Sales and Use Tax Directive <span class="nw">SD-26-1</span>, <span class="nw">01/22/2026</span>)</td><td>Rounding cash after tax does not affect tax due</td><td>Cash only; a retailer that rounds must keep records of the rounding</td></tr>
@@ -113,7 +116,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>Rounding limit check</b> (K2): <code><span class="nb">=IF(ABS(D2)&gt;C2*0.02,</span><wbr><span class="nb">"CHECK",</span><wbr><span class="nb">"OK")</span></code> — C2 is the number of cash sales; use 0.04 for always-down or always-up</li>
 </ul>
 <table>
-<tr><th>Day (sample)</th><th>Exact cash sales</th><th># cash sales</th><th>POS rounding</th><th>Over/short</th><th>Check</th></tr>
+<tr><th>Day (sample)</th><th class="r">Exact cash sales</th><th class="c"># cash sales</th><th class="r">POS rounding</th><th class="r">Over/short</th><th class="mw">Check</th></tr>
 <tr><td>12/01</td><td class="r">$612.37</td><td class="c">48</td><td class="r">+$0.06</td><td class="r">$0.00</td><td>OK</td></tr>
 <tr><td>12/03</td><td class="r">$703.42</td><td class="c">55</td><td class="r">+$0.08</td><td class="r">−$0.50</td><td>OK</td></tr>
 <tr><td>12/09</td><td class="r">$641.84</td><td class="c">50</td><td class="r">−$0.09</td><td class="r">−$1.20</td><td>CHECK: shortage ≥ $1.00 alert</td></tr>
@@ -132,7 +135,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>At month end, post one journal entry</b> with <b>+ Create &gt; Journal entry</b>, then <b>Save and close</b>. Check it with <b>Reports</b> &gt; the <b>Journal</b> report.</li>
 </ol>
 <table>
-<tr><th>Account (Maple Corner sample month)</th><th>Debit</th><th>Credit</th></tr>
+<tr><th class="ms">Account (Maple Corner sample month)</th><th>Debit</th><th>Credit</th></tr>
 <tr><td>Cash Over/Short</td><td class="r">$1.45</td><td></td></tr>
 <tr><td>Cash Rounding</td><td></td><td class="r">$0.34</td></tr>
 <tr><td>Daily Sales Clearing</td><td></td><td class="r">$1.11</td></tr>
@@ -177,7 +180,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/create-journal-entry-quickbooks-desktop-windows/L3UuQaxmb_US_en_US">Intuit — Create a journal entry in QuickBooks Desktop for Windows or Mac</a> — 확인일 <span class="nw">2026-12-09</span></li>
 </ul>
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/cash-rounding-recorder/Cash_Rounding_Recorder_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Cash_Rounding_Recorder_2026_EN.xlsx · 27 KB</small></li><li><a href="/downloads/cash-rounding-recorder/Cash_Rounding_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Cash_Rounding_Guide_2026_EN.pdf · 103 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section></div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

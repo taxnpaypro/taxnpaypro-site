@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2026년 근로장려세제(EITC), 자영업자도 직접 계산해 보는 방법 · BIZLEX</title>
+<title>2026 근로장려세제(EITC) 계산법 · BIZLEX</title>
 <meta name="description" content="IRS 공식 수치로 2026년 EITC 자격과 예상 금액을 자영업자도 직접 계산하는 방법을 정리합니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -79,7 +82,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>2026년 EITC 핵심 숫자</h2>
 <p>EITC 금액은 매년 바뀝니다. 2026 과세연도 수치는 Revenue Procedure <span class="nw">2025-32</span>의 4.06절에 있습니다. 공제액은 자격 요건을 갖춘 자녀 수와 신고 형태에 따라 달라집니다.</p>
 <table>
-<tr class="hd"><th>자격 <span class="nw">자녀 수</span></th><th>0명</th><th>1명</th><th>2명</th><th>3명 이상</th></tr>
+<tr class="hd"><th class="mf">자격 <span class="nw">자녀 수</span></th><th class="c">0명</th><th class="c">1명</th><th class="c">2명</th><th class="c">3명 이상</th></tr>
 <tr><td>근로소득 기준 (공제가 <span class="nw">더 이상</span> 늘지 않는 금액)</td><td class="c">$8,680</td><td class="c">$13,020</td><td class="c">$18,290</td><td class="c">$18,290</td></tr>
 <tr><td>최대 공제액</td><td class="c">$664</td><td class="c">$4,427</td><td class="c">$7,316</td><td class="c">$8,231</td></tr>
 <tr><td>감소 시작 (단독·세대주·부부 개별·적격 생존 배우자)</td><td class="c">$10,860</td><td class="c">$23,890</td><td class="c">$23,890</td><td class="c">$23,890</td></tr>
@@ -111,7 +114,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>예시 세 가지 (예시 값)</h2>
 <table>
-<tr class="hd"><th>예시 (2026년)</th><th>근로소득</th><th>증가 구간 공제</th><th>감소액</th><th>예상 공제</th></tr>
+<tr class="hd"><th class="mf">예시 (2026년)</th><th class="c">근로소득</th><th class="c">증가 구간 공제</th><th class="c mw">감소액</th><th class="c">예상 공제</th></tr>
 <tr><td>A. 한부모, 자녀 1명, 직장 급여</td><td class="c">$28,000</td><td class="c">$4,427</td><td class="c">15.98% × $4,110 = $657</td><td class="c"><b>$3,770</b></td></tr>
 <tr><td>B. 부부 합산, 자녀 2명, 급여 $22,000 + 부업 $18,000</td><td class="c">$40,000</td><td class="c">$7,316</td><td class="c">21.06% × $8,840 = $1,862</td><td class="c"><b>$5,454</b></td></tr>
 <tr><td>C. 자영업, 자녀 없음, 30세</td><td class="c">$12,500</td><td class="c">$664</td><td class="c">7.65% × $1,640 = $125</td><td class="c"><b>$539</b></td></tr>
@@ -162,7 +165,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.irs.gov/taxtopics/tc601">IRS Topic No. 601, Earned Income Credit</a> — 확인일 <span class="nw">2026-11-22</span></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Estimator_2026_2027_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>EITC_Estimator_2026_2027_EN_KR.xlsx · 28 KB</small></li><li><a href="/downloads/eitc-estimator-2026-2027/EITC_Guide_2026_2027_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>EITC_Guide_2026_2027_EN_KR.pdf · 357 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법 · BIZLEX</title>
-<meta name="description" content="QBO에서 부분 결제, 할인, Credit memo, 환불, 초과 입금, 대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.">
+<title>QBO 부분 결제·할인·환불·크레딧 처리법 · BIZLEX</title>
+<meta name="description" content="QBO 부분 결제·할인·크레딧(Credit memo)·환불·초과 입금·대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법">
-<meta property="og:description" content="QBO에서 부분 결제, 할인, Credit memo, 환불, 초과 입금, 대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.">
+<meta property="og:description" content="QBO 부분 결제·할인·크레딧(Credit memo)·환불·초과 입금·대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.">
 <meta property="og:url" content="https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html">
 <meta property="article:published_time" content="2026-11-15">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taxnpaypro.com/img/og/qbo-invoices-payments-refunds-credits-korean.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법", "description": "QBO에서 부분 결제, 할인, Credit memo, 환불, 초과 입금, 대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.", "inLanguage": "ko", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "author": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}, "publisher": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}, "mainEntityOfPage": "https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html", "articleSection": "QuickBooks Online", "image": "https://taxnpaypro.com/img/og/qbo-invoices-payments-refunds-credits-korean.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법", "description": "QBO 부분 결제·할인·크레딧(Credit memo)·환불·초과 입금·대손을 어떤 거래로 기록해야 A/R이 맞는지 단계별로 정리합니다.", "inLanguage": "ko", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "author": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}, "publisher": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}, "mainEntityOfPage": "https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html", "articleSection": "QuickBooks Online", "image": "https://taxnpaypro.com/img/og/qbo-invoices-payments-refunds-credits-korean.png"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BIZLEX", "item": "https://taxnpaypro.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://taxnpaypro.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "인보이스부터 입금까지: 부분 결제·할인·환불·크레딧, QBO에서 꼬이지 않게 처리하는 법", "item": "https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html"}]}</script>
 <link rel="canonical" href="https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html">
 <link rel="alternate" hreflang="ko" href="https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits-korean.html"><link rel="alternate" hreflang="en" href="https://taxnpaypro.com/blog/qbo-invoices-payments-refunds-credits.html">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -80,7 +83,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>Intuit 도움말에 따르면 인보이스를 기록하면 고객이 갚아야 할 금액이 생기고, 아직 받지 못한 인보이스는 대차대조표의 <span class="nw">외상매출금(A/R)에</span> 쌓입니다. 고객이 돈을 보내면 <b>Receive payment</b>로 해당 인보이스에 입금을 연결해야 A/R이 줄어듭니다. 인보이스를 만들어 놓고 입금은 은행 피드에서 "매출"로 따로 추가하면, 매출이 두 번 잡히고 인보이스는 계속 미수로 남습니다.</p>
 <figure><img src="img/2026-11-15_QBO_Invoices_Payments_Credits/Fig01_Invoice_Payment_Flow_KR.png" alt="인보이스 작성, 발송, Receive payment, 은행 거래 확인으로 이어지는 흐름과 할인·크레딧·환불·못 받는 돈 네 가지 예외 상황을 정리한 흐름도" width="1200" height="500" /><figcaption>그림 1. 인보이스에서 입금까지의 기본 흐름과 예외 상황 (이해를 돕기 위한 그림, 실제 화면 아님)</figcaption></figure>
 <p>금액이 바뀌는 상황마다 쓰는 거래가 다릅니다. 아래 표를 먼저 보고 본문을 읽으면 이해가 빠릅니다.</p>
-<table><thead><tr><th>상황</th><th>사용하는 거래</th><th>장부 효과 (요약)</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">상황</th><th class="ms">사용하는 거래</th><th class="ms">장부 효과 (요약)</th></tr></thead><tbody>
 <tr><td>고객에게 청구</td><td><b>Invoice</b></td><td>매출 ↑, A/R ↑</td></tr>
 <tr><td>고객이 전액 또는 일부를 보냄</td><td><b>Receive payment</b></td><td>A/R ↓, 입금 계정 ↑</td></tr>
 <tr><td>인보이스 금액 자체를 <span class="nw">깎아 줌</span></td><td>인보이스의 <b>Discount</b> 칸</td><td>청구 금액 ↓ (처음부터 할인 반영)</td></tr>
@@ -112,7 +115,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>Intuit 안내에 따르면 인보이스 작성 중에 할인 칸을 끄면 계정 설정에서도 함께 꺼집니다.</p>
 <h3>할인 방식 비교</h3>
-<table><thead><tr><th>방식</th><th>입력 방법</th><th><span class="nw">이럴 때</span> 적합</th><th><span class="nw">주의할 점</span></th></tr></thead><tbody>
+<table><thead><tr><th class="mw">방식</th><th class="mw">입력 방법</th><th class="mw"><span class="nw">이럴 때</span> 적합</th><th class="mw"><span class="nw">주의할 점</span></th></tr></thead><tbody>
 <tr><td>정률 할인 (%)</td><td>Discount 칸에서 % <span class="nw">선택 후</span> 비율 입력</td><td>"전체 5% 할인" 같은 일괄 할인</td><td>판매세 계산 순서를 확인</td></tr>
 <tr><td>정액 할인 ($)</td><td>Discount 칸에서 $ <span class="nw">선택 후</span> 금액 입력</td><td>"이번 건 $100 할인"</td><td>—</td></tr>
 <tr><td>할인 품목 (음수 줄)</td><td>할인용 상품·서비스를 만들고 단가를 음수로 입력</td><td>특정 프로모션 이름을 남기고 <span class="nw">싶을 때</span></td><td>Intuit <span class="nw">안내상 이</span> 방식은 정액만 가능하며 % <span class="nw">입력은 안</span> 됨</td></tr>
@@ -134,7 +137,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p><b>팁</b> &nbsp; Deposit to 계정은 실제 은행에 돈이 들어간 방식과 맞춰야 합니다. 여러 고객의 수표를 한 번에 묶어 입금하는 경우의 처리와 정리 방법은 <a href="undeposited-funds-cleanup-korean.html">Undeposited Funds 정리하기</a>에서 자세히 다룹니다. 이후 은행 피드에 입금이 뜨면 새로 Add하지 말고 기존 기록과 Match합니다(<a href="qbo-bank-feeds-match-add-rules-korean.html">QBO 은행 연결 완전 정리</a> 참고).</p>
 <h2>5. 크레딧: Credit memo와 Delayed credit의 차이</h2>
 <p>고객에게 돈을 돌려주지는 않지만 받을 금액을 줄여 줘야 할 때 크레딧을 씁니다. Intuit 도움말은 두 가지를 다음과 같이 구분합니다.</p>
-<table><thead><tr><th>구분</th><th>Credit memo</th><th>Delayed credit</th></tr></thead><tbody>
+<table><thead><tr><th>구분</th><th class="ms">Credit memo</th><th class="ms">Delayed credit</th></tr></thead><tbody>
 <tr><td><span class="nw">쓰는 때</span></td><td>지금 고객 잔액을 바로 <span class="nw">줄일 때</span></td><td>나중 <span class="nw">청구에서 빼</span> <span class="nw">주기로 할</span> 때</td></tr>
 <tr><td>현재 잔액</td><td>바로 줄어듦</td><td>그대로 유지</td></tr>
 <tr><td>적용 방법</td><td>인보이스에 전부 또는 일부 적용, Receive payment에서도 적용 가능</td><td>다음 인보이스 <span class="nw">작성 시</span> <span class="nw">줄 항목으로</span> 추가</td></tr>
@@ -186,7 +189,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p><b>주의</b> &nbsp; Intuit 안내는 <span class="nw">발생주의(accrual)로</span> 장부를 쓰는 경우 이런 대손이 일정 조건에서 공제될 수 있다고 설명하면서, 처리 전에 회계사와 상의할 것을 권합니다. 현금주의 장부라면 애초에 매출로 신고되지 않은 금액일 수 있으므로 처리 방법이 달라질 수 있습니다. 반드시 회계사와 먼저 확인하십시오.</p>
 <h2>9. 따라 해 보기: 한 인보이스에 부분 결제·크레딧·초과 입금이 모두 생긴 경우</h2>
 <p>가상의 케이터링 업체 "한빛 케이터링"이 고객 "Maple Office Group"에게 11월 1일 행사 케이터링을 청구했습니다. 판매세는 예시를 단순하게 하려고 생략했습니다.</p>
-<table><thead><tr><th>항목</th><th>수량</th><th>단가</th><th>금액 (예시 값 / Sample values)</th></tr></thead><tbody>
+<table><thead><tr><th class="mw">항목</th><th>수량</th><th>단가</th><th class="mw">금액 (예시 값 / Sample values)</th></tr></thead><tbody>
 <tr><td>점심 케이터링 (1인)</td><td>40</td><td>$55.00</td><td>$2,200.00</td></tr>
 <tr><td>배달·세팅비</td><td>1</td><td>$200.00</td><td>$200.00</td></tr>
 <tr><td>소계</td><td></td><td></td><td>$2,400.00</td></tr>
@@ -249,7 +252,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customer-refunds-credits/write-bad-debt-quickbooks-online/L88pSKtr9_US_en_US">Intuit QuickBooks 도움말: How to write off bad debt in QuickBooks Online</a></li>
 </ul>
 </div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

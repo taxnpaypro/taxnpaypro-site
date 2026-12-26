@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "2026년부터 도박 손실은 90%까지만, 상금 한도 안에서 공제됩니다. 계산 공식과 예시 3가지, W-2G 기본을 정리했습니다.",
-    "en": "From 2026 only 90% of gambling losses are deductible, capped at winnings. Formulas, 3 examples and W-2G basics."
+    "en": "Gambling losses and the 90% rule: from 2026 only 90% is deductible, capped at winnings. Formulas, 3 examples and W-2G basics."
   },
   "downloads": {
     "kit": "gambling-winnings-losses-log-2026",
@@ -23,5 +23,13 @@
       "Gambling_Tax_Guide_2026_EN_KR.pdf",
       "Gambling_Winnings_Losses_Log_2026_EN_KR.xlsx"
     ]
+  },
+  "seoTitle": {
+    "ko": "2026 도박 손실 공제: 90% 규칙 계산",
+    "en": "Gambling Losses 2026: How the 90% Rule Works"
+  },
+  "keyword": {
+    "ko": "도박 손실 공제 90%",
+    "en": "gambling losses 90% rule"
   }
 }

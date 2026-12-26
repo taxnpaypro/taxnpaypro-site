@@ -10,8 +10,8 @@
     "en": "2027 Minimum Wage Increase: How to Calculate What It Will Really Cost Your Small Business"
   },
   "excerpt": {
-    "ko": "2027년 1월 최저임금 인상분을 초과근무·급여세·팁 직원·월급제 기준까지 넣어 직원별로 직접 계산하는 5단계.",
-    "en": "A 5-step way to price your 2027 minimum wage raise, including overtime, payroll tax, tipped and salaried staff."
+    "ko": "2027 최저임금 인상으로 늘어나는 인건비를 초과근무·급여세·팁 직원·월급제까지 넣어 직원별로 계산하는 5단계.",
+    "en": "2027 minimum wage payroll cost in 5 steps: price the raise with overtime, payroll tax, tipped and salaried staff included."
   },
   "downloads": {
     "kit": "minimum-wage-raise-planner-2027",
@@ -23,5 +23,13 @@
       "Minimum_Wage_Raise_Planner_2027_EN_KR.xlsx",
       "Minimum_Wage_Raise_Guide_2027_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "2027년 최저임금 인상, 인건비 계산법",
+    "en": "2027 Minimum Wage Increase: Calculate Your Payroll Cost"
+  },
+  "keyword": {
+    "ko": "2027 최저임금 인건비",
+    "en": "2027 minimum wage payroll cost"
   }
 }

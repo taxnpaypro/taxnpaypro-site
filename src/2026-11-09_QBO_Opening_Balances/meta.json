@@ -10,11 +10,16 @@
     "en": "Starting QuickBooks Online Right: How to Set Up Opening Balances and Your Chart of Accounts"
   },
   "excerpt": {
-    "ko": "시작일 정하기, 계정과목 정리와 번호 체계, 은행·카드·대출·고정자산 기초 잔액 입력과 OBE 확인까지 예시로 정리했습니다.",
-    "en": "Pick a start date, clean up and number your chart of accounts, and enter opening balances that tie to statements."
+    "ko": "QBO 기초 잔액 입력: 시작일 정하기, 계정과목 번호 체계, 은행·카드·대출·고정자산 잔액과 OBE 확인까지 예시로 정리.",
+    "en": "QuickBooks opening balance setup in QBO: pick a start date, clean up and number your chart of accounts, and tie balances to statements."
   },
   "series_no": 1,
   "seoTitle": {
-    "en": "QBO Opening Balances & Chart of Accounts Setup"
+    "ko": "QBO 기초 잔액과 Chart of Accounts 세팅",
+    "en": "QuickBooks Opening Balance and Chart of Accounts Setup"
+  },
+  "keyword": {
+    "ko": "QBO 기초 잔액",
+    "en": "quickbooks opening balance"
   }
 }

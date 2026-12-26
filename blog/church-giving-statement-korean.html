@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>교회·비영리 연말 기부금 영수증, IRS 요건과 엑셀로 직접 만드는 법 · BIZLEX</title>
+<title>교회 연말 기부금 영수증 IRS 요건 · BIZLEX</title>
 <meta name="description" content="교회·비영리 연말 기부금 영수증에 꼭 들어갈 내용과 $250·$75 기준, 교인 번호 하나로 영수증을 뽑는 엑셀 수식을 정리했습니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -77,7 +80,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>2026년이 특히 중요한 이유: 2026년 귀속분부터는 표준공제를 받는 사람도 자격 있는 단체에 낸 현금 기부를 최대 $1,000(부부 공동신고 <span class="nw">$2,000)까지</span> 공제받을 수 있습니다. 그동안 영수증을 찾지 않던 교인들도 이번에는 요청할 가능성이 높으니, 2027년 1월에는 요청이 늘어난다고 보고 준비하세요.</p>
 <h2><span class="nw">영수증(서면</span> <span class="nw">확인서)에</span> 꼭 들어가야 할 내용</h2>
 <p>기부자는 <b>한 번에 $250 이상</b> 낸 기부에 대해 단체의 서면 확인서가 없으면 공제를 받을 수 없습니다. IRS가 정한 필수 내용은 다음과 같습니다.</p>
-<div><table><thead><tr><th>필수 항목</th><th>적는 내용</th><th>예시</th></tr></thead><tbody><tr><td>단체 이름</td><td>등록된 법적 이름</td><td>Example Community Church</td></tr><tr><td>현금 기부 금액</td><td>합계 또는 날짜별 건별 금액</td><td>$5,200 (52건)</td></tr><tr><td>물품 기부</td><td>설명만, <b>금액은 적지 않음</b></td><td>“책 2상자”</td></tr><tr><td>재화·용역 제공 여부</td><td>없었다는 문구, 또는 설명과 선의의 추정 가치</td><td>만찬 가치 $60</td></tr><tr><td>종교 단체</td><td>무형의 종교적 혜택만 제공했다는 <span class="nw">문구(해당</span> 시)</td><td>교회 기본 문구</td></tr></tbody></table></div><p class="fine">표 1. 서면 확인서 필수 <span class="nw">내용(IRS</span> Pub. 1771). 예시 값은 설명용입니다.</p>
+<div><table><thead><tr><th class="ms">필수 항목</th><th class="ms">적는 내용</th><th class="ms">예시</th></tr></thead><tbody><tr><td>단체 이름</td><td>등록된 법적 이름</td><td>Example Community Church</td></tr><tr><td>현금 기부 금액</td><td>합계 또는 날짜별 건별 금액</td><td>$5,200 (52건)</td></tr><tr><td>물품 기부</td><td>설명만, <b>금액은 적지 않음</b></td><td>“책 2상자”</td></tr><tr><td>재화·용역 제공 여부</td><td>없었다는 문구, 또는 설명과 선의의 추정 가치</td><td>만찬 가치 $60</td></tr><tr><td>종교 단체</td><td>무형의 종교적 혜택만 제공했다는 <span class="nw">문구(해당</span> 시)</td><td>교회 기본 문구</td></tr></tbody></table></div><p class="fine">표 1. 서면 확인서 필수 <span class="nw">내용(IRS</span> Pub. 1771). 예시 값은 설명용입니다.</p>
 <p>많이 헷갈리는 두 가지가 있습니다. 첫째, $250 기준은 <b>건별</b>이며 합산하지 않습니다. 매주 $100씩 1년에 $5,200을 냈더라도 건별로는 $250 미만입니다. 다만 기부자는 모든 현금 기부에 대해 은행 기록이나 단체의 서면 기록을 갖고 있어야 공제를 받을 수 있으므로, 모든 헌금이 나오는 연말 영수증이 서로에게 가장 편합니다. 둘째, 확인서는 <b><span class="nw">제때(contempora</span>neous)</b> 받아야 합니다. 기부자가 세금 신고를 하는 날과 신고 <span class="nw">기한(연장</span> 포함) 중 빠른 날까지 받아야 하므로 대부분 1월에 보냅니다.</p>
 <p>정해진 IRS 양식은 없습니다. 편지, 엽서, 이메일, 컴퓨터로 만든 영수증 모두 가능하고, 1년 치를 영수증 한 장으로 정리해도 됩니다. <span class="nw">사회보장번호(SSN)는</span> 필요 없으니 영수증에 넣지 마세요.</p>
 <figure><img src="img/2026-11-03_Church_Giving_Statements/Fig01_Gift_Wording_Flow_KR.png" alt="헌금 한 건에 물품 설명, 대가성 고지, 서면 확인서 중 무엇이 필요한지 판단하는 흐름도" width="1200" height="760" /><figcaption>그림 1. 헌금 건별 판단 순서.</figcaption></figure>
@@ -112,7 +115,7 @@ I  공제 가능액: =MAX(0, <span class="nw">E2-F2</span>)</pre>
 입금 일치:      =SUM(Gifts!E:E) - [회계 프로그램의 연간 헌금 수입 합계]
 연도 밖 날짜:   =COUNTIFS(Gifts!A:A, &quot;&lt;<span class="nw">1/1/2026</span>&quot;) + COUNTIFS(Gifts!A:A, &quot;&gt;<span class="nw">12/31/2026</span>&quot;)</pre>
 <p>가장 중요한 것은 입금 일치입니다. 헌금 기록 합계가 회계 프로그램에 기록된 그해 헌금 수입과 다르면, 영수증을 보내기 전에 차이를 먼저 찾아야 합니다.</p>
-<div><table><thead><tr><th>교인</th><th>헌금</th><th>합계</th><th><span class="nw">가장 큰</span> 1회</th><th>$250 확인서</th></tr></thead><tbody><tr><td>1001 (예시)</td><td>매주 수표 52건 + 온라인 1건</td><td>$5,500</td><td>$300</td><td>필수 ($300 건)</td></tr><tr><td>1002 (예시)</td><td>매월 현금 12건 + 만찬</td><td>$1,350</td><td>$150</td><td>권장, 만찬은 고지 필요</td></tr><tr><td>1003 (예시)</td><td><span class="nw">옷 기부</span></td><td>설명만</td><td>해당 없음</td><td>물품 설명, 금액 없음</td></tr></tbody></table></div><p class="fine">표 3. 예시 교인 세 분의 Donors 탭 결과.</p>
+<div><table><thead><tr><th>교인</th><th class="mw">헌금</th><th>합계</th><th><span class="nw">가장 큰</span> 1회</th><th class="mw">$250 확인서</th></tr></thead><tbody><tr><td>1001 (예시)</td><td>매주 수표 52건 + 온라인 1건</td><td>$5,500</td><td>$300</td><td>필수 ($300 건)</td></tr><tr><td>1002 (예시)</td><td>매월 현금 12건 + 만찬</td><td>$1,350</td><td>$150</td><td>권장, 만찬은 고지 필요</td></tr><tr><td>1003 (예시)</td><td><span class="nw">옷 기부</span></td><td>설명만</td><td>해당 없음</td><td>물품 설명, 금액 없음</td></tr></tbody></table></div><p class="fine">표 3. 예시 교인 세 분의 Donors 탭 결과.</p>
 <h2>언제 보내나: 간단한 일정</h2>
 <figure><img src="img/2026-11-03_Church_Giving_Statements/Fig03_Statement_Timeline_KR.png" alt="2026년 12월 31일부터 2027년 4월 15일까지 영수증 준비와 발송 일정" width="1200" height="473" /><figcaption>그림 3. 단계별로 끝낼 시기.</figcaption></figure>
 <h2>기부 영수증을 쓸모없게 만드는 실수</h2>
@@ -133,7 +136,7 @@ I  공제 가능액: =MAX(0, <span class="nw">E2-F2</span>)</pre>
 <h2>출처</h2>
 <ul><li><a href="https://www.irs.gov/pub/irs-pdf/p1771.pdf">IRS Publication 1771, Charitable Contributions: Substantiation and Disclosure Requirements</a></li><li><a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments">IRS: Charitable contributions, written acknowledgments</a></li><li><a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions">IRS: Charitable contributions, quid pro quo contributions</a></li><li><a href="https://www.irs.gov/charities-non-profits/substantiating-charitable-contributions">IRS: Substantiating charitable contributions</a></li><li><a href="https://www.irs.gov/pub/irs-pdf/p6196.pdf">IRS Publication 6196, Charitable Contribution Deduction Tips for Non-Itemizers</a></li></ul>
 </div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

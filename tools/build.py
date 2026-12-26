@@ -7,7 +7,8 @@ Each post lives in src/<YYYY-MM-DD>_<Slug>/ with:
   meta.json  {"date","category" (accounting|tax|payroll|quickbooks|qbo),
               "slug":{"ko","en"}, "title":{"ko","en"}, "excerpt":{"ko","en"}}
              optional "seoTitle":{"ko","en"} = shorter <title> for search results (the H1 keeps "title"),
-             optional "updated": "YYYY-MM-DD" = dateModified in the Article JSON-LD
+             optional "updated": "YYYY-MM-DD" = dateModified in the Article JSON-LD, the "Updated" date on the page and lastmod in the sitemap
+             optional "keyword":{"ko","en"} = the post's main search keyword (not shown; checked by tools/check_keywords.py)
 Run:  python3 tools/build.py
       writes blog/<slug>.html, blog/img/, blog/index.html (blog list),
       index.html (homepage, from data/home_template.html) and site.json
@@ -74,6 +75,7 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main th,main td{{over
 .post table{{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}}
 .post caption{{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}}
 .post th{{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}}
+.post th.r{{text-align:right}} .post th.c{{text-align:center}} @media(max-width:600px){{.post th.mw{{min-width:5.4em}} .post th.mf{{min-width:7.8em}}}} @media(max-width:350px){{.post th.ms{{min-width:5.4em}}}}
 .post td{{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}}
 .post tr.hd td{{background:#1F3A5F;color:#fff;font-weight:700}}
 .post .r{{text-align:right;font-variant-numeric:tabular-nums}} .post .c{{text-align:center}} .post .nw{{white-space:nowrap}}
@@ -96,6 +98,8 @@ main table{{display:block;max-width:100%;overflow-x:auto}} main th,main td{{over
 .ref{{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}}
 .ref b{{color:#1F3A5F}} .ref span{{color:var(--muted);flex:1 1 260px}} .ref a{{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}}
 .ref small{{flex-basis:100%;font-size:12.5px;color:var(--muted)}}
+.memo{{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}}
+.memo b{{display:block;color:#1F3A5F;margin-bottom:6px}} .memo p{{margin:0 0 8px}} .memo small{{display:block;font-size:12.5px;color:var(--muted)}} .memo small a{{color:inherit}}
 .back{{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}}
 .back a{{color:#1F3A5F;font-weight:700;text-decoration:none}} .back a.pv{{float:right;font-weight:400;font-size:14px;color:#5A6573}} .back a.pv+a.pv{{margin-right:14px}}
 :focus-visible{{outline:3px solid #14202E;outline-offset:2px}}
@@ -148,6 +152,40 @@ def file_label(name, lang):
     if 'sample' in n: return '예시 데이터가 채워진 Excel' if ko else 'Excel workbook with sample data'
     if 'blank' in n: return '빈 Excel 양식' if ko else 'Blank Excel workbook'
     return 'Excel 계산 도구 (.xlsx)' if ko else 'Excel workbook (.xlsx)'
+
+def table_columns(body):
+    """Header cells take the alignment of the figures under them; long text columns in tables of
+    3+ columns get a minimum width on phones (classes mw, mf for the first column, ms for 3 columns on very small phones), so words do not stack up in thin columns."""
+    def one(m):
+        t = m.group(0)
+        if re.search(r'(col|row)span', t): return t
+        rows = re.findall(r'<tr\b[^>]*>.*?</tr>', t, re.S)
+        grid = [re.findall(r'<(t[hd])\b([^>]*)>(.*?)</\1>', r, re.S) for r in rows]
+        n = len(grid[0]) if grid else 0
+        if len(grid) < 2 or n < 2 or any(len(g) != n for g in grid) or any(c[0] != 'th' for c in grid[0]): return t
+        cls = lambda a: (re.search(r'class="([^"]*)"', a) or [0, ''])[1].split()
+        text = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip()
+        out = []
+        for i, (tag, attrs, inner) in enumerate(grid[0]):
+            c = cls(attrs); al = {next((x for x in cls(g[i][1]) if x in ('r', 'c')), '') for g in grid[1:]}
+            if len(al) == 1:
+                c = [x for x in c if x not in ('r', 'c')] + ([a for a in al if a])
+            wide = max((sum(2 if ord(ch) > 0x1100 else 1 for ch in text(g[i][2])) for g in grid if ' ' in text(g[i][2])), default=0)
+            if wide >= 17 and n >= 3: c.append('ms' if n == 3 else 'mf' if n >= 5 and i == 0 else 'mw')
+            rest = re.sub(r'\s*class="[^"]*"', '', attrs)
+            out.append('<th%s%s>%s</th>' % (rest, ' class="%s"' % ' '.join(c) if c else '', inner))
+        head = re.match(r'<tr\b[^>]*>', rows[0]).group(0)
+        return t.replace(rows[0], head + ''.join(out) + '</tr>', 1)
+    return re.sub(r'<table\b.*?</table>', one, body, flags=re.S)
+
+def field_note(m, lang):
+    """optional "fieldNote":{"ko":[paragraphs],"en":[paragraphs],"src":[{"t":{"ko","en"},"u":url}]} = short practitioner note, shown as a gray box before Sources"""
+    fnote = m.get('fieldNote')
+    if not fnote: return ''
+    ko = lang == 'ko'
+    paras = ''.join('<p>%s</p>' % html.escape(x) for x in fnote[lang])
+    srcs = ', '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(x['u'], quote=True), html.escape(x['t'][lang])) for x in fnote.get('src', []))
+    return '<aside class="memo"><b>%s</b>%s%s</aside>' % ('현장 메모' if ko else 'Field note', paras, ('<small>%s %s</small>' % ('근거:' if ko else 'Source:', srcs)) if srcs else '')
 
 def kit_boxes(m, lang, folder, errors, qb=False):
     """meta.json "downloads": {"kit": "<folder under /downloads>", "ko": [files], "en": [files]}
@@ -317,6 +355,12 @@ def main():
             seohead = seo_head(lang, title, m['excerpt'][lang], url, img, m['date'], m.get('updated', m['date']), CAT[m['category']][0 if lang == 'ko' else 1])
             o = 'en' if lang == 'ko' else 'ko'
             ktop, kbox = kit_boxes(m, lang, folder, errors, qb='QuickBooks' in body)
+            body = table_columns(body)
+            memo = field_note(m, lang)
+            if memo:
+                # field note goes before the Sources heading, after the article text
+                src_h = [x.start() for x in re.finditer(r'<h2\b[^>]*>\s*(Sources|출처)\s*</h2>', body)]
+                body = body[:src_h[-1]] + memo + body[src_h[-1]:] if src_h else body + memo
             if kbox:
                 # put the download box before the Sources heading so readers see it before the reference list
                 src_h = [x.start() for x in re.finditer(r'<h2\b[^>]*>\s*(Sources|출처)\s*</h2>', body)]
@@ -332,13 +376,13 @@ def main():
             page = PAGE.format(commonhead=COMMON_HEAD, header=site_header(lang, sl['ko'], sl['en']), refbox=refbox, lang=lang, title=html.escape(title), title_h1=NW_RE.sub(lambda x: '<span class="nw">%s</span>' % x.group(0), html.escape(title)), seotitle=html.escape(seotitle), seohead=seohead, body=ktop + body, desc=html.escape(m['excerpt'][lang], quote=True), slug=m['slug'][lang], oslug=m['slug'][o], olang=o,
                                convh='무료 은행 CSV → QBO 변환기' if lang == 'ko' else 'Free bank CSV to QBO converter',
                                convt='은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.' if lang == 'ko' else 'Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.',
-                               convb='변환기 열기' if lang == 'ko' else 'Open the converter', date=m['date'], cat=CAT[m['category']][0 if lang == 'ko' else 1],
+                               convb='CSV → QBO 변환기 열기' if lang == 'ko' else 'Open the CSV to QBO converter', date=m['date'] + ((' · 수정 ' if lang == 'ko' else ' · Updated ') + m['updated'] if m.get('updated') else ''), cat=CAT[m['category']][0 if lang == 'ko' else 1],
                                backtxt='← 블로그 글 목록' if lang == 'ko' else '← All articles', privtxt='개인정보처리방침' if lang == 'ko' else 'Privacy', termstxt='이용약관·면책' if lang == 'ko' else 'Terms', edtxt='편집·검증 정책' if lang == 'ko' else 'Editorial policy', contxt='문의' if lang == 'ko' else 'Contact')
             open(os.path.join(B, m['slug'][lang] + '.html'), 'w', encoding='utf-8').write(page)
         imgdir = os.path.join(B, 'img', folder); os.makedirs(imgdir, exist_ok=True)
         for f in os.listdir(d):
             if f.endswith('.png'): shutil.copy(os.path.join(d, f), os.path.join(imgdir, f))
-        posts.append({'date': m['date'], 'category': m['category'], 'title': m['title'], 'excerpt': m['excerpt'],
+        posts.append({'date': m['date'], **({'updated': m['updated']} if m.get('updated') else {}), 'category': m['category'], 'title': m['title'], 'excerpt': m['excerpt'],
                       'url': {k: 'https://%s/blog/%s.html' % (DOMAIN, v) for k, v in m['slug'].items()},
                       'previewUrl': {k: 'blog/%s.html' % v for k, v in m['slug'].items()}, 'freeKit': bool(m.get('downloads'))})
     if og_image.HAVE_PIL: og_image.prune(og_keep)
@@ -368,7 +412,7 @@ def main():
     body{word-break:keep-all;overflow-wrap:break-word}
     .wrap{max-width:980px;margin:0 auto}
     .wrap{padding:40px max(16px,env(safe-area-inset-left,0px)) 64px}
-    h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
+    h1,h2.h1{font-weight:800;font-size:clamp(30px,4.6vw,44px);margin:0 0 8px}
     .sub{color:#556170;margin:0 0 14px}
     .intro{color:#14202E;margin:0 0 12px;line-height:1.7;max-width:760px}
     .start{margin:0 0 28px;line-height:2;font-size:15px}.start b{margin-right:6px}.start a{color:#8A6512;text-decoration:underline;text-underline-offset:3px}
@@ -391,7 +435,7 @@ def main():
     <div class="gh-lang" role="group" aria-label="Language"><button type="button" id="lk" aria-pressed="true">한국어</button><button type="button" id="le" aria-pressed="false">English</button></div></div></header>
     <main class="wrap">
     <section id="ko"><h1>BIZLEX 블로그</h1><p class="sub">회계·세무·급여·QuickBooks(Desktop·Online)를 쉬운 한국어로.</p><p class="intro">미국에서 사업하는 사장님과 장부 담당자가 실제로 자주 막히는 일을 다룹니다: 은행 거래 정리와 대조, 판매세·급여세 신고 준비, QuickBooks Desktop과 Online 사용법, 비거주자의 미국 법인 신고. 글마다 참고한 공식 자료를 출처로 함께 적습니다.</p><p class="start"><b>처음이라면</b> <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초</a> · <a href="us-llc-korean-nonresident-korean.html">비거주자 미국 LLC 안내</a> · <a href="/payroll-cost">직원 인건비 계산기</a> · <a href="/nv-sales-tax">NV 판매세 계산기</a> · <a href="/csv-to-qbo">은행 CSV→QBO 변환기</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
-    <section id="en" hidden><h1>BIZLEX Blog</h1><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
+    <section id="en" hidden><h2 class="h1">BIZLEX Blog</h2><p class="sub">Accounting, tax, payroll and QuickBooks Desktop and Online in plain English.</p><p class="intro">Practical guides for small business owners and bookkeepers in the US: cleaning up and reconciling bank transactions, preparing sales tax and payroll tax filings, working in QuickBooks Desktop and Online, and the US filings a foreign-owned company needs. Each guide lists the official sources it relies on.</p><p class="start"><b>New here?</b> <a href="quickbooks-online-basics-for-beginners.html">QuickBooks Online basics</a> · <a href="us-llc-for-korean-nonresidents.html">US LLC for nonresidents</a> · <a href="/payroll-cost">Payroll cost calculator</a> · <a href="/nv-sales-tax">NV sales tax calculator</a> · <a href="/csv-to-qbo">Bank CSV to QBO converter</a></p><div class="tabs">%s</div><div class="list">%s</div></section>
     <footer><p>© 2026 BIZLEX, INC. · taxnpaypro.com · <a href="/privacy.html" style="color:inherit">개인정보처리방침 · Privacy</a> · <a href="/terms.html" style="color:inherit">이용약관·면책 · Terms</a> · <a href="/editorial-policy.html" style="color:inherit">편집 정책 · Editorial policy</a> · <a href="/contact.html" style="color:inherit">문의 · Contact</a></p><p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a fee through referral links; articles are not endorsed by Intuit. Articles are general information, not tax, legal or accounting advice.</p></footer>
     </main>
     <script>
@@ -423,7 +467,7 @@ def main():
     # sitemap.xml + robots.txt for Google Search Console
     urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/en/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17'), ('https://%s/about.html' % DOMAIN, '2026-12-20'), ('https://%s/contact.html' % DOMAIN, '2026-12-20'), ('https://%s/editorial-policy.html' % DOMAIN, '2026-12-20'), ('https://%s/tools.html' % DOMAIN, '2026-12-20')]
     for p in posts:
-        for lang in ('ko', 'en'): urls.append((p['url'][lang], p['date']))
+        for lang in ('ko', 'en'): urls.append((p['url'][lang], p.get('updated', p['date'])))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (html.escape(u), d) for u, d in urls) + '</urlset>\n'
     open(os.path.join(R, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

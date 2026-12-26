@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "대출 상환금을 원금과 이자로 나눠 QuickBooks에 기록하고, 연말에 대출 잔액을 은행 명세서와 맞추는 방법입니다.",
-    "en": "Split each loan payment into principal and interest in QuickBooks and tie the loan balance to the lender at year-end."
+    "en": "Record a loan payment in QuickBooks the right way: split it into principal and interest, then tie the balance to the lender at year-end."
   },
   "downloads": {
     "kit": "loan-payment-splitter",
@@ -25,6 +25,11 @@
     ]
   },
   "seoTitle": {
-    "en": "Split Loan Payments into Principal and Interest"
+    "ko": "대출 상환금 원금·이자 나누는 법",
+    "en": "Record a Loan Payment in QuickBooks: Principal & Interest"
+  },
+  "keyword": {
+    "ko": "대출 원금 이자",
+    "en": "quickbooks loan payment"
   }
 }

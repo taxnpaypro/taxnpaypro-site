@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Paying Korean Vendors in Won but Booking Only Dollars? Multicurrency Setup and Exchange Differences in QuickBooks Online · BIZLEX</title>
+<title>QuickBooks Online Multicurrency for Korean Won Vendors · BIZLEX</title>
 <meta name="description" content="How to record KRW bills and Korea wires with QBO Multicurrency, exchange gains and losses, revaluation, and FBAR basics.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -78,7 +81,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>1. First decide: do you really need Multicurrency?</h2>
 <p>Multicurrency cannot be turned off once it is on. According to Intuit, after you turn it on you cannot turn it off or change your home currency. So the first step is to confirm that you actually need to keep foreign-currency amounts in your books, not just that the feature looks convenient.</p>
 <table>
-<thead><tr><th>Situation (example)</th><th>Need for Multicurrency</th><th>Typical way to record</th></tr></thead>
+<thead><tr><th class="ms">Situation (example)</th><th class="ms">Need for Multicurrency</th><th class="ms">Typical way to record</th></tr></thead>
 <tbody>
 <tr><td>Korean vendor bills in USD; you wire USD from a US account</td><td>Usually not needed</td><td>Record a USD bill or expense</td></tr>
 <tr><td>Korean vendor bills in KRW; you pay later (on account)</td><td>Worth considering</td><td>KRW vendor + KRW bill → enter rate when paying</td></tr>
@@ -102,7 +105,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>3. Set up KRW vendors and accounts</h2>
 <p>With Multicurrency, each vendor, customer, bank account and credit card account is assigned a single currency. Intuit says that once an account has a transaction posted to it, you can no longer change its currency, and to change a vendor's currency you make the existing vendor inactive and create a new one with the new currency. Income and expense accounts always use your home currency (USD).</p>
 <table>
-<thead><tr><th>Item</th><th>Sample values / <span class="nw">예시 값</span></th><th>Note</th></tr></thead>
+<thead><tr><th class="ms">Item</th><th class="ms">Sample values / <span class="nw">예시 값</span></th><th class="ms">Note</th></tr></thead>
 <tbody>
 <tr><td>KRW vendor</td><td>Seoul Pack Supply (KRW) – fictional company</td><td>Adding the currency to the name keeps it clear</td></tr>
 <tr><td>Same company, USD vendor</td><td>Seoul Pack Supply (USD)</td><td>Different currency = separate vendor</td></tr>
@@ -123,7 +126,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>Worked example (Sample values / 예시 값)</h3>
 <p>Maru Kitchen, a fictional Korean restaurant in Las Vegas, buys food containers on account from Seoul Pack Supply for ₩1,350,000.</p>
 <table>
-<thead><tr><th>Step</th><th>KRW</th><th>Rate (KRW per USD, sample)</th><th>USD</th></tr></thead>
+<thead><tr><th class="mw">Step</th><th>KRW</th><th class="mw">Rate (KRW per USD, sample)</th><th>USD</th></tr></thead>
 <tbody>
 <tr><td>Bill date</td><td>₩1,350,000</td><td>1,350</td><td>$1,000.00</td></tr>
 <tr><td>Payment date</td><td>₩1,350,000</td><td>1,380</td><td>$978.26</td></tr>
@@ -145,7 +148,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>6. Korea ↔ US transfers and tax items to confirm</h2>
 <p>If an owner sends money from a personal Korean account to the US business account, don't classify the deposit as sales just because it appears in the bank feed; check what it is first. Such money is generally recorded according to its nature, for example as an owner's investment or a loan from the owner, and which one applies depends on the facts, so confirm with your accountant. See <a href="qbo-owner-draw-personal-expenses.html">Owner Draws and Business Expenses Paid Personally</a> for the general approach. If the business holds a KRW account and moves money to or from a USD account, use <b>+ New → Transfer</b> and enter the from and to accounts, the amount and the exchange rate.</p>
 <table>
-<thead><tr><th>Item to confirm</th><th>What official guidance says</th><th>Source</th></tr></thead>
+<thead><tr><th class="ms">Item to confirm</th><th class="ms">What official guidance says</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td>Reporting currency</td><td>Amounts on a US tax return must be expressed in US dollars</td><td>IRS</td></tr>
 <tr><td>IRS official rate</td><td>The IRS has no official exchange rate; it generally accepts any posted rate used consistently</td><td>IRS</td></tr>
@@ -200,7 +203,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates">IRS: Foreign currency and currency exchange rates</a> — 확인일 <span class="nw">2026-11-23</span></li>
 </ul>
 </div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

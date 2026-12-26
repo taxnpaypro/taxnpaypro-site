@@ -12,5 +12,13 @@
   "excerpt": {
     "ko": "SSN·ITIN이 없는 한국 거주자가 Form SS-4로 EIN을 받는 방법, 걸리는 기간, CP575·147C를 정리합니다.",
     "en": "How non-US LLC owners get an EIN with Form SS-4 without an SSN or ITIN, timing, and CP575 vs. 147C letters."
+  },
+  "seoTitle": {
+    "ko": "비거주자 EIN 신청법 (SSN·ITIN 없이)",
+    "en": "EIN for Nonresidents Without an SSN or ITIN (Form SS-4)"
+  },
+  "keyword": {
+    "ko": "비거주자 EIN 신청",
+    "en": "ein for nonresident"
   }
 }

@@ -10,8 +10,8 @@
     "en": "How to Clear Uncategorized Income, Expense and \"Ask My Accountant\" Before Year-End"
   },
   "excerpt": {
-    "ko": "Uncategorized 수입·비용·자산과 Ask My Accountant 잔액을 키워드 규칙, 사장님 질문지로 연말 전에 정리하는 법입니다.",
-    "en": "Clear Uncategorized Income, Expense, Asset and Ask My Accountant step by step before year-end, in Desktop or Online."
+    "ko": "QuickBooks 미분류 거래 정리: Uncategorized와 Ask My Accountant 잔액을 키워드 규칙과 사장님 질문지로 연말 전에 비우는 법.",
+    "en": "Clear Uncategorized Income, Expense, Asset and Ask My Accountant in QuickBooks before year-end, step by step for Desktop and Online."
   },
   "downloads": {
     "kit": "uncategorized-cleanup-kit",
@@ -25,7 +25,11 @@
     ]
   },
   "seoTitle": {
-    "en": "Clear Uncategorized & Ask My Accountant",
-    "ko": "QuickBooks 미분류 거래 연말 정리법"
+    "ko": "QuickBooks 미분류 거래 연말 정리법",
+    "en": "Clear Uncategorized and Ask My Accountant in QuickBooks"
+  },
+  "keyword": {
+    "ko": "QuickBooks 미분류 거래",
+    "en": "uncategorized quickbooks"
   }
 }

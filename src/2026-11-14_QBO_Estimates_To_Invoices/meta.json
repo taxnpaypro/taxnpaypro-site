@@ -11,7 +11,15 @@
   },
   "excerpt": {
     "ko": "QBO 견적서를 만들어 승인받고, 착수금과 단계별 청구(Progress Invoicing)를 거쳐 인보이스로 바꾸는 흐름을 정리합니다.",
-    "en": "Send QBO estimates, track approvals, take deposits and bill in stages with progress invoicing, linked to one estimate."
+    "en": "Turn a QuickBooks Online estimate into invoices: track approvals, take deposits and bill in stages with progress invoicing."
   },
-  "series_no": 6
+  "series_no": 6,
+  "seoTitle": {
+    "ko": "QBO 견적서에서 인보이스로: 착수금·단계 청구",
+    "en": "QuickBooks Online Estimates to Invoices and Progress Billing"
+  },
+  "keyword": {
+    "ko": "QBO 견적서 인보이스",
+    "en": "quickbooks online estimate to invoice"
+  }
 }

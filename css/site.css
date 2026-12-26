@@ -36,3 +36,5 @@ button,input,select,textarea{font-family:inherit}
   .gh-nav{order:3;width:100%;gap:0 22px}
 }
 @media print{.gh-nav,.gh-lang{display:none}}
+/* very narrow phones: long formulas may wrap instead of widening the page */
+@media(max-width:380px){.post span.nb{white-space:pre-wrap}}

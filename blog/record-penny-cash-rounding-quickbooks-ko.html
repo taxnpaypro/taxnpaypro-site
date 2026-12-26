@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>페니 없이 5센트로 맞춘 현금 거스름돈, QuickBooks에는 어떻게 넣을까 (판매세는 그대로) · BIZLEX</title>
+<title>현금 5센트 반올림 QuickBooks 기록법 · BIZLEX</title>
 <meta name="description" content="현금만 5센트로 반올림할 때 판매세는 그대로 두고 그 차액을 QuickBooks Online·Desktop에 따로 기록하는 방법입니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -80,7 +83,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>미국 재무부의 <i>Penny Production Cessation FAQs</i>(2025년 12월 23일, 구속력 없는 <span class="nw">안내)는</span> 페니가 계속 법정통화라고 밝히고, 페니 거스름돈이 없을 때 사업자는 <b>현금</b> 거래의 최종 금액을 가까운 5센트로 반올림<b>할 수 있다</b>고 설명합니다. 반올림은 현금 결제에만, 관세·수수료·세금을 모두 계산한 뒤에 하고, 카드·수표 등 현금이 아닌 결제는 센트 단위 그대로 두라고 권합니다. 또 대칭 <span class="nw">반올림(끝자리</span> 1·2·6·7은 내림, 3·4·8·9는 <span class="nw">올림)을</span> 소개하며 공정하고 일관되고 투명하게 하라고 합니다.</p>
 <p>판매세 부분은 각 주 세무국이 따로 안내했습니다. 아래는 직접 열어 본 자료를 저희 말로 요약한 것이니, 본인 주 자료는 꼭 원문으로 확인하세요.</p>
 <table>
-<tr><th>주 (문서, 날짜)</th><th>판매세</th><th>기타</th></tr>
+<tr><th class="ms">주 (문서, 날짜)</th><th class="ms">판매세</th><th class="ms">기타</th></tr>
 <tr><td>조지아 (SUT <span class="nw">2025-02</span>, <span class="nw">2025-12-05</span>)</td><td><span class="nw">반올림 전</span> 가격 기준으로 과세</td><td>현금 거래만, 조정액은 4센트를 <span class="nw">넘으면 안</span> 됨</td></tr>
 <tr><td>사우스캐롤라이나 (IL #<span class="nw">26-6</span>, <span class="nw">2026-01-22</span>)</td><td>세금은 <span class="nw">반올림 전</span> 계산한 금액 그대로</td><td>특정 반올림 방식을 지정하지 않음</td></tr>
 <tr><td>노스캐롤라이나 (<span class="nw">SD-26-1</span>, <span class="nw">2026-01-22</span>)</td><td>세금 <span class="nw">계산 후</span> 현금 반올림은 납부 세액에 영향 없음</td><td>현금만, 반올림 기록 보관 의무</td></tr>
@@ -113,7 +116,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>반올림 한도 점검</b> (K2): <code><span class="nb">=IF(ABS(D2)&gt;C2*0.02,</span><wbr><span class="nb">"CHECK",</span><wbr><span class="nb">"OK")</span></code> — C2는 현금 건수, 항상 내림·올림이면 0.04</li>
 </ul>
 <table>
-<tr><th>날짜 (예시)</th><th>정확한 현금매출</th><th>현금 건수</th><th>POS 반올림</th><th>과부족</th><th>점검</th></tr>
+<tr><th>날짜 (예시)</th><th class="r">정확한 현금매출</th><th class="c">현금 건수</th><th class="r">POS 반올림</th><th class="r">과부족</th><th class="mw">점검</th></tr>
 <tr><td>12/01</td><td class="r">$612.37</td><td class="c">48</td><td class="r">+$0.06</td><td class="r">$0.00</td><td>OK</td></tr>
 <tr><td>12/03</td><td class="r">$703.42</td><td class="c">55</td><td class="r">+$0.08</td><td class="r">−$0.50</td><td>OK</td></tr>
 <tr><td>12/09</td><td class="r">$641.84</td><td class="c">50</td><td class="r">−$0.09</td><td class="r">−$1.20</td><td>CHECK: 부족액 $1.00 경고 이상</td></tr>
@@ -132,7 +135,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>월말에 분개 한 건</b>을 <b>+ Create &gt; Journal entry</b>로 입력하고 <b>Save and close</b>. <b>Reports</b>에서 <b>Journal</b> 보고서로 확인합니다.</li>
 </ol>
 <table>
-<tr><th>계정 (메이플 코너 예시 월)</th><th>차변</th><th>대변</th></tr>
+<tr><th class="ms">계정 (메이플 코너 예시 월)</th><th>차변</th><th>대변</th></tr>
 <tr><td>Cash Over/Short</td><td class="r">$1.45</td><td></td></tr>
 <tr><td>Cash Rounding</td><td></td><td class="r">$0.34</td></tr>
 <tr><td>Daily Sales Clearing (정산 계정)</td><td></td><td class="r">$1.11</td></tr>
@@ -177,7 +180,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/journal-entries/create-journal-entry-quickbooks-desktop-windows/L3UuQaxmb_US_en_US">Intuit — Create a journal entry in QuickBooks Desktop for Windows or Mac</a> — 확인일 <span class="nw">2026-12-09</span></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/cash-rounding-recorder/Cash_Rounding_Recorder_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Cash_Rounding_Recorder_2026_EN_KR.xlsx · 33 KB</small></li><li><a href="/downloads/cash-rounding-recorder/Cash_Rounding_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Cash_Rounding_Guide_2026_EN_KR.pdf · 568 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요. QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

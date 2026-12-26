@@ -10,8 +10,16 @@
     "en": "Still Keeping a Shoebox of Receipts? Snap, Upload and Match Receipts to Transactions in QuickBooks Online"
   },
   "excerpt": {
-    "ko": "QBO Receipts로 영수증을 촬영·업로드·이메일 전달하고, 은행 거래에 Match하거나 새 지출로 기록하는 법과 IRS 보관 기준을 정리합니다.",
-    "en": "Snap, upload or email receipts into QBO, match them to bank transactions, and keep records the way the IRS expects."
+    "ko": "QBO 모바일 앱으로 영수증을 촬영·업로드·이메일 전달하고, 은행 거래에 Match하거나 새 지출로 기록하는 법과 IRS 보관 기준.",
+    "en": "QuickBooks Online receipts with the mobile app: snap, upload or email them, match to bank transactions and keep records for the IRS."
   },
-  "series_no": 9
+  "series_no": 9,
+  "seoTitle": {
+    "ko": "QBO 모바일 앱 영수증 찍어 연결하기",
+    "en": "QuickBooks Online Receipt Capture With the Mobile App"
+  },
+  "keyword": {
+    "ko": "QBO 영수증 모바일 앱",
+    "en": "quickbooks online receipts mobile app"
+  }
 }

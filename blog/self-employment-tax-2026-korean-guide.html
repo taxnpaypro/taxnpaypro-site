@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2026년 자영업세(SE Tax) 직접 계산하는 법: W-2 직장과 부업이 함께 있을 때 · BIZLEX</title>
+<title>2026 자영업세(SE Tax) 계산: W-2와 부업 · BIZLEX</title>
 <meta name="description" content="순이익에서 자영업세를 계산하는 순서와 W-2 임금이 있을 때 사회보장 한도, 분기 예정세 준비법을 정리합니다.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BIZLEX">
@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -64,6 +65,8 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
 .back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
 .back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
 :focus-visible{outline:3px solid #14202E;outline-offset:2px}
@@ -78,7 +81,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>1분 요약: 기본 규칙</h2>
 <p>IRS는 사회보장세 <strong>12.4%</strong>와 메디케어세 <strong>2.9%</strong>를 안내하며, 합치면 <strong>15.3%</strong>입니다. 일반적으로 자영업 순소득의 <strong>92.35%</strong>에 적용되고, 그 순소득이 <strong>$400 이상</strong>이면 보통 내야 합니다. 사회보장세 부분은 해마다 정해지는 과세 상한까지만 붙는데, 이 상한은 <span class="nw">W-2</span> 임금과 자영업 소득을 <strong>합쳐서</strong> 봅니다. 메디케어 부분은 상한이 없습니다.</p>
 <table>
-<tr><th>항목</th><th class="r">2026</th><th class="r">2027</th></tr>
+<tr><th class="ms">항목</th><th class="r">2026</th><th class="r">2027</th></tr>
 <tr><td>사회보장세 과세 상한 (<span class="nw">W-2</span> + 자영업 합산)</td><td class="r">$184,500</td><td class="r">$192,300</td></tr>
 <tr><td>사회보장 부분 / 메디케어 부분</td><td class="r">12.4% / 2.9%</td><td class="r">12.4% / 2.9%</td></tr>
 <tr><td><span class="nw">순이익 중</span> 계산에 넣는 비율</td><td class="r">92.35%</td><td class="r">92.35%</td></tr>
@@ -111,7 +114,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>예시 3가지 (예시 값, 2026년)</h2>
 <table>
-<tr><th>예시</th><th class="r">부업 + <span class="nw">W-2</span></th><th class="r">전업 프리랜서</th><th class="r">고소득 + <span class="nw">W-2</span></th></tr>
+<tr><th class="mw">예시</th><th class="r">부업 + <span class="nw">W-2</span></th><th class="r">전업 프리랜서</th><th class="r">고소득 + <span class="nw">W-2</span></th></tr>
 <tr><td>신고 유형</td><td class="r">미혼</td><td class="r">부부 공동</td><td class="r">미혼</td></tr>
 <tr><td>순이익</td><td class="r">$30,000</td><td class="r">$120,000</td><td class="r">$150,000</td></tr>
 <tr><td><span class="nw">W-2</span> 임금 (사회보장·메디케어)</td><td class="r">$60,000</td><td class="r">없음</td><td class="r">$120,000</td></tr>
@@ -175,7 +178,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html">SSA 2027 COLA Fact Sheet</a> — 확인일 <span class="nw">2026-11-24</span></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/self-employment-tax-calculator-2026-2027/SE_Tax_Calculator_2026_2027_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>SE_Tax_Calculator_2026_2027_EN_KR.xlsx · 21 KB</small></li><li><a href="/downloads/self-employment-tax-calculator-2026-2027/SE_Tax_Guide_2026_2027_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>SE_Tax_Guide_2026_2027_EN_KR.pdf · 414 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

@@ -11,7 +11,7 @@
   },
   "excerpt": {
     "ko": "급여에서 공제한 건강보험료와 보험사 납부액을 맞춰 QuickBooks 부채 계정을 0으로 정리하는 법입니다.",
-    "en": "Tie payroll health insurance deductions to insurer payments so the QuickBooks liability account zeroes out."
+    "en": "Health insurance payable in QuickBooks: tie payroll deductions to insurer payments so the liability account zeroes out."
   },
   "downloads": {
     "kit": "health-insurance-premium-tie-out-2026",
@@ -23,5 +23,13 @@
       "Health_Insurance_Premium_Tie_Out_2026_EN_KR.xlsx",
       "Health_Insurance_Premium_Guide_2026_EN_KR.pdf"
     ]
+  },
+  "seoTitle": {
+    "ko": "QuickBooks 건강보험 부채 계정 맞추는 법",
+    "en": "Health Insurance Payable Not Zero in QuickBooks? Fix It"
+  },
+  "keyword": {
+    "ko": "QuickBooks 건강보험 부채 계정",
+    "en": "health insurance payable quickbooks"
   }
 }
