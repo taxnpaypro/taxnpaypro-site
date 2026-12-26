@@ -457,13 +457,16 @@ def main():
     # latest posts as plain HTML links so crawlers see them without running the script (the script redraws this list)
     assert home.count('__HOME_POSTS__') == 1
     hp = ''.join('<a class="post" href="%s" target="_top"><span class="pd">%s</span><div><h3>%s</h3><p>%s</p></div><span class="pc">%s</span></a>' % (
-        html.escape(p['url']['ko']), p['date'], html.escape(p['title']['ko']), html.escape(p['excerpt']['ko']), html.escape(CATN[p['category']]['ko'])) for p in posts[:6])
-    open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(home.replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp))
+        html.escape(p['url']['ko']), p['date'], html.escape(p['title']['ko']), html.escape(p['excerpt']['ko']), html.escape(CATN[p['category']]['ko'])) for p in posts[3:6])
+    # the three newest go under the hero (plain links too); the blog section below starts at the fourth
+    assert home.count('__HOME_LATEST__') == 1
+    latest = lambda l: ''.join('<li><a href="%s" target="_top"><span>%s</span><b>%s</b></a></li>' % (html.escape(p['url'][l]), p['date'], html.escape(p['title'][l])) for p in posts[:3])
+    open(os.path.join(R, 'index.html'), 'w', encoding='utf-8').write(home.replace('__HOME_LATEST__', latest('ko')).replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp))
     # English home at /en/: same page with the English text already in place (data-en), so search engines index it
     hp_en = ''.join('<a class="post" href="%s" target="_top"><span class="pd">%s</span><div><h3>%s</h3><p>%s</p></div><span class="pc">%s</span></a>' % (
-        html.escape(p['url']['en']), p['date'], html.escape(p['title']['en']), html.escape(p['excerpt']['en']), html.escape(CATN[p['category']]['en'])) for p in posts[:6])
+        html.escape(p['url']['en']), p['date'], html.escape(p['title']['en']), html.escape(p['excerpt']['en']), html.escape(CATN[p['category']]['en'])) for p in posts[3:6])
     os.makedirs(os.path.join(R, 'en'), exist_ok=True)
-    open(os.path.join(R, 'en', 'index.html'), 'w', encoding='utf-8').write(english_home(home.replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp_en)))
+    open(os.path.join(R, 'en', 'index.html'), 'w', encoding='utf-8').write(english_home(home.replace('__HOME_LATEST__', latest('en')).replace('__FALLBACK__', fb).replace('__HOME_POSTS__', hp_en)))
     # sitemap.xml + robots.txt for Google Search Console
     urls = [('https://%s/' % DOMAIN, site['updated']), ('https://%s/en/' % DOMAIN, site['updated']), ('https://%s/csv-to-qbo' % DOMAIN, site['updated']), ('https://%s/nv-sales-tax' % DOMAIN, site['updated']), ('https://%s/payroll-cost' % DOMAIN, site['updated']), ('https://%s/paycheck' % DOMAIN, '2026-12-17')] + [('https://%s/%s/%s' % (DOMAIN, d, c), '2026-12-17') for d in ('payroll', 'paycheck') for c in ('nv', 'ca', 'tx', 'wa', 'ga')] + [ ('https://%s/blog/' % DOMAIN, site['updated']), ('https://%s/privacy.html' % DOMAIN, '2026-12-17'), ('https://%s/terms.html' % DOMAIN, '2026-12-17'), ('https://%s/about.html' % DOMAIN, '2026-12-20'), ('https://%s/contact.html' % DOMAIN, '2026-12-20'), ('https://%s/editorial-policy.html' % DOMAIN, '2026-12-20'), ('https://%s/tools.html' % DOMAIN, '2026-12-20')]
     for p in posts:
