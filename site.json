@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "notice": {
     "ko": "",
     "en": ""
@@ -64,6 +64,27 @@
   ],
   "cfAnalyticsToken": "9671384662e04a52b70330808aeedc3e",
   "posts": [
+    {
+      "date": "2026-12-21",
+      "category": "qbo",
+      "title": {
+        "ko": "물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus)",
+        "en": "Expensing Inventory the Day You Buy It? QuickBooks Online Inventory Basics: Purchases, Sales and Count Adjustments (Plus)"
+      },
+      "excerpt": {
+        "ko": "텀블러 한 품목의 한 달을 따라가며 QBO 재고 설정, 부분 입고 Bill, 판매 원가, 실사 조정, 연말 재고 확인을 정리합니다.",
+        "en": "Follow one product for a month in QBO: setup, partial bills, cost of sales, count adjustments and year-end inventory."
+      },
+      "url": {
+        "ko": "https://taxnpaypro.com/blog/qbo-inventory-basics-korean.html",
+        "en": "https://taxnpaypro.com/blog/qbo-inventory-basics.html"
+      },
+      "previewUrl": {
+        "ko": "blog/qbo-inventory-basics-korean.html",
+        "en": "blog/qbo-inventory-basics.html"
+      },
+      "freeKit": false
+    },
     {
       "date": "2026-12-18",
       "category": "payroll",

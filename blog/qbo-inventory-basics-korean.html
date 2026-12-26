@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus) · BIZLEX</title>
+<meta name="description" content="텀블러 한 품목의 한 달을 따라가며 QBO 재고 설정, 부분 입고 Bill, 판매 원가, 실사 조정, 연말 재고 확인을 정리합니다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BIZLEX">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus)">
+<meta property="og:description" content="텀블러 한 품목의 한 달을 따라가며 QBO 재고 설정, 부분 입고 Bill, 판매 원가, 실사 조정, 연말 재고 확인을 정리합니다.">
+<meta property="og:url" content="https://taxnpaypro.com/blog/qbo-inventory-basics-korean.html">
+<meta property="article:published_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://taxnpaypro.com/img/og/qbo-inventory-basics-korean.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus)", "description": "텀블러 한 품목의 한 달을 따라가며 QBO 재고 설정, 부분 입고 Bill, 판매 원가, 실사 조정, 연말 재고 확인을 정리합니다.", "inLanguage": "ko", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}, "publisher": {"@type": "Organization", "name": "BIZLEX, INC.", "url": "https://taxnpaypro.com/"}, "mainEntityOfPage": "https://taxnpaypro.com/blog/qbo-inventory-basics-korean.html", "articleSection": "QuickBooks Online", "image": "https://taxnpaypro.com/img/og/qbo-inventory-basics-korean.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BIZLEX", "item": "https://taxnpaypro.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://taxnpaypro.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus)", "item": "https://taxnpaypro.com/blog/qbo-inventory-basics-korean.html"}]}</script>
+<link rel="canonical" href="https://taxnpaypro.com/blog/qbo-inventory-basics-korean.html">
+<link rel="alternate" hreflang="ko" href="https://taxnpaypro.com/blog/qbo-inventory-basics-korean.html"><link rel="alternate" hreflang="en" href="https://taxnpaypro.com/blog/qbo-inventory-basics.html">
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+:root{color-scheme:light;--navy:#14202E;--gold:#D4A845;--bg:#FFFFFF;--ink:#222;--muted:#5A6573}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{word-break:keep-all;overflow-wrap:break-word}
+main{max-width:820px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.meta{font-size:14px;color:var(--muted);margin:0 0 10px}
+h1.t{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.25;color:#1F3A5F;margin:0 0 18px;text-wrap:balance}
+main img{max-width:100%;height:auto}
+main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflow-wrap:normal} main pre,main p{max-width:100%}
+.post{font-size:17px;line-height:1.75;color:var(--ink)}
+.post p{margin:12px 0} .post ul,.post ol{margin:10px 0;padding-left:24px} .post li{margin:5px 0;line-height:1.7}
+.post li.nl,.post ul.nl{list-style:none} .post ul.nl{padding-left:0}
+.post h2{font-size:24px;line-height:1.35;color:#1F3A5F;margin:48px 0 12px;font-weight:700}
+.post h3{font-size:19px;line-height:1.4;color:#1F3A5F;margin:30px 0 8px;font-weight:700}
+.post a{color:#1F3A5F;text-decoration:underline;text-decoration-color:rgba(31,58,95,.35);text-underline-offset:3px}
+.post a:hover{color:#8A6512;text-decoration-color:currentColor}
+.post figure{margin:28px 0} .post figure img,.post>img,.post p img{border:1px solid #dde3ea;border-radius:8px}
+.post figcaption{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.post .fine{font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0 14px}
+.post .b{font-weight:700}
+.post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
+.post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
+.post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
+.post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
+.post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
+.post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
+.post td.ok{background:#EEF6EC} .post td.bad,.post tr.bad td{background:#FBEDEC} .post td.hl{background:#FBF5E6}
+.post code,.post .mono{font-family:var(--code-font);font-size:.9em;background:#F3F5F8;padding:1px 5px}
+.post .code{font-family:var(--code-font);font-size:14.5px;line-height:1.6;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post code{overflow-wrap:anywhere;word-break:keep-all} .post td code{overflow-wrap:normal} .post .nb{white-space:pre} .nw{white-space:nowrap}
+.post pre{font-family:var(--code-font);font-size:14.5px;background:#F3F5F8;padding:12px 14px;border-radius:8px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.post .note{background:#FBF8F0;border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0}
+.conv{margin-top:36px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid var(--gold);border-radius:8px;background:#FBF8F0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.conv b{color:#1F3A5F} .conv span{color:var(--muted);flex:1 1 260px} .conv a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.kittop{margin:0 0 22px} .kittop a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;background:#FBF8F0;border:1px solid var(--gold);color:#1F3A5F;font-weight:700;text-decoration:none}
+.kit{margin-top:40px;padding:20px 20px 14px;border:2px solid var(--navy);border-radius:8px;background:#F7F9FB;scroll-margin-top:16px}
+.kit h2{margin:0 0 6px;font-size:22px;color:#1F3A5F} .kit>p{margin:0 0 12px;color:var(--muted)}
+.kit ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kit li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;background:#fff;border:1px solid #dde3ea;border-radius:8px}
+.kit li a{color:#fff;background:var(--navy);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.kit li small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.kit .fine{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.ref{margin-top:14px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #2CA01C;border-radius:8px;background:#F4FAF3;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.ref b{color:#1F3A5F} .ref span{color:var(--muted);flex:1 1 260px} .ref a{color:#fff;background:#2CA01C;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.ref small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.memo{margin:30px 0 8px;padding:16px 18px;border:1px solid #dde3ea;border-left:5px solid #8A94A3;border-radius:8px;background:#F4F5F7}
+.memo b{display:block;color:#1F3A5F;margin-bottom:6px} .memo p{margin:0 0 8px} .memo small{display:block;font-size:12.5px;color:var(--muted)} .memo small a{color:inherit}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid #dde3ea}
+.back a{color:#1F3A5F;font-weight:700;text-decoration:none} .back a.pv{float:right;font-weight:400;font-size:14px;color:#5A6573} .back a.pv+a.pv{margin-right:14px}
+:focus-visible{outline:3px solid #14202E;outline-offset:2px}
+</style></head><body>
+<header class="gh"><div class="gh-in"><a class="gh-logo" href="/" aria-label="BIZLEX, INC."><span class="biz">BIZ</span><span class="bar" aria-hidden="true"></span><span class="lex"><b>LEX</b><i>INC.</i></span></a><nav class="gh-nav" aria-label="Main"><a href="/blog/" aria-current="page">블로그</a><a href="/tools.html">도구</a><a href="/about.html">소개</a></nav><div class="gh-lang" role="group" aria-label="Language"><a href="qbo-inventory-basics-korean.html" lang="ko" aria-current="true">한국어</a><a href="qbo-inventory-basics.html" lang="en">English</a></div></div></header>
+<main>
+<p class="meta">2026-12-21 · QuickBooks Online</p>
+<h1 class="t">물건을 산 달에 전부 비용으로 적고 있다면: QBO 재고 관리 기초, 매입·판매·실사 조정까지 (Plus)</h1>
+<div class="post"><p>가상의 주방용품점 ‘메이플 <span class="nw">키친(Maple</span> Kitchen, 예시 업체)’은 11월에 스테인리스 텀블러 100개를 $1,300에 사서 70개를 $1,750에 팔았습니다. 그동안 하던 대로 매입액 전부를 <span class="nw">매출원가(COGS)로</span> 적으면 11월 매출총이익은 $450입니다. 같은 거래를 QuickBooks Online(<span class="nw">QBO)의</span> 재고 기능으로 기록하면 $841이 됩니다. 창고에 남은 텀블러의 원가가 비용이 아니라 자산으로 남기 <span class="nw">때문입니다(모두</span> 예시 값).</p>
+<p>이 글은 텀블러 한 품목을 11월 1일 시작 수량부터 11월 30일 실사까지 따라가면서, 어느 화면에서 어떤 계정이 움직이는지, 그리고 월말에 어떤 숫자끼리 맞아야 하는지를 정리합니다.</p>
+<p><i>이 글은 일반적인 교육용 정보이며 세무·법률·재무 자문이 아닙니다. 본인 상황은 CPA·EA 등 자격을 갖춘 전문가와 확인하십시오.</i></p>
+<figure><img src="img/2026-12-21_QBO_Inventory_Basics/Fig01_Inventory_Flow_KR.png" alt="발주서, Bill, 판매, 실사 조정 단계마다 재고 수량과 계정이 어떻게 움직이는지 보여 주는 흐름도" width="1200" height="438" /><figcaption>그림 1. <span class="nw">발주서(PO)는</span> 장부를 움직이지 않고, Bill·판매·실사 조정이 움직입니다 (이해를 돕기 위한 그림)</figcaption></figure>
+
+<h2>첫 품목을 만들기 전에 원가 계산 방법부터 고르십시오</h2>
+<p>재고 기능은 QBO Plus와 Advanced에 포함되어 있습니다. Intuit 도움말에 따르면 Simple Start와 Essentials는 왼쪽 메뉴의 Inventory 탭에서 재고 추가 구독을 신청하거나 요금제를 올려야 합니다. 추가 구독 요금은 도움말에 나오지 않으므로 신청 화면에서 확인하십시오.</p>
+<ol>
+<li>Settings ⚙ → <b>Account and settings</b> → <b>Sales</b> 탭 → <b>Products and services</b> 섹션의 <b>Edit</b>을 누릅니다.</li>
+<li><b>Show Product/Service column on sales forms</b>, <b>Track quantity and price/rate</b>, <b>Track inventory quantity on hand</b>를 켭니다.</li>
+<li>같은 섹션에서 원가 계산 방법을 고릅니다. 선택지는 <span class="nw">선입선출(FIFO)과</span> <span class="nw">이동평균(Moving</span> Average Cost, MAC) 두 가지입니다. 고른 뒤 <b>Save</b> → <b>Done</b>을 누릅니다.</li>
+<li>발주서를 쓰려면 <b>Expenses</b> 탭 → <b>Purchase orders</b> → <b>Edit</b>에서 <b>Use purchase orders</b>를 켭니다. Intuit은 발주서를 Plus·Advanced 기능으로 안내하며, 재고 추가 구독 안내에도 발주서가 포함되어 있습니다.</li>
+</ol>
+<p>3번이 가장 중요합니다. Intuit은 이 선택을 나중에 바꿀 수 없다고 안내합니다. 방법을 고르기 전에 재고 품목을 하나라도 만들면 자동으로 FIFO가 되고, 선택 항목 자체가 설정 화면에 나타나지 않습니다. 매출원가와 기말 재고가 달라지는 결정이므로 세금 신고를 맡은 전문가와 먼저 정하는 편이 안전합니다.</p>
+<p>메이플 키친의 11월 거래를 두 방법으로 계산하면 다음과 같습니다. 뒤에 나올 거래를 미리 요약한 표입니다.</p>
+<table><thead><tr><th class="ms">11월 텀블러 (예시 값)</th><th>FIFO</th><th><span class="nw">이동평균(MAC)</span></th></tr></thead><tbody>
+<tr><td>11/7 판매 35개의 원가</td><td>$420.00</td><td>$420.00</td></tr>
+<tr><td>11/18 판매 35개의 원가</td><td>$450.00</td><td>$452.31</td></tr>
+<tr><td>11/30 실사 부족 3개</td><td>$39.00</td><td>$38.90</td></tr>
+<tr><td>기말 재고 67개</td><td>$871.00</td><td>$868.79</td></tr>
+<tr><td><b>합계 (시작 재고 + 매입)</b></td><td><b>$1,780.00</b></td><td><b>$1,780.00</b></td></tr>
+</tbody></table>
+<p>어느 쪽이든 합계는 같고, 비용과 기말 재고로 나뉘는 비율만 다릅니다. 매입 단가가 크게 오르내리는 품목일수록 차이가 커집니다. 참고로 Intuit 도움말 가운데에는 QBO의 원가를 평균 원가로 설명하는 글도 아직 있습니다. 내 회사에 적용된 방법은 글이 아니라 설정 화면이나 실제 거래의 원가로 확인하십시오. 이 글의 나머지 숫자는 FIFO 기준입니다.</p>
+
+<h2>시작 수량은 세어 본 날의 숫자로, 이미 비용 처리한 물건인지도 확인</h2>
+<p>Settings ⚙ → <b>Products and services</b> → <b>New</b> → <b>Inventory</b>에서 품목을 만듭니다. 메이플 키친은 11월 1일 영업 전에 선반을 세어 40개를 확인했고, 마지막 매입 단가는 $12.00이었습니다.</p>
+<table><thead><tr><th class="ms"><span class="nw">입력 칸</span></th><th class="ms"><span class="nw">예시 값</span></th><th class="ms"><span class="nw">주의할 점</span></th></tr></thead><tbody>
+<tr><td>Name / SKU</td><td>스테인리스 텀블러 / <span class="nw">TB-20</span></td><td>색상·크기별로 따로 세려면 품목도 나눕니다</td></tr>
+<tr><td>Initial quantity on hand</td><td>40</td><td><span class="nw">곧 매입할</span> <span class="nw">새 상품이면</span> 0으로 두고 Bill로 늘립니다</td></tr>
+<tr><td>As of date</td><td><span class="nw">11/01/2026</span></td><td><span class="nw">이 날짜보다</span> 앞선 <span class="nw">거래는 이</span> 품목으로 <span class="nw">기록할 수</span> 없습니다</td></tr>
+<tr><td>Reorder point</td><td>55</td><td><span class="nw">수량이 이</span> 수준까지 내려가면 알림이 옵니다</td></tr>
+<tr><td>Inventory asset account</td><td>Inventory Asset</td><td>유동자산 계정입니다</td></tr>
+<tr><td>Income account</td><td>상품 매출 계정</td><td>서비스 매출과 섞지 않습니다</td></tr>
+<tr><td>Purchase cost</td><td>$12.00</td><td>시작 재고 금액은 40 × $12.00 = $480</td></tr>
+<tr><td>Expense account</td><td>Cost of Goods Sold</td><td>소모품비 계정으로 두면 매출총이익이 부풀려집니다</td></tr>
+</tbody></table>
+<p>재주문점 55는 계산으로 나온 값입니다. 한 달에 70개가 팔리면 하루 약 2.3개이고, 주문이 모두 도착하기까지 19일이 걸린다면 그 사이 약 44개가 나갑니다. 여기에 여유분 10개를 더해 55로 올림했습니다.</p>
+<p>놓치기 쉬운 것은 시작 재고 $480의 상대 계정입니다. 저장한 뒤 시작 수량 거래를 열어 어느 계정에 기록됐는지 확인하십시오. Opening Balance Equity에 잔액이 남았다면 <a href="quickbooks-obe-jeongri.html">Opening Balance Equity 정리 글</a>의 방법으로 옮길 곳을 찾습니다. 특히 그 40개를 올해 살 때 이미 COGS로 적었다면, 팔릴 때 원가가 한 번 더 잡혀 비용이 두 번 들어갑니다. 이런 경우 일반적으로 아래와 같은 분개를 검토합니다.</p>
+<table><thead><tr><th class="ms">계정 (예시 값, 올해 COGS로 적었던 경우)</th><th>차변 Debit</th><th>대변 Credit</th></tr></thead><tbody>
+<tr><td>Opening Balance Equity</td><td>$480</td><td></td></tr>
+<tr><td>Cost of Goods Sold</td><td></td><td>$480</td></tr>
+</tbody></table>
+<p>작년 이전에 비용으로 신고한 물건이라면 이 분개로 끝나지 않습니다. 재고 회계 방법의 변경에 해당할 수 있고, IRS는 재고 회계 방법을 바꾸려면 Form 3115를 제출하도록 안내합니다. 이 경우는 분개를 넣기 전에 세무 전문가와 확인하십시오. 품목이 수십 개라면 <a href="qbo-import-customers-vendors-products-korean.html">엑셀로 상품 목록 가져오기</a>가 빠릅니다.</p>
+
+<h2>100개를 주문했는데 60개만 왔을 때의 Bill</h2>
+<p>11월 5일, 단가가 $13.00으로 오른 텀블러 100개를 발주했습니다. <b>+ Create</b> → <b>Purchase order</b>에서 거래처와 품목, 수량을 넣고 저장합니다. 발주서는 약속일 뿐이라 재고 수량도, 재무제표도 바뀌지 않습니다.</p>
+<p>11월 10일에 60개와 60개분 청구서가 먼저 왔습니다. 이때는 발주서를 그대로 옮기지 않고 도착한 수량으로 고칩니다.</p>
+<ol>
+<li><b>+ Create</b> → <b>Bill</b>에서 거래처를 고르면 열려 있는 발주서가 나타납니다. <b>Add</b>를 누릅니다.</li>
+<li>품목이 <b>Item details</b>에 들어왔는지 봅니다. 수량을 100에서 60으로 바꿉니다. 금액은 $780이 됩니다.</li>
+<li>Bill 날짜는 물건을 받은 날과 어긋나지 않게 넣고 <b>Save and close</b>를 누릅니다.</li>
+<li>11월 24일에 나머지 40개가 오면 같은 발주서를 다시 Add해 $520짜리 Bill을 만듭니다. 전량이 연결되면 QBO가 발주서를 자동으로 Closed로 바꿉니다.</li>
+</ol>
+<p>Item table이 보이지 않으면 Account and settings → Expenses → Bills and expenses에서 <b>Show Items table on expense and purchase forms</b>를 켭니다. 같은 Bill을 위쪽 Category 줄에 ‘Cost of Goods Sold $780’으로 넣으면 금액은 장부에 들어가도 텀블러 수량은 늘지 않습니다. 이런 상태에서 물건을 팔면 QBO에는 없는 재고를 파는 셈이 됩니다. Bill 입력과 지급의 기본은 <a href="qbo-bills-accounts-payable-korean.html">Bill과 지출 관리</a>에서 다뤘습니다.</p>
+<p class="note"><b>물건이 청구서보다 먼저 오는 거래처가 많다면</b> &nbsp;Item receipts 기능으로 수량을 먼저 올리고 청구서는 나중에 연결할 수 있습니다. 받은 금액은 Bill이 들어올 때까지 Inventory Offset 계정에 머뭅니다. 다만 Intuit은 한 번 켜면 끌 수 없다고 경고하며, 켠 뒤에는 Bill이 재고 수량을 올리지 않습니다. 직원의 입력 순서까지 바뀌므로 먼저 충분히 검토하십시오.</p>
+
+<h2>팔 때 원가가 따라 움직이는 양식은 Invoice와 Sales receipt</h2>
+<p>텀블러를 11월 7일에 35개, 18일에 35개, 개당 $25에 팔았습니다. FIFO에서는 먼저 산 $12짜리부터 나갑니다. 18일 판매분은 남아 있던 $12짜리 5개와 새로 들어온 $13짜리 30개로 이루어져, 원가가 $60 + $390 = $450입니다.</p>
+<figure><img src="img/2026-12-21_QBO_Inventory_Basics/Fig02_FIFO_Layers_KR.png" alt="선입선출에서 11월 18일 판매 35개가 12달러 층 5개와 13달러 층 30개에서 나가는 모습" width="1200" height="520" /><figcaption>그림 2. 11월 18일 판매 35개의 원가가 두 단가 층에서 나오는 과정 (예시 값)</figcaption></figure>
+<p>Intuit 도움말에 따르면 판매로 COGS가 기록되는 것은 Invoice나 Sales receipt를 쓸 때입니다. 여기서 소매점 장부가 자주 어긋납니다. 카드 매출 입금을 은행 피드에서 바로 매출 계정으로 Add하거나 하루 매출을 분개 한 줄로 넣으면, 매출은 잡히는데 재고는 그대로 남습니다. 이런 방식을 쓰는 매장은 하루치 품목별 수량을 Sales receipt 한 장으로 입력하거나, POS 연동이 품목 단위로 넘어오는지 확인해야 합니다. 은행 피드에서는 그 입금을 새로 Add하지 않고 Match합니다(<a href="qbo-bank-feeds-match-add-rules-korean.html">Match·Add·Rule 정리</a>). 카드사가 수수료를 떼고 입금했다면 수수료를 따로 기록해야 금액이 맞습니다. 이미 매출로 Add한 입금이 있다면 먼저 그 거래를 <span class="nw">취소(Undo)한</span> 뒤 판매 양식을 입력합니다. 그대로 두고 Sales receipt를 더하면 매출이 두 번 잡힙니다. 이미 Reconcile했거나 마감한 기간이라면 손대기 전에 회계사와 확인하십시오.</p>
+<p>11월 한 달의 움직임을 이어 보면 다음과 같습니다. 월말에 <b>Inventory Valuation Detail</b> 리포트에서 보게 될 흐름이기도 합니다.</p>
+<table><thead><tr><th>날짜 (예시 값)</th><th>거래</th><th>수량 변화</th><th>남은 수량</th><th>재고 자산</th><th class="mw">차변 / 대변</th></tr></thead><tbody>
+<tr><td>11/1</td><td>시작 수량</td><td>+40</td><td>40</td><td>$480</td><td>Inventory Asset / <span class="nw">저장 후</span> 확인</td></tr>
+<tr><td>11/7</td><td>판매 35개</td><td>−35</td><td>5</td><td>$60</td><td>COGS $420 / Inventory Asset $420</td></tr>
+<tr><td>11/10</td><td>Bill 60개</td><td>+60</td><td>65</td><td>$840</td><td>Inventory Asset $780 / A/P $780</td></tr>
+<tr><td>11/18</td><td>판매 35개</td><td>−35</td><td>30</td><td>$390</td><td>COGS $450 / Inventory Asset $450</td></tr>
+<tr><td>11/24</td><td>Bill 40개</td><td>+40</td><td>70</td><td>$910</td><td>Inventory Asset $520 / A/P $520</td></tr>
+<tr><td>11/30</td><td>실사 조정</td><td>−3</td><td>67</td><td>$871</td><td>Inventory Shrinkage $39 / Inventory Asset $39</td></tr>
+</tbody></table>
+<p>판매 때는 매출 쪽 <span class="nw">분개(차변</span> A/R 또는 입금 계정, 대변 <span class="nw">매출)가</span> 함께 기록됩니다. 두 번의 판매를 더하면 매출은 $1,750, COGS는 $870입니다.</p>
+
+<h2>실사 수량이 다를 때, 조정은 마지막에 합니다</h2>
+<p>11월 30일 영업이 끝난 뒤 <b>Reports → Standard reports → Physical Inventory Worksheet</b>를 출력해 세어 보니 QBO는 70개, 선반은 67개였습니다. 바로 67로 고치고 싶어지지만, 차이의 원인이 입력 누락이라면 조정과 나중에 들어올 거래가 겹쳐 수량이 또 틀어집니다. Intuit도 발주서를 Bill로 바꾸는 일을 먼저 끝낸 뒤 수량을 조정하라고 안내합니다.</p>
+<figure><img src="img/2026-12-21_QBO_Inventory_Basics/Fig03_Count_Difference_Decision_KR.png" alt="실사 수량과 QBO 수량이 다를 때 확인하는 순서를 보여 주는 결정 나무" width="1200" height="724" /><figcaption>그림 3. 실사 차이가 나왔을 때 확인하는 순서 (이해를 돕기 위한 그림)</figcaption></figure>
+<p>메이플 키친은 누락된 Bill도 판매도 없었고, 3개는 파손과 분실로 판단했습니다. Intuit은 분실 재고라면 회계사와 상의하라고 안내하므로, 쓸 계정과 처리 방법을 먼저 확인한 뒤 아래와 같이 조정을 넣습니다.</p>
+<ol>
+<li><b>+ Create</b> → <b>Inventory qty adjustment</b>를 엽니다. <b>Adjustment type</b>은 <b>Quantity only</b>를 고릅니다.</li>
+<li><b>Adjustment date</b>에 실제로 센 <span class="nw">날(11/30/2026)을</span> 넣습니다.</li>
+<li><b>Inventory adjustment account</b>는 <b>Inventory Shrinkage</b>를 고릅니다. 파손·도난·기부를 따로 보고 싶다면 계정을 나눌 수 있지만, 세무 처리가 다를 수 있어 전문가 확인이 필요합니다.</li>
+<li>텀블러의 <b>New quantity</b>에 67을 넣습니다. 기존 수량 70과의 차이가 −3으로 나오는지 확인합니다.</li>
+<li><b>Memo</b>나 <b>Adjustment reason</b>에 사유를 적고 저장합니다. 센 사람과 날짜가 적힌 실사표는 근거 자료로 보관합니다.</li>
+</ol>
+<p>조정은 실사로 확인한 차이만 기록하는 도구입니다. 이익을 맞추려고 수량을 바꾸거나, 이미 신고에 쓰인 기간의 날짜로 조정을 넣어서는 안 됩니다. 지난 기간의 오류를 발견했다면 어느 기간에 어떻게 반영할지 회계사와 정하십시오. 사장님이나 가족이 가져다 쓴 물건도 분실로 섞지 않습니다. Schedule C의 매입 <span class="nw">줄(36번)은</span> 개인용으로 꺼낸 물건의 원가를 빼도록 되어 있어, 별도로 기록해 두어야 신고 때 구분할 수 있습니다.</p>
+
+<h3>수량이 마이너스로 내려갔다면</h3>
+<p>11월 10일 Bill을 빠뜨렸다고 가정해 보겠습니다. 11월 18일 판매 뒤 QBO 수량은 5 − 35 = −30이 됩니다. Intuit에 따르면 가지고 있지 않은 수량을 팔면 다음 매입을 기준으로 재고 자산과 COGS가 다시 조정됩니다. 그래서 Bill을 늦게 넣으면 이미 본 11월 원가가 뒤에 바뀔 수 있습니다. 초과 판매를 해도 인보이스에 경고가 항상 뜨는 것은 아니므로, 월말에 Inventory Valuation Detail을 <b>All Dates</b>로 돌려 Qty 열에 마이너스가 있는지 봅니다. 이 예시처럼 Bill 누락이 원인이라면 해결은 수량 조정이 아니라 빠진 Bill을 실제 받은 날짜로 넣는 것입니다. 그 날짜가 이미 마감했거나 신고에 쓰인 기간이라면 먼저 회계사와 확인하십시오.</p>
+
+<h2>월말에 맞아야 하는 세 숫자와 $391의 정체</h2>
+<p>재고를 쓰는 회사의 월말 확인은 세 숫자를 나란히 놓는 일입니다. 메이플 키친은 모두 $871이어야 합니다.</p>
+<ul>
+<li>실사표: 67개 × $13.00 = $871 (남은 수량이 모두 $13 층에 있어서 이렇게 곱할 수 있습니다)</li>
+<li><b>Inventory Valuation Summary</b>(11/30 <span class="nw">기준)의</span> 재고 금액 합계</li>
+<li>Balance Sheet(11/30, <b>Accrual</b> <span class="nw">기준)의</span> Inventory Asset 잔액</li>
+</ul>
+<p>둘째와 셋째가 다르면 누군가 Inventory Asset 계정에 분개나 Expense를 직접 넣었을 가능성을 먼저 봅니다. 이 계정에는 품목 없이 금액만 기록하지 않는 것이 원칙입니다. Intuit은 현금주의 리포트에서는 재고 잔액과 매출총이익이 제대로 보이지 않으므로 Accrual로 바꿔 보라고 안내합니다.</p>
+<table><thead><tr><th class="ms">11월 (예시 값)</th><th class="ms">매입 즉시 비용 처리</th><th>QBO 재고 기능</th></tr></thead><tbody>
+<tr><td>매출 (70개 × $25)</td><td>$1,750</td><td>$1,750</td></tr>
+<tr><td>매출원가</td><td>$1,300</td><td>$870</td></tr>
+<tr><td>재고 <span class="nw">감모(Inventory</span> Shrinkage)</td><td>기록 없음</td><td>$39</td></tr>
+<tr><td><b>매출총이익</b></td><td><b>$450</b></td><td><b>$841</b></td></tr>
+<tr><td>매출총이익률</td><td>25.7%</td><td>48.1%</td></tr>
+<tr><td>월말 재고 자산</td><td>$480 (시작 금액 그대로)</td><td>$871</td></tr>
+</tbody></table>
+<p>이 표에는 두 가지 가정이 있습니다. 시작 재고 $480은 양쪽 모두 자산으로 올라 있었다고 보았고, Inventory Shrinkage는 매출원가 유형의 계정이라고 보았습니다. 내 장부에서 이 계정이 일반 <span class="nw">비용(Expense)</span> 유형이라면 $39는 매출총이익 아래에 표시되므로, Chart of accounts에서 유형을 확인하십시오.</p>
+<figure><img src="img/2026-12-21_QBO_Inventory_Basics/Fig04_Before_After_Profit_KR.png" alt="매입 즉시 비용 처리와 재고 기능 사용의 11월 매출총이익 비교" width="1200" height="597" /><figcaption>그림 4. 같은 11월 거래, 기록 방식에 따른 차이 (예시 값)</figcaption></figure>
+<p>두 이익의 차이 $391은 재고 자산의 <span class="nw">증가분($871</span> − <span class="nw">$480)과</span> 정확히 같습니다. 이익이 새로 생긴 것이 아니라, 아직 팔지 않은 물건의 원가가 비용에서 자산으로 자리를 옮긴 것입니다. 이 물건이 팔리는 달에 그만큼 비용이 됩니다. 월말 점검 순서는 <a href="qbo-month-end-close-routine-korean.html">월말 마감 30분 루틴</a>에 이어 붙이면 됩니다.</p>
+
+<h2>연말 신고서의 기초·기말 재고 줄로 이어지는 방식</h2>
+<p>개인사업자는 Schedule C Part III에서, 매출원가가 있는 법인과 파트너십은 일반적으로 Form <span class="nw">1125-A</span>에서 매출원가를 계산합니다. 두 서식의 기본 공식은 같습니다. 위 11월 숫자가 1년치라고 가정해 줄 번호에 넣어 보겠습니다. 인건비와 기타 원가 줄은 0으로 두었습니다.</p>
+<table><thead><tr><th>내용</th><th class="mw">Schedule C (2026)</th><th class="mw">Form <span class="nw">1125-A</span> (Rev. <span class="nw">11-2024</span>)</th><th><span class="nw">예시 값</span></th></tr></thead><tbody>
+<tr><td>기초 재고</td><td>35번</td><td>1번</td><td>$480</td></tr>
+<tr><td>매입</td><td>36번 (개인용으로 꺼낸 물건의 원가는 차감)</td><td>2번</td><td>$1,300</td></tr>
+<tr><td>합계</td><td>40번</td><td>6번</td><td>$1,780</td></tr>
+<tr><td>기말 재고</td><td>41번</td><td>7번</td><td>$871</td></tr>
+<tr><td><b>매출원가</b></td><td><b>42번</b></td><td><b>8번</b></td><td><b>$909</b></td></tr>
+</tbody></table>
+<p>$909는 COGS $870에 감모 $39를 더한 값입니다. 실사로 확인한 기말 재고를 쓰면 없어진 3개의 원가가 이 계산 안에 이미 들어갑니다. 그래서 QBO의 Inventory Shrinkage $39를 신고서의 다른 비용 줄에 또 적으면 이중 공제가 됩니다. 신고 담당자에게 자료를 넘길 때 이 계정이 매출원가에 포함되는지 표시해 두면 좋습니다.</p>
+<p>기초 재고는 보통 전년도 기말 재고와 같아야 하고, 다르면 설명 자료를 붙이도록 되어 있습니다. IRS Publication 538은 합리적인 간격으로 실사를 하고 장부 재고를 실제 재고에 맞추도록 설명합니다. 12월 31일 전후의 실사표가 중요한 이유입니다.</p>
+<p>규모가 작다면 세법상 선택지가 더 있습니다. 2026년 Schedule C 안내서에 따르면 직전 3개 과세연도의 연평균 <span class="nw">총수입(gross</span> <span class="nw">receipts)이</span> $32 million 이하이고 tax shelter가 아닌 등 ‘small business taxpayer’ 요건을 충족하면 재고를 두지 않는 방식을 선택할 수 있습니다. 예를 들어 재고를 ‘부수적이지 않은 재료·<span class="nw">소모품(non-incide</span>ntal materials and supplies)’으로 처리하는 방법이 있습니다. 다만 그 방식이 산 날 곧바로 비용으로 적는다는 뜻은 아니며, 기존 방법에서 바꾸려면 Form 3115가 필요할 수 있습니다. 어떤 방법이 적용되는지는 신고를 맡은 CPA·EA와 확인하십시오. 세법상 방법과 별개로, 매장 운영을 위한 수량과 원가 관리는 QBO에서 그대로 이어 갈 수 있습니다. 연말에 함께 준비할 리포트는 <a href="qbo-year-end-close-1099-nv-ca-tx-korean.html">연말 정리와 1099 준비</a>에 정리했습니다.</p>
+
+<h2>모든 상품을 재고 품목으로 만들 필요는 없습니다</h2>
+<p>재고 품목은 하나하나 입력하고 세어야 하는 대신 품목별 원가를 보여 줍니다. 그 수고가 값을 하는 상품에만 쓰는 편이 오래갑니다. 메이플 키친은 텀블러와 냄비처럼 단가가 있고 개수로 세는 상품은 Inventory로, 포장지·쇼핑백은 Non-inventory로 두었습니다. 식당 식자재처럼 매일 소량씩 쓰는 재료는 품목별로 차감하기 어려워, 정기적으로 금액을 실사해 조정하는 방식을 쓰기도 합니다.</p>
+<p>처음 고를 때 신중해야 하는 이유가 있습니다. Non-inventory나 Service 품목은 다른 유형으로 바꿀 수 있지만, 이미 재고 자산 금액이 걸린 Inventory 품목은 같은 방법으로 바꿀 수 없습니다. Intuit은 수량을 0까지 소진한 뒤 비활성화하고 새 품목을 만드는 방법을 안내합니다. 유형만 놓고 보면 Non-inventory에서 Inventory로 가는 쪽이 바꾸기 쉽습니다. 다만 그 사이에 산 물건을 이미 비용으로 적었다면 앞에서 본 시작 재고의 이중 비용 문제가 생기므로, 바꾸기 전에 세무 전문가와 확인하십시오. 업종별 원가 계정 구성은 <a href="qbo-chart-of-accounts-by-industry-korean.html">업종별 Chart of Accounts 예시</a>를, QBO 전체 흐름은 시리즈 첫 글 <a href="quickbooks-online-basics-korean.html">QuickBooks Online 기초 가이드</a>를 참고하십시오.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/set-track-inventory-quickbooks-online/L22FZLBGN_US_en_US">Intuit QuickBooks 도움말: Set up and track your inventory in QuickBooks Online</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/set-inventory-lists/add-inventory-tracking-subscription/L9rFiviwe_US_en_US">Intuit QuickBooks 도움말: Add inventory tracking to your subscription</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/add-inventory-products-quickbooks-online/L6eIyKNFi_US_en_US">Intuit QuickBooks 도움말: Add inventory products in QuickBooks Online</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/fifo-used-inventory-cost-accounting/L1x3hkunE_US_en_US">Intuit QuickBooks 도움말: Inventory valuation methods for cost accounting</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/set-inventory-lists/set-inventory-conversion/L9OUrQZdv_US_en_US">Intuit QuickBooks 도움말: Set up inventory after converting from QuickBooks Desktop to QuickBooks Online</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/understand-inventory-assets-cost-goods-sold/L2WiXgAAE_US_en_US">Intuit QuickBooks 도움말: Inventory assets and Cost of Goods Sold tracking</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/impacts-inventory-tracking-balance-sheet-profit/L9BfAQWK5_US_en_US">Intuit QuickBooks 도움말: Impacts of inventory tracking on the Balance Sheet and Profit &amp; Loss reports</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/create-send-purchase-orders-quickbooks-online/L2mVpjOoq_US_en_US">Intuit QuickBooks 도움말: Create and send purchase orders</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/purchase-orders/add-purchase-orders-expenses-bills-checks-online/L9pRK49uC_US_en_US">Intuit QuickBooks 도움말: Add purchase orders to expenses, bills, or checks in QuickBooks Online</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-account/receive-inventory-item-receipt/L5xIhKRpV_US_en_US">Intuit QuickBooks 도움말: Receive inventory with an Item receipt</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-quantity/adjust-inventory-quantity-hand-quickbooks-online/L6O3QhOEZ_US_en_US?uid=lz2fy0yv">Intuit QuickBooks 도움말: Adjust inventory quantity on hand in QuickBooks Online</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/inventory-management/fix-negative-inventory-issues-quickbooks-online/L95hlEOoc_US_en_US">Intuit QuickBooks 도움말: Fix negative inventory issues</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/report-management/use-reports-see-sales-inventory-status/L7ocoLmqP_US_en_US">Intuit QuickBooks 도움말: Use reports to see your sales and inventory status</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/change-product-service-item-types-quickbooks/L9C6adXDc_US_en_US">Intuit QuickBooks 도움말: Change product and service item types in QuickBooks Online</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/f1040sc.pdf">IRS: 2026 Schedule C (Form 1040)</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/i1040sc.pdf">IRS: 2026 Instructions for Schedule C (Form 1040)</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://www.irs.gov/pub/irs-access/f1125a_accessible.pdf">IRS: Form <span class="nw">1125-A</span>, Cost of Goods Sold (Rev. November 2024)</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/p538.pdf">IRS: Publication 538, Accounting Periods and Methods (Rev. January 2022)</a> — 확인일 <span class="nw">2026-12-21</span></li>
+<li><a href="https://www.irs.gov/publications/p334">IRS: Publication 334 (2025), Tax Guide for Small Business</a> — 확인일 <span class="nw">2026-12-21</span></li>
+</ul>
+<p><i>이 글은 일반적인 교육용 정보이며 세무·법률·재무 자문이 아닙니다. 예시 업체와 금액은 모두 설명을 위해 만든 가상의 값입니다. QuickBooks Online의 화면, 메뉴 이름, 요금제별 기능과 가격은 자주 바뀌므로 현재 화면과 Intuit 공식 안내를 확인하십시오. 재고 평가 방법, 회계 방법 변경, 과거 기간 수정 등 본인 사업에 적용할 판단은 IRS 안내와 함께 CPA·EA 등 자격을 갖춘 전문가와 확인하십시오.</i></p>
+<p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
+</div>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
+<aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
+<p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
+</main>
+<!--nw--><script src="/js/nowrap.js" defer></script><!--/nw--><!--cfwa--><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9671384662e04a52b70330808aeedc3e"}'></script><!--/cfwa--></body></html>
