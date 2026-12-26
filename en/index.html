@@ -13,7 +13,7 @@
 <link href="/fonts/pretendard/pretendardvariable-dynamic-subset.css" rel="stylesheet"/>
 <link href="/css/site.css" rel="stylesheet"/>
 <style>
-/* layout: navy masthead → light hero (headline, one button, text links, a real tool screen) + three newest articles, one line each → calculators → blog by subject + latest posts → free QBO converter with how-to → about the name → contact */
+/* layout: navy masthead → light hero (headline, text links, a live paycheck calculator) + three newest articles, one line each → calculators → blog by subject + latest posts → free QBO converter with how-to → about the name → contact */
 :root{
   --navy:#14202E; --gold:#D4A845; --gold-ink:#8A6512;
   --bg:#F5F6F4; --sheet:#FFFFFF; --ink:#14202E; --muted:#556170; --rule:#D9DDDF; --soft:#EEF0EE;
@@ -45,21 +45,45 @@ footer :focus-visible{outline-color:#D4A845}
 h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
 .lbl{font-size:14px;font-weight:700;color:var(--gold-ink);margin:0}
 
-/* hero: light background, one title colour, one main button + text links (no photo, no button grid, no name card) */
+/* hero: light background, one title colour, text links + the live calculator with the one main button */
 .hero{background:var(--sheet);border-bottom:1px solid var(--rule);padding-block:56px 60px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 @media (max-width:880px){.hero .in{grid-template-columns:minmax(0,1fr);gap:32px}.hero{padding-block:36px 44px}}
 .hero h1{font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
 .hero p.lead{color:var(--muted);font-size:17px;max-width:48ch;margin:18px 0 0}
-.hero .cta{margin-top:26px;align-items:center;gap:10px 22px}
-.hero .more{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:15px}
-.hero .more a{color:var(--ink);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.hero .more{display:flex;flex-wrap:wrap;gap:4px 20px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+.hero .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
 .hero .more a:hover{color:var(--gold-ink)}
 h1 em,h2 em{font-style:normal;color:inherit}
-.heroshot{margin:0;min-width:0}
-.heroshot a{display:block;border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:0 10px 28px rgba(20,32,46,.10)}
-.heroshot img{display:block;width:100%;height:auto}
-.heroshot figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+/* live paycheck calculator */
+.hc{min-width:0;border:1px solid var(--rule);border-radius:8px;padding:20px;background:var(--sheet);box-shadow:0 10px 28px rgba(20,32,46,.10)}
+.hc-st{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--rule)}
+.hc-st button{font:inherit;font-weight:700;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.hc-st button:hover{color:var(--ink)}
+.hc-st [aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.hc-f{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin:16px 0}
+.hc-f label{display:grid;gap:5px;min-width:0;align-content:end}
+.hc-f label>span:first-child{font-size:14px;color:var(--muted)}
+.hc-i{display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;padding-left:12px}
+.hc-i i{font-style:normal;color:var(--muted)}
+.hc-i input,.hc-f select{font:inherit;font-weight:600;color:var(--ink);background:none;min-width:0;width:100%;height:46px}
+.hc-i input{border:0;text-align:right;padding:0 12px;outline:none}
+.hc-f select{border:1px solid var(--rule);border-radius:8px;height:48px;padding:0 10px;background:var(--sheet)}
+.hc-i:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.hc p{margin:0}
+.hc-l{font-size:15px;color:var(--muted)}
+.hc-n{font-size:clamp(38px,5vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.hc-s{font-size:14.5px;color:var(--muted)}
+.hc-b{display:flex;gap:2px;height:14px;border-radius:8px;overflow:hidden;margin:14px 0 10px;background:var(--soft)}
+.hc-b i{display:block}
+@media (prefers-reduced-motion:no-preference){.hc-b i{transition:width .25s}}
+.hc-g{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted);min-height:49px;align-content:flex-start}
+.hc-g li{display:flex;gap:7px;align-items:baseline}
+.hc-g li::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);flex:none}
+.hc-g b{color:var(--ink);font-weight:600}
+.hc .btn{display:block;text-align:center;margin-top:16px;padding:14px 16px}
+.hc-note{font-size:13.5px;color:var(--muted);margin:22px 0 0;max-width:86ch}
+@media (max-width:480px){.hc{padding:16px}.hc-f{grid-template-columns:1fr 1fr}.hc-f label:last-child{grid-column:1/-1}}
 /* newest articles: one line each, under the hero */
 .hero .in.newest{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 28px;align-items:baseline}
 @media (max-width:880px){.hero .in.newest{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:32px}}
@@ -232,25 +256,33 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
 <div class="in">
 <div>
 <p class="notice" hidden="" id="notice"></p>
-<h1 data-en="Sales tax, payroll and QuickBooks notes for small business owners" data-ko="스몰 비즈니스 사장님을 위한&lt;br/&gt;판매세·급여·QuickBooks 실무 노트">Sales tax, payroll and QuickBooks notes for small business owners</h1>
-<p class="lead" data-en="Articles on accounting, tax, payroll and QuickBooks Desktop and Online in Korean and English, plus free payroll and sales tax calculators and a bank CSV to QBO converter." data-ko="회계·세무·급여·QuickBooks(Desktop·Online) 글을 한국어와 영어로 쓰고, 급여·판매세 계산기와 은행 CSV를 QBO 파일로 바꾸는 변환기를 무료로 운영합니다.">Articles on accounting, tax, payroll and QuickBooks Desktop and Online in Korean and English, plus free payroll and sales tax calculators and a bank CSV to QBO converter.</p>
-<div class="cta">
-<a class="btn gold" data-en="Read the blog" data-ko="블로그 읽기" href="/blog/" target="_top">Read the blog</a>
+<h1 data-en="See what the paycheck leaves after taxes" data-ko="직원이 받는 돈, 세금부터 먼저 확인하십시오">See what the paycheck leaves after taxes</h1>
+<p class="lead" data-en="Enter a wage and hours, and this free paycheck calculator shows take-home pay right away. You will also find payroll and sales tax calculators and articles on accounting, tax and QuickBooks, in English and Korean." data-ko="시급과 근무 시간만 넣으면 무료 급여 계산기가 실수령액을 바로 보여 드립니다. 인건비·판매세 계산기와 회계·세무·QuickBooks 글도 한국어와 영어로 제공합니다.">Enter a wage and hours, and this free paycheck calculator shows take-home pay right away. You will also find payroll and sales tax calculators and articles on accounting, tax and QuickBooks, in English and Korean.</p>
 <ul class="more">
-<li><a data-en="Payroll calculators" data-ko="급여 계산기" href="#paycost">Payroll calculators</a></li>
-<li><a data-en="NV sales tax" data-ko="NV 판매세 계산기" href="#nvtax">NV sales tax</a></li>
-<li><a data-en="QBO converter" data-ko="QBO 변환기" href="#tool">QBO converter</a></li>
+<li><a data-en="Employer cost" data-ko="직원 인건비" href="/payroll-cost">Employer cost</a></li>
+<li><a data-en="NV sales tax" data-ko="NV 판매세" href="/nv-sales-tax">NV sales tax</a></li>
+<li><a data-en="QBO converter" data-ko="QBO 변환기" href="/csv-to-qbo">QBO converter</a></li>
+<li><a data-en="Blog" data-ko="블로그" href="/blog/" target="_top">Blog</a></li>
 </ul>
 </div>
+<!-- live paycheck calculator: same engine as /paycheck (js/paytax.js); the numbers in the HTML are the default example -->
+<div class="hc" id="hc">
+<div aria-label="State" class="hc-st" id="hc-st" role="group"><button aria-label="Nevada" aria-pressed="false" data-st="NV" type="button">NV</button><button aria-label="California" aria-pressed="true" data-st="CA" type="button">CA</button><button aria-label="Texas" aria-pressed="false" data-st="TX" type="button">TX</button><button aria-label="Washington" aria-pressed="false" data-st="WA" type="button">WA</button><button aria-label="Georgia" aria-pressed="false" data-st="GA" type="button">GA</button></div>
+<div class="hc-f">
+<label><span data-en="Hourly wage" data-ko="시급">Hourly wage</span><span class="hc-i"><i>$</i><input autocomplete="off" id="hc-rate" inputmode="decimal" type="text" value="24"/></span></label>
+<label><span data-en="Hours a week" data-ko="주 근무 시간">Hours a week</span><span class="hc-i"><input autocomplete="off" id="hc-hrs" inputmode="decimal" type="text" value="40"/></span></label>
+<label><span data-en="Pay period" data-ko="급여 주기">Pay period</span><select id="hc-freq"><option data-en="Weekly" data-ko="매주" value="52">Weekly</option><option data-en="Every 2 weeks" data-ko="2주마다" selected="" value="26">Every 2 weeks</option><option data-en="Twice a month" data-ko="한 달 2번" value="24">Twice a month</option><option data-en="Monthly" data-ko="매월" value="12">Monthly</option></select></label>
 </div>
-<figure class="heroshot">
-<a href="/paycheck" tabindex="-1"><img alt="Paycheck calculator screen: California, $24 an hour, 40 hours a week, biweekly take-home $1,557.83" data-en-alt="Paycheck calculator screen: California, $24 an hour, 40 hours a week, biweekly take-home $1,557.83" data-en-src="/img/calc/paycheck-en-hero.webp" data-ko-src="/img/calc/paycheck-hero.webp" decoding="async" height="670" src="/img/calc/paycheck-en-hero.webp" width="1100"/></a>
-<figcaption data-en="Paycheck calculator · California, $24/hour, 40 hours a week (2026, biweekly example)" data-ko="급여 실수령액 계산기 · 캘리포니아 시급 $24, 주 40시간 (2026년, 2주 급여 예시)">Paycheck calculator · California, $24/hour, 40 hours a week (2026, biweekly example)</figcaption>
-</figure>
+<div aria-live="polite"><p class="hc-l" data-en="California · 2026 · take-home pay, biweekly" data-ko="캘리포니아 · 2026년 · 2주 급여 실수령액" id="hc-l">California · 2026 · take-home pay, biweekly</p><p class="hc-n" id="hc-n">$1,557.83</p><p class="hc-s" data-en="Gross $1,920.00 − taxes $362.17 (18.9%)" data-ko="총급여 $1,920.00 − 세금 $362.17 (18.9%)" id="hc-s">Gross $1,920.00 − taxes $362.17 (18.9%)</p></div>
+<div aria-hidden="true" class="hc-b" id="hc-b"></div>
+<ul class="hc-g" id="hc-g"></ul>
+<a class="btn gold" data-en="Add W-4 details" data-ko="W-4까지 넣어 자세히 계산하기" href="/paycheck?st=CA&amp;rate=24&amp;hrs=40&amp;freq=26&amp;ptype=h&amp;mode=p" id="hc-go">Add W-4 details</a>
 </div>
+</div>
+<div class="in"><p class="hc-note" data-en="Estimate with a W-4 marked Single and nothing added. Hours over 40 a week are paid at 1.5 times; daily overtime is not included. Nothing you type is sent to us." data-ko="W-4 Single, 추가 항목 없음 기준의 추정입니다. 주 40시간을 넘으면 1.5배로 계산하고, 하루 기준 초과근무는 넣지 않았습니다. 입력한 숫자는 서버로 전송되지 않습니다." id="hc-note">Estimate with a W-4 marked Single and nothing added. Hours over 40 a week are paid at 1.5 times; daily overtime is not included. Nothing you type is sent to us.</p></div>
 <div class="in newest">
 <p class="lbl" data-en="New articles" data-ko="최근 글">New articles</p>
-<ol id="hero-latest"></ol>
+<ol id="hero-latest"><li><a href="https://taxnpaypro.com/blog/weekly-labor-budget-from-sales-forecast.html" target="_top"><span>2026-12-18</span><b>How Many Hours Can You Schedule Next Week? Turn a Sales Forecast Into a Labor Budget</b></a></li><li><a href="https://taxnpaypro.com/blog/quickbooks-check-printing-alignment-fix.html" target="_top"><span>2026-12-16</span><b>Checks Printing Too Low in QuickBooks? Measure Once, Then Fix Scale, Shift or Paper Feed</b></a></li><li><a href="https://taxnpaypro.com/blog/qbo-class-location-tracking.html" target="_top"><span>2026-12-14</span><b>Two Stores, One Blended P&amp;L? How to Use QuickBooks Online Classes and Locations for Store-Level and Service-Line Profit (Plus)</b></a></li></ol>
 <a class="all" data-en="All articles" data-ko="전체 글 보기" href="/blog/" target="_top">All articles</a>
 </div>
 </section>
@@ -287,7 +319,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
 <p data-en="Short, practical articles for small business owners and the people who keep their books." data-ko="스몰 비즈니스 사장님과 장부를 맡은 분들이 바로 쓸 수 있는 짧고 실용적인 글입니다.">Short, practical articles for small business owners and the people who keep their books.</p>
 </div>
 <div aria-label="Blog subjects" class="cats" id="cats" role="group"></div>
-<div class="posts" id="posts"><a class="post" href="https://taxnpaypro.com/blog/weekly-labor-budget-from-sales-forecast.html" target="_top"><span class="pd">2026-12-18</span><div><h3>How Many Hours Can You Schedule Next Week? Turn a Sales Forecast Into a Labor Budget</h3><p>Turn next week's sales forecast and labor % target into maximum hours, then check overtime and daily labor %.</p></div><span class="pc">Payroll</span></a><a class="post" href="https://taxnpaypro.com/blog/quickbooks-check-printing-alignment-fix.html" target="_top"><span class="pd">2026-12-16</span><div><h3>Checks Printing Too Low in QuickBooks? Measure Once, Then Fix Scale, Shift or Paper Feed</h3><p>Measure one plain-paper sample to see if scale, shift or paper feed is off, fix it once, and log misprinted checks.</p></div><span class="pc">QuickBooks Desktop</span></a><a class="post" href="https://taxnpaypro.com/blog/qbo-class-location-tracking.html" target="_top"><span class="pd">2026-12-14</span><div><h3>Two Stores, One Blended P&amp;L? How to Use QuickBooks Online Classes and Locations for Store-Level and Service-Line Profit (Plus)</h3><p>Track stores as Locations and services as Classes in QBO Plus, allocate shared costs, and check the store-level P&amp;L.</p></div><span class="pc">QuickBooks Online</span></a><a class="post" href="https://taxnpaypro.com/blog/c-corp-salary-vs-dividend-2026.html" target="_top"><span class="pd">2026-12-11</span><div><h3>C Corporation Owner Pay for 2026: Comparing Salary and Dividends Before December 31</h3><p>Add corporate, payroll, dividend, Medicare surtax and NIIT on $300,000 of sample profit to compare salary vs dividends.</p></div><span class="pc">Tax</span></a><a class="post" href="https://taxnpaypro.com/blog/record-penny-cash-rounding-quickbooks.html" target="_top"><span class="pd">2026-12-09</span><div><h3>Penny Rounding at the Register: How to Record the 5-Cent Difference in QuickBooks Without Changing Sales Tax</h3><p>Keep sales tax on the exact total, round only cash to 5¢, and book the difference in QuickBooks Online or Desktop.</p></div><span class="pc">QuickBooks Desktop</span></a><a class="post" href="https://taxnpaypro.com/blog/qbo-custom-reports.html" target="_top"><span class="pd">2026-12-07</span><div><h3>Customizing QuickBooks Online Reports: Build a Monthly P&amp;L, Save It, and Get It Emailed Every Month</h3><p>Build a month-by-month P&amp;L, save accrual and cash copies, and schedule a report group to email Excel files on the 1st.</p></div><span class="pc">QuickBooks Online</span></a></div>
+<div class="posts" id="posts"><a class="post" href="https://taxnpaypro.com/blog/c-corp-salary-vs-dividend-2026.html" target="_top"><span class="pd">2026-12-11</span><div><h3>C Corporation Owner Pay for 2026: Comparing Salary and Dividends Before December 31</h3><p>Add corporate, payroll, dividend, Medicare surtax and NIIT on $300,000 of sample profit to compare salary vs dividends.</p></div><span class="pc">Tax</span></a><a class="post" href="https://taxnpaypro.com/blog/record-penny-cash-rounding-quickbooks.html" target="_top"><span class="pd">2026-12-09</span><div><h3>Penny Rounding at the Register: How to Record the 5-Cent Difference in QuickBooks Without Changing Sales Tax</h3><p>Keep sales tax on the exact total, round only cash to 5¢, and book the difference in QuickBooks Online or Desktop.</p></div><span class="pc">QuickBooks Desktop</span></a><a class="post" href="https://taxnpaypro.com/blog/qbo-custom-reports.html" target="_top"><span class="pd">2026-12-07</span><div><h3>Customizing QuickBooks Online Reports: Build a Monthly P&amp;L, Save It, and Get It Emailed Every Month</h3><p>Build a month-by-month P&amp;L, save accrual and cash copies, and schedule a report group to email Excel files on the 1st.</p></div><span class="pc">QuickBooks Online</span></a></div>
 <div class="empty" hidden="" id="empty"><b id="empty-t"></b><span id="empty-s"></span></div>
 <div class="blogall" id="blogall"><a class="btn line" data-en="All articles" data-ko="전체 글 보기" href="/blog/" id="lnk-blog" target="_top">All articles</a></div>
 </div>
@@ -385,6 +417,8 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
 <p data-en="Articles and tools on this site are general information, not tax, legal or accounting advice for your situation." data-ko="이 사이트의 글과 도구는 일반적인 정보이며, 개별 상황에 대한 세무·법률·회계 자문이 아닙니다.">Articles and tools on this site are general information, not tax, legal or accounting advice for your situation.</p>
 </div>
 </footer>
+<script src="/js/paytax.js"></script>
+<script src="/js/homecalc.js"></script>
 <script>
 (function(){
 "use strict";
@@ -426,7 +460,8 @@ function render(){
   var catName = {}; cats.forEach(function(c){ catName[c.id] = tx(c.name); });
   var list = current === "all" ? posts : posts.filter(function(p){ return p.category === current; });
   var pw = document.getElementById("posts"); pw.textContent = "";
-  list.slice(0, 6).forEach(function(p){
+  /* the three newest are already listed under the hero, so "All" starts at the fourth */
+  (current === "all" && list.length > 6 ? list.slice(3, 6) : list.slice(0, 6)).forEach(function(p){
     var u = CONFIG.ON_SITE ? postUrl(tx(p.url)) : postUrl(tx(p.previewUrl)), row = el(u ? "a" : "div", "post");
     if (u) { row.href = u; if (/^https:\/\/(www\.)?taxnpaypro\.com\//.test(u)) { row.target = "_top"; } else if (/^https:/.test(u)) { row.target = "_blank"; row.rel = "noopener"; } else if (CONFIG.ON_SITE) { row.target = "_top"; } }
     row.appendChild(el("span", "pd", p.date || ""));
@@ -442,6 +477,7 @@ function render(){
     var b = el("b", null, tx(p.title)); b.title = tx(p.title); a.appendChild(b);
     li.appendChild(a); hl.appendChild(li);
   });
+  if (window.homeCalc) window.homeCalc(lang);
   var em = document.getElementById("empty");
   em.hidden = list.length > 0;
   document.getElementById("empty-t").textContent = lang === "en" ? "The first articles are on the way" : "첫 글을 준비하고 있습니다";
