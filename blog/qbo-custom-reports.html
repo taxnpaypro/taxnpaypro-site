@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -81,7 +82,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>The target: three saved reports and one monthly email</h2>
 <p>Before touching any settings, decide what the finished set looks like. Customizing first and deciding later is how files end up with five slightly different copies of the same P&amp;L. For Maru Grill the target is:</p>
 <table>
-<thead><tr><th>Saved report (Sample values)</th><th>Starts from</th><th>Key settings</th><th>Who uses it</th></tr></thead>
+<thead><tr><th class="mw">Saved report (Sample values)</th><th class="mw">Starts from</th><th class="mw">Key settings</th><th class="mw">Who uses it</th></tr></thead>
 <tbody>
 <tr><td>Monthly P&amp;L – Accrual</td><td>Profit and Loss</td><td>Columns by month, % of income, period "Last month" when emailed</td><td>Owner, bookkeeper</td></tr>
 <tr><td>Monthly P&amp;L – Cash</td><td>Profit and Loss</td><td>Same layout, accounting method Cash</td><td>Owner (cash planning)</td></tr>
@@ -108,7 +109,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-12-07_QBO_Custom_Reports/Fig02_Customize_Panel_Map_EN.png" alt="Illustration of a report customize panel with General, Rows/Columns, Filter and Header/Footer sections and what each controls" width="1200" height="635" /><figcaption>Figure 2. What each Customize section controls (illustration to aid understanding; not an actual QuickBooks screen).</figcaption></figure>
 <p>Here is what Maru Grill's report showed for Sep – Nov 2026:</p>
 <table>
-<thead><tr><th>Line (Sample values)</th><th>Sep 2026</th><th>Oct 2026</th><th>Nov 2026</th><th>Total</th></tr></thead>
+<thead><tr><th class="mf">Line (Sample values)</th><th>Sep 2026</th><th>Oct 2026</th><th>Nov 2026</th><th>Total</th></tr></thead>
 <tbody>
 <tr><td>Income</td><td>$84,200</td><td>$88,950</td><td>$97,600</td><td>$270,750</td></tr>
 <tr><td>Cost of goods sold</td><td>$27,780</td><td>$29,350</td><td>$33,180</td><td>$90,310</td></tr>
@@ -124,7 +125,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>Reading the October dip before you save the layout</h3>
 <p>The monthly view exposed something the single-total P&amp;L hid: October's net income fell to $9,900 because a $7,200 annual liability-insurance premium was booked straight to Insurance expense. Nothing is wrong with the report; the posting is what makes the month look worse than it was. If a 12-month policy is recorded as a prepaid asset and spread over the coverage period, the entries generally look like this:</p>
 <table>
-<thead><tr><th>Date (Sample values)</th><th>Account</th><th>Debit</th><th>Credit</th></tr></thead>
+<thead><tr><th class="mw">Date (Sample values)</th><th class="mw">Account</th><th>Debit</th><th>Credit</th></tr></thead>
 <tbody>
 <tr><td>Oct 1, 2026 – premium paid</td><td>Prepaid insurance (Other current asset)</td><td>$7,200</td><td></td></tr>
 <tr><td></td><td>Checking</td><td></td><td>$7,200</td></tr>
@@ -148,7 +149,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>Step 4: A cash-basis copy and what the difference tells you</h2>
 <p>Open the saved accrual report and open Customize. In the classic view, Intuit places the accounting method in the General section; change it to Cash there (if your screen does not show the option, check Intuit's current help for the newer report view). Rename the report "Monthly P&amp;L – Cash", and use Save as so you get a second report instead of overwriting the first. Then compare November side by side:</p>
 <table>
-<thead><tr><th>November 2026 (Sample values)</th><th>Accrual</th><th>Cash</th><th>Why they differ</th></tr></thead>
+<thead><tr><th class="mw">November 2026 (Sample values)</th><th>Accrual</th><th>Cash</th><th class="mw">Why they differ</th></tr></thead>
 <tbody>
 <tr><td>Income</td><td>$97,600</td><td>$92,800</td><td>$4,800 catering invoice dated Nov 28, unpaid on Nov 30</td></tr>
 <tr><td>Cost of goods sold</td><td>$33,180</td><td>$31,030</td><td>$2,150 food-supplier bill entered Nov 27, due Dec 10, unpaid</td></tr>
@@ -165,7 +166,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><b>From an open report in the group:</b> More actions → Schedule report → complete the "Create workflow" form → save the workflow.</li>
 </ul>
 <table>
-<thead><tr><th>Field (Sample values)</th><th>Maru Grill's choice</th><th>Reason</th></tr></thead>
+<thead><tr><th class="ms">Field (Sample values)</th><th class="ms">Maru Grill's choice</th><th class="ms">Reason</th></tr></thead>
 <tbody>
 <tr><td>Group name</td><td>Month-end pack</td><td>Holds the accrual P&amp;L, the cash P&amp;L and last month's transaction list</td></tr>
 <tr><td>Recurrence</td><td>Monthly, every 1 month</td><td>One email per closed month</td></tr>
@@ -205,7 +206,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/export-reports-lists-data-quickbooks-online/L1xleDrLp_US_en_US">Intuit – Export your QuickBooks Online data</a> (확인일 <span class="nw">2026-12-07</span>)</li>
 </ul>
 </div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

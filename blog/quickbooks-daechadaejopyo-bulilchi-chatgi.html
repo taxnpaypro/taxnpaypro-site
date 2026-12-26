@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -139,7 +140,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h2>거래 하나가 차변=대변인지 확인하는 법</h2>
 <p>의심 거래 하나는 Desktop의 Transaction Journal로 어떤 줄이 기록됐는지 볼 수 있습니다. <strong>Reports &gt; Accountant &amp; Taxes &gt; Transaction List by Date</strong>에서 거래를 선택한 뒤 <strong>Reports &gt; Transaction Journal</strong>(Windows는 <span class="nw">Ctrl+Y)을</span> 엽니다. Intuit는 이 보고서가 발생주의 전용이라고 설명합니다. 정상적인 반품 크레딧 메모는 양쪽이 모두 기록됩니다.</p>
 <table>
-<tr class="hd"><th>계정</th><th class="r">차변</th><th class="r">대변</th></tr>
+<tr class="hd"><th class="ms">계정</th><th class="r">차변</th><th class="r">대변</th></tr>
 <tr><td>Sales Returns and Allowances (또는 품목의 매출 계정)</td><td class="r">1,250.00</td><td class="r"></td></tr>
 <tr><td>Accounts Receivable (매출채권)</td><td class="r"></td><td class="r">1,250.00</td></tr>
 </table>
@@ -187,7 +188,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customize-reports/customize-reports-quickbooks-online/L0gKmSawG_US_en_US">Intuit: Customize reports (QuickBooks Online)</a> — 확인일 <span class="nw">2026-12-02</span></li>
 </ul>
 <aside class="memo"><b>현장 메모</b><p>손대기 전에 백업부터 만듭니다. 원인은 대개 예전에 고치거나 지운 거래라서 Audit Trail(Online은 Audit Log)부터 봅니다.</p><p>이미 신고한 연도면 지난 기간은 건드리지 않고 올해에서 조정합니다. 세금에 영향이 있으면 수정 신고가 필요할 수 있습니다.</p></aside><section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/balance-sheet-out-of-balance-finder/Balance_Sheet_Out_of_Balance_Finder_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Balance_Sheet_Out_of_Balance_Finder_2026_EN_KR.xlsx · 35 KB</small></li><li><a href="/downloads/balance-sheet-out-of-balance-finder/Balance_Sheet_Out_of_Balance_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Balance_Sheet_Out_of_Balance_Guide_2026_EN_KR.pdf · 364 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요. QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

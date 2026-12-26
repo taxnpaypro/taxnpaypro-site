@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -89,7 +90,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </ol>
 <p>Step 3 is the one that matters most. Intuit says the choice can't be changed later. If you create even one inventory item before choosing, QBO defaults to FIFO and the option no longer appears in your settings. Because the choice affects both COGS and ending inventory, it is safer to settle it first with whoever prepares your tax return.</p>
 <p>Here is Maple Kitchen's November under both methods, as a preview of the transactions below.</p>
-<table><thead><tr><th>November tumblers (sample values)</th><th>FIFO</th><th>Moving average (MAC)</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">November tumblers (sample values)</th><th>FIFO</th><th class="ms">Moving average (MAC)</th></tr></thead><tbody>
 <tr><td>Cost of 35 sold on 11/7</td><td>$420.00</td><td>$420.00</td></tr>
 <tr><td>Cost of 35 sold on 11/18</td><td>$450.00</td><td>$452.31</td></tr>
 <tr><td>3 units short at the 11/30 count</td><td>$39.00</td><td>$38.90</td></tr>
@@ -100,7 +101,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Opening quantity: use the count, and ask whether you already expensed those units</h2>
 <p>Create the item under Settings ⚙ → <b>Products and services</b> → <b>New</b> → <b>Inventory</b>. Before opening on November 1, Maple Kitchen counted 40 tumblers on the shelf. The last purchase price was $12.00.</p>
-<table><thead><tr><th>Field</th><th>Sample value</th><th>What to watch</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">Field</th><th class="ms">Sample value</th><th class="ms">What to watch</th></tr></thead><tbody>
 <tr><td>Name / SKU</td><td>Stainless tumbler / <span class="nw">TB-20</span></td><td>Split colors or sizes into separate items if you count them separately</td></tr>
 <tr><td>Initial quantity on hand</td><td>40</td><td>For a brand-new product you are about to buy, enter 0 and let the bill add stock</td></tr>
 <tr><td>As of date</td><td><span class="nw">11/01/2026</span></td><td>You can't record transactions for the item before this date</td></tr>
@@ -112,7 +113,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 </tbody></table>
 <p>The reorder point of 55 comes from arithmetic. Selling 70 a month is about 2.3 a day. If a full order takes 19 days to arrive, about 44 go out the door while you wait. Add a cushion of 10 and round up to 55.</p>
 <p>The easy thing to miss is the other side of that $480. After saving, open the starting-quantity transaction and see which account took the offset. If a balance is sitting in Opening Balance Equity, see <a href="clean-up-opening-balance-equity-quickbooks.html">how to clean up Opening Balance Equity</a>. Look especially at whether those 40 units were already booked to COGS when you bought them this year. If so, their cost hits expense again when they sell. The entry generally considered in that case is:</p>
-<table><thead><tr><th>Account (sample values, units expensed to COGS this year)</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">Account (sample values, units expensed to COGS this year)</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
 <tr><td>Opening Balance Equity</td><td>$480</td><td></td></tr>
 <tr><td>Cost of Goods Sold</td><td></td><td>$480</td></tr>
 </tbody></table>
@@ -135,7 +136,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <figure><img src="img/2026-12-21_QBO_Inventory_Basics/Fig02_FIFO_Layers_EN.png" alt="FIFO layers showing the November 18 sale of 35 drawing 5 units at 12 dollars and 30 units at 13 dollars" width="1200" height="520" /><figcaption>Figure 2. Where the cost of the 35 units sold on November 18 comes from (sample values)</figcaption></figure>
 <p>Intuit's help page says a sale records COGS when you use an invoice or a sales receipt. This is where retail books often drift. Add a card-processor deposit straight to income from the bank feed, or book the day's sales as a single journal entry, and revenue shows up while stock stays put. A shop working that way can enter one daily sales receipt with quantities by product, or check whether its POS integration passes sales through item by item. In the bank feed, Match that deposit rather than adding it again (see <a href="qbo-bank-feeds-match-add-rules.html">Match, Add and rules</a>). If the processor deposits net of fees, record the fees separately so the amounts agree. If a deposit has already been added as income, undo that entry before you enter the sales form; leave it in place and add a sales receipt on top, and the revenue is counted twice. If the period has been reconciled or closed, check with your accountant before touching it.</p>
 <p>Here is the whole month in order. It is also the trail you will see in the <b>Inventory Valuation Detail</b> report.</p>
-<table><thead><tr><th>Date (sample values)</th><th>Transaction</th><th>Change</th><th>On hand</th><th>Inventory asset</th><th>Debit / credit</th></tr></thead><tbody>
+<table><thead><tr><th class="mf">Date (sample values)</th><th>Transaction</th><th>Change</th><th>On hand</th><th>Inventory asset</th><th class="mw">Debit / credit</th></tr></thead><tbody>
 <tr><td>11/1</td><td>Opening quantity</td><td>+40</td><td>40</td><td>$480</td><td>Inventory Asset / check after saving</td></tr>
 <tr><td>11/7</td><td>Sell 35</td><td>−35</td><td>5</td><td>$60</td><td>COGS $420 / Inventory Asset $420</td></tr>
 <tr><td>11/10</td><td>Bill for 60</td><td>+60</td><td>65</td><td>$840</td><td>Inventory Asset $780 / A/P $780</td></tr>
@@ -169,7 +170,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>Inventory Asset on the Balance Sheet as of 11/30, <b>Accrual</b> basis</li>
 </ul>
 <p>If the second and third differ, first look for a journal entry or expense someone posted directly to Inventory Asset. As a rule, no dollars should go into that account without an item. Intuit also notes that you need to switch the reports to Accrual to see inventory balances and gross profit correctly.</p>
-<table><thead><tr><th>November (sample values)</th><th>Expensed when bought</th><th>QBO inventory tracking</th></tr></thead><tbody>
+<table><thead><tr><th class="ms">November (sample values)</th><th class="ms">Expensed when bought</th><th class="ms">QBO inventory tracking</th></tr></thead><tbody>
 <tr><td>Sales (70 × $25)</td><td>$1,750</td><td>$1,750</td></tr>
 <tr><td>Cost of goods sold</td><td>$1,300</td><td>$870</td></tr>
 <tr><td>Inventory Shrinkage</td><td>Not recorded</td><td>$39</td></tr>
@@ -183,7 +184,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>How this feeds the beginning and ending inventory lines on the return</h2>
 <p>Sole proprietors figure cost of goods sold in Part III of Schedule C; corporations and partnerships with cost of goods sold generally use Form <span class="nw">1125-A</span>. The basic formula is the same on both. Treat the November numbers as if they were a full year, with the labor and other cost lines at zero:</p>
-<table><thead><tr><th>Item</th><th>Schedule C (2026)</th><th>Form <span class="nw">1125-A</span> (Rev. <span class="nw">11-2024</span>)</th><th>Sample value</th></tr></thead><tbody>
+<table><thead><tr><th class="mw">Item</th><th class="mw">Schedule C (2026)</th><th class="mw">Form <span class="nw">1125-A</span> (Rev. <span class="nw">11-2024</span>)</th><th>Sample value</th></tr></thead><tbody>
 <tr><td>Beginning inventory</td><td>Line 35</td><td>Line 1</td><td>$480</td></tr>
 <tr><td>Purchases</td><td>Line 36 (less cost of items withdrawn for personal use)</td><td>Line 2</td><td>$1,300</td></tr>
 <tr><td>Total</td><td>Line 40</td><td>Line 6</td><td>$1,780</td></tr>
@@ -223,7 +224,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p><i>This article is general educational information, not tax, legal or financial advice. The business and all amounts are invented for illustration. QuickBooks Online screens, menu names, plan features and prices change often; check your current screen and Intuit's official guidance. Decisions about inventory valuation, a change in accounting method or corrections to past periods should be confirmed against IRS guidance and with a licensed professional such as a CPA or EA.</i></p>
 <p>QuickBooks is a registered trademark of Intuit Inc. BIZLEX is an Intuit referral partner and may earn a referral fee; this article is not endorsed by Intuit.</p>
 </div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

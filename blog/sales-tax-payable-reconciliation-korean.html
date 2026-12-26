@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -99,7 +100,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>분기 신고자라면 월별 비교는 들쭉날쭉하므로 분기로 묶어 신고서와 비교합니다. E열이 징수 세액, H열이 신고 세액이면 1분기 세액 차이는 <code><span class="nb">=SUM(E2:E4)-SUM(H2:H4)</span></code>입니다. 예시 가게의 결과는 이렇습니다.</p>
 <table>
 <caption>표 1. 분기별 장부 vs 신고서 (가상 가게의 예시 값, 예시 세율 8.25%)</caption>
-<tr class="hd"><th>분기</th><th class="r">과세 <span class="nw">매출(장부)</span></th><th class="r">과세 <span class="nw">매출(신고서)</span></th><th class="r"><span class="nw">세액(장부)</span></th><th class="r"><span class="nw">세액(신고서)</span></th><th class="r">세액 차이</th></tr>
+<tr class="hd"><th>분기</th><th class="r">과세 <span class="nw">매출(장부)</span></th><th class="r mw">과세 <span class="nw">매출(신고서)</span></th><th class="r"><span class="nw">세액(장부)</span></th><th class="r"><span class="nw">세액(신고서)</span></th><th class="r">세액 차이</th></tr>
 <tr><td>1분기</td><td class="r">$103,300.00</td><td class="r">$103,300.00</td><td class="r">$8,522.25</td><td class="r">$8,522.25</td><td class="r">$0.00</td></tr>
 <tr><td>2분기</td><td class="r">$107,701.00</td><td class="r">$107,800.00</td><td class="r">$8,992.50</td><td class="r">$8,893.50</td><td class="r"><b>$99.00</b></td></tr>
 <tr><td>3분기</td><td class="r">$104,600.00</td><td class="r">$104,600.00</td><td class="r">$8,631.90</td><td class="r">$8,629.50</td><td class="r"><b>$2.40</b></td></tr>
@@ -132,7 +133,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <h3>분개와 각각의 판단 포인트</h3>
 <table>
 <caption>표 3. 예시 가게의 수정 분개 (예시 값)</caption>
-<tr class="hd"><th>항목</th><th>차변</th><th>대변</th><th class="r">금액</th></tr>
+<tr class="hd"><th class="mw">항목</th><th>차변</th><th>대변</th><th class="r">금액</th></tr>
 <tr><td>3분기 납부를 비용으로 기록</td><td>판매세 미지급금</td><td>세금·공과</td><td class="r">$8,586.35</td></tr>
 <tr><td>할인액이 남음</td><td>판매세 미지급금</td><td>기타 수익</td><td class="r">$130.23</td></tr>
 <tr><td>환불 세금이 매출 환입에 들어감</td><td>판매세 미지급금</td><td>매출 환입</td><td class="r">$99.00</td></tr>
@@ -176,7 +177,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://comptroller.texas.gov/taxes/sales/faq/report-pay.php">Texas Comptroller, Sales and Use Tax FAQ – Reporting and Paying</a> (확인일 <span class="nw">2026-11-27</span>)</li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/sales-tax-reconciliation/Sales_Tax_Reconciliation_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Sales_Tax_Reconciliation_2026_EN_KR.xlsx · 21 KB</small></li><li><a href="/downloads/sales-tax-reconciliation/Sales_Tax_Reconciliation_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Sales_Tax_Reconciliation_Guide_2026_EN_KR.pdf · 379 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요. QuickBooks는 Intuit Inc.의 상표입니다. 이 파일은 BIZLEX가 만든 것이며 Intuit의 승인을 받은 것이 아닙니다.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 <aside class="ref"><b>QuickBooks Online 시작하기</b><span>새로 장부를 시작하거나 Desktop에서 옮길 계획이라면 Intuit 공식 페이지에서 요금제와 무료 체험을 확인하세요.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">요금제 보기</a><small>제휴 링크: 이 링크로 가입하시면 BIZLEX가 Intuit에서 소개 수수료를 받을 수 있습니다. 가격은 같습니다.</small></aside>
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>

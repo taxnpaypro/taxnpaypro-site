@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -92,7 +93,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h2>Step 2 – Choose the method</h2>
 <figure><img src="img/2026-11-24_Lump_Sum_Payment_Invoices/Fig01_Method_Decision_EN.png" alt="Decision tree: if the customer sent a list, apply the list; otherwise test whether the amount equals a set of invoices; one set apply, several sets ask, none use oldest first or ask" width="1200" height="565"><figcaption>Figure 2. Which method to use.</figcaption></figure>
-<table><tr><th>Situation</th><th>Method</th><th>How to apply it</th></tr>
+<table><tr><th class="ms">Situation</th><th class="ms">Method</th><th class="ms">How to apply it</th></tr>
 <tr><td>Customer sent a list (remittance)</td><td>Remittance</td><td>Apply each listed amount, capped at the invoice's open balance. Anything extra stays as a customer credit.</td></tr>
 <tr><td>No list, amount looks like whole invoices</td><td>Find the matching set</td><td>Test which invoices add up exactly to the payment (Step 3b).</td></tr>
 <tr><td>No list and no exact set</td><td>Oldest first, or ask</td><td>Apply by due date; the last invoice may be partly paid. Many businesses ask the customer first.</td></tr>
@@ -112,12 +113,12 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li>In the column after the last invoice, total the set: <code><span class="nb">=SUMPRODUCT(B4:K4,</span><wbr><span class="nb">$B$1:$K$1)</span></code> (adjust K to your last invoice column).</li>
 <li>Filter that total column for the payment amount. Each row left is a set of invoices that adds up exactly.</li></ol>
 <p>If exactly one row is left, it is very likely the right set, but still compare with the customer's records. If two or more rows are left, the amount alone cannot tell you, so ask the customer which invoices they meant.</p>
-<table><tr><th>Invoice</th><th>Due date</th><th>Open balance</th></tr>
+<table><tr><th class="ms">Invoice</th><th>Due date</th><th>Open balance</th></tr>
 <tr><td><span class="nw">INV-1041</span></td><td><span class="nw">2026-09-13</span></td><td class="r">1,250.00</td></tr><tr><td><span class="nw">INV-1047</span></td><td><span class="nw">2026-09-28</span></td><td class="r">386.40</td></tr><tr><td><span class="nw">INV-1052</span></td><td><span class="nw">2026-10-10</span></td><td class="r">2,140.75</td></tr><tr><td><span class="nw">INV-1058</span></td><td><span class="nw">2026-10-24</span></td><td class="r">915.00</td></tr><tr><td><span class="nw">INV-1063</span></td><td><span class="nw">2026-11-02</span></td><td class="r">1,478.20</td></tr><tr><td><span class="nw">INV-1066</span></td><td><span class="nw">2026-11-14</span></td><td class="r">642.35</td></tr>
 <tr><td><span class="nw">INV-1071</span> … <span class="nw">INV-1082</span></td><td>Nov–Dec 2026</td><td>4 more invoices</td></tr>
 </table>
 <p class="fine">Table 2. Example open invoices (invented values; 10 invoices, 11,507.35 total).</p>
-<table><tr><th>Payment</th><th>Method</th><th>Result</th></tr>
+<table><tr><th class="ms">Payment</th><th>Method</th><th class="ms">Result</th></tr>
 <tr><td>4,552.00 check, no stub</td><td>Find the set</td><td>1 of 1,023 sets matches: <span class="nw">INV-1041</span>, 1052, 1066, 1075 paid in full</td></tr>
 <tr><td>5,000.00 ACH, no details</td><td>Oldest first</td><td>1041, 1047, 1052, 1058 paid; 307.85 to <span class="nw">INV-1063</span> (1,170.35 still open)</td></tr>
 <tr><td>4,900.00 wire with a list of 4,854.35</td><td>Remittance</td><td>Listed amounts applied; 45.65 stays as a customer credit; <span class="nw">INV-1078</span> short by 25.00</td></tr>
@@ -169,7 +170,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <section class="kit" id="kit"><h2>Free kit download</h2><p>Tools to follow this article step by step. No sign-up needed.</p><ul><li><a href="/downloads/customer-payment-allocator-2026/Customer_Payment_Allocator_2026_EN.xlsx" download>Excel workbook (.xlsx)</a><small>Customer_Payment_Allocator_2026_EN.xlsx · 432 KB</small></li><li><a href="/downloads/customer-payment-allocator-2026/Customer_Payment_Allocator_Guide_2026_EN.pdf" download>Step-by-step guide (PDF)</a><small>Customer_Payment_Allocator_Guide_2026_EN.pdf · 75 KB</small></li></ul><p class="fine">Free to use for yourself and your own business; please do not resell or redistribute. General information, not tax, legal or accounting advice; check every figure against your own records. QuickBooks is a trademark of Intuit Inc. These files are made by BIZLEX and are not endorsed by Intuit.</p></section><h2>Sources</h2>
 <ul><li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/record-invoice-payments-quickbooks-online/L4ZadDW7F_US_en_US">Intuit – Record invoice payments (QuickBooks Online)</a> – 확인일 <span class="nw">2026-11-24</span></li><li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounts-receivable/record-invoice-payment/L9bczboPR_US_en_US">Intuit – Record an invoice payment in QuickBooks Desktop</a> – 확인일 <span class="nw">2026-11-24</span></li><li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/resolve-common-issues-applying-payment-towards/L2UMXN8tt_US_en_US">Intuit – Resolve common issues when applying a payment towards an invoice (Desktop)</a> – 확인일 <span class="nw">2026-11-24</span></li><li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customer-refunds-credits/create-apply-credit-memos-delayed-credits-online/L5kne9EiI_US_en_US">Intuit – Create and apply credit memos or delayed credits in QuickBooks Online</a> – 확인일 <span class="nw">2026-11-24</span></li><li><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US">Intuit – Match your bank and credit card transactions (QuickBooks Online)</a> – 확인일 <span class="nw">2026-11-24</span></li></ul>
 </div>
-<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the converter</a></aside>
+<aside class="conv"><b>Free bank CSV to QBO converter</b><span>Turn bank CSV files into QuickBooks Desktop .qbo or .iif files, right in your browser.</span><a href="/csv-to-qbo">Open the CSV to QBO converter</a></aside>
 <aside class="ref"><b>Getting started with QuickBooks Online</b><span>Starting new books or moving from Desktop? See plans and the free trial on Intuit's official page.</span><a href="https://quickbooks.intuit.com/partners/affiliates?cid=par_pim_Soh1FGFJx8Dc" target="_blank" rel="sponsored noopener">See plans</a><small>Referral link: BIZLEX may earn a referral fee from Intuit if you sign up. Your price is the same.</small></aside>
 <p class="back"><a href="/blog/">← All articles</a> <a class="pv" href="/privacy.html">Privacy</a><a class="pv" href="/terms.html">Terms</a><a class="pv" href="/editorial-policy.html">Editorial policy</a><a class="pv" href="/contact.html">Contact</a></p>
 </main>

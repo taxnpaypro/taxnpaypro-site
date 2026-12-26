@@ -42,6 +42,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 .post table{border-collapse:collapse;width:100%;margin:16px 0 20px;font-size:15px;line-height:1.55}
 .post caption{caption-side:top;text-align:left;font-weight:700;font-size:14px;color:var(--muted);padding:0 0 6px}
 .post th{background:#1F3A5F;color:#fff;text-align:left;font-weight:700;padding:8px 10px;vertical-align:bottom;word-break:keep-all}
+.post th.r{text-align:right} .post th.c{text-align:center} @media(max-width:600px){.post th.mw{min-width:5.4em} .post th.mf{min-width:7.8em}} @media(max-width:350px){.post th.ms{min-width:5.4em}}
 .post td{padding:8px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
 .post tr.hd td{background:#1F3A5F;color:#fff;font-weight:700}
 .post .r{text-align:right;font-variant-numeric:tabular-nums} .post .c{text-align:center} .post .nw{white-space:nowrap}
@@ -104,7 +105,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 
 <h3>3단계: 테스트 또는 비율 적용하기</h3>
 <p>주된 목적이 업무인데 예외에 해당하지 않으면, 왕복 교통비의 공제 가능 부분은 "해외 업무일 수 ÷ 해외 총 일수"로 계산합니다. 이 비율에서는 미국을 떠난 날과 돌아온 날을 모두 해외 일수에 넣습니다.</p>
-<table><tr><th>예시 출장 (예시 값)</th><th>1주 테스트 일수</th><th><span class="nw">총 일수</span></th><th>개인 일수</th><th>적용 규칙</th><th>공제 가능 항공료</th></tr><tr><td>A: 6일 출장, $1,600</td><td>6</td><td>7</td><td>2</td><td>1주 이하</td><td>$1,600</td></tr><tr><td>B: 14일, $1,800</td><td>13</td><td>14</td><td>3 (21.4%)</td><td>25% 미만</td><td>$1,800</td></tr><tr><td>C: 18일, $1,800</td><td>17</td><td>18</td><td>7 (38.9%)</td><td>배분 11/18</td><td>$1,100</td></tr><tr><td>E: 12일, $1,200</td><td>11</td><td>12</td><td>3 (25.0%)</td><td>배분 9/12</td><td>$900</td></tr></table>
+<table><tr><th class="mf">예시 출장 (예시 값)</th><th>1주 테스트 일수</th><th><span class="nw">총 일수</span></th><th>개인 일수</th><th>적용 규칙</th><th>공제 가능 항공료</th></tr><tr><td>A: 6일 출장, $1,600</td><td>6</td><td>7</td><td>2</td><td>1주 이하</td><td>$1,600</td></tr><tr><td>B: 14일, $1,800</td><td>13</td><td>14</td><td>3 (21.4%)</td><td>25% 미만</td><td>$1,800</td></tr><tr><td>C: 18일, $1,800</td><td>17</td><td>18</td><td>7 (38.9%)</td><td>배분 11/18</td><td>$1,100</td></tr><tr><td>E: 12일, $1,200</td><td>11</td><td>12</td><td>3 (25.0%)</td><td>배분 9/12</td><td>$900</td></tr></table>
 <p>C는 1주 테스트 일수가 17일이고 개인 비율이 7 ÷ 18 = 38.9%이므로 배분합니다: $1,800 × 11 ÷ 18 = $1,100. E가 함정입니다. 12일 중 개인 3일은 정확히 25%인데, 기준이 "25% 미만"이므로 통과하지 못하고 배분합니다.</p>
 <figure><img width="1200" height="576" src="img/2026-11-23_Foreign_Business_Trip_Allocation/Fig03_25_Percent_Edge_KR.png" alt="비교표: 12일 중 개인 3일은 25퍼센트라 배분, 14일 중 3일은 21.4퍼센트라 전액"><figcaption>그림 3. 같은 개인 3일이라도 결과가 다릅니다 (예시 값)</figcaption></figure>
 
@@ -118,7 +119,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <p>B1·B2는 날짜 형식으로 지정하세요. 이 수식은 주된 목적이 업무이고 예외 1·4는 해당하지 않는다고 가정합니다. 개인 경유지를 넣은 경우 Publication 463은 다른 방법을 보여 줍니다. 실제 낸 금액에서 <i>직항</i> 왕복 요금의 개인 몫을 빼는 방식입니다. 예시에서는 실제 $1,850, 직항 $1,250, 개인 7/18일 때 $1,850 − ($1,250 × 7/18) = 약 $1,364입니다.</p>
 
 <h3>5단계: 현지 비용 처리</h3>
-<table><tr><th>비용 (예시)</th><th>업무일</th><th>개인일</th></tr><tr><td>호텔</td><td>일반적으로 업무 출장 경비</td><td>일반적으로 개인 비용</td></tr><tr><td>식사</td><td>일반적으로 50%</td><td>개인 비용</td></tr><tr><td>미팅 장소 택시, 박람회 등록비</td><td>일반적으로 업무 출장 경비</td><td>일반적으로 개인 비용</td></tr><tr><td>동행한 배우자·가족 항공권</td><td>일반적으로 공제 불가</td><td>공제 불가</td></tr></table>
+<table><tr><th class="ms">비용 (예시)</th><th class="ms">업무일</th><th class="ms">개인일</th></tr><tr><td>호텔</td><td>일반적으로 업무 출장 경비</td><td>일반적으로 개인 비용</td></tr><tr><td>식사</td><td>일반적으로 50%</td><td>개인 비용</td></tr><tr><td>미팅 장소 택시, 박람회 등록비</td><td>일반적으로 업무 출장 경비</td><td>일반적으로 개인 비용</td></tr><tr><td>동행한 배우자·가족 항공권</td><td>일반적으로 공제 불가</td><td>공제 불가</td></tr></table>
 
 <h3>자주 하는 실수</h3>
 <ul>
@@ -151,7 +152,7 @@ main table{display:block;max-width:100%;overflow-x:auto} main th,main td{overflo
 <li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) 1장 — Travel Outside the United States (미국 밖 출장)</a> — 확인일 <span class="nw">2026-11-23</span></li><li><a href="https://www.irs.gov/publications/p463">IRS Publication 463 (2025) 5장 — Recordkeeping (기록 보관)</a> — 확인일 <span class="nw">2026-11-23</span></li>
 </ul>
 <section class="kit" id="kit"><h2>무료 키트 다운로드</h2><p>글에서 설명한 내용을 그대로 따라 할 수 있는 도구입니다. 가입 없이 바로 받으세요.</p><ul><li><a href="/downloads/foreign-trip-allocator-2026/Foreign_Trip_Allocator_2026_EN_KR.xlsx" download>Excel 계산 도구 (.xlsx)</a><small>Foreign_Trip_Allocator_2026_EN_KR.xlsx · 31 KB</small></li><li><a href="/downloads/foreign-trip-allocator-2026/Foreign_Trip_Guide_2026_EN_KR.pdf" download>단계별 가이드 (PDF)</a><small>Foreign_Trip_Guide_2026_EN_KR.pdf · 316 KB</small></li></ul><p class="fine">본인과 본인 사업에 무료로 쓰세요. 재판매·재배포는 하지 마세요. 일반 정보이며 세무·법률·회계 자문이 아닙니다. 숫자는 본인 자료로 꼭 확인하세요.</p></section></div>
-<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">변환기 열기</a></aside>
+<aside class="conv"><b>무료 은행 CSV → QBO 변환기</b><span>은행 CSV를 QuickBooks Desktop용 .qbo·.iif 파일로. 브라우저 안에서만 처리합니다.</span><a href="/csv-to-qbo">CSV → QBO 변환기 열기</a></aside>
 
 <p class="back"><a href="/blog/">← 블로그 글 목록</a> <a class="pv" href="/privacy.html">개인정보처리방침</a><a class="pv" href="/terms.html">이용약관·면책</a><a class="pv" href="/editorial-policy.html">편집·검증 정책</a><a class="pv" href="/contact.html">문의</a></p>
 </main>
